@@ -5,7 +5,6 @@ import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../buttons/primary_button_widget.dart';
 
 class CustomDialogWidget {
   // Success Dialog

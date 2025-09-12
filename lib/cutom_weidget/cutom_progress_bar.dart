@@ -1,77 +1,173 @@
-// ignore_for_file: unnecessary_null_comparison
-
+import 'dart:async';
+import 'dart:ui' show ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 import '../utils/input_fields/custom_color.dart';
 
-///
-/// Wrap around any widget that makes an async call to show a modal progress
-/// indicator while the async call is in progress.
-///
-/// The progress indicator can be turned on or off using [inAsyncCall]
-///
-/// The progress indicator defaults to a [CircularProgressIndicator] but can be
-/// any kind of widget
-///
-/// The progress indicator can be positioned using [offset] otherwise it is
-/// centered
-///
-/// The modal barrier can be dismissed using [dismissible]
-///
-/// The color of the modal barrier can be set using [color]
-///
-/// The opacity of the modal barrier can be set using [opacity]
-///
-/// HUD=Heads Up Display
-///
-class ProgressHUD extends StatelessWidget {
+class ProgressHUD extends StatefulWidget {
   final bool? inAsyncCall;
   final double opacity;
   final Color color;
   final Offset? offset;
   final bool dismissible;
   final Widget child;
-  final Color spinningKitColor;
+  final Color? spinningKitColor;
 
-  ProgressHUD({
+  const ProgressHUD({
     super.key,
     required this.inAsyncCall,
-    this.opacity = 0.1,
+    this.opacity = 0.15,
     this.color = Colors.black,
     this.offset,
     this.dismissible = false,
-    Color? spinningKitColor,
+    this.spinningKitColor,
     required this.child,
-  })  : assert(child != null),
-        assert(inAsyncCall != null),
-        spinningKitColor = spinningKitColor ?? CustomColor.primaryColor;
+  });
+
+  @override
+  State<ProgressHUD> createState() => _ProgressHUDState();
+}
+
+class _ProgressHUDState extends State<ProgressHUD> {
+  final List<String> _messages = [
+    "Loading…",
+    "Just wait for a while…",
+    "Almost there…",
+    "Preparing things…",
+  ];
+
+  int _currentIndex = 0;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _startLoop();
+  }
+
+  void _startLoop() {
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 2), (_) {
+      if (mounted) {
+        setState(() {
+          _currentIndex = (_currentIndex + 1) % _messages.length;
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    List<Widget> widgetList = [];
-    widgetList.add(child);
-    if (inAsyncCall!) {
-      late Widget layOutProgressIndicator;
-      if (offset == null) {
-        layOutProgressIndicator = Center(
-            child: SpinKitDualRing(
-          duration: const Duration(seconds: 1),
-          color: spinningKitColor,
-        ));
-      }
+    final theme = Theme.of(context);
+    final spinnerColor = widget.spinningKitColor ?? CustomColor.primaryColor;
 
-      final modal = [
-        Opacity(
-          opacity: opacity,
-          child: ModalBarrier(dismissible: dismissible, color: color),
-        ),
-        layOutProgressIndicator
-      ];
-      widgetList += modal;
-    }
+    Widget indicator = SpinKitDualRing(
+      duration: const Duration(seconds: 1),
+      color: spinnerColor,
+      size: 36,
+      lineWidth: 3,
+    );
+
+    Widget indicatorLayout = Builder(
+      builder: (_) {
+        final card = _GlassCard(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                indicator,
+                const SizedBox(height: 12),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 400),
+                  child: Text(
+                    _messages[_currentIndex],
+                    key: ValueKey(_messages[_currentIndex]),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: theme.colorScheme.onSurface,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+        if (widget.offset == null) {
+          return Center(child: card);
+        }
+        return Transform.translate(offset: widget.offset!, child: card);
+      },
+    );
+
     return Stack(
-      children: widgetList,
+      fit: StackFit.expand,
+      children: [
+        widget.child,
+        AnimatedSwitcher(
+          duration: const Duration(milliseconds: 200),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          child: (widget.inAsyncCall ?? false)
+              ? Stack(
+            fit: StackFit.expand,
+            children: [
+              ModalBarrier(
+                dismissible: widget.dismissible,
+                color: widget.color.withValues(alpha: widget.opacity),
+              ),
+              BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                child: const SizedBox.expand(),
+              ),
+              indicatorLayout,
+              IgnorePointer(
+                  ignoring: widget.dismissible,
+                  child: const SizedBox.expand()),
+            ],
+          )
+              : const SizedBox.shrink(),
+        ),
+      ],
+    );
+  }
+}
+
+class _GlassCard extends StatelessWidget {
+  const _GlassCard({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surface.withValues(alpha: 0.65), // was 0.85
+          border: Border.all(
+            color: theme.colorScheme.outline.withValues(alpha: 0.12),
+          ),
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.05),
+              blurRadius: 18,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: child,
+      ),
     );
   }
 }

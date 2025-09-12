@@ -454,6 +454,13 @@ class AppConfig {
   ///////////////////////////////////////////////////////////////////
 
   static const String endPointGetuserstatus = 'iban_get_user_app_status';
+
+
+  //support ticket
+  static const String supportTicketDataListApi = 'ticket_listopenticket';
+  static const String supportTicketChatDetailsApi = 'ticket_getTicketdetail';
+  static const String supportTicketSendMessageApi = 'ticket_sendMsg';
+  static const String supportTicketSendFileApi = 'ticket_sendFile';
 }
 
 enum HttpMethod { Get, Post, Put, Patch, Delete }

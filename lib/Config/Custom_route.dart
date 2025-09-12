@@ -51,6 +51,9 @@ import '../Screens/investment/cdg_masternode/cdg_masternode_dashboard_screen.dar
 import '../Screens/investment/cdg_masternode/cdg_stake_screen.dart';
 import '../Screens/investment/master_node_dashboard_screen.dart';
 import '../Screens/login_screen/forgot_password_screen.dart';
+import '../Screens/maintenance/under_maintenance_screen.dart';
+import '../Screens/no_network_connection/updateapp_screen.dart';
+import '../Screens/support_ticket/support_ticket_dashboard_screen.dart';
 import '../Screens/transfer_screen/add_binficary.dart';
 import '../Screens/transfer_screen/binficiary_screen.dart';
 import '../Screens/transfer_screen/dynamic_add_binficary.dart';
@@ -606,6 +609,33 @@ Route generatroutecustomRoute(
       return PageTransition(
         child: const UpdateFaceProofScreen(),
         type: PageTransitionType.bottomToTop,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+
+    case 'supportTicketDashboardScreen':
+      return PageTransition(
+        child: SupportTicketDashboardScreen(),
+        type: PageTransitionType.rightToLeft,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+
+    case 'underMaintenanceScreen':
+      return PageTransition(
+        child: const UnderMaintenanceScreen(),
+        type: PageTransitionType.fade,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+
+    case 'updateAppScreen':
+      return PageTransition(
+        child: const UpdateAppScreen(),
+        type: PageTransitionType.fade,
         alignment: Alignment.center,
         duration: const Duration(milliseconds: 300),
         reverseDuration: const Duration(milliseconds: 200),

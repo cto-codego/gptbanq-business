@@ -696,6 +696,17 @@ class UserDataManager {
     return statusMessage;
   }
 
+  void statusTitleSave(String statusTitle) async {
+    SecureSt().getInstance().write(key: 'statusTitle', value: statusTitle);
+  }
+
+  Future<String> getStatusTitle() async {
+    String statusTitle =
+        await SecureSt().getInstance().read(key: 'statusTitle') ?? '';
+    return statusTitle;
+  }
+
+
   void setUserEmailSave(String email) async {
     SecureSt().getInstance().write(key: 'email', value: email);
   }

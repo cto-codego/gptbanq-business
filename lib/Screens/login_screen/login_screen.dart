@@ -1,6 +1,6 @@
-
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/bloc/signup_bloc.dart';
 import 'package:gptbanqbusiness/Screens/login_screen/login_verify.dart';
 import 'package:gptbanqbusiness/constant_string/User.dart';
@@ -10,9 +10,9 @@ import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:gptbanqbusiness/widgets/buttons/default_back_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:seon_sdk_flutter_plugin/seon_sdk_flutter_plugin.dart';
+import 'package:uuid/uuid.dart' show Uuid;
 
 import '../../utils/custom_style.dart';
 import '../../utils/permissions/permission_manager.dart';
@@ -20,7 +20,7 @@ import '../../utils/strings.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/input_fields/default_input_field_widget.dart';
 import '../../widgets/input_fields/default_password_input_field_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -30,6 +30,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final String seonSessionId = const Uuid().v4();
   String _seonSession = 'Unknown';
   bool _isLoading = false;
 
@@ -39,8 +40,13 @@ class _LoginScreenState extends State<LoginScreen> {
 
   bool? show = false;
 
-  final TextEditingController _email = TextEditingController();
-  final TextEditingController _password = TextEditingController();
+  final TextEditingController _email = TextEditingController(
+    text: kDebugMode ? 'italycode89@gmail.com' : '',
+  );
+
+  final TextEditingController _password = TextEditingController(
+    text: kDebugMode ? 'salRan.2041!!!' : '',
+  );
 
   FocusNode myFocusNode = FocusNode();
   FocusNode passwordFocusNode = FocusNode();
@@ -56,14 +62,14 @@ class _LoginScreenState extends State<LoginScreen> {
       _seonSdkFlutterPlugin.setGeolocationTimeout(500);
       getFingerprint();
     } catch (e) {
-      print('$e');
+      debugPrint('$e');
     }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       PermissionManager.checkAndRequestPermissions(
         context,
         onDataCollected: (jsonData) {
-          print('Collected JSON data in AnotherScreen: $jsonData');
+          debugPrint('Collected JSON data in AnotherScreen: $jsonData');
           UserDataManager().userDeviceInfoSave(jsonData.toString());
         },
       );
@@ -96,7 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
     String fingerprint;
     try {
       fingerprint = await _seonSdkFlutterPlugin
-              .getFingerprint("User-seon-session-data") ??
+          .getFingerprint("${Strings.appName}-$seonSessionId") ??
           'Error getting fingerprint';
     } catch (e) {
       fingerprint = 'Failed to get fingerprint $e';
@@ -106,6 +112,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
     setState(() {
       _seonSession = fingerprint;
+      debugPrint(
+          "Seon session ID ---------- ${Strings.appName}-$seonSessionId");
+      debugPrint("Seon fingerprint ---------- $_seonSession");
       _isLoading = false;
     });
   }
@@ -163,7 +172,7 @@ class _LoginScreenState extends State<LoginScreen> {
           bloc: _signupBloc,
           builder: (context, SignupState state) {
             return ProgressHUD(
-              inAsyncCall: state.isloading,
+              inAsyncCall: state.isloading! || _isLoading,
               child: SafeArea(
                 child: Stack(
                   children: [
@@ -171,7 +180,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       width: double.maxFinite,
                       height: double.maxFinite,
                       padding:
-                          const EdgeInsets.only(left: 16, right: 16, top: 40),
+                      const EdgeInsets.only(left: 16, right: 16, top: 40),
                       child: Column(
                         children: [
                           Row(
@@ -240,7 +249,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                         Navigator.pushNamedAndRemoveUntil(
                                             context,
                                             'forgotPasswordScreen',
-                                            (route) => true);
+                                                (route) => true);
                                       },
                                       child: Text(Strings.forgotPassword,
                                           style: CustomStyle
@@ -257,24 +266,22 @@ class _LoginScreenState extends State<LoginScreen> {
                           PrimaryButtonWidget(
                             onPressed: isButtonEnabled
                                 ? () {
-                                    if (_loginFormKey.currentState!
-                                        .validate()) {
-                                      _signupBloc.add(siginInEvent(
-                                        email: _email.text,
-                                        password: _password.text,
-                                        devictype: Platform.isAndroid
-                                            ? 'android'
-                                            : 'ios',
-                                        seonSession: _seonSession,
-                                      ));
-                                    }
-                                  }
+                              if (_loginFormKey.currentState!
+                                  .validate()) {
+                                UserDataManager()
+                                    .setUserEmailSave(_email.text);
+                                _signupBloc.add(siginInEvent(
+                                  email: _email.text,
+                                  password: _password.text,
+                                  devictype: Platform.isAndroid
+                                      ? 'android'
+                                      : 'ios',
+                                  seonSession: _seonSession,
+                                ));
+                              }
+                            }
                                 : null,
-                            // Disable button if fields are empty
                             buttonText: 'Log In',
-                            // apiBackgroundColor: isButtonEnabled
-                            //     ? const Color(0xff10245C)
-                            //     : Colors.grey, // Change color if disabled
                           ),
                           const SizedBox(
                             height: 30,
@@ -282,12 +289,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                       ),
                     ),
-                    if (_isLoading)
-                       Center(
-                        child: SpinKitDualRing(
-                          color: CustomColor.primaryColor,
-                        ),
-                      ),
+                    // if (_isLoading)
+                    //   Center(
+                    //     child: SpinKitDualRing(
+                    //       color: CustomColor.primaryColor,
+                    //     ),
+                    //   ),
                   ],
                 ),
               ),

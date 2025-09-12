@@ -1,13 +1,13 @@
 import 'package:bloc/bloc.dart';
 import 'package:gptbanqbusiness/Models/user_status/user_app_status_model.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart'; // kDebugMode
+import 'package:flutter/material.dart'; // debugPrint
 import 'package:local_auth/local_auth.dart';
 import 'package:location/location.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../Models/application.dart';
-import '../../utils/connectionStatusSingleton.dart';
 import '../../utils/connectivity_manager.dart';
 import '../../utils/user_data_manager.dart';
 import 'app_respotary.dart';
@@ -18,141 +18,136 @@ part 'app_state.dart';
 
 class AppBloc extends Bloc<AppEvent, AppState> {
   AppBloc() : super(AppState.init()) {
-    on<AppEvent>(mapEventToState);
+    on<UserstatusEvent>(_onUserStatus);
   }
 
   final AppRespo appRespo = AppRespo();
 
-  void mapEventToState(AppEvent event, Emitter<AppState> emit) async {
-    if (event is UserstatusEvent) {
-      // Load colors before any other processing
-      await checkNetwork();
-      String isBioMetric = await UserDataManager().getIsUsingBiometricAuth();
-      Application.isBioMetric = isBioMetric;
-      LocalAuthentication localAuthentication = LocalAuthentication();
-      bool canCheckBiometrics = await localAuthentication.canCheckBiometrics;
-      Application.isBiometricsSupported = canCheckBiometrics;
+  /// Entry point for “check user/app status” flow.
+  Future<void> _onUserStatus(
+      UserstatusEvent event, Emitter<AppState> emit) async {
+    await _seedDeviceFlags();
 
-      (await Permission.location.status);
+    final online = await _hasNetwork();
+    ConnectivityManager.isNetworkAvailable =
+        online; // legacy flag for other layers
+    if (!online) {
+      emit(NoNetworkState());
+      return;
+    }
 
-      bool serviceEnabled = await Location().serviceEnabled();
+    // Fetch server-driven app/user status
+    final s = await appRespo.getUserStatus();
 
-      UserAppStatusModel userAppStatusModel = UserAppStatusModel();
+    // Server-driven theming
+    _saveThemeColors(s);
 
-      debugPrint(" a7a ${serviceEnabled.toString()}");
-
-      userAppStatusModel = await appRespo.getUserStatus();
-      debugPrint(
-          "--------------📍📍📍CHECK USER HIDE STATUS📍📍📍-------------");
-      debugPrint(userAppStatusModel.locationhide.toString());
-      debugPrint(
-          "--------------📍📍📍CHECK USER HIDE STATUS📍📍📍-------------");
-
-      if (userAppStatusModel.locationhide == 0) {
-        UserDataManager().darkButtonColorSave(
-            userAppStatusModel.button!.appDarkButtonColor.toString());
-        UserDataManager().lightButtonColorSave(
-            userAppStatusModel.button!.appLightButtonColor.toString());
-        UserDataManager().transferButtonColorSave(
-            userAppStatusModel.button!.transferButtonColor.toString());
-        UserDataManager().depositButtonColorSave(
-            userAppStatusModel.button!.depositButtonColor.toString());
-        if (serviceEnabled == false) {
-          emit(locationdenied());
-        } else if (await Permission.location.isRestricted) {
-          debugPrint(Permission.location.toString());
-          emit(locationdenied());
-        } else if (await Permission.location.isDenied) {
-          debugPrint(await Permission.location.status.toString());
-
-          emit(locationdenied());
-        } else if (await Permission.location.isPermanentlyDenied) {
-          emit(locationdenied());
-        } else {
-          if (ConnectivityManager.isNetworkAvailable) {
-            if (userAppStatusModel.status == 0) {
-              emit(WelcomeScreenState());
-            } else if (userAppStatusModel.status == 1) {
-              emit(SignUpUserInfoPage1ScreenState());
-            } else if (userAppStatusModel.status == 2) {
-              UserDataManager()
-                  .statusMessageSave(userAppStatusModel.message.toString());
-              emit(FirstKYCScreenState());
-            } else if (userAppStatusModel.status == 3) {
-              emit(SetPinScreenState());
-            } else if (userAppStatusModel.status == 4) {
-              emit(GetUserPinScreenState());
-            } else if (userAppStatusModel.status == 10) {
-              emit(LockScreenState());
-            } else if (userAppStatusModel.status == 20) {
-              emit(UpdateDocScreenState());
-            } else {
-              emit(WelcomeScreenState());
-            }
-          } else if (!await ConnectionStatusSingleton.getInstance()
-              .isConnectedToInternet()) {
-            emit(NoNetworkState());
-          }
-        }
-      } else {
-        if (ConnectivityManager.isNetworkAvailable) {
-          UserDataManager()
-              .statusMessageSave(userAppStatusModel.message.toString());
-          UserDataManager().darkButtonColorSave(
-              userAppStatusModel.button!.appDarkButtonColor.toString());
-          UserDataManager().lightButtonColorSave(
-              userAppStatusModel.button!.appLightButtonColor.toString());
-          UserDataManager().transferButtonColorSave(
-              userAppStatusModel.button!.transferButtonColor.toString());
-          UserDataManager().depositButtonColorSave(
-              userAppStatusModel.button!.depositButtonColor.toString());
-
-          if (userAppStatusModel.status == 0) {
-            emit(WelcomeScreenState());
-          } else if (userAppStatusModel.status == 1) {
-            UserDataManager()
-                .statusMessageSave(userAppStatusModel.email.toString());
-
-            emit(SignUpUserInfoPage1ScreenState());
-          } else if (userAppStatusModel.status == 2) {
-            UserDataManager()
-                .statusMessageSave(userAppStatusModel.message.toString());
-            emit(FirstKYCScreenState());
-          } else if (userAppStatusModel.status == 3) {
-            emit(SetPinScreenState());
-          } else if (userAppStatusModel.status == 4) {
-            emit(GetUserPinScreenState());
-          } else if (userAppStatusModel.status == 10) {
-            emit(LockScreenState());
-          } else if (userAppStatusModel.status == 20) {
-            emit(UpdateDocScreenState());
-          } else {
-            emit(WelcomeScreenState());
-          }
-        } else if (!await ConnectionStatusSingleton.getInstance()
-            .isConnectedToInternet()) {
-          emit(NoNetworkState());
-          UserDataManager().darkButtonColorSave(
-              userAppStatusModel.button!.appDarkButtonColor.toString());
-          UserDataManager().lightButtonColorSave(
-              userAppStatusModel.button!.appLightButtonColor.toString());
-          UserDataManager().transferButtonColorSave(
-              userAppStatusModel.button!.transferButtonColor.toString());
-          UserDataManager().depositButtonColorSave(
-              userAppStatusModel.button!.depositButtonColor.toString());
-        }
+    // Enforce location only when not hidden by server
+    if ((s.locationhide ?? 0) == 0) {
+      final locReady = await _ensureLocationReady();
+      if (!locReady) {
+        emit(locationdenied());
+        return;
       }
+    }
+
+    // Persist any guidance text for downstream screens
+    _saveStatusMessageIfAny(s);
+
+    // Route to screen by status code
+    emit(_mapStatusToState(s.status));
+  }
+
+  /// Seed device capability flags (biometrics on/off).
+  Future<void> _seedDeviceFlags() async {
+    final la = LocalAuthentication();
+    Application.isBiometricsSupported = await la.canCheckBiometrics;
+
+    // If your app reads this toggle elsewhere, keep it synced.
+    Application.isBioMetric = await UserDataManager().getIsUsingBiometricAuth();
+  }
+
+  /// Network policy:
+  /// - Release: ONLY wifi or mobile are online.
+  /// - Debug: any non-none transport is online; log which one.
+  Future<bool> _hasNetwork() async {
+    final result = await Connectivity().checkConnectivity();
+
+    // Log the raw transport in debug builds
+    if (kDebugMode) {
+      debugPrint('[NET] Connectivity result: $result');
+    }
+
+    // Accept all in debug except none
+    if (kDebugMode) {
+      return result != ConnectivityResult.none;
+    }
+
+    // Stricter in release
+    return result == ConnectivityResult.mobile ||
+        result == ConnectivityResult.wifi;
+  }
+
+  /// Save dynamic theme colors from server, if provided.
+  void _saveThemeColors(UserAppStatusModel s) {
+    final btn = s.button;
+    if (btn == null) return;
+    final udm = UserDataManager();
+    udm.darkButtonColorSave(btn.appDarkButtonColor);
+    udm.lightButtonColorSave(btn.appLightButtonColor);
+    udm.transferButtonColorSave(btn.transferButtonColor);
+    udm.depositButtonColorSave(btn.depositButtonColor);
+  }
+
+  /// Save message/email to show on upcoming screens.
+  void _saveStatusMessageIfAny(UserAppStatusModel s) {
+    if (s.status == 1 && (s.email ?? '').isNotEmpty) {
+      UserDataManager().statusMessageSave('${s.email}');
+      return;
+    }
+    if ((s.message ?? '').isNotEmpty) {
+      UserDataManager().statusMessageSave('${s.message}');
+    }
+    if ((s.title ?? '').isNotEmpty) {
+      UserDataManager().statusTitleSave('${s.title}');
     }
   }
 
-  checkNetwork() async {
-    var connectivityResult = await (Connectivity().checkConnectivity());
-    if (connectivityResult == ConnectivityResult.mobile) {
-      ConnectivityManager.isNetworkAvailable = true;
-    } else if (connectivityResult == ConnectivityResult.wifi) {
-      ConnectivityManager.isNetworkAvailable = true;
-    } else {
-      ConnectivityManager.isNetworkAvailable = false;
+  /// Location gate used only when server requires location (locationhide == 0).
+  Future<bool> _ensureLocationReady() async {
+    final loc = Location();
+    final serviceEnabled = await loc.serviceEnabled();
+    if (!serviceEnabled) return false;
+
+    final status = await Permission.location.status;
+    if (status.isGranted) return true;
+
+    // Match original behavior: any non-granted is denied
+    return false;
+  }
+
+  /// Map backend status code -> UI state.
+  /// Add new cases here as product grows.
+  AppState _mapStatusToState(int? status) {
+    switch (status) {
+      case 0:
+        return WelcomeScreenState();
+      case 1:
+        return SignUpUserInfoPage1ScreenState();
+      case 2:
+        return FirstKYCScreenState();
+      case 3:
+        return SetPinScreenState();
+      case 4:
+        return GetUserPinScreenState();
+      case 10:
+        return LockScreenState();
+      case 20:
+        return UpdateDocScreenState();
+      case 50:
+        return UnderMaintenanceState();
+      default:
+        return WelcomeScreenState();
     }
   }
 }

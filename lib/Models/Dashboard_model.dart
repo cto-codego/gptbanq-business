@@ -14,6 +14,8 @@ class DashboardModel {
   int? isShowMoveBalance;
   String? cdgText;
   String? accountLabel;
+  int? ticketopen;
+  String? ticketopenlabel;
   String? provider;
   String? name;
   String? surname;
@@ -44,6 +46,8 @@ class DashboardModel {
     this.showDeposit,
     this.isShowConversion,
     this.isShowMoveBalance,
+    this.ticketopen,
+    this.ticketopenlabel,
     this.cdgText,
     this.accountLabel,
     this.provider,
@@ -80,6 +84,8 @@ class DashboardModel {
     showDeposit: json["show_deposit"],
     isShowConversion: json["is_show_converion"],
     isShowMoveBalance: json["is_show_move_balance"],
+    ticketopen: json["ticketopen"],
+    ticketopenlabel: json["ticketopenlabel"],
     cdgText: json["cdg_text"],
     surname: json["surname"],
     risk: json["risk"],
@@ -186,12 +192,14 @@ class Notification {
   String? id;
   String? title;
   String? description;
+  String? url;
   String? date;
 
   Notification({
     this.id,
     this.title,
     this.description,
+    this.url,
     this.date,
   });
 
@@ -199,6 +207,7 @@ class Notification {
     id: json["id"] ?? "",
     title: json["title"] ?? "",
     description: json["description"] ?? "",
+    url: json["url"] ?? "",
     date: json["date"] ?? "",
   );
 
@@ -206,6 +215,7 @@ class Notification {
     "id": id,
     "title": title,
     "description": description,
+    "url": url,
     "date": date,
   };
 }
@@ -270,7 +280,7 @@ class Today {
   String? reasonPayment;
   String? transactionId;
   String? created;
-  String? unique_id;
+  String? uniqueId;
   String? beneficiaryCurrency;
 
   Today({
@@ -286,7 +296,7 @@ class Today {
     this.reasonPayment,
     this.transactionId,
     this.created,
-    this.unique_id,
+    this.uniqueId,
     this.beneficiaryCurrency,
   });
 
@@ -297,7 +307,7 @@ class Today {
     beneficiaryName: json["beneficiary_name"] ?? '',
     amount: json["amount"] ?? '',
     fee: json["fee"] ?? '',
-    unique_id: json['unique_id'] ?? '',
+    uniqueId: json['unique_id'] ?? '',
     currency: json["currency"] ?? '',
     status: json["status"] ?? '',
     description: json["description"] ?? '',
@@ -388,14 +398,14 @@ class Yesterday {
   String? description;
   String? reasonPayment;
   String? transactionId;
-  String? unique_id;
+  String? uniqueId;
   String? created;
   String? beneficiaryCurrency;
 
   Yesterday(
       {this.image,
         this.type,
-        this.unique_id,
+        this.uniqueId,
         this.sign,
         this.beneficiaryName,
         this.amount,
@@ -411,7 +421,7 @@ class Yesterday {
   factory Yesterday.fromJson(Map<String, dynamic> json) => Yesterday(
     image: json["image"],
     type: json["type"],
-    unique_id: json['unique_id'],
+    uniqueId: json['unique_id'],
     sign: json["sign"],
     beneficiaryName: json["beneficiary_name"] ?? '',
     amount: json["amount"],

@@ -10,13 +10,11 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
 import '../../Models/profile_info.dart';
+import '../../utils/strings.dart';
 import '../../utils/webview_screen.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 import '../Dashboard_screen/deposit_screen.dart';
-
-// You can keep the existing BottomSheetContentStep4 and CustomActionButton
-// as they are already well-structured.
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -67,7 +65,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               final isLoading = state.isloading;
 
               if (profileModel == null) {
-                return const Center(child: CircularProgressIndicator());
+                return const SafeArea(
+                    child: Center(child: CircularProgressIndicator()));
               }
 
               return ProgressHUD(
@@ -99,7 +98,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
         ),
       ),
-      floatingActionButton: CustomFloatingActionButton(),
+      floatingActionButton: const CustomFloatingActionButton(),
     );
   }
 
@@ -120,6 +119,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildProfileCard(BuildContext context, ProfileModel profileModel) {
+    final imageUrl = (profileModel.profileimage ?? '').isEmpty
+        ? null
+        : NetworkImage(profileModel.profileimage!);
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       decoration: BoxDecoration(
@@ -127,15 +130,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
         borderRadius: BorderRadius.circular(10),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x0D000000),
-            offset: Offset(0, 2),
-            blurRadius: 4,
-            spreadRadius: -2,
-          ),
+              color: Color(0x0D000000),
+              offset: Offset(0, 2),
+              blurRadius: 4,
+              spreadRadius: -2),
         ],
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Stack(
@@ -147,15 +148,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: CustomColor.profileImageContainerColor,
-                    width: 5,
-                  ),
+                      color: CustomColor.profileImageContainerColor, width: 5),
                   shape: BoxShape.circle,
-                  image: DecorationImage(
-                    image: NetworkImage(profileModel.profileimage!),
-                    fit: BoxFit.cover,
-                  ),
+                  image: imageUrl != null
+                      ? DecorationImage(image: imageUrl, fit: BoxFit.cover)
+                      : null,
+                  color: imageUrl == null
+                      ? CustomColor.profileImageContainerColor
+                      : null,
                 ),
+                child: imageUrl == null
+                    ? Icon(Icons.person,
+                    size: 48, color: CustomColor.black.withOpacity(0.3))
+                    : null,
               ),
               Positioned(
                 bottom: 0,
@@ -167,22 +172,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
-                        Icons.check_circle_outline,
-                        color: Colors.white,
-                        size: 20,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 3),
-                        child: Text(
-                          profileModel.accountStatus!,
-                          style: GoogleFonts.inter(
+                      const Icon(Icons.check_circle_outline,
+                          color: Colors.white, size: 20),
+                      const SizedBox(width: 3),
+                      Text(
+                        profileModel.accountStatus ?? '',
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.inter(
                             color: Colors.white,
                             fontSize: 11,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
+                            fontWeight: FontWeight.w500),
                       ),
                     ],
                   ),
@@ -190,16 +191,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ],
           ),
+          const SizedBox(width: 10),
           Expanded(
             child: Container(
-              margin: const EdgeInsets.only(left: 10),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
                 color: CustomColor.profileImageContainerColor,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
@@ -211,61 +211,50 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       border: Border.all(color: const Color(0xffAEEBBD)),
                     ),
                     child: Text(
-                      profileModel.planName!,
+                      profileModel.planName ?? '',
+                      overflow: TextOverflow.ellipsis,
                       style: GoogleFonts.inter(
-                        color: const Color(0xff34C759),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                      ),
+                          color: const Color(0xff34C759),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500),
                     ),
                   ),
                   const SizedBox(height: 5),
                   Row(
                     children: [
                       CustomImageWidget(
-                        imagePath: StaticAssets.wallet,
-                        imageType: 'svg',
-                        height: 15,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 8),
-                        child: Text(
-                          'My Balance',
-                          style: GoogleFonts.inter(
-                            color: CustomColor.black.withOpacity(0.5),
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                          imagePath: StaticAssets.wallet,
+                          imageType: 'svg',
+                          height: 15),
+                      const SizedBox(width: 8),
                       Text(
-                        "€ ${profileModel.balance!}",
+                        'My Balance',
                         style: GoogleFonts.inter(
-                          color: CustomColor.black,
-                          fontSize: 25,
-                          fontWeight: FontWeight.bold,
+                          color: CustomColor.black.withOpacity(0.5),
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ],
                   ),
-                  SizedBox(
-                    width: double.infinity,
-                    child: Text(
-                      profileModel.email!,
-                      style: GoogleFonts.inter(
+                  const SizedBox(height: 2),
+                  Text(
+                    "€ ${profileModel.balance ?? '0'}",
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.inter(
+                        color: CustomColor.black,
+                        fontSize: 25,
+                        fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    profileModel.email ?? '',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.inter(
                         color: CustomColor.black,
                         fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 1,
-                    ),
+                        fontWeight: FontWeight.w500),
                   ),
                   if (profileModel.needShowUpgrade == 1) ...[
                     const SizedBox(height: 10),
@@ -278,10 +267,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: Text(
                         'Upgrade Plan',
                         style: GoogleFonts.inter(
-                          color: CustomColor.green,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                        ),
+                            color: CustomColor.green,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500),
                       ),
                     ),
                   ],
@@ -304,10 +292,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           child: Text(
             "My Address",
             style: GoogleFonts.inter(
-              color: CustomColor.black,
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
-            ),
+                color: CustomColor.black,
+                fontSize: 16,
+                fontWeight: FontWeight.w500),
           ),
         ),
         InkWell(
@@ -334,93 +321,79 @@ class _ProfileScreenState extends State<ProfileScreen> {
               borderRadius: BorderRadius.circular(16),
               boxShadow: const [
                 BoxShadow(
-                  color: Color(0x0D000000),
-                  offset: Offset(0, 2),
-                  blurRadius: 4,
-                  spreadRadius: -2,
-                ),
+                    color: Color(0x0D000000),
+                    offset: Offset(0, 2),
+                    blurRadius: 4,
+                    spreadRadius: -2),
               ],
             ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+                Container(
+                  margin: const EdgeInsets.only(right: 8),
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF0A52E1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: CustomImageWidget(
+                      imagePath: StaticAssets.location,
+                      imageType: 'svg',
+                      height: 20),
+                ),
+                const SizedBox(width: 6),
                 Expanded(
-                  child: Row(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        margin: const EdgeInsets.only(right: 5),
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF0A52E1),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: CustomImageWidget(
-                          imagePath: StaticAssets.location,
-                          imageType: 'svg',
-                          height: 20,
-                        ),
-                      ),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                SizedBox(
-                                  width:
-                                  MediaQuery.of(context).size.width * 0.25,
-                                  child: Text(
-                                    "${profileModel.name!} ${profileModel.surname!}",
-                                    style: GoogleFonts.inter(
-                                      color: CustomColor.black,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                    overflow: TextOverflow.ellipsis,
-                                    maxLines: 1,
-                                  ),
-                                ),
-                                Container(
-                                  margin: const EdgeInsets.only(left: 5),
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 8, vertical: 4),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFF0A52E1)
-                                        .withOpacity(0.1),
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: Text(
-                                    "Main Address",
-                                    style: GoogleFonts.inter(
-                                      color: CustomColor.primaryColor,
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w400,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Text(
-                              "IBAN Account: ${profileModel.iban!}",
-                              style: GoogleFonts.inter(
-                                color: CustomColor.black.withOpacity(0.7),
-                                fontSize: 13,
-                                fontWeight: FontWeight.w500,
-                              ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              "${profileModel.name ?? ''} ${profileModel.surname ?? ''}",
                               overflow: TextOverflow.ellipsis,
-                              maxLines: 2,
+                              style: GoogleFonts.inter(
+                                  color: CustomColor.black,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w500),
                             ),
-                          ],
-                        ),
+                          ),
+                          const SizedBox(width: 6),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF0A52E1).withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              "Main Address",
+                              style: GoogleFonts.inter(
+                                  color: CustomColor.primaryColor,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w400),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        "IBAN Account: ${profileModel.iban ?? ''}",
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.inter(
+                            color: CustomColor.black.withOpacity(0.7),
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500),
                       ),
                     ],
                   ),
                 ),
+                const SizedBox(width: 6),
                 CustomImageWidget(
-                  imagePath: StaticAssets.arrowRight,
-                  imageType: 'svg',
-                  height: 20,
-                ),
+                    imagePath: StaticAssets.arrowRight,
+                    imageType: 'svg',
+                    height: 20),
               ],
             ),
           ),
@@ -442,20 +415,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
           borderRadius: BorderRadius.circular(16),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x0D000000),
-              offset: Offset(0, 2),
-              blurRadius: 4,
-              spreadRadius: -2,
-            ),
+                color: Color(0x0D000000),
+                offset: Offset(0, 2),
+                blurRadius: 4,
+                spreadRadius: -2),
           ],
         ),
         child: Row(
           children: [
             CustomImageWidget(
-              imagePath: StaticAssets.timeRewind,
-              imageType: 'svg',
-              height: 21,
-            ),
+                imagePath: StaticAssets.timeRewind,
+                imageType: 'svg',
+                height: 21),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
@@ -463,23 +434,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   Text(
                     label,
-                    style: GoogleFonts.inter(
-                      color: CustomColor.black,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    overflow: TextOverflow.ellipsis,
                     maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.inter(
+                        color: CustomColor.black,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500),
                   ),
                   Text(
                     message,
-                    overflow: TextOverflow.ellipsis,
                     maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.inter(
-                      color: CustomColor.black.withOpacity(0.7),
-                      fontSize: 13,
-                      fontWeight: FontWeight.w400,
-                    ),
+                        color: CustomColor.black.withOpacity(0.7),
+                        fontSize: 13,
+                        fontWeight: FontWeight.w400),
                   ),
                 ],
               ),
@@ -494,16 +463,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 5, left: 5),
-          child: Text(
-            'Details',
-            style: GoogleFonts.inter(
-              color: CustomColor.black.withOpacity(0.3),
-              fontSize: 13,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
+        const Padding(
+          padding: EdgeInsets.only(bottom: 5, left: 5),
+          child: Text('Details',
+              style: TextStyle(
+                  color: Color(0x4D000000),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500)),
         ),
         Container(
           width: MediaQuery.of(context).size.width,
@@ -515,11 +481,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             border: Border.all(color: CustomColor.primaryInputHintBorderColor),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x0D000000),
-                offset: Offset(0, 2),
-                blurRadius: 4,
-                spreadRadius: -2,
-              ),
+                  color: Color(0x0D000000),
+                  offset: Offset(0, 2),
+                  blurRadius: 4,
+                  spreadRadius: -2),
             ],
           ),
           child: Column(
@@ -527,69 +492,73 @@ class _ProfileScreenState extends State<ProfileScreen> {
               CustomActionButton(
                 icon: StaticAssets.lock,
                 label: 'Change Password',
-                onTap: () {
-                  Navigator.pushNamedAndRemoveUntil(
-                      context, 'changePasswordScreen', (route) => true);
-                },
+                onTap: () => Navigator.pushNamedAndRemoveUntil(
+                    context, 'changePasswordScreen', (route) => true),
               ),
-              Divider(color: CustomColor.black.withOpacity(0.2)),
+              Divider(color: CustomColor.black.withValues(alpha: 0.2)),
+
+              // NEW: Support Ticket
+              // CustomActionButton(
+              //   icon: StaticAssets.supportTicketIcon,
+              //   label: 'Support Ticket',
+              //   onTap: () => Navigator.pushNamedAndRemoveUntil(
+              //       context, 'supportTicketDashboardScreen', (route) => true),
+              // ),
+              // Divider(color: CustomColor.black.withValues(alpha: 0.2)),
+
               CustomActionButton(
                 icon: StaticAssets.contactUs,
                 label: 'Contact Us',
-                onTap: () async {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
                       builder: (context) =>
-                          WebViewScreen(url: state.profileModel!.contactUs!),
-                    ),
-                  );
-                },
+                          WebViewScreen(url: state.profileModel!.contactUs!)),
+                ),
               ),
-              Divider(color: CustomColor.black.withOpacity(0.2)),
+              Divider(color: CustomColor.black.withValues(alpha: 0.2)),
               CustomActionButton(
                 icon: StaticAssets.info,
                 label: 'Help & FAQs',
-                onTap: () async {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
                       builder: (context) =>
-                          WebViewScreen(url: state.profileModel!.helpFaq!),
-                    ),
-                  );
-                },
+                          WebViewScreen(url: state.profileModel!.helpFaq!)),
+                ),
               ),
-              Divider(color: CustomColor.black.withOpacity(0.2)),
+              Divider(color: CustomColor.black.withValues(alpha: 0.2)),
               InkWell(
-                onTap: () {
-                  _profileBloc.add(LogoutEvent());
-                },
+                onTap: () => _profileBloc.add(LogoutEvent()),
                 child: Padding(
                   padding: const EdgeInsets.all(4.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Row(
                         children: [
                           CustomImageWidget(
-                            imagePath: StaticAssets.logout,
-                            imageType: 'svg',
-                            height: 25,
-                          ),
-                          const SizedBox(width: 15),
-                          Text(
-                            "Log Out",
-                            style: GoogleFonts.inter(
-                              color: CustomColor.errorColor,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
+                              imagePath: StaticAssets.logout,
+                              imageType: 'svg',
+                              height: 25),
+                          const SizedBox(width: 7),
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.5,
+                            child: Text(
+                              "Log Out",
+                              overflow: TextOverflow.ellipsis,
+                              style: GoogleFonts.inter(
+                                  color: CustomColor.errorColor,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500),
                             ),
                           ),
                         ],
                       ),
-                      Container(),
+                      CustomImageWidget(
+                          imagePath: StaticAssets.arrowRight,
+                          imageType: 'svg',
+                          height: 24),
                     ],
                   ),
                 ),
@@ -601,20 +570,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  /// Fixed: prevents horizontal overflow by constraining left and right parts.
   Widget _buildFeePaySection(BuildContext context, ProfileState state) {
+    final profile = state.profileModel!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 5, left: 5),
-          child: Text(
-            'Settings',
-            style: GoogleFonts.inter(
-              color: CustomColor.black.withOpacity(0.3),
-              fontSize: 13,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
+        const Padding(
+          padding: EdgeInsets.only(bottom: 5, left: 5),
+          child: Text('Settings',
+              style: TextStyle(
+                  color: Color(0x4D000000),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500)),
         ),
         Container(
           margin: const EdgeInsets.only(bottom: 16),
@@ -624,87 +592,100 @@ class _ProfileScreenState extends State<ProfileScreen> {
             borderRadius: BorderRadius.circular(16),
             boxShadow: const [
               BoxShadow(
-                color: Color(0x0D000000),
-                offset: Offset(0, 2),
-                blurRadius: 4,
-                spreadRadius: -2,
-              ),
+                  color: Color(0x0D000000),
+                  offset: Offset(0, 2),
+                  blurRadius: 4,
+                  spreadRadius: -2),
             ],
           ),
-          child: Column(
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Row(
-                      children: [
-                        CustomImageWidget(
-                          imagePath: StaticAssets.paymentImage,
-                          imageType: 'png',
-                          height: 25,
-                          width: 25,
-                        ),
-                        const SizedBox(width: 5),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "Fee Pay",
-                                style: GoogleFonts.inter(
-                                  color: CustomColor.black,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              SizedBox(
-                                width: double.infinity,
-                                child: Text(
-                                  state.profileModel!.cdg_message!,
-                                  style: GoogleFonts.inter(
-                                    color: CustomColor.black,
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                  overflow: TextOverflow.ellipsis,
-                                  maxLines: 2,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+              // LEFT side takes remaining width
+              Expanded(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CustomImageWidget(
+                      imagePath: StaticAssets.paymentImage,
+                      imageType: 'png',
+                      height: 25,
+                      width: 25,
                     ),
-                  ),
-                  if (state.profileModel!.paywith!.isNotEmpty)
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(30),
-                        border: Border.all(
-                          color: CustomColor.primaryColor,
-                          width: 2,
-                        ),
-                      ),
-                      child: Row(
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _buildPayWithButton(
-                              context,
-                              'EUR',
-                              state.profileModel!.paywith == '0',
-                                  () => _updatePayWith(context, 0)),
-                          _buildPayWithButton(
-                              context,
-                              'CDG',
-                              state.profileModel!.paywith == '1',
-                                  () => _updatePayWith(context, 1)),
+                          Text(
+                            "Fee Pay",
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.inter(
+                              color: CustomColor.black,
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            profile.cdg_message ?? '',
+                            maxLines: 2,
+                            softWrap: true,
+                            overflow: TextOverflow.ellipsis,
+                            style: GoogleFonts.inter(
+                              color: CustomColor.black,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
                         ],
                       ),
                     ),
-                ],
+                  ],
+                ),
               ),
+
+              const SizedBox(width: 8),
+
+              // RIGHT side shrinks or scrolls horizontally if tight
+              if ((profile.paywith ?? '').isNotEmpty)
+                Flexible(
+                  fit: FlexFit.loose,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(30),
+                          border: Border.all(
+                              color: CustomColor.primaryColor, width: 2),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _buildPayWithButton(
+                              context,
+                              'EUR',
+                              profile.paywith == '0',
+                                  () => _updatePayWith(context, 0),
+                            ),
+                            const SizedBox(width: 4),
+                            _buildPayWithButton(
+                              context,
+                              Strings.coinName,
+                              profile.paywith == '1',
+                                  () => _updatePayWith(context, 1),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
@@ -713,20 +694,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildPayWithButton(
-      BuildContext context, String text, bool isSelected, VoidCallback onTap) {
+      BuildContext context,
+      String text,
+      bool isSelected,
+      VoidCallback onTap,
+      ) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: isSelected ? CustomColor.primaryColor : Colors.white,
-          borderRadius: BorderRadius.circular(30),
-        ),
-        child: Text(
-          text,
-          style: TextStyle(
-            color: isSelected ? Colors.white : CustomColor.primaryColor,
-            fontWeight: FontWeight.bold,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          decoration: BoxDecoration(
+            color: isSelected ? CustomColor.primaryColor : Colors.white,
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: Text(
+            text,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: isSelected ? Colors.white : CustomColor.primaryColor,
+              fontWeight: FontWeight.bold,
+            ),
           ),
         ),
       ),
@@ -734,17 +723,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   void _updatePayWith(BuildContext context, int value) {
-    if (value == 1 &&
-        (double.tryParse(
-            context.read<ProfileBloc>().state.profileModel!.cdg!) ??
-            0) <=
-            0) {
+    final bloc = context.read<ProfileBloc>();
+    final cdg = double.tryParse(bloc.state.profileModel?.cdg ?? '') ?? 0;
+    if (value == 1 && cdg <= 0) {
       CustomToast.showError(
           context, "Sorry!", "You don't have enough Balance!");
-    } else {
-      context.read<ProfileBloc>().add(PayWithEvent(payWith: value));
-      context.read<ProfileBloc>().add(getprofileEvent());
+      return;
     }
+    bloc.add(PayWithEvent(payWith: value));
+    bloc.add(getprofileEvent());
   }
 }
 
@@ -768,32 +755,31 @@ class CustomActionButton extends StatelessWidget {
         padding: const EdgeInsets.all(4.0),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Row(
               children: [
                 CustomImageWidget(
-                  imagePath: icon,
-                  imageType: 'svg',
-                  height: 18,
-                ),
-                const SizedBox(
-                  width: 15,
-                ),
-                Text(
-                  label,
-                  style: GoogleFonts.inter(
+                    imagePath: icon, imageType: 'svg', height: 18),
+                const SizedBox(width: 15),
+                SizedBox(
+                  width: MediaQuery.of(context).size.width * 0.5,
+                  child: Text(
+                    label,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.inter(
                       color: CustomColor.black,
                       fontSize: 14,
-                      fontWeight: FontWeight.w500),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
                 ),
               ],
             ),
             CustomImageWidget(
-              imagePath: StaticAssets.arrowRight,
-              imageType: 'svg',
-              height: 24,
-            ),
+                imagePath: StaticAssets.arrowRight,
+                imageType: 'svg',
+                height: 24),
           ],
         ),
       ),

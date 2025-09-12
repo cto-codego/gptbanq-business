@@ -17,15 +17,16 @@ class UserAppStatusModel {
   dynamic locationhide;
   Button? button;
   String? message;
+  String? title;
 
-  UserAppStatusModel({
-    this.status,
-    this.email,
-    this.version,
-    this.locationhide,
-    this.button,
-    this.message,
-  });
+  UserAppStatusModel(
+      {this.status,
+        this.email,
+        this.version,
+        this.locationhide,
+        this.button,
+        this.message,
+        this.title});
 
   factory UserAppStatusModel.fromJson(Map<String, dynamic> json) =>
       UserAppStatusModel(
@@ -35,16 +36,18 @@ class UserAppStatusModel {
         locationhide: json["locationhide"],
         button: Button.fromJson(json["button"]),
         message: json["message"],
+        title: json["title"],
       );
 
   Map<String, dynamic> toJson() => {
-        "status": status,
-        "email": email,
-        "version": version,
-        "locationhide": locationhide,
-        "button": button!.toJson(),
-        "message": message,
-      };
+    "status": status,
+    "email": email,
+    "version": version,
+    "locationhide": locationhide,
+    "button": button!.toJson(),
+    "message": message,
+    "title": title,
+  };
 }
 
 class Button {
@@ -61,16 +64,16 @@ class Button {
   });
 
   factory Button.fromJson(Map<String, dynamic> json) => Button(
-        appDarkButtonColor: json["app_dark_button_color"],
-        appLightButtonColor: json["app_light_button_color"],
-        transferButtonColor: json["transfer_button_color"],
-        depositButtonColor: json["deposit_button_color"],
-      );
+    appDarkButtonColor: json["app_dark_button_color"],
+    appLightButtonColor: json["app_light_button_color"],
+    transferButtonColor: json["transfer_button_color"],
+    depositButtonColor: json["deposit_button_color"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "app_dark_button_color": appDarkButtonColor,
-        "app_light_button_color": appLightButtonColor,
-        "transfer_button_color": transferButtonColor,
-        "deposit_button_color": depositButtonColor,
-      };
+    "app_dark_button_color": appDarkButtonColor,
+    "app_light_button_color": appLightButtonColor,
+    "transfer_button_color": transferButtonColor,
+    "deposit_button_color": depositButtonColor,
+  };
 }

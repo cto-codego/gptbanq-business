@@ -1,6 +1,8 @@
 class StaticAssets {
   static const String whiteLogo = 'assets/logo/white-logo.png';
   static const String mainLogo = 'assets/logo/applogo.png';
+  static const String appIcon = 'images/icon/logo.png';
+
 
   // static const String appIcon = 'assets/logo/applogo.png';
 
@@ -105,6 +107,12 @@ class StaticAssets {
   static const String blockCard = 'assets/svg/block-card.svg';
   static const String replaceCard = 'assets/svg/replace-card.svg';
   static const String walletTransferIcon = 'assets/svg/wallet-transfer.svg';
+  static const String mianInvestmentIcon = 'assets/svg/main-investment.svg';
+  static const String cloudMiningIcon = 'assets/svg/cloud-mining.svg';
+  static const String stakingIcon = 'assets/svg/staking.svg';
+  static const String masterNodeIcon = 'assets/svg/masternode.svg';
+  static const String coinIcon = 'assets/svg/coin.svg';
+  static const String supportTicketIcon = 'assets/svg/support_ticket.svg';
 
 
   //png image

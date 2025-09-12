@@ -7,8 +7,10 @@ import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/utils/location_serveci.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:upgrader/upgrader.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../Config/bloc/app_respotary.dart';
@@ -25,30 +27,59 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+  // Keep explicit instances since this widget owns them.
+  final _firebaseMessaging = FirebaseMessaging.instance;
+  final _appBloc = AppBloc();
 
-  final AppBloc _appBloc = AppBloc();
-
-  Future<void> _launchInWebView(Uri url) async {
-    if (!await launchUrl(url, mode: LaunchMode.inAppWebView)) {
-      throw Exception('Could not launch $url');
-    }
-  }
-
-  AppRespo appRespo = AppRespo();
-  CustomColor customColor = CustomColor();
+  final _appRespo = AppRespo();
+  final _customColor = CustomColor();
 
   @override
   void initState() {
     super.initState();
-    appRespo.getUserStatus();
-
+    _boot();
+  }
+  Future<void> _boot() async {
+    // One-shot boot work.
+    _appRespo.getUserStatus();
     User.Screen = 'Splash';
-    firebaseCloudMessaging_Listeners(context);
+    _initFcmListeners();
+    _customColor.loadColors();
 
-    Future.delayed(Duration(seconds: 3), () {
-      _appBloc.add(UserstatusEvent());
-    });
+    // 1) Check for app update FIRST. If update available -> go to update screen and STOP.
+    final redirectedToUpdate = await _checkForUpdateAndMaybeRedirect();
+    if (redirectedToUpdate) return;
+
+    // 2) No update required: continue with normal flow.
+    if (!mounted) return;
+    await Future<void>.delayed(const Duration(seconds: 3));
+    if (!mounted) return;
+    _appBloc.add(UserstatusEvent());
+  }
+
+  /// Returns true if we redirected to update screen.
+  Future<bool> _checkForUpdateAndMaybeRedirect() async {
+    try {
+      final upgrader = Upgrader(
+        debugLogging: kDebugMode,
+        // If you only want **mandatory** updates to redirect, set minAppVersion in store or via backend
+        // and replace the condition below with: (await upgrader.initialize()) && upgrader.blocked()
+      );
+      await upgrader.initialize();
+
+      if (!mounted) return false;
+
+      // Redirect whenever an update is available.
+      if (upgrader.isUpdateAvailable()) {
+        // Optional: persist release notes or target version if your UpdateAppScreen needs it.
+        // UserDataManager().statusTitleSave('Update available'); // example
+        Navigator.pushNamedAndRemoveUntil(context, 'updateAppScreen', (_) => false);
+        return true;
+      }
+    } catch (e) {
+      debugPrint('Upgrader check failed: $e');
+    }
+    return false;
   }
 
   @override
@@ -60,114 +91,115 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocListener(
-        bloc: _appBloc,
-        listener: (context, AppState state) async {
-          customColor.loadColors();
+      body: SafeArea(
+        top: false,
+        child: BlocListener<AppBloc, AppState>(
+          bloc: _appBloc,
+          listener: (context, state) async {
+            if (!mounted) return;
 
-          if (state is WelcomeScreenState) {
-            Navigator.pushNamedAndRemoveUntil(
-                context, 'WelcomeScreen', (route) => false);
-          } else if (state is SignUpUserInfoPage1ScreenState) {
-            Navigator.pushNamedAndRemoveUntil(
-                context, 'signUpUserInfoPage1Screen', (route) => false);
-          } else if (state is FirstKYCScreenState) {
-            Navigator.pushNamedAndRemoveUntil(
-                context, 'kycWelcomeScreen', (route) => false);
-          } else if (state is Pendingstatus) {
-            Navigator.pushNamedAndRemoveUntil(
-                context, 'pending', (route) => false);
-          } else if (state is SetPinScreenState) {
-            Navigator.pushNamedAndRemoveUntil(
-                context, 'setpin', (route) => false);
-          } else if (state is GetUserPinScreenState) {
-            Navigator.pushNamedAndRemoveUntil(
-                context, 'getpin', (route) => false);
-          } else if (state is UpdateDocScreenState) {
-            Navigator.pushNamedAndRemoveUntil(
-                context, 'updateDocScreen', (route) => false);
-          } else if (state is LockScreenState) {
-            String message = await UserDataManager().getStatusMessage();
+            switch (state) {
+              case WelcomeScreenState():
+                _goNamed('WelcomeScreen');
+              case SignUpUserInfoPage1ScreenState():
+                _goNamed('signUpUserInfoPage1Screen');
+              case FirstKYCScreenState():
+                _goNamed('kycWelcomeScreen');
+              case Pendingstatus():
+                _goNamed('pending');
+              case SetPinScreenState():
+                _goNamed('setpin');
+              case GetUserPinScreenState():
+                _goNamed('getpin');
+              case UpdateDocScreenState():
+                _goNamed('updateDocScreen');
+              case UnderMaintenanceState():
+                _goNamed('underMaintenanceScreen');
 
-            Navigator.pushAndRemoveUntil(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => SuccessWidget(
-                    imageType: SuccessImageType.warning,
-                    title: "Sorry!",
-                    subTitle: message,
-                    btnText: "Continue",
-                    disableButton: true,
-                    onTap: () {
-                      Navigator.pop(context);
-                    },
+              case LockScreenState():
+                final message = await UserDataManager().getStatusMessage();
+                if (!mounted) return;
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => SuccessWidget(
+                      imageType: SuccessImageType.warning,
+                      title: 'Sorry!',
+                      subTitle: message,
+                      btnText: 'Continue',
+                      disableButton: true,
+                      onTap: () => Navigator.pop(context),
+                    ),
                   ),
-                ),
-                (route) => false);
-          } else if (state is OpenScreenstate) {
-            _launchInWebView(Uri.parse(User.urlweb!));
-          } else if (state is NoNetworkState) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => (NoNetworkConnectionScreen()),
-              ),
-            ).then((value) {
-              _appBloc.add(UserstatusEvent());
-            });
-          } else if (state is locationdenied) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => (LocationDeniedScreen()),
-              ),
-            ).then((value) {
-              _appBloc.add(UserstatusEvent());
-            });
-          }
-        },
-        child: SafeArea(
+                      (_) => false,
+                );
+
+              case OpenScreenstate():
+                final url = User.urlweb;
+                if (url != null) {
+                  await _launchInWebView(Uri.parse(url));
+                }
+
+              case NoNetworkState():
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) => NoNetworkConnectionScreen()),
+                );
+                if (!mounted) return;
+                _appBloc.add(UserstatusEvent());
+
+              case locationdenied():
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => LocationDeniedScreen()),
+                );
+                if (!mounted) return;
+                _appBloc.add(UserstatusEvent());
+
+              default:
+              // No-op for other states.
+                break;
+            }
+          },
           child: Stack(
             children: [
-              SizedBox.expand(
+              const SizedBox.expand(
                 child: FittedBox(
                   fit: BoxFit.cover,
-                  child: Image.asset(
-                    StaticAssets.splashBg, // Path to your GIF
+                  child: Image(
+                    image: AssetImage(StaticAssets.splashBg),
                     fit: BoxFit.cover,
                   ),
                 ),
               ),
-
-              // Color overlay on top of the video
+              // Overlay tint
               Container(color: CustomColor.splashBgColor),
-
-              // Logo on top of the color overlay
+              // Logo
               const Center(
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20),
                   child: LogoWidget(
-                    width: double.maxFinite,
-                    height: double.maxFinite,
+                      width: double.maxFinite, height: double.maxFinite),
+                ),
+              ),
+              // Tap hint
+              Positioned.fill(
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    onTap: () {}, // Reserved for future tap-to-skip if desired.
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Text(Strings.tapToStart,
+                            style: CustomStyle.splashTextStyle),
+                      ),
+                    ),
                   ),
                 ),
               ),
-              InkWell(
-                onTap: () {
-                  // if (state. is WelcomeScreenState) {
-                  //   Navigator.pushNamedAndRemoveUntil(
-                  //       context, 'WelcomeScreen', (route) => false);
-                  // }
-                },
-                child: Container(
-                  alignment: Alignment.bottomCenter,
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  child: Text(
-                    Strings.tapToStart,
-                    style: CustomStyle.splashTextStyle,
-                  ),
-                ),
-              )
             ],
           ),
         ),
@@ -175,66 +207,70 @@ class _SplashScreenState extends State<SplashScreen> {
     );
   }
 
-  void firebaseCloudMessaging_Listeners(BuildContext context) {
-    iOS_Permission();
+  Future<void> _launchInWebView(Uri url) async {
+    final ok = await canLaunchUrl(url);
+    if (!ok) return;
+    await launchUrl(url, mode: LaunchMode.inAppWebView);
+  }
+
+  void _goNamed(String routeName) {
+    Navigator.pushNamedAndRemoveUntil(context, routeName, (_) => false);
+  }
+
+  void _initFcmListeners() {
+    _requestIosPermission();
+
+    // Token logging is non-blocking and null-safe.
     _firebaseMessaging.getToken().then((token) {
-      debugPrint("_123firebaseMessaging.getToken:  ${token!}");
-    });
-
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      if (message.notification != null) {}
-    });
-
-    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) async {
-      if (message.notification != null) {
-        debugPrint("Notification Message  : ${message.notification!.body!}");
+      if (token != null) {
+        debugPrint('FCM token: $token');
       }
     });
 
-    FirebaseMessaging.instance.getInitialMessage().then((message) async {
-      if (message != null) {
-        print('TERMINATED ');
-        if (message.notification != null) {
-          if (message.data['category'] == 'current-location') {}
-        }
+    FirebaseMessaging.onMessage.listen((message) {
+      // Foreground notifications can be surfaced here if needed.
+      final body = message.notification?.body;
+      if (body != null) debugPrint('onMessage: $body');
+    });
+
+    FirebaseMessaging.onMessageOpenedApp.listen((message) {
+      final body = message.notification?.body;
+      if (body != null) debugPrint('onMessageOpenedApp: $body');
+      // Handle deep links based on message.data if required.
+    });
+
+    _firebaseMessaging.getInitialMessage().then((message) {
+      if (message == null) return;
+      final category = message.data['category'] as String?;
+      if (category == 'current-location') {
+        // Handle cold-start deep link.
       }
     });
 
     FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
   }
 
-  void iOS_Permission() {
+  void _requestIosPermission() {
     _firebaseMessaging.requestPermission(alert: true, badge: true, sound: true);
   }
 }
 
-Future myBackgroundMessageHandler(RemoteMessage message) async {
-  if (message.data != null) {
-    // Handle data message
-    debugPrint(
-        'get splash screen on myBackgroundMessageHandler   ${message.data['category']} ');
-    final dynamic data = message.data;
-
-    if (message.data['category'] == 'current-location') {
-      debugPrint('object a7a');
+// Top-level, kept as entry-point for background isolate.
+@pragma('vm:entry-point')
+Future<void> myBackgroundMessageHandler(RemoteMessage message) async {
+  final data = message.data;
+  if (data.isNotEmpty) {
+    debugPrint('BG data category: ${data['category']}');
+    if (data['category'] == 'current-location') {
       Locationservece().getbgcurruntlocation();
     }
   }
 
-  if (message.notification != null) {
-    // Handle notification message
-    debugPrint(
-        "get splash on myBackgroundMessageHandler   ${message.data['category']}");
-    final dynamic notification = message.notification;
-
-    if (message.data['category'] == 'current-location') {
-      debugPrint('object a7a 2');
-
-      // if (await Permission.location.isGranted) {
-      //   Locationservece().getCurrentLocation();
-      // }
+  final notification = message.notification;
+  if (notification != null) {
+    debugPrint('BG notification category: ${data['category']}');
+    if (data['category'] == 'current-location') {
+      // Optionally gate location access here.
     }
   }
-
-  // Or do other work.
 }

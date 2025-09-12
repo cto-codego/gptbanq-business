@@ -176,3 +176,8 @@ class SignUpUserInfoPage1ScreenState extends AppState {
   @override
   String toString() => 'signUpUserInfoPage1Screen';
 }
+
+class UnderMaintenanceState extends AppState {
+  @override
+  String toString() => 'UnderMaintenanceState';
+}
