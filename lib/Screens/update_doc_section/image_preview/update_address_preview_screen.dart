@@ -45,7 +45,7 @@ class _UpdateAddressPreviewScreenState
       },
       child: Scaffold(
         backgroundColor: CustomColor.scaffoldBg,
- body: SafeArea(
+        body: SafeArea(
           child: BlocBuilder(
             bloc: _updateDocBloc,
             builder: (context, UpdateDocState state) {

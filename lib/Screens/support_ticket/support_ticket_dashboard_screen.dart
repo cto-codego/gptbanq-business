@@ -7,6 +7,7 @@ import '../../cutom_weidget/cutom_progress_bar.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/app_bar/default_app_bar_widget.dart';
 import '../../widgets/input_fields/search_input_widget.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class SupportTicketDashboardScreen extends StatefulWidget {
   const SupportTicketDashboardScreen({super.key});
@@ -43,72 +44,82 @@ class _SupportTicketDashboardScreenState
         title: 'Support Ticket',
       ),
       body: SafeArea(
-        child: BlocBuilder<SupportTicketBloc, SupportTicketState>(
+        child: BlocListener<SupportTicketBloc, SupportTicketState>(
           bloc: _supportTicketBloc,
-          builder: (context, state) {
-            final all = state.supportTicketListModel?.tikets ?? const [];
-            final query = _searchCtrl.text.trim().toLowerCase();
-            final filtered = query.isEmpty
-                ? all
-                : all.where((t) {
-                    final code = (t.ticketId ?? t.tid ?? '').toLowerCase();
-                    final title = (t.title ?? '').toLowerCase();
-                    final type = (t.type ?? '').toLowerCase();
-                    final status = (t.status ?? '').toLowerCase();
-                    return code.contains(query) ||
-                        title.contains(query) ||
-                        type.contains(query) ||
-                        status.contains(query);
-                  }).toList();
-
-            return ProgressHUD(
-              inAsyncCall: state.isLoading,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SearchInputWidget(
-                      controller: _searchCtrl,
-                      hintText: 'Search tickets',
-                      onSearchChanged: (_) => setState(() {}),
-                    ),
-                    const SizedBox(height: 12),
-                    Expanded(
-                        child: (state.supportTicketListModel!.tikets!.isEmpty
-                            ? _Empty(text: 'No tickets available right now')
-                            : ListView.separated(
-                                itemCount: filtered.length,
-                                separatorBuilder: (_, __) =>
-                                    const SizedBox(height: 12),
-                                itemBuilder: (context, i) {
-                                  final tickets = filtered[i];
-                                  return _TicketCard(
-                                    id: tickets.ticketId ?? 'UNKNOWN',
-                                    title: tickets.type ?? 'Untitled',
-                                    subtitle: tickets.title ?? '',
-                                    statusText: tickets.status ?? 'pending',
-                                    timeAgo: tickets.timeAgo ?? '',
-                                    onTap: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (_) =>
-                                              SupportTicketChatScreen(
-                                            ticketTitle: tickets.ticketId ?? "",
-                                            ticketCode: tickets.tid ?? '',
-                                          ),
-                                        ),
-                                      );
-                                    },
-                                  );
-                                },
-                              )))
-                  ],
-                ),
-              ),
-            );
+          listener: (context, state) {
+            if (state.supportTicketListModel?.status == 0) {
+              CustomToast.showError(
+                  context, "Sorry!", state.supportTicketListModel!.message!);
+            }
           },
+          child: BlocBuilder<SupportTicketBloc, SupportTicketState>(
+            bloc: _supportTicketBloc,
+            builder: (context, state) {
+              final all = state.supportTicketListModel?.tikets ?? const [];
+              final query = _searchCtrl.text.trim().toLowerCase();
+              final filtered = query.isEmpty
+                  ? all
+                  : all.where((t) {
+                      final code = (t.ticketId ?? t.tid ?? '').toLowerCase();
+                      final title = (t.title ?? '').toLowerCase();
+                      final type = (t.type ?? '').toLowerCase();
+                      final status = (t.status ?? '').toLowerCase();
+                      return code.contains(query) ||
+                          title.contains(query) ||
+                          type.contains(query) ||
+                          status.contains(query);
+                    }).toList();
+
+              return ProgressHUD(
+                inAsyncCall: state.isLoading,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SearchInputWidget(
+                        controller: _searchCtrl,
+                        hintText: 'Search tickets',
+                        onSearchChanged: (_) => setState(() {}),
+                      ),
+                      const SizedBox(height: 12),
+                      Expanded(
+                          child: (state.supportTicketListModel!.tikets!.isEmpty
+                              ? _Empty(text: 'No tickets available right now')
+                              : ListView.separated(
+                                  itemCount: filtered.length,
+                                  separatorBuilder: (_, __) =>
+                                      const SizedBox(height: 12),
+                                  itemBuilder: (context, i) {
+                                    final tickets = filtered[i];
+                                    return _TicketCard(
+                                      id: tickets.ticketId ?? 'UNKNOWN',
+                                      title: tickets.type ?? 'Untitled',
+                                      subtitle: tickets.title ?? '',
+                                      statusText: tickets.status ?? 'pending',
+                                      timeAgo: tickets.timeAgo ?? '',
+                                      onTap: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) =>
+                                                SupportTicketChatScreen(
+                                              ticketTitle:
+                                                  tickets.ticketId ?? "",
+                                              ticketCode: tickets.tid ?? '',
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    );
+                                  },
+                                )))
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
         ),
       ),
     );

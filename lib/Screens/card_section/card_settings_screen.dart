@@ -1,22 +1,24 @@
-import 'package:awesome_dialog/awesome_dialog.dart';
-import 'package:gptbanqbusiness/Models/card/card_replace_model.dart';
+import 'package:gptbanqbusiness/Screens/card_section/widgets/card_limit_sheet_widget.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../Models/card/card_limit_default_type_model.dart';
 import '../../constant_string/User.dart';
 import '../../cutom_weidget/cutom_progress_bar.dart';
 import '../../cutom_weidget/input_textform.dart';
 import '../../utils/assets.dart';
 import '../../utils/input_fields/custom_color.dart';
+import '../../widgets/buttons/custom_floating_action_button.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
+import '../../widgets/main/card_transaction_details_widget.dart';
 import '../../widgets/main_logo_widget.dart';
 import '../../widgets/toast/custom_dialog_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 import '../Dashboard_screen/bloc/dashboard_bloc.dart';
 
 class CardSettingsScreen extends StatefulWidget {
@@ -28,7 +30,7 @@ class CardSettingsScreen extends StatefulWidget {
 
 class _CardSettingsScreenState extends State<CardSettingsScreen> {
   bool active = false;
-  int? _onlinePayment; // Use nullable int to represent initial loading state
+  int? _onlinePayment;
   int? _recurringPayments;
   int? _contactless;
   int? _pinBlockUnblock;
@@ -36,14 +38,17 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
   String symbol = "";
 
   String? _isVirtual;
+  String? _provider;
+
+  List<CardLimit> _limits = [];
 
   final DashboardBloc _cardSettingBloc = DashboardBloc();
 
   Future<void> _onRefresh() async {
     debugPrint('_onRefresh');
 
-    _cardSettingBloc.add(DashboarddataEvent());
     _cardSettingBloc.add(CardDetailsEvent());
+    _cardSettingBloc.add(CardLimitDefaultTypeEvent());
   }
 
   @override
@@ -51,100 +56,137 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
     super.initState();
     User.Screen = 'card Settings Screen';
 
-    _cardSettingBloc.add(DashboarddataEvent());
     _cardSettingBloc.add(CardDetailsEvent());
+    _cardSettingBloc.add(CardLimitDefaultTypeEvent());
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: CustomColor.scaffoldBg,
-      body: BlocListener(
-          bloc: _cardSettingBloc,
-          listener: (context, DashboardState state) {
-            if (state.statusModel?.status == 0) {
-              CustomToast.showError(
-                  context, "Sorry!", state.statusModel!.message!);
-            }
-            if (state.userCardDetailsModel?.status == 1) {
-              _onlinePayment = int.parse(state
-                  .userCardDetailsModel!.userCardDetails!.cardSetting!.online
-                  .toString());
-              _pinBlockUnblock = int.parse(state
-                  .userCardDetailsModel!.userCardDetails!.cardSetting!.atmlBlock
-                  .toString());
-              _recurringPayments = int.parse(state
-                  .userCardDetailsModel!.userCardDetails!.cardSetting!.recurring
-                  .toString());
-              _contactless = int.parse(state.userCardDetailsModel!
-                  .userCardDetails!.cardSetting!.contactless
-                  .toString());
+        backgroundColor: CustomColor.scaffoldBg,
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+        body: BlocListener(
+            bloc: _cardSettingBloc,
+            listener: (context, DashboardState state) {
+              if (state.statusModel?.status == 0) {
+                CustomToast.showError(
+                    context, "Sorry!", state.statusModel!.message!);
+              }
+              if (state.userCardDetailsModel?.status == 1) {
+                _onlinePayment = int.parse(state
+                    .userCardDetailsModel!.userCardDetails!.cardSetting!.online
+                    .toString());
+                _pinBlockUnblock = int.parse(state.userCardDetailsModel!
+                    .userCardDetails!.cardSetting!.atmlBlock
+                    .toString());
+                _recurringPayments = int.parse(state.userCardDetailsModel!
+                    .userCardDetails!.cardSetting!.recurring
+                    .toString());
+                _contactless = int.parse(state.userCardDetailsModel!
+                    .userCardDetails!.cardSetting!.contactless
+                    .toString());
 
-              _blockCardMessage = state.userCardDetailsModel!
-                  .userCardDetails!.cardSetting!.blockCardMessage
-                  .toString();
+                _blockCardMessage = state.userCardDetailsModel!.userCardDetails!
+                    .cardSetting!.blockCardMessage
+                    .toString();
 
-              _isVirtual = state
-                  .userCardDetailsModel!.userCardDetails!.cardMaterial
-                  .toString();
+                _isVirtual = state
+                    .userCardDetailsModel!.userCardDetails!.cardMaterial
+                    .toString();
+                _provider = state
+                    .userCardDetailsModel!.userCardDetails!.provider!
+                    .toString();
 
-              print("----------check-----------");
-              print(_onlinePayment.toString());
-              print(_recurringPayments.toString());
-              print(_contactless.toString());
-              print(_pinBlockUnblock.toString());
-              print("----------check-----------");
-              symbol = state.userCardDetailsModel!.userCardDetails!.symbol
-                  .toString();
-            }
+                debugPrint("----------check-----------");
+                debugPrint(_onlinePayment.toString());
+                debugPrint(_recurringPayments.toString());
+                debugPrint(_contactless.toString());
+                debugPrint(_pinBlockUnblock.toString());
+                debugPrint("----------check-----------");
+                symbol = state.userCardDetailsModel!.userCardDetails!.symbol
+                    .toString();
+              }
 
-            if (state.cardBlockUnblockModel?.status == 1) {
-              CustomToast.showSuccess(
-                  context, "Success!", state.cardBlockUnblockModel!.message!);
-              Navigator.pushNamedAndRemoveUntil(
-                  context, 'cardScreen', (route) => false);
-            }
+              if (state.cardBlockUnblockModel?.status == 1) {
+                CustomToast.showSuccess(
+                    context, "Success!", state.cardBlockUnblockModel!.message!);
+                Navigator.pushNamedAndRemoveUntil(
+                    context, 'cardScreen', (route) => false);
+              }
 
-            if (state.cardReplaceModel?.status == 1) {
-              CustomToast.showSuccess(
-                  context, "Success!", state.cardReplaceModel!.message!);
-            }
-          },
-          child: BlocBuilder(
-              bloc: _cardSettingBloc,
-              builder: (context, DashboardState state) {
-                return SafeArea(
-                  child: ProgressHUD(
-                    inAsyncCall: state.isloading,
-                    child: RefreshIndicator(
-                      onRefresh: _onRefresh,
-                      child: Container(
-                        margin:
-                            EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                        child: ListView(
-                          children: [
-                            appBarSection(context, state),
-                            cardSection(context, state),
-                            settingSection(context, state),
-                            settingsOptions(context, state),
-                          ],
+              if (state.cardReplaceModel?.status == 1) {
+                CustomToast.showSuccess(
+                    context, "Success!", state.cardReplaceModel!.message!);
+              }
+
+              if (state.cardLimitDefaultTypeModel?.status == 1) {
+                final cardLimitList =
+                    state.cardLimitDefaultTypeModel?.cardLimit ?? [];
+                setState(() {
+                  _limits = List<CardLimit>.from(cardLimitList);
+                });
+              } else if (state.cardLimitDefaultTypeModel?.status == 0) {
+                CustomToast.showError(
+                  context,
+                  "Sorry!",
+                  state.cardLimitDefaultTypeModel!.message!,
+                );
+              }
+
+              if (state.statusModel?.status == 1) {
+                CustomToast.showSuccess(
+                    context, "Success", state.statusModel!.message!);
+              } else if (state.statusModel?.status == 0) {
+                CustomToast.showError(
+                    context, "Sorry!", state.statusModel!.message!);
+              }
+              if (state.deleteCardLimitModel?.status == 1) {
+                Navigator.pushNamedAndRemoveUntil(
+                    context, 'cardSettingsScreen', (route) => true);
+              } else if (state.deleteCardLimitModel?.status == 0) {
+                CustomToast.showError(
+                    context, "Sorry!", state.deleteCardLimitModel!.message!);
+              }
+            },
+            child: BlocBuilder(
+                bloc: _cardSettingBloc,
+                builder: (context, DashboardState state) {
+                  return SafeArea(
+                    child: ProgressHUD(
+                      inAsyncCall: state.isloading,
+                      child: RefreshIndicator(
+                        onRefresh: _onRefresh,
+                        child: Container(
+                          margin: EdgeInsets.only(
+                              left: 16, right: 16, top: 10, bottom: 60),
+                          child: ListView(
+                            children: [
+                              appBarSection(context, state),
+                              cardSection(context, state),
+                              settingSection(context, state),
+                              if (_provider == "quicko")
+                                defaultCardLimitsAdd(context, state),
+                              if (_provider == "quicko" && _limits.isNotEmpty)
+                                defaultCardLimits(context, state)
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                );
-              })),
-    );
+                  );
+                })),
+        floatingActionButton: CustomFloatingActionButton());
   }
 
-  appBarSection(BuildContext context, DashboardState state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 20),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           DefaultBackButtonWidget(onTap: () {
-            Navigator.pop(context);
+            Navigator.pushNamedAndRemoveUntil(
+                context, 'debitCardScreen', (route) => false);
           }),
           Text(
             'Card Setting',
@@ -161,7 +203,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
     );
   }
 
-  cardSection(BuildContext context, DashboardState state) {
+  Center cardSection(BuildContext context, state) {
     return Center(
       child: Image.network(
         state.userCardDetailsModel!.userCardDetails!.cardImage.toString(),
@@ -179,7 +221,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
         },
         errorBuilder:
             (BuildContext context, Object error, StackTrace? stackTrace) {
-          print('Error loading image: $error');
+          debugPrint('Error loading image: $error');
           return MainLogoWidget(
             height: 200,
           );
@@ -188,76 +230,81 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
     );
   }
 
-  settingSection(BuildContext context, DashboardState state) {
+  Container settingSection(BuildContext context, state) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 20),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-         /* _isVirtual == "virtual"
-              ? Container()
-              : GestureDetector(
-                  onTap: () {
-                    CustomDialogWidget.showWarningDialog(
-                        context: context,
-                        title: "Replace Card",
-                        subTitle: "Do you want to replace card?",
-                        btnOkText: "Yes",
-                        btnCancelText: "No",
-                        btnOkOnPress: () {
-                          _cardSettingBloc.add(CardReplaceEvent());
-                        },
-                        btnCancelOnPress: () {});
-                  },
-                  child: Container(
-                    alignment: Alignment.center,
-                    height: 44,
-                    padding: EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(1000),
-                      color: CustomColor.primaryColor,
-                    ),
-                    child: Row(
-                      children: [
-                        CustomImageWidget(
-                          imagePath: StaticAssets.replaceCard,
-                          imageType: 'svg',
-                          height: 14,
-                        ),
-                        SizedBox(
-                          width: 8,
-                        ),
-                        Text(
-                          'Replace Card',
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.inter(
-                            color: CustomColor.whiteColor,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
+          if (_provider == "quicko")
+            Expanded(
+              child: GestureDetector(
+                onTap: () {
+                  CustomDialogWidget.showWarningDialog(
+                      context: context,
+                      title: "Change Pin",
+                      subTitle: "Do you want to change pin?",
+                      btnOkText: "Yes",
+                      btnCancelText: "Cancel",
+                      btnOkOnPress: () {
+                        Navigator.pushNamedAndRemoveUntil(
+                            context, 'cardChangePinScreen', (route) => false);
+                      },
+                      btnCancelOnPress: () {});
+                },
+                child: Container(
+                  alignment: Alignment.center,
+                  height: 44,
+                  padding: EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(1000),
+                    color: CustomColor.green.withOpacity(0.1),
                   ),
-                ),*/
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.lock,
+                        color: CustomColor.green,
+                        size: 18,
+                      ),
+                      SizedBox(
+                        width: 8,
+                      ),
+                      Text(
+                        'Change Pin',
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.inter(
+                          color: CustomColor.green,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          if (_provider == "quicko")
+          SizedBox(
+            width: 5,
+          ),
           Expanded(
             child: GestureDetector(
               onTap: () {
                 CustomDialogWidget.showWarningDialog(
                   context: context,
                   title: "Block Card",
-                  subTitle:  state.userCardDetailsModel!.userCardDetails!.cardSetting!.blockCardMessage!.toString(),
+                  subTitle: state.userCardDetailsModel!.userCardDetails!
+                      .cardSetting!.blockCardMessage!
+                      .toString(),
                   btnOkText: "Block",
                   btnCancelText: "Cancel",
                   btnOkOnPress: () {
                     UserDataManager().cardBlockUnblockStatusSave("block");
                     _cardSettingBloc.add(CardBlockUnblockEvent());
                   },
-                  btnCancelOnPress: () {
-                    // UserDataManager().cardBlockUnblockStatusSave("pblock");
-                    // UserDataManager().cardBlockUnblockStatusSave("block");
-                    // _cardSettingBloc.add(CardBlockUnblockEvent());
-                  },
+                  btnCancelOnPress: () {},
                 );
               },
               child: Container(
@@ -298,275 +345,228 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
     );
   }
 
-  settingsOptions(BuildContext context, DashboardState state) {
+  Widget defaultCardLimitsAdd(BuildContext context, DashboardState state) {
     return Column(
       children: [
-      /*  if (_isVirtual != "virtual")
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      'POS Daily Limit',
-                      style: GoogleFonts.inter(
-                          color: Colors.black,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500),
-                    ),
-                  ],
-                ),
-                InkWell(
-                  onTap: () {
-                    showModalBottomSheet(
-                      context: context,
-                      elevation: 5,
-                      isScrollControlled: true,
-                      builder: (context) {
-                        return const DailyLimitWidget();
-                      },
-                    );
-                  },
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            symbol,
-                            style: GoogleFonts.inter(
-                              color: CustomColor.black,
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          Text(
-                            state.userCardDetailsModel!.userCardDetails!
-                                .cardSetting!.dailyLimit
-                                .toString(),
-                            style: GoogleFonts.inter(
-                              color: CustomColor.black,
-                              fontSize: 17,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
-                )
-              ],
-            ),
-          ),*/
-   /*     Divider(
-          color: CustomColor.black.withOpacity(0.3),
-        ),
         Container(
-          margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
-          padding: const EdgeInsets.symmetric(horizontal: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: CustomColor.black.withOpacity(0.1)),
+          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Online Payments',
-                textAlign: TextAlign.right,
+                'Card Limits',
                 style: GoogleFonts.inter(
-                    color: Colors.black,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: CustomColor.primaryColor),
               ),
-              _onlinePayment == null // Check if data is still loading
-                  ? Container() // Show loading indicator if data is loading
-                  : _SwitchWidget(
-                      initialValue: _onlinePayment == 1,
-                      onChanged: (value) {
-                        // Update _onlinePayment when the switch is toggled
-                        setState(() {
-                          _onlinePayment = value ? 1 : 0;
-                          print(_onlinePayment.toString());
-                        });
-
-                        UserDataManager()
-                            .cardOnlineSave(_onlinePayment.toString());
-                        _cardSettingBloc.add(CardSettingsEvent());
-                      },
-                    )
-            ],
-          ),
-        ),
-        Divider(
-          color: CustomColor.black.withOpacity(0.3),
-        ),*/
-    /*    if (_isVirtual != "virtual")
-         Container(
-                margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Pin Block',
-                      style: GoogleFonts.inter(
-                          color: CustomColor.black,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500),
-                    ),
-                    _pinBlockUnblock == null // Check if data is still loading
-                        ? Container() // Show loading indicator if data is loading
-                        : _SwitchWidget(
-                            initialValue: _pinBlockUnblock == 1,
-                            onChanged: (value) {
-                              // Update _onlinePayment when the switch is toggled
-                              setState(() {
-                                _pinBlockUnblock = value ? 1 : 0;
-                                print(_pinBlockUnblock.toString());
-                              });
-
-                              UserDataManager().pinBlockUnblockSave(
-                                  _pinBlockUnblock.toString());
-                              _cardSettingBloc.add(CardSettingsEvent());
-                            },
-                          )
-                  ],
-                ),
-              ),
-        if( _isVirtual != "virtual")
-        Divider(
-          color: CustomColor.black.withOpacity(0.3),
-        ),*/
-       /* Container(
-          margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Recurring Payments',
-                style: GoogleFonts.inter(
-                    color: CustomColor.black,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500),
-              ),
-              _recurringPayments == null // Check if data is still loading
-                  ? Container() // Show loading indicator if data is loading
-                  : _SwitchWidget(
-                      initialValue: _recurringPayments == 1,
-                      onChanged: (value) {
-                        // Update _onlinePayment when the switch is toggled
-                        setState(() {
-                          _recurringPayments = value ? 1 : 0;
-                          print(_recurringPayments.toString());
-                        });
-
-                        UserDataManager()
-                            .cardRecurringSave(_recurringPayments.toString());
-                        _cardSettingBloc.add(CardSettingsEvent());
-                      },
-                    )
-            ],
-          ),
-        ),
-        Divider(
-          color: CustomColor.black.withOpacity(0.3),
-        ),*/
-      /*  Container(
-          margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Contactless',
-                style: GoogleFonts.inter(
-                    color: CustomColor.black,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500),
-              ),
-              _contactless == null // Check if data is still loading
-                  ? Container() // Show loading indicator if data is loading
-                  : _SwitchWidget(
-                      initialValue: _contactless == 1,
-                      onChanged: (value) {
-                        // Update _onlinePayment when the switch is toggled
-                        setState(() {
-                          _contactless = value ? 1 : 0;
-                          print(_contactless.toString());
-                        });
-
-                        UserDataManager()
-                            .cardContactlessSave(_contactless.toString());
-                        _cardSettingBloc.add(CardSettingsEvent());
-                      },
-                    )
-            ],
-          ),
-        ),
-        Divider(
-          color: CustomColor.black.withOpacity(0.3),
-        ),*/
-      /*  Container(
-          margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    'Contactless limit',
-                    style: GoogleFonts.inter(
-                        color: CustomColor.black,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500),
-                  ),
-                ],
-              ),
-              InkWell(
+              GestureDetector(
                 onTap: () {
                   showModalBottomSheet(
                     context: context,
-                    elevation: 5,
-                    backgroundColor: Colors.transparent,
                     isScrollControlled: true,
-                    // makes background transparent
+                    backgroundColor: Colors.white,
                     builder: (context) {
-                      return _isVirtual == "virtual"
-                          ? const VirtualDailyLimitWidget()
-                          : const DailyLimitWidget();
+                      return FractionallySizedBox(
+                        heightFactor: 0.8,
+                        child: CardLimitSheetWidget(
+                          editType: "add",
+                          trxType: "",
+                          period: "",
+                          currency: "",
+                          maxAmount: "",
+                          maxAttempts: "",
+                          cardLimitId: "",
+                        ),
+                      );
                     },
                   );
                 },
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      symbol,
-                      style: GoogleFonts.inter(
-                          color: CustomColor.black,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500),
-                    ),
-                    Text(
-                      state.userCardDetailsModel!.userCardDetails!.cardSetting!
-                          .contactlessLimit
-                          .toString(),
-                      style: GoogleFonts.inter(
-                          color: CustomColor.black,
-                          fontSize: 17,
-                          fontWeight: FontWeight.w500),
-                    )
-                  ],
+                child: Container(
+                  alignment: Alignment.center,
+                  height: 44,
+                  width: 100,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(1000),
+                    color: CustomColor.green.withOpacity(0.1),
+                  ),
+                  child: Text(
+                    'Add',
+                    style: GoogleFonts.inter(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: CustomColor.green),
+                  ),
                 ),
-              )
+              ),
             ],
           ),
-        ),*/
+        ),
+      ],
+    );
+  }
+
+  Widget defaultCardLimits(BuildContext context, DashboardState state) {
+    return Column(
+      children: [
+        const SizedBox(height: 12),
+        // Render each limit as its own card
+        ListView.builder(
+          itemCount: _limits.length,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemBuilder: (ctx, i) {
+            final l = _limits[i];
+            return Container(
+              margin: const EdgeInsets.symmetric(vertical: 8),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: CustomColor.black.withOpacity(0.1)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Header with Edit
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Card Limit ${i + 1}',
+                        style: GoogleFonts.inter(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: CustomColor.black,
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            backgroundColor: Colors.white,
+                            builder: (context) {
+                              return FractionallySizedBox(
+                                heightFactor: 0.7,
+                                child: CardLimitSheetWidget(
+                                  editType: "edit",
+                                  trxType: l.type ?? "",
+                                  period: l.period ?? "",
+                                  currency: l.currency ?? "",
+                                  maxAmount: l.maxAmount ?? "",
+                                  maxAttempts: l.maxAttempts ?? "",
+                                  cardLimitId: l.limitId ?? "",
+                                ),
+                              );
+                            },
+                          );
+                        },
+                        child: Container(
+                          alignment: Alignment.center,
+                          height: 36,
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(1000),
+                            color: CustomColor.green.withOpacity(0.1),
+                          ),
+                          child: Text(
+                            'Edit',
+                            style: GoogleFonts.inter(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              color: CustomColor.green,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  // Fields
+                  TransactionTextRowWidget(
+                    label: 'Type',
+                    value: (l.type?.isNotEmpty ?? false)
+                        ? l.type!
+                        : 'Not selected yet',
+                  ),
+                  const SizedBox(height: 8),
+                  TransactionTextRowWidget(
+                    label: 'Max Amount',
+                    value:
+                        '${l.maxAmount ?? '-'} ${(l.currency ?? '-').toUpperCase()}',
+                  ),
+                  const SizedBox(height: 8),
+                  TransactionTextRowWidget(
+                    label: 'Max Attempts',
+                    value: l.maxAttempts ?? '-',
+                  ),
+                  const SizedBox(height: 8),
+                  TransactionTextRowWidget(
+                    label: 'Period',
+                    value: (l.period?.isNotEmpty ?? false)
+                        ? l.period!
+                        : 'Not selected yet',
+                  ),
+                  const SizedBox(height: 8),
+                  TransactionTextRowWidget(
+                    label: 'Currency',
+                    value: (l.currency?.isNotEmpty ?? false)
+                        ? l.currency!.toUpperCase()
+                        : 'Not selected yet',
+                  ),
+
+                  // Delete button
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8.0),
+                    child: GestureDetector(
+                      onTap: () {
+                        CustomDialogWidget.showWarningDialog(
+                          context: context,
+                          title: "Card Limit",
+                          subTitle: "Do you want to delete this card limit?",
+                          btnOkText: "Yes",
+                          btnCancelText: "No",
+                          btnOkOnPress: () {
+                            _cardSettingBloc.add(
+                              DeleteCardLimitTypeEvent(
+                                  limitId: l.limitId ?? ''),
+                            );
+                          },
+                          btnCancelOnPress: () {},
+                        );
+                      },
+                      child: Container(
+                        alignment: Alignment.center,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(1000),
+                          color: CustomColor.errorColor.withOpacity(0.1),
+                        ),
+                        child: Text(
+                          'Delete',
+                          style: GoogleFonts.inter(
+                            color: CustomColor.errorColor,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ],
     );
   }
@@ -723,7 +723,9 @@ class _DailyLimitWidgetState extends State<DailyLimitWidget> {
                           isEmail: false,
                           isPassword: false,
                           onChanged: () {}),
-                      SizedBox(height: 10,),
+                      SizedBox(
+                        height: 10,
+                      ),
                       PrimaryButtonWidget(
                         onPressed: () {
                           if (_formKey.currentState!.validate()) {
@@ -852,7 +854,9 @@ class _VirtualDailyLimitWidgetState extends State<VirtualDailyLimitWidget> {
                           isEmail: false,
                           isPassword: false,
                           onChanged: () {}),
-                      SizedBox(height: 10,),
+                      SizedBox(
+                        height: 10,
+                      ),
                       PrimaryButtonWidget(
                         onPressed: () {
                           if (_formKey.currentState!.validate()) {

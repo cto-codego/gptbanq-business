@@ -36,6 +36,7 @@ import '../Screens/Sign_up_screens/signup_section/signup_screen.dart';
 import '../Screens/Sign_up_screens/signup_section/signup_userinfo_page1_screen.dart';
 import '../Screens/Sign_up_screens/signup_section/signup_userinfo_page2_screen.dart';
 import '../Screens/Sign_up_screens/signup_section/signup_userinfo_page3_screen.dart';
+import '../Screens/card_section/card_change_pin_screen.dart';
 import '../Screens/card_section/card_request_screen.dart';
 import '../Screens/card_section/card_screen.dart';
 import '../Screens/card_section/card_settings_screen.dart';
@@ -636,6 +637,16 @@ Route generatroutecustomRoute(
       return PageTransition(
         child: const UpdateAppScreen(),
         type: PageTransitionType.fade,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+
+
+    case 'cardChangePinScreen':
+      return PageTransition(
+        child: const CardChangePinScreen(),
+        type: PageTransitionType.bottomToTop,
         alignment: Alignment.center,
         duration: const Duration(milliseconds: 300),
         reverseDuration: const Duration(milliseconds: 200),

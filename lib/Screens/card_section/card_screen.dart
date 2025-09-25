@@ -1,6 +1,5 @@
 import 'dart:ui';
 
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
@@ -9,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'package:gptbanqbusiness/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
 import 'package:gptbanqbusiness/constant_string/User.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 
@@ -22,7 +20,8 @@ import '../../widgets/buttons/custom_floating_action_button.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/main/default_dropdown_field_with_title_widget.dart';
 import '../../widgets/main_logo_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
+import '../Dashboard_screen/bloc/dashboard_bloc.dart';
 
 class CardScreen extends StatefulWidget {
   const CardScreen({super.key});
@@ -94,7 +93,7 @@ class _CardScreenState extends State<CardScreen> {
                     // if (iframe == 0) {
                     //
                     // } else if (iframe == 1) {
-                    //   print(iframeUrl);
+                    //   debugPrint(iframeUrl);
                     //   Navigator.push(
                     //     context,
                     //     MaterialPageRoute(
@@ -145,7 +144,10 @@ class _CardScreenState extends State<CardScreen> {
                                                   .cid
                                                   .toString());
 
-                                              if (["0", "1"].contains(state.cardListModel!.card![index].status)) {
+                                              if (["0", "1"].contains(state
+                                                  .cardListModel!
+                                                  .card![index]
+                                                  .status)) {
                                                 // CustomToast.showError(context, "Sorry!",
                                                 //     'Your card is currently in "Requested" status. We’ll notify you as soon as it’s approved and ready to use.');
                                                 //
@@ -174,67 +176,83 @@ class _CardScreenState extends State<CardScreen> {
                                                         horizontal: 15,
                                                         vertical: 12),
                                                 child: Column(
-                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
                                                   // crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
                                                     Row(
                                                       mainAxisAlignment:
-                                                      MainAxisAlignment.start,
+                                                          MainAxisAlignment
+                                                              .start,
                                                       children: [
                                                         Text(
-                                                          state.cardListModel!.card![index].balance.toString(),
-                                                          textAlign: TextAlign.left,
-                                                          style:  TextStyle(
-                                                              fontSize: 16.0, color:_parseColor(
-                                                              state.cardListModel!.card![index].textcolor)),
+                                                          state
+                                                              .cardListModel!
+                                                              .card![index]
+                                                              .balance
+                                                              .toString(),
+                                                          textAlign:
+                                                              TextAlign.left,
+                                                          style: TextStyle(
+                                                              fontSize: 16.0,
+                                                              color: _parseColor(state
+                                                                  .cardListModel!
+                                                                  .card![index]
+                                                                  .textcolor)),
                                                         ),
                                                       ],
                                                     ),
                                                     Row(
                                                       mainAxisAlignment:
-                                                          MainAxisAlignment.start,
+                                                          MainAxisAlignment
+                                                              .start,
                                                       children: [
                                                         Padding(
                                                           padding:
-                                                              const EdgeInsets.only(
+                                                              const EdgeInsets
+                                                                  .only(
                                                                   right: 5),
                                                           child: Text(
-                                                            state.cardListModel!
-                                                                .card![index].pan
+                                                            state
+                                                                .cardListModel!
+                                                                .card![index]
+                                                                .pan
                                                                 .toString(),
                                                             textAlign:
                                                                 TextAlign.left,
                                                             style: TextStyle(
                                                               fontSize: 12.0,
-                                                              color: _parseColor(
-                                                                  state
-                                                                      .cardListModel!
-                                                                      .card![index]
-                                                                      .textcolor),
+                                                              color: _parseColor(state
+                                                                  .cardListModel!
+                                                                  .card![index]
+                                                                  .textcolor),
                                                             ),
                                                           ),
                                                         ),
                                                         // Virtual card
                                                         state
                                                                     .cardListModel!
-                                                                    .card![index]
+                                                                    .card![
+                                                                        index]
                                                                     .cardType
                                                                     .toString() ==
                                                                 "virtual card"
                                                             ? Text(
                                                                 state
                                                                     .cardListModel!
-                                                                    .card![index]
+                                                                    .card![
+                                                                        index]
                                                                     .cardType
                                                                     .toString(),
                                                                 textAlign:
-                                                                    TextAlign.left,
-                                                                style:
-                                                                    const TextStyle(
-                                                                        fontSize:
-                                                                            12.0,
-                                                                        color: Colors
-                                                                            .white),
+                                                                    TextAlign
+                                                                        .left,
+                                                                style: GoogleFonts.inter(
+                                                                    fontSize:
+                                                                        12.0,
+                                                                    color: Colors
+                                                                        .white),
                                                               )
                                                             : const Text(""),
                                                       ],
@@ -291,7 +309,7 @@ class _CardScreenState extends State<CardScreen> {
         floatingActionButton: CustomFloatingActionButton());
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.only(bottom: 30, top: 10),
@@ -306,7 +324,7 @@ class _CardScreenState extends State<CardScreen> {
     );
   }
 
-  cardSection(BuildContext context, DashboardState state) {
+  GridView cardSection(BuildContext context, DashboardState state) {
     return GridView.builder(
       shrinkWrap: true,
       physics: const ScrollPhysics(),
@@ -321,7 +339,8 @@ class _CardScreenState extends State<CardScreen> {
         if (index < state.cardListModel!.card!.length) {
           return GestureDetector(
               onTap: () {
-                if (["0", "1"].contains(state.cardListModel!.card![index].status)) {
+                if (["0", "1"]
+                    .contains(state.cardListModel!.card![index].status)) {
                   CustomToast.showError(context, "Sorry!",
                       'Your card is currently in "Requested" status. We’ll notify you as soon as it’s approved and ready to use.');
                 } else {
@@ -349,13 +368,15 @@ class _CardScreenState extends State<CardScreen> {
                     children: [
                       Row(
                         children: [
-                         Container(),
+                          Container(),
                           Text(
-                            state.cardListModel!.card![index].balance.toString(),
+                            state.cardListModel!.card![index].balance
+                                .toString(),
                             textAlign: TextAlign.left,
-                            style:  TextStyle(
-                                fontSize: 12.0, color:_parseColor(
-                                state.cardListModel!.card![index].textcolor)),
+                            style: TextStyle(
+                                fontSize: 12.0,
+                                color: _parseColor(state
+                                    .cardListModel!.card![index].textcolor)),
                           ),
                         ],
                       ),
@@ -371,9 +392,10 @@ class _CardScreenState extends State<CardScreen> {
                             ),
                           ),
                           Text(
-                            state.cardListModel!.card![index].cardType.toString(),
+                            state.cardListModel!.card![index].cardType
+                                .toString(),
                             textAlign: TextAlign.left,
-                            style: const TextStyle(
+                            style: GoogleFonts.inter(
                                 fontSize: 12.0, color: Colors.white),
                           ),
                         ],
@@ -857,8 +879,7 @@ class _BottomSheetContentStep2State extends State<BottomSheetContentStep2> {
       bloc: _cardOrderTypeBloc,
       listener: (context, DashboardState state) {
         if (state.statusModel?.status == 0) {
-          CustomToast.showError(
-              context, "Sorry!", state.statusModel!.message!);
+          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
         }
       },
       child: BlocBuilder(
@@ -1133,8 +1154,7 @@ class _BottomSheetContentStep3State extends State<BottomSheetContentStep3> {
       bloc: _cardOrderTypeBloc,
       listener: (context, DashboardState state) {
         if (state.statusModel?.status == 0) {
-          CustomToast.showError(
-              context, "Sorry!", state.statusModel!.message!);
+          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
         }
 
         if (state.cardOderDetailsModel?.status == 1) {
@@ -1275,7 +1295,7 @@ class BottomSheetContentStep4 extends StatefulWidget {
 class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
   final DashboardBloc _cardOrderDetailsBloc = DashboardBloc();
 
-  SingleValueDropDownController _ibanAccountDropDownController =
+  final SingleValueDropDownController _ibanAccountDropDownController =
       SingleValueDropDownController();
 
   bool bordershoww = false;
@@ -1295,8 +1315,7 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
       bloc: _cardOrderDetailsBloc,
       listener: (context, DashboardState state) {
         if (state.statusModel?.status == 0) {
-          CustomToast.showError(
-              context, "Sorry!", state.statusModel!.message!);
+          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
         }
 
         if (state.cardOrderConfirmModel?.status == 1) {
@@ -1527,8 +1546,7 @@ class _TrxConfirmationSreenState extends State<TrxConfirmationSreen> {
       bloc: _trxBloc,
       listener: (context, DashboardState state) {
         if (state.statusModel?.status == 0) {
-          CustomToast.showError(
-              context, "Sorry!", state.statusModel!.message!);
+          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
         }
       },
       child: BlocBuilder(
@@ -1563,11 +1581,10 @@ class _TrxConfirmationSreenState extends State<TrxConfirmationSreen> {
                                 const SizedBox(height: 20),
                                 Text(
                                   title,
-                                  style: const TextStyle(
+                                  style: GoogleFonts.inter(
                                     fontSize: 18,
                                     color: Colors.black,
                                     fontWeight: FontWeight.w600,
-                                    fontFamily: 'pop',
                                   ),
                                   textAlign: TextAlign.center,
                                 ),
@@ -1615,11 +1632,10 @@ class _TrxConfirmationSreenState extends State<TrxConfirmationSreen> {
                                           Text(
                                             body,
                                             textAlign: TextAlign.center,
-                                            style: const TextStyle(
+                                            style: GoogleFonts.inter(
                                               fontSize: 16,
                                               color: Colors.black,
                                               fontWeight: FontWeight.w800,
-                                              fontFamily: 'pop',
                                             ),
                                           ),
                                         ],
@@ -1640,7 +1656,6 @@ class _TrxConfirmationSreenState extends State<TrxConfirmationSreen> {
                                           fontSize: 14,
                                           color: Colors.grey,
                                           fontWeight: FontWeight.w400,
-                                          fontFamily: 'pop',
                                         ),
                                       ),
                                     ),
@@ -1680,7 +1695,6 @@ class _TrxConfirmationSreenState extends State<TrxConfirmationSreen> {
                                           style: TextStyle(
                                               color: Colors.white,
                                               fontSize: 16,
-                                              fontFamily: 'pop',
                                               fontWeight: FontWeight.w600),
                                         ),
                                       ),
@@ -1707,7 +1721,6 @@ class _TrxConfirmationSreenState extends State<TrxConfirmationSreen> {
                                             fontSize: 16,
                                             decoration:
                                                 TextDecoration.underline,
-                                            fontFamily: 'pop',
                                           ),
                                         ),
                                       ),

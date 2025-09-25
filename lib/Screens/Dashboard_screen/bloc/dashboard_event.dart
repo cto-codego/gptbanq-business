@@ -183,8 +183,46 @@ class CardGetTypeEvent extends DashboardEvent {}
 
 class CardFeeEvent extends DashboardEvent {}
 
-
 class CardDetailsEvent extends DashboardEvent {}
+
+class CardLimitTypeEvent extends DashboardEvent {}
+
+class CardLimitDefaultTypeEvent extends DashboardEvent {}
+
+class DeleteCardLimitTypeEvent extends DashboardEvent {
+  String limitId;
+
+  DeleteCardLimitTypeEvent({required this.limitId});
+}
+
+class AddCardLimitEvent extends DashboardEvent {
+  String maxAmount, type, maxAttempts, period, currency, editType;
+  String? limitId;
+
+  AddCardLimitEvent(
+      {required this.maxAmount,
+      required this.editType,
+      required this.currency,
+      required this.type,
+      this.limitId,
+      required this.maxAttempts,
+      required this.period});
+}
+
+class UpdateCardLimitEvent extends DashboardEvent {
+  String maxAmount, maxAttempts, limitId;
+
+  UpdateCardLimitEvent(
+      {required this.maxAmount,
+      required this.limitId,
+      required this.maxAttempts});
+}
+
+class CardChangePinEvent extends DashboardEvent {
+  String pin;
+
+  CardChangePinEvent({required this.pin});
+}
 
 class CardActiveEvent extends DashboardEvent {}
 
@@ -196,19 +234,21 @@ class CardReplaceEvent extends DashboardEvent {}
 
 class CardIbanListEvent extends DashboardEvent {}
 
-
 class CardTopupConfirmEvent extends DashboardEvent {
   String ibanId;
+
   CardTopupConfirmEvent({required this.ibanId});
 }
 
 class CardOrderConfirmEvent extends DashboardEvent {
   String ibanId;
+
   CardOrderConfirmEvent({required this.ibanId});
 }
 
 class CardTopupAmountEvent extends DashboardEvent {
   String ibanId;
+
   CardTopupAmountEvent({required this.ibanId});
 }
 
@@ -293,6 +333,5 @@ class WalletTransferIbanListEvent extends DashboardEvent {
 class RequestForSessionDataEvent extends DashboardEvent {
   final String uniqueId;
 
-  RequestForSessionDataEvent(
-      {required this.uniqueId});
+  RequestForSessionDataEvent({required this.uniqueId});
 }

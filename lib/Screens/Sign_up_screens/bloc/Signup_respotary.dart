@@ -31,6 +31,7 @@ import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:dio/dio.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:http_parser/http_parser.dart';
+import 'package:mime/mime.dart';
 
 import '../../../Models/dashboard/refresh_sumsub_token_model.dart';
 import '../../../Models/kyc/get_kyc_user_status_model.dart';
@@ -173,6 +174,7 @@ class SignupRespo {
       debugPrint('ipAddress: $ipAddress');
       String? sessionData = await UserDataManager().getUserDeviceInfo();
 
+
       Map<String, dynamic> bodyData = {
         "authkey": AppConfig.authKey,
         "secretkey": AppConfig.secretKey,
@@ -180,7 +182,7 @@ class SignupRespo {
         "imei": imei,
         "email": email,
         "password": password,
-        "seonsession": seOnSession,
+        // "seonsession": seOnSession,
         "ipaddress": ipAddress,
         "device_type": Platform.isAndroid ? "Android" : "ios",
         "device_token": deviceToken,
@@ -214,7 +216,6 @@ class SignupRespo {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
       String? sessionData = await UserDataManager().getUserDeviceInfo();
-
 
       String ipAddress = '';
       ipAddress = await GetIPAddress().getIps();
@@ -736,6 +737,8 @@ class SignupRespo {
       String ipAddress = '';
       ipAddress = await GetIPAddress().getIps();
       debugPrint('ipAddress: $ipAddress');
+      // String? sessionData = await UserDataManager().getUserDeviceInfo();
+
 
       UserDataManager().setUserEmailSave(email);
       User.email = email;
@@ -751,6 +754,7 @@ class SignupRespo {
         "seonsession": seonSession,
         "imei": imei,
         "ipaddress": ipAddress,
+        // "sessiondata": sessionData,
       };
 
       debugPrint("✍️✍️✍️🐞️user signup account request bodyData 🐞️✍️✍️✍️");
@@ -800,6 +804,8 @@ class SignupRespo {
 
     String userEmail = "";
     userEmail = await UserDataManager().getUserEmail();
+    String sessionData = await UserDataManager().getUserDeviceInfo();
+
 
     try {
       Map<String, dynamic> bodyData = {
@@ -825,6 +831,7 @@ class SignupRespo {
         "tax_personal_number": User.taxincome,
         "income_source": User.icomesource,
         "purpose_account": User.purpose,
+        "sessiondata": sessionData,
       };
       debugPrint("bodyData : ");
       debugPrint(bodyData.toString());
@@ -909,11 +916,15 @@ class SignupRespo {
   }
 
   Future getKycDocumentType() async {
+    String userID;
+    userID = await UserDataManager().getUserId();
+
     try {
       Map<String, dynamic> bodyData = {
         "authkey": AppConfig.authKey,
         "secretkey": AppConfig.secretKey,
         "whitelablel": AppConfig.whiteLabel,
+        "user_id": userID,
       };
       debugPrint("bodyData : ");
       debugPrint(bodyData.toString());
@@ -1145,7 +1156,7 @@ class SignupRespo {
     String ipAddress = await GetIPAddress().getIps();
     String userID = await UserDataManager().getUserId();
 
-    String imagePth = await UserDataManager().getAddressImage();
+    String filePath = await UserDataManager().getAddressImage();
 
     final requestUrl = "${AppConfig.baseUrl}${AppConfig.kycUploadAddressDoc}";
     debugPrint("Request URL: $requestUrl");
@@ -1170,29 +1181,36 @@ class SignupRespo {
       'ipaddress': ipAddress,
     });
 
-    // Print request fields
-    debugPrint("Request Fields:");
-    request.fields.forEach((key, value) {
-      debugPrint("$key: $value");
-    });
+    // Log headers and fields
+    debugPrint("=== API REQUEST HEADERS ===");
+    request.headers.forEach((key, value) => debugPrint("$key: $value"));
 
-    // Add front image file if needed
-    if (imagePth.isNotEmpty) {
-      var addressImageFile = await http.MultipartFile.fromPath(
+    debugPrint("=== API REQUEST FIELDS ===");
+    request.fields.forEach((key, value) => debugPrint("$key: $value"));
+
+    // Determine MIME type
+    final mimeType = lookupMimeType(filePath) ?? 'application/octet-stream';
+
+    // Check if PDF or Image
+    if (mimeType == 'application/pdf') {
+      // PDF upload
+      var pdfFile = await http.MultipartFile.fromPath(
         'address_proof',
-        imagePth,
-        contentType: MediaType('image', 'png'), // Adjust if necessary
+        filePath,
+        contentType: MediaType('application', 'pdf'),
       );
-      request.files.add(addressImageFile);
-      debugPrint(
-          "Added address proof file: ${addressImageFile.filename}, size: ${addressImageFile.length} bytes");
-    }
-
-    // Print request details
-    debugPrint("Request Files:");
-    for (var file in request.files) {
-      debugPrint(
-          "File Field: ${file.field}, File Name: ${file.filename}, Size: ${file.length} bytes");
+      request.files.add(pdfFile);
+      debugPrint("address_proof: ${pdfFile.filename}");
+    } else {
+      // Image upload
+      final mimeSplit = mimeType.split('/');
+      var imageFile = await http.MultipartFile.fromPath(
+        'address_proof',
+        filePath,
+        contentType: MediaType(mimeSplit[0], mimeSplit[1]),
+      );
+      request.files.add(imageFile);
+      debugPrint("address_proof: ${imageFile.filename}");
     }
 
     try {

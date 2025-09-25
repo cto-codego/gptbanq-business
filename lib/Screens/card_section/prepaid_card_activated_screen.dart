@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
 import '../../constant_string/User.dart';
@@ -25,7 +26,7 @@ class _PrepaidCardActivatedScreenState
   List<Map<String, dynamic>> _transactions = []; // Initially empty
   List<Map<String, dynamic>> _filteredTransactions = [];
 
-  final DashboardBloc _dashboardBloc = new DashboardBloc();
+  final DashboardBloc _dashboardBloc = DashboardBloc();
 
   Future<void> _onRefresh() async {
     debugPrint('_onRefresh');
@@ -147,7 +148,7 @@ class _PrepaidCardActivatedScreenState
         ));
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
@@ -162,7 +163,7 @@ class _PrepaidCardActivatedScreenState
                 'DASHBOARD CARDS',
                 style: TextStyle(
                     color: Color(0xffC4C4C4),
-                    fontFamily: 'pop',
+                     
                     fontSize: 15,
                     fontWeight: FontWeight.bold),
               ),
@@ -212,7 +213,7 @@ class _PrepaidCardActivatedScreenState
     );
   }
 
-  cardSection(BuildContext context) {
+  Container cardSection(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 30),
       child: Row(
@@ -252,7 +253,7 @@ class _PrepaidCardActivatedScreenState
     );
   }
 
-  waitingToBeAssigned(BuildContext context) {
+  Container waitingToBeAssigned(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
@@ -272,7 +273,7 @@ class _PrepaidCardActivatedScreenState
               textAlign: TextAlign.center,
               style: TextStyle(
                   color: Color(0xFF686868),
-                  fontFamily: 'Poppins',
+                    
                   fontSize: 12,
                   fontWeight: FontWeight.normal,
                   height: 1),
@@ -296,7 +297,7 @@ class _PrepaidCardActivatedScreenState
               textAlign: TextAlign.left,
               style: TextStyle(
                   color: Colors.white,
-                  fontFamily: 'Poppins',
+                    
                   fontSize: 15,
                   fontWeight: FontWeight.normal,
                   height: 1),
@@ -307,7 +308,7 @@ class _PrepaidCardActivatedScreenState
     );
   }
 
-  topUpWidget(BuildContext context) {
+  Container topUpWidget(BuildContext context) {
     return Container(
       height: 55,
       margin: const EdgeInsets.symmetric(horizontal: 30),
@@ -341,7 +342,7 @@ class _PrepaidCardActivatedScreenState
                 textAlign: TextAlign.left,
                 style: TextStyle(
                   color: Colors.black,
-                  fontFamily: 'Poppins',
+                    
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),
@@ -359,7 +360,7 @@ class _PrepaidCardActivatedScreenState
                   textAlign: TextAlign.right,
                   style: TextStyle(
                       color: Colors.black,
-                      fontFamily: 'Poppins',
+                        
                       fontSize: 13,
                       fontWeight: FontWeight.w700),
                 ),
@@ -372,7 +373,7 @@ class _PrepaidCardActivatedScreenState
                       // textAlign: TextAlign.left,
                       style: TextStyle(
                         color: Colors.black,
-                        fontFamily: 'Poppins',
+                          
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                       ),
@@ -381,7 +382,7 @@ class _PrepaidCardActivatedScreenState
                       '2.10040',
                       style: TextStyle(
                         color: Colors.black,
-                        fontFamily: 'Poppins',
+                          
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
@@ -396,7 +397,7 @@ class _PrepaidCardActivatedScreenState
     );
   }
 
-  cardDetailsSection(BuildContext context) {
+  Center cardDetailsSection(BuildContext context) {
     return Center(
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 30, vertical: 10),
@@ -415,7 +416,7 @@ class _PrepaidCardActivatedScreenState
                   textAlign: TextAlign.left,
                   style: TextStyle(
                       color: Colors.black,
-                      fontFamily: 'Poppins',
+                        
                       fontSize: 12,
                       fontWeight: FontWeight.normal,
                       height: 1),
@@ -429,7 +430,7 @@ class _PrepaidCardActivatedScreenState
                               '1234 5678 9012 3456', // Your full number here
                               style: TextStyle(
                                 color: Colors.black,
-                                fontFamily: 'Poppins',
+                                  
                                 fontSize: 10,
                                 fontWeight: FontWeight.normal,
                                 height: 1,
@@ -439,7 +440,7 @@ class _PrepaidCardActivatedScreenState
                               '*******3456', // Masked number
                               style: TextStyle(
                                 color: Colors.black,
-                                fontFamily: 'Poppins',
+                                  
                                 fontSize: 10,
                                 fontWeight: FontWeight.normal,
                                 height: 1,
@@ -469,7 +470,7 @@ class _PrepaidCardActivatedScreenState
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               color: Colors.white,
-                              fontFamily: 'Poppins',
+                                
                               fontSize: 12,
                               fontWeight: FontWeight.normal,
                               height: 1),
@@ -495,7 +496,7 @@ class _PrepaidCardActivatedScreenState
                   textAlign: TextAlign.left,
                   style: TextStyle(
                       color: Colors.black,
-                      fontFamily: 'Poppins',
+                        
                       fontSize: 12,
                       fontWeight: FontWeight.normal,
                       height: 1),
@@ -506,7 +507,7 @@ class _PrepaidCardActivatedScreenState
                     '10/27',
                     style: TextStyle(
                         color: Colors.black,
-                        fontFamily: 'Poppins',
+                          
                         fontSize: 10,
                         fontWeight: FontWeight.normal,
                         height: 1),
@@ -529,7 +530,7 @@ class _PrepaidCardActivatedScreenState
                   textAlign: TextAlign.left,
                   style: TextStyle(
                       color: Colors.black,
-                      fontFamily: 'Poppins',
+                        
                       fontSize: 12,
                       fontWeight: FontWeight.normal,
                       height: 1),
@@ -540,7 +541,7 @@ class _PrepaidCardActivatedScreenState
                     '222',
                     style: TextStyle(
                         color: Colors.black,
-                        fontFamily: 'Poppins',
+                          
                         fontSize: 10,
                         fontWeight: FontWeight.normal,
                         height: 1),
@@ -561,7 +562,7 @@ class _PrepaidCardActivatedScreenState
     );
   }
 
-  transaction(BuildContext context) {
+  Column transaction(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -575,7 +576,7 @@ class _PrepaidCardActivatedScreenState
             textAlign: TextAlign.left,
             style: TextStyle(
                 color: Colors.black,
-                fontFamily: 'Poppins',
+                  
                 fontSize: 12,
                 fontWeight: FontWeight.normal,
                 height: 1),
@@ -594,10 +595,10 @@ class _PrepaidCardActivatedScreenState
             decoration: InputDecoration(
               contentPadding: const EdgeInsets.all(10),
               hintText: 'search transaction...',
-              hintStyle: const TextStyle(
+              hintStyle: GoogleFonts.inter(
                 color: Color(0xffB2B1B1),
                 fontSize: 15,
-                fontFamily: 'pop',
+
                 fontWeight: FontWeight.w500,
               ),
               border: OutlineInputBorder(
@@ -628,7 +629,7 @@ class _PrepaidCardActivatedScreenState
             textAlign: TextAlign.left,
             style: TextStyle(
                 color: Colors.black,
-                fontFamily: 'Poppins',
+                  
                 fontSize: 12,
                 fontWeight: FontWeight.normal,
                 height: 1),
@@ -686,7 +687,7 @@ class _PrepaidCardActivatedScreenState
                                       _filteredTransactions[index]['name'],
                                       style: TextStyle(
                                           fontSize: 15,
-                                          fontFamily: 'pop',
+                                           
                                           fontWeight: FontWeight.w500,
                                           color: Colors.black),
                                     ),
@@ -695,7 +696,7 @@ class _PrepaidCardActivatedScreenState
                                       ['paymentMethod'],
                                       style: TextStyle(
                                           fontSize: 10,
-                                          fontFamily: 'pop',
+                                           
                                           color: Colors.black),
                                     )
                                   ],
@@ -712,7 +713,7 @@ class _PrepaidCardActivatedScreenState
                               _filteredTransactions[index]['amount'],
                               style: TextStyle(
                                   fontSize: 15,
-                                  fontFamily: 'pop',
+                                   
                                   fontWeight: FontWeight.w500,
                                   color: Colors.red),
                             ),
@@ -720,7 +721,7 @@ class _PrepaidCardActivatedScreenState
                               _filteredTransactions[index]['status'],
                               style: TextStyle(
                                   fontSize: 10,
-                                  fontFamily: 'pop',
+                                   
                                   color: _filteredTransactions[index]
                                   ['status'] ==
                                       "Complete"

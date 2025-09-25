@@ -84,8 +84,7 @@ class _AddressPreviewScreenState extends State<AddressPreviewScreen> {
                                 borderRadius: BorderRadius.circular(10),
                                 border: Border.all(
                                     width: 3,
-                                    color: CustomColor.primaryColor
-                                        .withOpacity(0.4)),
+                                    color: CustomColor.primaryColor.withOpacity(0.4)),
                                 image: DecorationImage(
                                     image: FileImage(widget.imageFile),
                                     fit: BoxFit.cover)),
@@ -94,6 +93,7 @@ class _AddressPreviewScreenState extends State<AddressPreviewScreen> {
                       ),
                       Column(
                         children: [
+
                           SecondaryButtonWidget(
                             onPressed: () {
                               Navigator.pop(context);
@@ -101,6 +101,7 @@ class _AddressPreviewScreenState extends State<AddressPreviewScreen> {
                             buttonText: "Retake",
                             apiBackgroundColor: CustomColor.whiteColor,
                           ),
+
                           PrimaryButtonWidget(
                             onPressed: () {
                               UserDataManager()

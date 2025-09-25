@@ -52,96 +52,88 @@ class _SignupUserInfoPage2ScreenState extends State<SignupUserInfoPage2Screen> {
           height: double.maxFinite,
           padding: const EdgeInsets.only(left: 16, right: 16, top: 40),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  DefaultBackButtonWidget(onTap: () {
-                    Navigator.pop(context);
-                  }),
-                  Text("Step 2/3", style: CustomStyle.loginSubTitleStyle)
+                  DefaultBackButtonWidget(onTap: () => Navigator.pop(context)),
+                  Text("Step 2/3", style: CustomStyle.loginSubTitleStyle),
                 ],
               ),
-              const SizedBox(
-                height: 15,
-              ),
-              Text(
-                Strings.signUpTitleStep2,
-                style: CustomStyle.loginTitleStyle,
-              ),
+              const SizedBox(height: 15),
+              Text(Strings.signUpTitleStep2,
+                  style: CustomStyle.loginTitleStyle),
               Text(Strings.signUpSubTitleStep2,
                   style: CustomStyle.loginSubTitleStyle),
-              Form(
+
+              // Expanded must be here, not under Form's child
+              Expanded(
+                child: Form(
                   key: _signupUserInfoPage2Key,
-                  child: Expanded(
-                    child: ListView(
-                      shrinkWrap: true,
-                      children: [
-                        InputSelect(
-                          controller: _countryController,
-                          hint: 'Select country',
-                          label: 'Country',
-                          nationality: false,
-                          listitems: BaseModel.availableCountriesList,
-                          selectString: 'Select Country',
-                          onCountrySelected: (value) {},
-                          appRepo: appRespo,
-                        ),
-                        InputTextCustom(
-                            controller: _residenceAddressController,
-                            hint: 'Write your residence address',
-                            label: 'Residence Address',
-                            isEmail: false,
-                            isPassword: false,
-                            onChanged: () {
-                              if (_signupUserInfoPage2Key.currentState!
-                                  .validate()) {
-                                setState(() {
-                                  active = true;
-                                });
-                              }
-                            }),
-                        InputTextCustom(
-                            controller: _cityController,
-                            hint: 'City',
-                            label: 'City',
-                            isEmail: false,
-                            isPassword: false,
-                            onChanged: () {
-                              if (_signupUserInfoPage2Key.currentState!
-                                  .validate()) {
-                                setState(() {
-                                  active = true;
-                                });
-                              }
-                            }),
-                        InputTextCustom(
-                            controller: _postalCodeController,
-                            hint: 'Postal code',
-                            label:
-                                'Postal code (f you don\'t have postal code then type N/A)',
-                            isEmail: false,
-                            isPassword: false,
-                            onChanged: () {
-                              if (_signupUserInfoPage2Key.currentState!
-                                  .validate()) {
-                                setState(() {
-                                  active = true;
-                                });
-                              }
-                            }),
-                      ],
-                    ),
-                  )),
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: [
+                      InputSelect(
+                        controller: _countryController,
+                        hint: 'Select country',
+                        label: 'Country',
+                        nationality: false,
+                        listitems: BaseModel.availableCountriesList,
+                        selectString: 'Select Country',
+                        onCountrySelected: (value) {},
+                        appRepo: appRespo,
+                      ),
+                      InputTextCustom(
+                        controller: _residenceAddressController,
+                        hint: 'Write your residence address',
+                        label: 'Residence Address',
+                        isEmail: false,
+                        isPassword: false,
+                        onChanged: () {
+                          if (_signupUserInfoPage2Key.currentState!
+                              .validate()) {
+                            setState(() => active = true);
+                          }
+                        },
+                      ),
+                      InputTextCustom(
+                        controller: _cityController,
+                        hint: 'City',
+                        label: 'City',
+                        isEmail: false,
+                        isPassword: false,
+                        onChanged: () {
+                          if (_signupUserInfoPage2Key.currentState!
+                              .validate()) {
+                            setState(() => active = true);
+                          }
+                        },
+                      ),
+                      InputTextCustom(
+                        controller: _postalCodeController,
+                        hint: 'Postal code',
+                        label: "Postal code (if you don't have one, type N/A)",
+                        isEmail: false,
+                        isPassword: false,
+                        onChanged: () {
+                          if (_signupUserInfoPage2Key.currentState!
+                              .validate()) {
+                            setState(() => active = true);
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+
               PrimaryButtonWidget(
                 onPressed: () {
                   if (_signupUserInfoPage2Key.currentState!.validate()) {
                     User.address = _residenceAddressController.text;
                     User.city = _cityController.text;
                     User.postcode = _postalCodeController.text;
-
                     Navigator.pushNamed(context, 'signUpUserInfoPage3Screen');
                   }
                 },

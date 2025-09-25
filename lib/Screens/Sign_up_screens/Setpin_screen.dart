@@ -13,7 +13,7 @@ import '../../utils/strings.dart';
 import '../../utils/user_data_manager.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class SetpinScreen extends StatefulWidget {
   const SetpinScreen({super.key});

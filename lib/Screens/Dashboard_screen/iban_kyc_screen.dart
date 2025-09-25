@@ -141,7 +141,7 @@ class _IbanKycScreenState extends State<IbanKycScreen> {
     }
 
     if (useCustomStrings) {
-      builder.withStrings({"sns_general_poweredBy": "GPTBANQ Business"});
+      builder.withStrings({"sns_general_poweredBy": "Codegopay"});
     }
 
     if (useDisableAutoCloseOnApprove) {

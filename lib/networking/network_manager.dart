@@ -335,6 +335,12 @@ class AppConfig {
   static const String cardIbanList = 'trcard_getAlliban';
   static const String cardTopupAmount = 'trcard_getLoadcardFee';
   static const String cardTopupConfirm = 'trcard_confirmLoadCard';
+  static const String cardLimitTypeApi = 'trcard_quicoCardlimit';
+  static const String cardLimitDefaultTypeApi = 'trcard_quicoGetCardLimit';
+  static const String addCardLimitTypeApi = 'trcard_quicoAddCardLimit';
+  static const String updateCardLimitTypeApi = 'trcard_quicoUpdateCardLimit';
+  static const String deleteCardLimitTypeApi = 'trcard_quicoDeleteCardLimit';
+  static const String cardChangePinApi = 'trcard_quicoChangeCardPin';
 
   //kyc section
   static const String kycCreateStatus = 'akyc_createApplicationapp';

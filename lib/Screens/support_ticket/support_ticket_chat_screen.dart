@@ -11,6 +11,7 @@ import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/app_bar/default_app_bar_widget.dart';
+import '../../widgets/toast/custom_toast.dart';
 import 'bloc/support_ticket_bloc.dart';
 import 'model/support_ticket_chat_model.dart';
 
@@ -471,6 +472,15 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
 
   Future<void> _reload() async => _loadAll();
 
+  DateTime? _lastAutoRefreshAt;
+
+  bool _canAutoRefresh() {
+    // 800ms cooldown to avoid rapid re-triggers
+    return _lastAutoRefreshAt == null ||
+        DateTime.now().difference(_lastAutoRefreshAt!) >
+            const Duration(milliseconds: 800);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -490,6 +500,31 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
             final ok = state.statusModel?.status == 1;
             final loaded = state.isLoading == false &&
                 state.supportTicketChatModel?.result?.chat != null;
+
+            // --- ERROR: status == 0 → show error + reload once ---
+            if (state.statusModel?.status == 0 &&
+                !_reloadInFlight &&
+                _canAutoRefresh()) {
+              CustomToast.showError(
+                context,
+                "Sorry!",
+                state.statusModel?.message ?? "Something went wrong.",
+              );
+
+              _reloadInFlight = true; // lock
+              _lastAutoRefreshAt = DateTime.now();
+              _loadAll(); // ← your API call
+              return; // stop further handling in this tick
+            }
+
+            if (state.supportTicketChatModel?.status == 0) {
+              CustomToast.showError(
+                context,
+                "Sorry!",
+                state.supportTicketChatModel?.message ??
+                    "Something went wrong.",
+              );
+            }
 
             // cache model for app bar info + mark initial load
             if (loaded) {

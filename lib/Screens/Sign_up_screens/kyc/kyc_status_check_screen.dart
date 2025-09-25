@@ -49,7 +49,7 @@ class _KycCheckStatusScreenState extends State<KycCheckStatusScreen> {
       },
       child: Scaffold(
         resizeToAvoidBottomInset: false,
- body: SafeArea(
+        body: SafeArea(
           child: BlocBuilder(
             bloc: _kycSubmitBloc,
             builder: (context, SignupState state) {

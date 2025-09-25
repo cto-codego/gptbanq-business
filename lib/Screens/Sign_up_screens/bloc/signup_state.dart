@@ -93,7 +93,7 @@ class SignupState {
           isSetpin: 222,
           sendlink: 222,
         ),
-        kycDocumentTypeModel: KycDocumentTypeModel(status: 222, doc: []),
+        kycDocumentTypeModel: KycDocumentTypeModel(status: 222, message: "", doc: []),
         kycIdVerifyModel: KycIdVerifyModel(status: 222, message: ''),
         kycAddressVerifyModel: KycAddressVerifyModel(
           status: 222,

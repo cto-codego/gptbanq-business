@@ -142,131 +142,232 @@ class _KycStartScreenState extends State<KycStartScreen> {
                       child: Column(
                         children: [
                           Expanded(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                SizedBox(
-                                  height: 50,
-                                ),
-                                Center(
-                                  child: MainLogoWidget(
-                                    width: 250.w,
-                                    height: 120.h,
+                            child: SingleChildScrollView(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(
+                                    height: 50,
                                   ),
-                                ),
-
-                                Text(
-                                  Strings.kycStartTitle,
-                                  textAlign: TextAlign.left,
-                                  style: GoogleFonts.inter(
-                                      color: CustomColor.black,
-                                      fontSize: 20,
-                                      fontWeight: FontWeight.w600),
-                                ),
-                                Text(
-                                  Strings.kycStartSubTitle,
-                                  textAlign: TextAlign.left,
-                                  style: GoogleFonts.inter(
-                                      color:
-                                          CustomColor.primaryInputHintBorderColor,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w400),
-                                ),
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                Container(
-                                  alignment: Alignment.center,
-                                  margin: const EdgeInsets.symmetric(vertical: 5),
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 10, vertical: 10),
-                                  decoration: BoxDecoration(
-                                    color: idProofIconColor,
-                                    borderRadius: BorderRadius.circular(12),
-                                    border: Border.all(
-                                      color:
-                                          CustomColor.primaryInputHintBorderColor,
+                                  Center(
+                                    child: MainLogoWidget(
+                                      width: 250.w,
+                                      height: 120.h,
                                     ),
                                   ),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.start,
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                CustomImageWidget(
-                                                  imagePath: StaticAssets.icDoc,
-                                                  imageType: 'svg',
-                                                  height: 25,
-                                                ),
-                                                const SizedBox(width: 5),
-                                                Expanded(
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment.start,
-                                                    children: [
-                                                      Text(
-                                                        Strings.identityDocuments,
-                                                        style: GoogleFonts.inter(
-                                                          color:
-                                                              CustomColor.black,
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.w500,
+
+                                  Text(
+                                    Strings.kycStartTitle,
+                                    textAlign: TextAlign.left,
+                                    style: GoogleFonts.inter(
+                                        color: CustomColor.black,
+                                        fontSize: 20,
+                                        fontWeight: FontWeight.w600),
+                                  ),
+                                  Text(
+                                    Strings.kycStartSubTitle,
+                                    textAlign: TextAlign.left,
+                                    style: GoogleFonts.inter(
+                                        color: CustomColor
+                                            .primaryInputHintBorderColor,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w400),
+                                  ),
+                                  const SizedBox(
+                                    height: 20,
+                                  ),
+                                  Container(
+                                    alignment: Alignment.center,
+                                    margin:
+                                        const EdgeInsets.symmetric(vertical: 5),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 10, vertical: 10),
+                                    decoration: BoxDecoration(
+                                      color: idProofIconColor,
+                                      borderRadius: BorderRadius.circular(12),
+                                      border: Border.all(
+                                        color: CustomColor
+                                            .primaryInputHintBorderColor,
+                                      ),
+                                    ),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  CustomImageWidget(
+                                                    imagePath:
+                                                        StaticAssets.icDoc,
+                                                    imageType: 'svg',
+                                                    height: 25,
+                                                  ),
+                                                  const SizedBox(width: 5),
+                                                  Expanded(
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Text(
+                                                          Strings
+                                                              .identityDocuments,
+                                                          style:
+                                                              GoogleFonts.inter(
+                                                            color: CustomColor
+                                                                .black,
+                                                            fontSize: 16,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                          ),
                                                         ),
+                                                        Text(
+                                                          idProofMessage,
+                                                          maxLines: 2,
+                                                          overflow: TextOverflow
+                                                              .ellipsis,
+                                                          style:
+                                                              GoogleFonts.inter(
+                                                            color: CustomColor
+                                                                .primaryInputHintBorderColor,
+                                                            fontSize: 13,
+                                                            fontWeight:
+                                                                FontWeight.w400,
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                        CustomImageWidget(
+                                          imagePath: idProofTick,
+                                          imageType: 'svg',
+                                          height: 20,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+
+                                  //address proof
+                                  if (User.showAddressProof == 0)
+                                    Container(
+                                        alignment: Alignment.center,
+                                        margin: const EdgeInsets.symmetric(
+                                            vertical: 5),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 10, vertical: 10),
+                                        decoration: BoxDecoration(
+                                            color: addressProofIconColor,
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                            border: Border.all(
+                                              color: CustomColor
+                                                  .primaryInputHintBorderColor,
+                                            )),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          children: [
+                                            Expanded(
+                                              child: Column(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment.start,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      CustomImageWidget(
+                                                        imagePath: StaticAssets
+                                                            .addressProof,
+                                                        imageType: 'svg',
+                                                        height: 25,
                                                       ),
-                                                      Text(
-                                                        idProofMessage,
-                                                        maxLines: 2,
-                                                        overflow:
-                                                            TextOverflow.ellipsis,
-                                                        style: GoogleFonts.inter(
-                                                          color: CustomColor
-                                                              .primaryInputHintBorderColor,
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.w400,
+                                                      const SizedBox(
+                                                        width: 5,
+                                                      ),
+                                                      Expanded(
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            Text(
+                                                              Strings
+                                                                  .addressProof,
+                                                              style: GoogleFonts.inter(
+                                                                  color:
+                                                                      CustomColor
+                                                                          .black,
+                                                                  fontSize: 16,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w500),
+                                                            ),
+                                                            Text(
+                                                              addressProofMessage,
+                                                              maxLines: 2,
+                                                              overflow:
+                                                                  TextOverflow
+                                                                      .ellipsis,
+                                                              style: GoogleFonts.inter(
+                                                                  color: CustomColor
+                                                                      .primaryInputHintBorderColor,
+                                                                  fontSize: 13,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w400),
+                                                            ),
+                                                          ],
                                                         ),
                                                       ),
                                                     ],
                                                   ),
-                                                ),
-                                              ],
+                                                ],
+                                              ),
+                                            ),
+                                            CustomImageWidget(
+                                              imagePath: addressProofTick,
+                                              imageType: 'svg',
+                                              height: 20,
                                             ),
                                           ],
-                                        ),
-                                      ),
-                                      CustomImageWidget(
-                                        imagePath: idProofTick,
-                                        imageType: 'svg',
-                                        height: 20,
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                                        )),
+                                  //selfie
 
-                                //address proof
-                                if (User.showAddressProof == 0)
                                   Container(
                                       alignment: Alignment.center,
-                                      margin:
-                                          const EdgeInsets.symmetric(vertical: 5),
+                                      margin: const EdgeInsets.symmetric(
+                                          vertical: 5),
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 10, vertical: 10),
                                       decoration: BoxDecoration(
-                                          color: addressProofIconColor,
-                                          borderRadius: BorderRadius.circular(12),
+                                          color: selfieIconColor,
+                                          borderRadius:
+                                              BorderRadius.circular(12),
                                           border: Border.all(
                                             color: CustomColor
                                                 .primaryInputHintBorderColor,
@@ -291,8 +392,8 @@ class _KycStartScreenState extends State<KycStartScreen> {
                                                       CrossAxisAlignment.start,
                                                   children: [
                                                     CustomImageWidget(
-                                                      imagePath: StaticAssets
-                                                          .addressProof,
+                                                      imagePath:
+                                                          StaticAssets.selfie,
                                                       imageType: 'svg',
                                                       height: 25,
                                                     ),
@@ -306,20 +407,22 @@ class _KycStartScreenState extends State<KycStartScreen> {
                                                                 .start,
                                                         children: [
                                                           Text(
-                                                            Strings.addressProof,
+                                                            Strings.selfies,
                                                             style: GoogleFonts.inter(
-                                                                color: CustomColor
-                                                                    .black,
+                                                                color:
+                                                                    CustomColor
+                                                                        .black,
                                                                 fontSize: 16,
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .w500),
                                                           ),
                                                           Text(
-                                                            addressProofMessage,
+                                                            selfieMessage,
                                                             maxLines: 2,
-                                                            overflow: TextOverflow
-                                                                .ellipsis,
+                                                            overflow:
+                                                                TextOverflow
+                                                                    .ellipsis,
                                                             style: GoogleFonts.inter(
                                                                 color: CustomColor
                                                                     .primaryInputHintBorderColor,
@@ -337,128 +440,44 @@ class _KycStartScreenState extends State<KycStartScreen> {
                                             ),
                                           ),
                                           CustomImageWidget(
-                                            imagePath: addressProofTick,
+                                            imagePath: selfieTick,
                                             imageType: 'svg',
                                             height: 20,
                                           ),
                                         ],
                                       )),
-                                //selfie
 
-                                Container(
-                                    alignment: Alignment.center,
-                                    margin:
-                                        const EdgeInsets.symmetric(vertical: 5),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 10, vertical: 10),
-                                    decoration: BoxDecoration(
-                                        color: selfieIconColor,
-                                        borderRadius: BorderRadius.circular(12),
-                                        border: Border.all(
-                                          color: CustomColor
-                                              .primaryInputHintBorderColor,
-                                        )),
-                                    child: Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Expanded(
-                                          child: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.start,
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  CustomImageWidget(
-                                                    imagePath:
-                                                        StaticAssets.selfie,
-                                                    imageType: 'svg',
-                                                    height: 25,
-                                                  ),
-                                                  const SizedBox(
-                                                    width: 5,
-                                                  ),
-                                                  Expanded(
-                                                    child: Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Text(
-                                                          Strings.selfies,
-                                                          style:
-                                                              GoogleFonts.inter(
-                                                                  color:
-                                                                      CustomColor
-                                                                          .black,
-                                                                  fontSize: 16,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w500),
-                                                        ),
-                                                        Text(
-                                                          selfieMessage,
-                                                          maxLines: 2,
-                                                          overflow: TextOverflow
-                                                              .ellipsis,
-                                                          style: GoogleFonts.inter(
-                                                              color: CustomColor
-                                                                  .primaryInputHintBorderColor,
-                                                              fontSize: 13,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w400),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ],
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 4, horizontal: 5),
+                                        child: CustomImageWidget(
+                                          imagePath: StaticAssets.info,
+                                          imageType: 'svg',
+                                          height: 13,
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: Padding(
+                                          padding: EdgeInsets.all(12),
+                                          child: Text(
+                                            message,
+                                            textAlign: TextAlign.start,
+                                            style: GoogleFonts.inter(
+                                                color: Color(0xff393939),
+                                                fontSize: 13,
+                                                fontWeight: FontWeight.w500),
                                           ),
                                         ),
-                                        CustomImageWidget(
-                                          imagePath: selfieTick,
-                                          imageType: 'svg',
-                                          height: 20,
-                                        ),
-                                      ],
-                                    )),
-
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 4, horizontal: 5),
-                                      child: CustomImageWidget(
-                                        imagePath: StaticAssets.info,
-                                        imageType: 'svg',
-                                        height: 13,
                                       ),
-                                    ),
-                                    Expanded(
-                                      child: Text(
-                                        message,
-                                        textAlign: TextAlign.start,
-                                        style: GoogleFonts.inter(
-                                            color: Color(0xff393939),
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w500),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                           const SizedBox(
@@ -487,8 +506,8 @@ class _KycStartScreenState extends State<KycStartScreen> {
                                         int? addressProof = state
                                             .userKycCheckStatusModel
                                             ?.addressproof;
-                                        int? selfie =
-                                            state.userKycCheckStatusModel?.selfie;
+                                        int? selfie = state
+                                            .userKycCheckStatusModel?.selfie;
                                         if (idProof == 0) {
                                           Navigator.pushNamedAndRemoveUntil(
                                               context,

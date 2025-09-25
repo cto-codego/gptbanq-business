@@ -21,12 +21,10 @@ class _CameraScreenState extends State<CameraScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            _buildOverlayWidgets(),
-          ],
-        ),
+      body: Stack(
+        children: [
+          _buildOverlayWidgets(),
+        ],
       ),
     );
   }

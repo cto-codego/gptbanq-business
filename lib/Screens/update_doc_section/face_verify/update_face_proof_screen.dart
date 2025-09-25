@@ -1,5 +1,5 @@
 import 'dart:convert';
-
+import 'dart:typed_data';
 import 'package:gptbanqbusiness/Screens/update_doc_section/bloc/update_doc_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -131,6 +131,7 @@ class _UpdateFaceProofScreenState extends State<UpdateFaceProofScreen> {
         setState(() => status = "Please set the second image before matching!");
         if (mounted) _showToastError();
       }
+
     } catch (e) {
       if (mounted) {
         _showToastError();
@@ -165,7 +166,7 @@ class _UpdateFaceProofScreenState extends State<UpdateFaceProofScreen> {
         }
         if (state.kycGetUserImageModel?.status == 1) {
           final userImageUrl =
-          state.kycGetUserImageModel!.profileimage.toString();
+              state.kycGetUserImageModel!.profileimage.toString();
           loadImageFromUrl(userImageUrl, 1);
           UserDataManager().similarityUserImageSave(userImageUrl);
         }

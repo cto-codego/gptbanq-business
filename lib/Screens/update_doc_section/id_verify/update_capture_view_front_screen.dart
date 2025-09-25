@@ -1,9 +1,7 @@
 import 'dart:io';
 
 import 'package:camera/camera.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/painting.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../utils/input_fields/custom_color.dart';
@@ -13,10 +11,10 @@ import '../image_preview/update_front_preview_screen.dart';
 class UpdateCaptureViewFrontScreen extends StatefulWidget {
   const UpdateCaptureViewFrontScreen(
       {super.key,
-      required this.fileCallback,
-      required this.title,
-      this.info,
-      this.hideIdWidget});
+        required this.fileCallback,
+        required this.title,
+        this.info,
+        this.hideIdWidget});
 
   /// Callback function that receives the captured and cropped image as an [XFile].
   final Function(File imagePath) fileCallback;
@@ -159,23 +157,24 @@ class _UpdateCaptureViewFrontScreenState
               child: Column(
                 children: [
                   Container(
-                    height: 60,
+                    height: 70,
                     alignment: Alignment.center,
                     width: MediaQuery.of(context).size.width * 0.95,
                     margin:
-                        const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+                    const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                     padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                     decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(20)),
                     child: Text(
-                      "Take a photo of the front page of your\nID card/driving license & Please ensure that all four corners of your ID document are clearly visible in the photo.",
+                      "Take a photo of the front page of your\nID card/driving license & Pl0ease ensure that all four corners of your ID document are clearly visible in the photo.",
                       textAlign: TextAlign.center,
                       style: GoogleFonts.inter(
-                          color: CustomColor.black,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600),
+                        color: Color.fromRGBO(0, 0, 0, 1),
+                        fontSize: 10,
+                        fontWeight: FontWeight.normal,
+                      ),
                     ),
                   ),
                   Container(
@@ -193,23 +192,23 @@ class _UpdateCaptureViewFrontScreenState
 
                         // Crop the captured image.
                         File? savedImage =
-                            await CaptureController.saveImage(File(file.path));
+                        await CaptureController.saveImage(File(file.path));
 
                         // Callback to handle the cropped image.
                         widget.fileCallback(savedImage!);
 
-                        print(savedImage);
+                        debugPrint(savedImage.toString());
                         // Close the capture screen and callback to handle the cropped image..
                         // Navigator.pop(context, croppedImage);
                         Navigator.push(
                           context,
                           MaterialPageRoute(
                               builder: (context) => UpdateFrontPreviewScreen(
-                                    idCapture: savedImage,
-                                    isPassport: false,
-                                    title:
-                                        "Front page of your\nID card/driving license",
-                                  )),
+                                idCapture: savedImage,
+                                isPassport: false,
+                                title:
+                                "Front page of your\nID card/driving license",
+                              )),
                         );
                       },
                       icon: const Icon(

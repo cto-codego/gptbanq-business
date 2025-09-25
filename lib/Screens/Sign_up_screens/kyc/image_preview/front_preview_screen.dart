@@ -119,8 +119,8 @@ class _FrontPreviewScreenState extends State<FrontPreviewScreen> {
                                     // String imagePath = widget.idCapture!.path;
 
                                     // Save the image bytes to your data manager
-                                    UserDataManager().passportImageSave(
-                                        widget.idCapture!.path);
+                                    UserDataManager()
+                                        .passportImageSave(widget.idCapture!.path);
 
                                     _kycIdVerifyBloc.add(KycIdVerifyEvent());
                                   },
@@ -131,9 +131,10 @@ class _FrontPreviewScreenState extends State<FrontPreviewScreen> {
                                     // String imagePath =
                                     //     await widget.idCapture!.path;
 
+
                                     // Save the base64 encoded image to your data manager
-                                    UserDataManager().idCardFrontImageSave(
-                                        widget.idCapture!.path);
+                                    UserDataManager()
+                                        .idCardFrontImageSave(widget.idCapture!.path);
 
                                     debugPrint(UserDataManager()
                                         .getIdCardFrontImageCheck()

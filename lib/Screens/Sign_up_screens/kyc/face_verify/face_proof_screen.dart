@@ -20,7 +20,6 @@ import '../../bloc/signup_bloc.dart';
 
 class FaceProofScreen extends StatefulWidget {
   const FaceProofScreen({super.key});
-
   @override
   State<FaceProofScreen> createState() => _FaceProofScreenState();
 }
@@ -156,21 +155,17 @@ class _FaceProofScreenState extends State<FaceProofScreen> {
       bloc: _kycFaceVerifyBloc,
       listener: (context, state) {
         if (state.kycGetUserImageModel?.status == 0) {
-          CustomToast.showError(
-              context, "Sorry!", state.kycGetUserImageModel!.message!);
+          CustomToast.showError(context, "Sorry!", state.kycGetUserImageModel!.message!);
         }
         if (state.kycGetUserImageModel?.status == 1) {
-          final userImageUrl =
-          state.kycGetUserImageModel!.profileimage.toString();
+          final userImageUrl = state.kycGetUserImageModel!.profileimage.toString();
           loadImageFromUrl(userImageUrl, 1);
           UserDataManager().similarityUserImageSave(userImageUrl);
         }
         if (state.kycFaceVerifyModel?.status == 1) {
-          Navigator.pushNamedAndRemoveUntil(
-              context, 'kycStartScreen', (route) => false);
+          Navigator.pushNamedAndRemoveUntil(context, 'kycStartScreen', (route) => false);
         } else if (state.kycFaceVerifyModel?.status == 0) {
-          CustomToast.showError(
-              context, "Sorry!", state.kycFaceVerifyModel!.message!);
+          CustomToast.showError(context, "Sorry!", state.kycFaceVerifyModel!.message!);
         }
       },
       child: Scaffold(
@@ -195,8 +190,8 @@ class _FaceProofScreenState extends State<FaceProofScreen> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 DefaultBackButtonWidget(onTap: () {
-                                  Navigator.pushNamedAndRemoveUntil(context,
-                                      'kycStartScreen', (route) => false);
+                                  Navigator.pushNamedAndRemoveUntil(
+                                      context, 'kycStartScreen', (route) => false);
                                 }),
                                 const SizedBox.shrink(),
                               ],
@@ -257,9 +252,7 @@ class _FaceProofScreenState extends State<FaceProofScreen> {
               status,
               style: GoogleFonts.inter(
                 fontSize: 18,
-                color: status == "Processing..."
-                    ? Colors.black
-                    : Colors.transparent,
+                color: status == "Processing..." ? Colors.black : Colors.transparent,
               ),
             ),
           ],

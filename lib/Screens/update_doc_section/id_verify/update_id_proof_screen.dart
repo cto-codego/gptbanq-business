@@ -133,7 +133,7 @@ class _UpdateIdProofScreenState extends State<UpdateIdProofScreen> {
       child: Scaffold(
         backgroundColor: CustomColor.scaffoldBg,
         resizeToAvoidBottomInset: true,
- body: SafeArea(
+        body: SafeArea(
           child: BlocBuilder(
             bloc: _updateDocBloc,
             builder: (context, UpdateDocState state) {

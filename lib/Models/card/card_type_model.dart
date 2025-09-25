@@ -66,9 +66,7 @@ class Shipping {
         "address": address,
         "postalcode": postalcode,
         "city": city,
-        "country": country == null
-            ? []
-            : List<dynamic>.from(country!.map((x) => x.toJson())),
+        "country": List<dynamic>.from(country.map((x) => x.toJson())),
       };
 }
 

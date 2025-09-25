@@ -3,12 +3,18 @@ import 'dart:convert';
 import 'package:gptbanqbusiness/Models/Card_details_model.dart';
 import 'package:gptbanqbusiness/Models/Dashboard_model.dart';
 import 'package:gptbanqbusiness/Models/application.dart';
+import 'package:gptbanqbusiness/Models/beneficiary/swift_add_beneficiary_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_active_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_beneficiary_list_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_block_unblock_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_details_model.dart';
+import 'package:gptbanqbusiness/Models/card/card_iban_get_custom_account_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_iban_list_model.dart';
+import 'package:gptbanqbusiness/Models/card/card_limit_default_type_model.dart';
+import 'package:gptbanqbusiness/Models/card/card_limit_type_model.dart';
+import 'package:gptbanqbusiness/Models/card/card_list_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_order_confirm_model.dart';
+import 'package:gptbanqbusiness/Models/card/card_order_details_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_order_type_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_replace_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_settings_model.dart';
@@ -17,43 +23,38 @@ import 'package:gptbanqbusiness/Models/card/card_topup_confirm_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_topup_fee_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_type_model.dart';
 import 'package:gptbanqbusiness/Models/card/delete_card_beneficiary_model.dart';
+import 'package:gptbanqbusiness/Models/card/delete_card_limit_model.dart';
 import 'package:gptbanqbusiness/Models/card_ordermodel.dart';
+import 'package:gptbanqbusiness/Models/convert/convert_currency_list_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/create_iban_list_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/deposit_dashboard_model.dart';
+import 'package:gptbanqbusiness/Models/dashboard/iban_currency_model.dart';
+import 'package:gptbanqbusiness/Models/dashboard/iban_kyc_check_model.dart';
+import 'package:gptbanqbusiness/Models/dashboard/no_response_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/swift_deposit_model.dart';
+import 'package:gptbanqbusiness/Models/dashboard/terms_pdf_model.dart';
+import 'package:gptbanqbusiness/Models/dashboard/transaction_list_model.dart';
 import 'package:gptbanqbusiness/Models/debit_card_model.dart';
 import 'package:gptbanqbusiness/Models/debitcardinfo_model.dart';
+import 'package:gptbanqbusiness/Models/gift_card/buy_gift_card_confirm_model.dart';
 import 'package:gptbanqbusiness/Models/gift_card/gift_card_delete_model.dart';
 import 'package:gptbanqbusiness/Models/gift_card/gift_card_details_model.dart';
+import 'package:gptbanqbusiness/Models/gift_card/gift_card_get_fee_data_model.dart';
 import 'package:gptbanqbusiness/Models/gift_card/gift_card_get_fee_type_model.dart';
+import 'package:gptbanqbusiness/Models/gift_card/gift_card_list_model.dart';
 import 'package:gptbanqbusiness/Models/gift_card/gift_card_share_model.dart';
+import 'package:gptbanqbusiness/Models/iban_list/iban_list.dart';
 import 'package:gptbanqbusiness/Models/pdf_model.dart';
 import 'package:gptbanqbusiness/Models/status_model.dart';
 import 'package:gptbanqbusiness/Models/transaction_approved_model.dart';
 import 'package:gptbanqbusiness/Models/transactiondetailsModel.dart';
+import 'package:gptbanqbusiness/Models/trx_biometric_confirmation_notifications_model.dart';
+import 'package:gptbanqbusiness/Models/wallet_transfer/wallet_transfer_iban_list_model.dart';
 import 'package:gptbanqbusiness/networking/network_manager.dart';
 import 'package:gptbanqbusiness/utils/api_exception.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
-
-import '../../../Models/beneficiary/swift_add_beneficiary_model.dart';
-import '../../../Models/card/card_iban_get_custom_account_model.dart';
-import '../../../Models/card/card_list_model.dart';
-import '../../../Models/card/card_order_details_model.dart';
-import '../../../Models/convert/convert_currency_list_model.dart';
-import '../../../Models/dashboard/create_iban_list_model.dart';
-import '../../../Models/dashboard/iban_currency_model.dart';
-import '../../../Models/dashboard/iban_kyc_check_model.dart';
-import '../../../Models/dashboard/no_response_model.dart';
-import '../../../Models/dashboard/terms_pdf_model.dart';
-import '../../../Models/dashboard/transaction_list_model.dart';
-import '../../../Models/gift_card/buy_gift_card_confirm_model.dart';
-import '../../../Models/gift_card/gift_card_get_fee_data_model.dart';
-import '../../../Models/gift_card/gift_card_list_model.dart';
-import '../../../Models/iban_list/iban_list.dart';
-import '../../../Models/trx_biometric_confirmation_notifications_model.dart';
-import '../../../Models/wallet_transfer/wallet_transfer_iban_list_model.dart';
 
 class DashboardRespotary {
   Future getdashboard() async {
@@ -289,22 +290,22 @@ class DashboardRespotary {
         "card_id": cardId,
         "pin": pin
       };
-      print("fetchCardDetail bodyData");
-      print(bodyData);
+      debugPrint("fetchCardDetail bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointgetcarddetails);
 
-      print("response Debit card : $response");
+      debugPrint("response Debit card : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return Debitcardinfo.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -328,22 +329,22 @@ class DashboardRespotary {
         "setting_value": settingValue,
       };
 
-      print("fetchCardDetail bodyData");
-      print(bodyData);
+      debugPrint("fetchCardDetail bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointUpdateCardSettings);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -363,22 +364,22 @@ class DashboardRespotary {
         "iban_id": ibanid
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
 
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointMovebalancetodebit);
 
-      print("move wallet to debit : $response");
+      debugPrint("move wallet to debit : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -398,22 +399,22 @@ class DashboardRespotary {
         "status": completed,
       };
 
-      print("ApproveVirtualCarLoadEvent bodyData");
-      print(bodyData);
+      debugPrint("ApproveVirtualCarLoadEvent bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointconfirmmovewallet);
 
-      print("ApproveVirtualCarLoadEvent response : $response");
+      debugPrint("ApproveVirtualCarLoadEvent response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -430,22 +431,22 @@ class DashboardRespotary {
         "token": token,
       };
 
-      print("fetchCardDetail bodyData");
-      print(bodyData);
+      debugPrint("fetchCardDetail bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointIbancheckcard);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return Cardordermodel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -467,22 +468,22 @@ class DashboardRespotary {
         "card_pin": cardPin,
       };
 
-      print("fetchCardDetail bodyData");
-      print(bodyData);
+      debugPrint("fetchCardDetail bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointResetCardPin);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -500,22 +501,22 @@ class DashboardRespotary {
         "card_id": '',
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointCreditcarddetails);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CardDetails.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -533,22 +534,22 @@ class DashboardRespotary {
         "unique_id": id,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointtrxdetails);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return Transactiondetailsmodel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -567,14 +568,14 @@ class DashboardRespotary {
         "status": completed,
       };
 
-      print("approveBrowserLogin bodyData");
-      print(bodyData);
+      debugPrint("approveBrowserLogin bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointApproveTransaction);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       if (jsonResponse["status"] == 0) {
         return StatusModel.fromJson(jsonResponse);
@@ -582,11 +583,11 @@ class DashboardRespotary {
         return TransactionApprovedModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -606,22 +607,22 @@ class DashboardRespotary {
         "status": completed,
       };
 
-      print("approveBrowserLogin bodyData");
-      print(bodyData);
+      debugPrint("approveBrowserLogin bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointApproveeurotoiban);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -641,22 +642,22 @@ class DashboardRespotary {
         "status": completed,
       };
 
-      print("approveBrowserLogin bodyData");
-      print(bodyData);
+      debugPrint("approveBrowserLogin bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointApproveeurotocrypto);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -674,22 +675,22 @@ class DashboardRespotary {
         "unique_id": id,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointdawnloainvoice);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return Pdfmodel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -708,22 +709,22 @@ class DashboardRespotary {
         "active_code": activate
       };
 
-      print("prepaidCardFee bodyData");
-      print(bodyData);
+      debugPrint("prepaidCardFee bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointdebitCardActivatenew);
 
-      print("prepaidCardFeeresponse : $response");
+      debugPrint("prepaidCardFeeresponse : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -744,22 +745,22 @@ class DashboardRespotary {
         "yy": yy,
       };
 
-      print("activatePrepaidCard bodyData");
-      print(bodyData);
+      debugPrint("activatePrepaidCard bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointdebitcard_activate);
 
-      print("activatePrepaidCard response : $response");
+      debugPrint("activatePrepaidCard response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -777,21 +778,21 @@ class DashboardRespotary {
         "type": type,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointdebitcard_fees);
 
-      print("Debit card fees : $response");
+      debugPrint("Debit card fees : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return DebitFees.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -809,23 +810,23 @@ class DashboardRespotary {
         "account_id": Application.accountId,
       };
 
-      print("prepaidCardOrder bodyData");
-      print(bodyData);
+      debugPrint("prepaidCardOrder bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
         method: HttpMethod.Post,
         body: bodyData,
         urlEndPoint: AppConfig.endPointdebitcard_order,
       );
 
-      print("prepaidCardOrder : $response");
+      debugPrint("prepaidCardOrder : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response?.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -898,8 +899,8 @@ class DashboardRespotary {
         UserDataManager()
             .giftCardIbanSave(jsonResponse["iban"][0]["iban_id"] ?? "");
 
-        print("${jsonResponse["cardType"][0]}");
-        print("${jsonResponse["iban"][0]["iban_id"]}");
+        debugPrint("${jsonResponse["cardType"][0]}");
+        debugPrint("${jsonResponse["iban"][0]["iban_id"]}");
         return GiftCardGetFeeTypeModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
@@ -1390,7 +1391,7 @@ class DashboardRespotary {
 
         String dailyLimit = data['card']['card_setting']['daily_limit'];
         String contactlessLimit =
-            data['card']['card_setting']['contactless_limit'];
+        data['card']['card_setting']['contactless_limit'];
         String onlineValue = data['card']['card_setting']['online'];
         String contactlessValue = data['card']['card_setting']['contactless'];
         String recurringValue = data['card']['card_setting']['recurring'];
@@ -1407,6 +1408,81 @@ class DashboardRespotary {
 
         return UserCardDetailsModel.fromJson(jsonResponse);
       }
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
+  Future cardLimitType() async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+      String cardId = await UserDataManager().getCardId();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "cid": cardId,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cardLimitTypeApi);
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+
+      debugPrint(jsonResponse.toString());
+
+      return CardLimitTypeModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
+  Future deleteCardLimitTypeApi({required String limitId}) async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+      String cardId = await UserDataManager().getCardId();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "cid": cardId,
+        "limit_id": limitId,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.deleteCardLimitTypeApi);
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+
+      debugPrint(jsonResponse.toString());
+
+      return DeleteCardLimitModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
       debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
@@ -1469,7 +1545,7 @@ class DashboardRespotary {
       String cardId = await UserDataManager().getCardId();
       String dailyLimit = await UserDataManager().getCardDailyLimit();
       String contactlessLimit =
-          await UserDataManager().getCardContactlessLimit();
+      await UserDataManager().getCardContactlessLimit();
       String online = await UserDataManager().getCardOnline();
       String contactless = await UserDataManager().getCardContactless();
       String recurring = await UserDataManager().getCardRecurring();
@@ -1647,7 +1723,7 @@ class DashboardRespotary {
 
   Future cardTopupFee({required String ibanId}) async {
     try {
-      print("iban id: $ibanId");
+      debugPrint("iban id: $ibanId");
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
       String cardId = await UserDataManager().getCardId();
@@ -1726,6 +1802,176 @@ class DashboardRespotary {
       } else {
         return CardTopUpConfirmModel.fromJson(jsonResponse);
       }
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
+  Future cardLimitDefaultType() async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+      String cardId = await UserDataManager().getCardId();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "cid": cardId,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cardLimitDefaultTypeApi);
+
+      debugPrint("update card limit : $response");
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+
+      debugPrint(jsonResponse.toString());
+
+      return CardLimitDefaultTypeModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
+  Future addCardLimitType(
+      {required String maxAmount,
+        required String type,
+        required String maxAttempts,
+        required String currency,
+        required String editType,
+        required String period}) async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+      String cardId = await UserDataManager().getCardId();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "cid": cardId,
+        "type": type,
+        "maxAmount": maxAmount,
+        "maxAttempts": maxAttempts,
+        "period": period,
+        "currency": currency,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.addCardLimitTypeApi);
+
+      debugPrint("update card limit : $response");
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+
+      debugPrint(jsonResponse.toString());
+
+      return StatusModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
+  Future updateCardLimitType(
+      {required String maxAmount,
+        required String maxAttempts,
+        required String limitId}) async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+      String cardId = await UserDataManager().getCardId();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "cid": cardId,
+        "maxAmount": maxAmount,
+        "maxAttempts": maxAttempts,
+        "limit_id": limitId,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.updateCardLimitTypeApi);
+
+      debugPrint("update card limit : $response");
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+
+      debugPrint(jsonResponse.toString());
+
+      return StatusModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
+  Future cardChangePinApi({required String pin}) async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+      String cardId = await UserDataManager().getCardId();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "cid": cardId,
+        "pin": pin,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cardChangePinApi);
+
+      debugPrint("update card limit : $response");
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+
+      debugPrint(jsonResponse.toString());
+
+      return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
       debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
@@ -2076,27 +2322,28 @@ class DashboardRespotary {
         "token": token,
       };
 
-      print("allWallet bodyData");
-      print(bodyData);
+      debugPrint("allWallet bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointDashboardIbanlist);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return IbanlistModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
-  Future Createiban({String? label, currency, iban, required int isWallet}) async {
+  Future Createiban(
+      {String? label, currency, iban, required int isWallet}) async {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
@@ -2113,23 +2360,23 @@ class DashboardRespotary {
         "iban": iban,
       };
 
-      print("allWallet bodyData");
-      print(bodyData);
+      debugPrint("allWallet bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.createIban);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -2264,22 +2511,22 @@ class DashboardRespotary {
         "token": token,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.swiftCountry);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return SwiftAddBeneficiaryModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -2296,22 +2543,22 @@ class DashboardRespotary {
         "token": token,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.swiftDepositData);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return SwiftDepositModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -2329,22 +2576,22 @@ class DashboardRespotary {
         "device_type": deviceType,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.sdkKycUdatetc);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -2362,22 +2609,22 @@ class DashboardRespotary {
         "iban_id": ibanId,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.depositAccountDetails);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return DepositDashboardModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -2395,22 +2642,22 @@ class DashboardRespotary {
         "buy_currency": buyCurrency,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.convertCurrencyList);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return ConvertCurrencyListModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -2427,22 +2674,22 @@ class DashboardRespotary {
         "token": token,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.termsAndConditionApi);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return TermsPdfModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -2450,6 +2697,7 @@ class DashboardRespotary {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
+      String type = await UserDataManager().getCard();
 
       Map<String, dynamic> bodyData = {
         "authkey": AppConfig.authKey,
@@ -2460,22 +2708,22 @@ class DashboardRespotary {
         "type": "orderCard",
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.ibanGetCustomAccount);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CardIbanGetCustomAccountsModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -2493,22 +2741,22 @@ class DashboardRespotary {
         "type": "cardTopup",
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.ibanGetCustomAccount);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CardIbanGetCustomAccountsModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 

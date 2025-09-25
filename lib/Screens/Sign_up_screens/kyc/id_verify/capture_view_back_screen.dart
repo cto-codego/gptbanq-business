@@ -2,7 +2,9 @@ import 'dart:io';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../utils/input_fields/custom_color.dart';
 import '../captuer/capture_controller.dart';
 import '../image_preview/back_preview_screen.dart';
 
@@ -140,25 +142,22 @@ class _CaptureViewBackScreenState extends State<CaptureViewBackScreen> {
                     height: 60,
                     alignment: Alignment.center,
                     width: MediaQuery.of(context).size.width * 0.95,
-                    margin:
-                    const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-                    padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                    margin: const EdgeInsets.symmetric(
+                        horizontal: 15, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 10),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: const Text(
-                      "Take a photo of the back page of your\nID card/driving license",
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Color.fromRGBO(0, 0, 0, 1),
-                        fontFamily: 'Poppins',
-                        fontSize: 15,
-                        fontWeight: FontWeight.normal,
-                        height: 1,
-                      ),
-                    ),
+                    child: Text(
+                        "Take a photo of the back page of your\nID card/driving license",
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.inter(
+                          color: CustomColor.black,
+                          fontSize: 12,
+                          fontWeight: FontWeight.normal,
+                        )),
                   ),
                   Container(
                     decoration: const BoxDecoration(
@@ -182,7 +181,8 @@ class _CaptureViewBackScreenState extends State<CaptureViewBackScreen> {
                           MaterialPageRoute(
                             builder: (context) => BackPreviewScreen(
                               idCapture: savedImage,
-                              title: "Back page of your\nID card/driving license",
+                              title:
+                              "Back page of your\nID card/driving license",
                             ),
                           ),
                         );

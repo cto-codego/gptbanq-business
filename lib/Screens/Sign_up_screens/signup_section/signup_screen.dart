@@ -13,6 +13,7 @@ import 'package:seon_sdk_flutter_plugin/seon_sdk_flutter_plugin.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../utils/custom_style.dart';
+import '../../../utils/permissions/permission_manager.dart';
 import '../../../utils/strings.dart';
 import '../../../utils/user_data_manager.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
@@ -69,6 +70,14 @@ class _SignupScreenState extends State<SignupScreen> {
     } catch (e) {
       debugPrint('$e');
     }
+
+    PermissionManager.checkAndRequestPermissions(
+      context,
+      onDataCollected: (jsonData) {
+        print('Collected JSON data in AnotherScreen: $jsonData');
+        UserDataManager().userDeviceInfoSave(jsonData.toString());
+      },
+    );
   }
 
   // Method to get fingerprint
@@ -80,7 +89,7 @@ class _SignupScreenState extends State<SignupScreen> {
     String fingerprint;
     try {
       fingerprint = await _seonSdkFlutterPlugin
-          .getFingerprint("${Strings.appName}-$seonSessionId") ??
+              .getFingerprint("${Strings.appName}-$seonSessionId") ??
           'Error getting fingerprint';
     } catch (e) {
       fingerprint = 'Failed to get fingerprint $e';
@@ -90,7 +99,8 @@ class _SignupScreenState extends State<SignupScreen> {
 
     setState(() {
       _seonSession = fingerprint;
-      debugPrint("Seon session ID ---------- ${Strings.appName}-$seonSessionId");
+      debugPrint(
+          "Seon session ID ---------- ${Strings.appName}-$seonSessionId");
       debugPrint("Seon fingerprint ---------- $_seonSession");
       _isLoading = false;
     });
@@ -105,7 +115,6 @@ class _SignupScreenState extends State<SignupScreen> {
           bloc: _signupBloc,
           listener: (context, SignupState state) {
             if (state.statusModel?.status == 0) {
-
               CustomToast.showError(
                   context, "Sorry!", state.statusModel!.message!);
             }
@@ -113,6 +122,10 @@ class _SignupScreenState extends State<SignupScreen> {
             if (state.userSignupAccountModel!.status == 1) {
               String email = state.userSignupAccountModel!.email.toString();
               String message = state.userSignupAccountModel!.message.toString();
+
+              if (email.isNotEmpty) {
+                UserDataManager().setUserEmailSave(email);
+              }
 
               debugPrint("$email $message");
               Navigator.push(
@@ -138,18 +151,19 @@ class _SignupScreenState extends State<SignupScreen> {
                         Container(
                           width: double.maxFinite,
                           height: double.maxFinite,
-                          padding:
-                              const EdgeInsets.only(left: 16, right: 16, top: 30),
+                          padding: const EdgeInsets.only(
+                              left: 16, right: 16, top: 30),
                           child: ListView(
                             children: [
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   DefaultBackButtonWidget(onTap: () {
                                     Navigator.pushNamedAndRemoveUntil(context,
                                         'WelcomeScreen', (route) => false);
                                   }),
-                                 Container(),
+                                  Container(),
                                 ],
                               ),
                               const SizedBox(
@@ -172,7 +186,8 @@ class _SignupScreenState extends State<SignupScreen> {
                                     children: [
                                       DefaultInputFieldWithTitleWidget(
                                         controller: _firstNameController,
-                                        title: 'First name (as per bank account)',
+                                        title:
+                                            'First name (as per bank account)',
                                         hint: 'First Name',
                                         isEmail: false,
                                         keyboardType: TextInputType.name,
@@ -184,7 +199,8 @@ class _SignupScreenState extends State<SignupScreen> {
                                       ),
                                       DefaultInputFieldWithTitleWidget(
                                         controller: _lastNameController,
-                                        title: 'Last name (as per bank account)',
+                                        title:
+                                            'Last name (as per bank account)',
                                         hint: 'Last Name',
                                         isEmail: false,
                                         keyboardType: TextInputType.name,
@@ -198,7 +214,8 @@ class _SignupScreenState extends State<SignupScreen> {
                                         title: 'Email Account',
                                         hint: 'Email',
                                         isEmail: true,
-                                        keyboardType: TextInputType.emailAddress,
+                                        keyboardType:
+                                            TextInputType.emailAddress,
                                         isPassword: false,
                                         onChanged: (value) {
                                           _validateForm();
@@ -234,11 +251,10 @@ class _SignupScreenState extends State<SignupScreen> {
                                               name: _firstNameController.text,
                                               surname: _lastNameController.text,
                                               email: _emailController.text,
-                                              password: _passwordController.text,
+                                              password:
+                                                  _passwordController.text,
                                               devictype: User.deviceType!,
                                               seonSession: _seonSession));
-
-
                                         }
                                       }
                                     : null,

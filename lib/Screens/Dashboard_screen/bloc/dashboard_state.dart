@@ -62,6 +62,10 @@ class DashboardState {
 
   final NoResponseModel? noResponseModel;
 
+  final CardLimitTypeModel? cardLimitTypeModel;
+  final CardLimitDefaultTypeModel? cardLimitDefaultTypeModel;
+  final DeleteCardLimitModel? deleteCardLimitModel;
+
   DashboardState({
     this.isloading,
     this.ibanlistModel,
@@ -115,6 +119,9 @@ class DashboardState {
     this.cardIbanGetCustomAccountsModel,
     this.walletTransferIbanListModel,
     this.noResponseModel,
+    this.cardLimitTypeModel,
+    this.cardLimitDefaultTypeModel,
+    this.deleteCardLimitModel,
   });
 
   factory DashboardState.init() {
@@ -228,6 +235,7 @@ class DashboardState {
             fullcardnumber: "",
             expiry: "",
             cvv: "",
+            provider: "",
             cardImage: "",
             cardType: "",
             balance: "",
@@ -238,7 +246,10 @@ class DashboardState {
             symbol: "",
             cardTrx: [],
             cid: "",
+            topupBlock: 0,
+            topupBlockMsg: "",
             cardSetting: CardSetting(
+                blockCardScreenMessage: "",
                 online: '0',
                 contactless: '0',
                 recurring: '0',
@@ -339,11 +350,29 @@ class DashboardState {
           )),
       createIbanListModel:
           CreateIbanListModel(status: 222, message: "", iban: []),
-      termsPdfModel: TermsPdfModel(status: 222, message: "", tcpdf: "", tccdgpdf: ""),
+      termsPdfModel: TermsPdfModel(status: 222, message: "", tcpdf: ""),
       cardIbanGetCustomAccountsModel: CardIbanGetCustomAccountsModel(
           status: 222, message: "", ibaninfo: []),
       walletTransferIbanListModel: WalletTransferIbanListModel(
           status: 222, message: "", senderIban: [], receiverIban: []),
+      cardLimitTypeModel: CardLimitTypeModel(
+          status: 222, message: "", type: [], currency: [], period: []),
+      cardLimitDefaultTypeModel: CardLimitDefaultTypeModel(
+        status: 222,
+        message: "",
+        cardLimit: [
+          CardLimit(
+            limitId: "",
+            type: "",
+            currency: "",
+            maxAmount: "",
+            maxAttempts: "",
+            period: "",
+            lastupdate: "",
+          )
+        ],
+      ),
+      deleteCardLimitModel: DeleteCardLimitModel(status: 222, message: ""),
     );
   }
 
@@ -352,13 +381,13 @@ class DashboardState {
     IbanlistModel? ibanlistModel,
     DashboardModel? dashboardModel,
     Transactiondetailsmodel? transactiondetailsmodel,
+    NoResponseModel? noResponseModel,
     bool? open,
     Pdfmodel? pdfmodel,
     DebitFees? debitFees,
     UpdateModel? updateModel,
     StatusModel? statusModel,
     Cardordermodel? cardordermodel,
-    NoResponseModel? noResponseModel,
     CardDetails? cardDetails,
     Debitcardinfo? debitcardinfo,
     GiftCardListModel? giftCardListModel,
@@ -401,6 +430,9 @@ class DashboardState {
     TermsPdfModel? termsPdfModel,
     CardIbanGetCustomAccountsModel? cardIbanGetCustomAccountsModel,
     WalletTransferIbanListModel? walletTransferIbanListModel,
+    CardLimitTypeModel? cardLimitTypeModel,
+    CardLimitDefaultTypeModel? cardLimitDefaultTypeModel,
+    DeleteCardLimitModel? deleteCardLimitModel,
   }) {
     return DashboardState(
       isloading: isloading,
@@ -475,6 +507,10 @@ class DashboardState {
           cardIbanGetCustomAccountsModel ?? this.cardIbanGetCustomAccountsModel,
       walletTransferIbanListModel:
           walletTransferIbanListModel ?? this.walletTransferIbanListModel,
+      cardLimitTypeModel: cardLimitTypeModel ?? this.cardLimitTypeModel,
+      cardLimitDefaultTypeModel:
+          cardLimitDefaultTypeModel ?? this.cardLimitDefaultTypeModel,
+      deleteCardLimitModel: deleteCardLimitModel ?? this.deleteCardLimitModel,
     );
   }
 }

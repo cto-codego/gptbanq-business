@@ -1,16 +1,15 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
-import 'package:gptbanqbusiness/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
 import 'package:gptbanqbusiness/Screens/Profile_screen/Profile_screen.dart';
 import 'package:gptbanqbusiness/constant_string/User.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 
 import '../../cutom_weidget/custom_navigationBar.dart';
+import '../Dashboard_screen/bloc/dashboard_bloc.dart';
 
 class CardRequestScreen extends StatefulWidget {
   const CardRequestScreen({super.key});
@@ -146,7 +145,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
         ));
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
@@ -161,7 +160,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
                 'DASHBOARD CARDS',
                 style: TextStyle(
                     color: Color(0xffC4C4C4),
-                    fontFamily: 'pop',
+                     
                     fontSize: 15,
                     fontWeight: FontWeight.bold),
               ),
@@ -211,7 +210,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
     );
   }
 
-  cardSection(BuildContext context) {
+  Center cardSection(BuildContext context) {
     return Center(
         child: Image.asset(
       "images/card/request_card.png",
@@ -219,7 +218,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
     ));
   }
 
-  waitingToBeAssigned(BuildContext context) {
+  Container waitingToBeAssigned(BuildContext context) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
@@ -239,7 +238,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                   color: Color(0xFF686868),
-                  fontFamily: 'Poppins',
+                    
                   fontSize: 12,
                   fontWeight: FontWeight.normal,
                   height: 1),
@@ -263,7 +262,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
               textAlign: TextAlign.left,
               style: TextStyle(
                   color: Colors.white,
-                  fontFamily: 'Poppins',
+                    
                   fontSize: 15,
                   fontWeight: FontWeight.normal,
                   height: 1),
@@ -274,7 +273,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
     );
   }
 
-  payFrom(BuildContext context) {
+  Container payFrom(BuildContext context) {
     return Container(
       height: 55,
       margin: const EdgeInsets.symmetric(horizontal: 30),
@@ -299,7 +298,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
                   textAlign: TextAlign.left,
                   style: TextStyle(
                       color: Colors.black,
-                      fontFamily: 'Poppins',
+                        
                       fontSize: 13,
                       fontWeight: FontWeight.w600),
                 ),
@@ -313,7 +312,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
                         // textAlign: TextAlign.left,
                         style: TextStyle(
                           color: Colors.black,
-                          fontFamily: 'Poppins',
+                            
                           fontSize: 9,
                           fontWeight: FontWeight.normal,
                         ),
@@ -322,7 +321,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
                         'BE123456789012345',
                         style: TextStyle(
                           color: Colors.black,
-                          fontFamily: 'Poppins',
+                            
                           fontSize: 9,
                           fontWeight: FontWeight.normal,
                         ),
@@ -338,7 +337,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
     );
   }
 
-  transaction(BuildContext context) {
+  Column transaction(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -352,7 +351,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
             textAlign: TextAlign.left,
             style: TextStyle(
                 color: Colors.black,
-                fontFamily: 'Poppins',
+                  
                 fontSize: 12,
                 fontWeight: FontWeight.normal,
                 height: 1),
@@ -371,10 +370,10 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
             decoration: InputDecoration(
               contentPadding: const EdgeInsets.all(10),
               hintText: 'search transaction...',
-              hintStyle: const TextStyle(
+              hintStyle: GoogleFonts.inter(
                 color: Color(0xffB2B1B1),
                 fontSize: 15,
-                fontFamily: 'pop',
+                 
                 fontWeight: FontWeight.w500,
               ),
               border: OutlineInputBorder(
@@ -405,7 +404,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
             textAlign: TextAlign.left,
             style: TextStyle(
                 color: Colors.black,
-                fontFamily: 'Poppins',
+                  
                 fontSize: 12,
                 fontWeight: FontWeight.normal,
                 height: 1),
@@ -463,7 +462,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
                                       _filteredTransactions[index]['name'],
                                       style: TextStyle(
                                           fontSize: 15,
-                                          fontFamily: 'pop',
+                                           
                                           fontWeight: FontWeight.w500,
                                           color: Colors.black),
                                     ),
@@ -472,7 +471,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
                                       ['paymentMethod'],
                                       style: TextStyle(
                                           fontSize: 10,
-                                          fontFamily: 'pop',
+                                           
                                           color: Colors.black),
                                     )
                                   ],
@@ -489,7 +488,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
                               _filteredTransactions[index]['amount'],
                               style: TextStyle(
                                   fontSize: 15,
-                                  fontFamily: 'pop',
+                                   
                                   fontWeight: FontWeight.w500,
                                   color: Colors.red),
                             ),
@@ -497,7 +496,7 @@ class _CardRequestScreenState extends State<CardRequestScreen> {
                               _filteredTransactions[index]['status'],
                               style: TextStyle(
                                   fontSize: 10,
-                                  fontFamily: 'pop',
+                                   
                                   color: _filteredTransactions[index]
                                   ['status'] ==
                                       "Complete"

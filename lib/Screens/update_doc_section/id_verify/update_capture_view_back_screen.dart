@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../Sign_up_screens/kyc/captuer/capture_controller.dart';
 import '../image_preview/update_back_preview_screen.dart';
@@ -137,7 +138,7 @@ class _UpdateCaptureViewBackScreenState extends State<UpdateCaptureViewBackScree
               child: Column(
                 children: [
                   Container(
-                    height: 60,
+                    height: 70,
                     alignment: Alignment.center,
                     width: MediaQuery.of(context).size.width * 0.95,
                     margin:
@@ -148,12 +149,11 @@ class _UpdateCaptureViewBackScreenState extends State<UpdateCaptureViewBackScree
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: const Text(
+                    child: Text(
                       "Take a photo of the back page of your\nID card/driving license & & Please ensure that all four corners of your ID document are clearly visible in the photo.",
                       textAlign: TextAlign.center,
-                      style: TextStyle(
+                      style: GoogleFonts.inter(
                         color: Color.fromRGBO(0, 0, 0, 1),
-                        fontFamily: 'Poppins',
                         fontSize: 12,
                         fontWeight: FontWeight.normal,
                         height: 1,

@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:gptbanqbusiness/Models/application.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/bloc/signup_bloc.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/touchID_screen.dart';
@@ -12,7 +11,6 @@ import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:gptbanqbusiness/utils/validator.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:local_auth/local_auth.dart';
@@ -26,7 +24,7 @@ import '../../utils/custom_style.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../utils/input_fields/custom_pincode_input_field_widget.dart';
 import '../../utils/strings.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class CardVerifyGetPinScreen extends StatefulWidget {
   const CardVerifyGetPinScreen({super.key});
@@ -36,27 +34,27 @@ class CardVerifyGetPinScreen extends StatefulWidget {
 }
 
 class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
-  final _formkey = new GlobalKey<FormState>();
+  final _formkey = GlobalKey<FormState>();
   final String seonSessionId = const Uuid().v4();
   String _seonSession = 'Unknown';
   bool _isLoading = false; // Add this state variable
 
   final _seonSdkFlutterPlugin = SeonSdkFlutterPlugin();
 
-  TextEditingController _pincontrol = TextEditingController();
+  final TextEditingController _pincontrol = TextEditingController();
 
-  SignupBloc _signupBloc = new SignupBloc();
+  final SignupBloc _signupBloc = SignupBloc();
 
-  FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
   FocusNode focusNode = FocusNode();
-  LocalAuthentication _localAuthentication = LocalAuthentication();
+  final LocalAuthentication _localAuthentication = LocalAuthentication();
 
   String currunttext = '';
 
   // Userstates _userstates = new Userstates();
 
-  getIsUsingBiometricAuth() async {
+  Future<void> getIsUsingBiometricAuth() async {
     String isBioMetric = await UserDataManager().getIsUsingBiometricAuth();
 
     if (isBioMetric == '1') {
@@ -64,7 +62,7 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
     }
   }
 
-  getNewToken() async {
+  Future<void> getNewToken() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
 
     UserDataManager().getPin().then((pin) {
@@ -78,12 +76,12 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
 
     _firebaseMessaging.getToken().then((token) {
       User.deviceToken = token;
-      print("_123firebaseMessaging.getToken:  " + token!);
+      debugPrint("_123firebaseMessaging.getToken:  ${token!}");
     });
 
     FirebaseMessaging.instance.getInitialMessage().then((message) async {
       if (message != null) {
-        print('on Lunch');
+        debugPrint('on Lunch');
 
         if (message.notification != null) {
           if (message.data['category'] == 'current-location') {
@@ -107,7 +105,7 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
     });
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) async {
-      print('dashboard screen on onResume $message');
+      debugPrint('dashboard screen on onResume $message');
 
       if (message.notification != null) {
         if (message.data['category'] == 'current-location') {
@@ -128,19 +126,19 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
     NotificationSettings settings = await _firebaseMessaging.requestPermission(
         alert: true, badge: true, sound: true);
 
-    print("123Settings registered: ${settings.authorizationStatus}");
+    debugPrint("123Settings registered: ${settings.authorizationStatus}");
   }
 
   Future<void> _authorizeNow() async {
     final canCheckBiometrics = await _localAuthentication.canCheckBiometrics;
-    FocusScope.of(context).requestFocus(new FocusNode());
+    FocusScope.of(context).requestFocus(FocusNode());
 
     if (canCheckBiometrics) {
       List<BiometricType> availableBiometricTypes =
           await _localAuthentication.getAvailableBiometrics();
 
       if (Platform.isIOS) {
-        print("ABABA **************** iOS");
+        debugPrint("ABABA **************** iOS");
 
         if (availableBiometricTypes.contains(BiometricType.face)) {
           final isAuthenticated = await _localAuthentication.authenticate(
@@ -151,9 +149,9 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
           if (isAuthenticated) {
             getNewToken();
 
-            print("store data in storage");
+            debugPrint("store data in storage");
           } else {
-            print("Not authenticated");
+            debugPrint("Not authenticated");
           }
           // Face ID.
         } else if (availableBiometricTypes
@@ -166,13 +164,13 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
           if (isAuthenticated) {
             getNewToken();
           } else {
-            print("Not authenticated");
+            debugPrint("Not authenticated");
           }
 
           // Touch ID.
         }
       } else if (Platform.isAndroid) {
-        print("ABABA **************** Android");
+        debugPrint("ABABA **************** Android");
 
         if (availableBiometricTypes.contains(BiometricType.strong)) {
           final isAuthenticated = await _localAuthentication.authenticate(
@@ -183,7 +181,7 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
           if (isAuthenticated) {
             getNewToken();
           } else {
-            print("Not authenticated");
+            debugPrint("Not authenticated");
           }
           // Face ID.
         } else if (availableBiometricTypes
@@ -196,7 +194,7 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
           if (isAuthenticated) {
             getNewToken();
           } else {
-            print("Not authenticated");
+            debugPrint("Not authenticated");
           }
           // Touch ID.
         }
@@ -391,7 +389,7 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
 Future myBackgroundMessageHandler(RemoteMessage message) async {
   if (message.data.isNotEmpty) {
     // Handle data message
-    print('get pin screen on myBackgroundMessageHandler   $message');
+    debugPrint('get pin screen on myBackgroundMessageHandler   $message');
     // final dynamic data = message.data;
     if (message.data['category'] == 'current-location') {
       if (await Permission.location.isGranted) {
@@ -405,7 +403,7 @@ Future myBackgroundMessageHandler(RemoteMessage message) async {
 
   if (message.notification != null) {
     // Handle notification message
-    print('get pin on myBackgroundMessageHandler   $message');
+    debugPrint('get pin on myBackgroundMessageHandler   $message');
     // final dynamic notification = message.notification;
 
     if (message.data['category'] == 'current-location') {

@@ -15,8 +15,8 @@ import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
 import '../../widgets/input_fields/search_input_widget.dart';
-import '../../widgets/toast/toast_util.dart';
-import '../Dashboard_screen/bloc/dashboard_bloc.dart';
+import '../../widgets/toast/custom_toast.dart';
+import '../Dashboard_screen//bloc/dashboard_bloc.dart';
 import 'package:gptbanqbusiness/Models/card/card_beneficiary_list_model.dart';
 
 class PrepaidCardBeneficiaryScreen extends StatefulWidget {
@@ -65,6 +65,7 @@ class _PrepaidCardBeneficiaryScreenState
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       body: SafeArea(
+          bottom: false,
           child: BlocListener(
               bloc: _cardBeneficiaryBloc,
               listener: (context, DashboardState state) {

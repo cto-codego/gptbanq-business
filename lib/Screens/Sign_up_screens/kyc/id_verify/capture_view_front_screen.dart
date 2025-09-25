@@ -1,16 +1,14 @@
 import 'dart:io';
 
 import 'package:camera/camera.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/painting.dart';
+import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../utils/input_fields/custom_color.dart';
 import '../captuer/capture_controller.dart';
 import '../image_preview/front_preview_screen.dart';
 
-
 class CaptureViewFrontScreen extends StatefulWidget {
-
   const CaptureViewFrontScreen(
       {super.key,
         required this.fileCallback,
@@ -46,13 +44,17 @@ class _CaptureViewFrontScreenState extends State<CaptureViewFrontScreen> {
         controller = CameraController(
           getDefaultCameraDescription(),
           ResolutionPreset.ultraHigh,
-          imageFormatGroup: Platform.isIOS ? ImageFormatGroup.yuv420 : ImageFormatGroup.bgra8888, // Specify the format group
+          imageFormatGroup: Platform.isIOS
+              ? ImageFormatGroup.yuv420
+              : ImageFormatGroup.bgra8888, // Specify the format group
         );
       } else {
         controller = CameraController(
           cameras.first,
           ResolutionPreset.ultraHigh,
-          imageFormatGroup: Platform.isIOS ? ImageFormatGroup.yuv420 : ImageFormatGroup.bgra8888, // Specify the format group
+          imageFormatGroup: Platform.isIOS
+              ? ImageFormatGroup.yuv420
+              : ImageFormatGroup.bgra8888, // Specify the format group
         );
       }
 
@@ -153,27 +155,24 @@ class _CaptureViewFrontScreenState extends State<CaptureViewFrontScreen> {
               child: Column(
                 children: [
                   Container(
-                    height: 60,
+                    height: 70,
                     alignment: Alignment.center,
                     width: MediaQuery.of(context).size.width * 0.95,
-                    margin:
-                    const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-                    padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                    margin: const EdgeInsets.symmetric(
+                        horizontal: 15, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 10),
                     decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(20)),
-                    child: const Text(
+                    child: Text(
                         "Take a photo of the front page of your\nID card/driving license",
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                            color: Color.fromRGBO(0, 0, 0, 1),
-                            fontFamily: 'Poppins',
-                            fontSize: 15,
-                            letterSpacing:
-                            0 /*percentages not used in flutter. defaulting to zero*/,
-                            fontWeight: FontWeight.normal,
-                            height: 1)),
+                        style: GoogleFonts.inter(
+                          color: CustomColor.black,
+                          fontSize: 12,
+                          fontWeight: FontWeight.normal,
+                        )),
                   ),
                   Container(
                     decoration: const BoxDecoration(
@@ -189,12 +188,13 @@ class _CaptureViewFrontScreenState extends State<CaptureViewFrontScreen> {
                         XFile file = await controller.takePicture();
 
                         // Crop the captured image.
-                        File? savedImage = await CaptureController.saveImage(File(file.path));
+                        File? savedImage =
+                        await CaptureController.saveImage(File(file.path));
 
                         // Callback to handle the cropped image.
                         widget.fileCallback(savedImage!);
 
-                        print(savedImage);
+                        debugPrint(savedImage.toString());
                         // Close the capture screen and callback to handle the cropped image..
                         // Navigator.pop(context, croppedImage);
                         Navigator.push(
