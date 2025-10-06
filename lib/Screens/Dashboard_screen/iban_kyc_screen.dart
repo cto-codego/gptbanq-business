@@ -71,7 +71,7 @@ class _IbanKycScreenState extends State<IbanKycScreen> {
 
     try {
       if (kDebugMode) {
-        print(token);
+        debugPrint(token);
       }
       final String accessToken = token;
 
@@ -81,7 +81,7 @@ class _IbanKycScreenState extends State<IbanKycScreen> {
           if (response is RefreshSumSubTokenModel) {
             final newToken = response
                 .sumsubtoken; // Ensure this property exists in your model
-            print('🐞🐞🐞 New token 🐞🐞🐞: $newToken');
+            debugPrint('🐞🐞🐞 New token 🐞🐞🐞: $newToken');
 
             return Future<String>.delayed(
                 const Duration(minutes: 1), () => newToken!);
@@ -91,7 +91,7 @@ class _IbanKycScreenState extends State<IbanKycScreen> {
           }
         } catch (e) {
           if (kDebugMode) {
-            print('Error refreshing token: $e');
+            debugPrint('Error refreshing token: $e');
           }
           rethrow;
         }
@@ -107,11 +107,11 @@ class _IbanKycScreenState extends State<IbanKycScreen> {
 
       final result = await snsMobileSDK!.launch();
 
-      print("🐞🐞🐞 Completed with result 🐞🐞🐞: $result");
+      debugPrint("🐞🐞🐞 Completed with result 🐞🐞🐞: $result");
 
       Navigator.pushNamed(context, 'dashboard');
     } catch (e) {
-      print('Error: $e');
+      debugPrint('Error: $e');
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('Failed to fetch access token'),
       ));
@@ -150,7 +150,7 @@ class _IbanKycScreenState extends State<IbanKycScreen> {
 
     onStatusChanged(
         SNSMobileSDKStatus newStatus, SNSMobileSDKStatus prevStatus) {
-      print("onStatusChanged: $prevStatus -> $newStatus");
+      debugPrint("onStatusChanged: $prevStatus -> $newStatus");
 
       // just to show how dismiss() method works
       if (useDismissTimer && prevStatus == SNSMobileSDKStatus.Ready) {
@@ -161,11 +161,11 @@ class _IbanKycScreenState extends State<IbanKycScreen> {
     }
 
     onEvent(SNSMobileSDKEvent event) {
-      print("🐞🐞🐞🐞 onEvent 🐞🐞🐞🐞: $event");
+      debugPrint("🐞🐞🐞🐞 onEvent 🐞🐞🐞🐞: $event");
     }
 
     onActionResult(SNSMobileSDKActionResult result) {
-      print("🐞🐞🐞🐞 onActionResult 🐞🐞🐞🐞: $result");
+      debugPrint("🐞🐞🐞🐞 onActionResult 🐞🐞🐞🐞: $result");
 
       // you must return a `Future` that in turn should be completed with a value of `SNSActionResultHandlerReaction` type
       // you could pass `.Cancel` to force the user interface to close, or `.Continue` to proceed as usual
@@ -427,7 +427,7 @@ class _IbanKycScreenState extends State<IbanKycScreen> {
             }
           }
         } catch (e) {
-          debugPrint(e.toString());
+          debugPrint(e.toString().toString());
         }
       }
     });
@@ -449,7 +449,7 @@ class _IbanKycScreenState extends State<IbanKycScreen> {
           }
         }
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
       }
     });
 
@@ -468,7 +468,7 @@ class _IbanKycScreenState extends State<IbanKycScreen> {
           }
         }
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
       }
     });
   }

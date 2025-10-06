@@ -13,6 +13,7 @@ import '../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../widgets/buttons/primary_button_widget.dart';
 import '../../../../widgets/buttons/secondary_button_widget.dart';
 import '../../../constant_string/User.dart';
+import '../../../widgets/toast/custom_toast.dart';
 import '../bloc/update_doc_bloc.dart';
 import '../id_verify/update_capture_view_back_screen.dart';
 
@@ -28,7 +29,8 @@ class UpdateFrontPreviewScreen extends StatefulWidget {
   final String title;
 
   @override
-  State<UpdateFrontPreviewScreen> createState() => _UpdateFrontPreviewScreenState();
+  State<UpdateFrontPreviewScreen> createState() =>
+      _UpdateFrontPreviewScreenState();
 }
 
 class _UpdateFrontPreviewScreenState extends State<UpdateFrontPreviewScreen> {
@@ -52,6 +54,9 @@ class _UpdateFrontPreviewScreenState extends State<UpdateFrontPreviewScreen> {
         if (state.kycIdVerifyModel?.status == 1) {
           Navigator.pushNamedAndRemoveUntil(
               context, 'updateFaceProofScreen', (route) => false);
+        } else if (state.kycIdVerifyModel?.status == 0) {
+          CustomToast.showError(
+              context, "Sorry!", state.kycIdVerifyModel!.message!);
         }
       },
       child: Scaffold(
@@ -121,11 +126,13 @@ class _UpdateFrontPreviewScreenState extends State<UpdateFrontPreviewScreen> {
                                     // String imagePath = widget.idCapture!.path;
 
                                     // Save the image bytes to your data manager
-                                    UserDataManager()
-                                        .passportImageSave(widget.idCapture!.path);
+                                    UserDataManager().passportImageSave(
+                                        widget.idCapture!.path);
 
-                                    _updateDocBloc.add(KycIdVerifyEvent( uniqueId: User.updateUniqueId,
-                                      docTypeStatus: User.updateDocTypeStatus,));
+                                    _updateDocBloc.add(KycIdVerifyEvent(
+                                      uniqueId: User.updateUniqueId,
+                                      docTypeStatus: User.updateDocTypeStatus,
+                                    ));
                                   },
                                   buttonText: "Submit",
                                 )
@@ -134,10 +141,9 @@ class _UpdateFrontPreviewScreenState extends State<UpdateFrontPreviewScreen> {
                                     // String imagePath =
                                     //     await widget.idCapture!.path;
 
-
                                     // Save the base64 encoded image to your data manager
-                                    UserDataManager()
-                                        .idCardFrontImageSave(widget.idCapture!.path);
+                                    UserDataManager().idCardFrontImageSave(
+                                        widget.idCapture!.path);
 
                                     debugPrint(UserDataManager()
                                         .getIdCardFrontImageCheck()

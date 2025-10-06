@@ -22,7 +22,7 @@ import '../../../widgets/buttons/primary_button_widget.dart';
 import '../../../widgets/main/default_dropdown_field_with_title_widget.dart';
 import '../../../widgets/success/success_widget.dart';
 import '../../../widgets/toast/custom_dialog_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 import 'active_cdg_device_screen.dart';
 import 'buy_cdg_masternode_input_address_screen.dart';
 
@@ -699,7 +699,7 @@ class _CdgMasternodeDashboardScreenState
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.only(bottom: 10, top: 10),
@@ -855,7 +855,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
   double totalCostMasternode = 00.00;
   double userAvailableBalance = 00.00;
 
-  SingleValueDropDownController _ibanAccountDropDownController =
+  final SingleValueDropDownController _ibanAccountDropDownController =
       SingleValueDropDownController();
 
   String selectedIban = '';
@@ -1088,9 +1088,9 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                     ),
                                   ),
                                   SizedBox(
-                                    width: 70,
+                                    width: 80,
                                     child: DropdownButtonFormField<int>(
-                                      value: _selectedValue ?? 1,
+                                      initialValue: _selectedValue ?? 1,
                                       decoration: InputDecoration(
                                         contentPadding:
                                             const EdgeInsets.symmetric(
@@ -1697,14 +1697,14 @@ class _CdgCurrencyExchangeScreenState extends State<CdgCurrencyExchangeScreen> {
           Navigator.pushAndRemoveUntil(
             context,
             MaterialPageRoute(
-              builder: (context) => SuccessWidget(
+              builder: (ctx) => SuccessWidget(
                 imageType: SuccessImageType.success,
                 title: 'Conversion Success',
                 subTitle: state.statusModel?.message ?? 'Success',
                 btnText: 'Home',
                 onTap: () {
                   Navigator.pushNamedAndRemoveUntil(
-                      context, "dashboard", (route) => false);
+                      ctx, "dashboard", (route) => false);
                 },
                 disableButton: false,
               ),

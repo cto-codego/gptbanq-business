@@ -4,7 +4,6 @@ import 'package:gptbanqbusiness/Models/binficary_model.dart';
 import 'package:gptbanqbusiness/Models/push_model.dart';
 import 'package:gptbanqbusiness/Models/status_model.dart';
 import 'package:gptbanqbusiness/Models/wallet_transfer/wallet_transfer_iban_list_model.dart';
-import 'package:gptbanqbusiness/Screens/transfer_screen/bloc/transfer_respotary.dart';
 import 'package:gptbanqbusiness/Screens/wallet_transfer_section/bloc/wallet_transfer_repo.dart';
 import 'package:gptbanqbusiness/utils/api_exception.dart';
 import 'package:gptbanqbusiness/utils/connectivity_manager.dart';
@@ -38,12 +37,12 @@ class WalletTransferBloc extends Bloc<WalletTransferEvent, WalletTransferState> 
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is WalletTransferMoveEvent) {
@@ -60,12 +59,12 @@ class WalletTransferBloc extends Bloc<WalletTransferEvent, WalletTransferState> 
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     }

@@ -2,7 +2,7 @@ import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 import '../bloc/signup_bloc.dart';
 
 class KycSubmitScreen extends StatefulWidget {

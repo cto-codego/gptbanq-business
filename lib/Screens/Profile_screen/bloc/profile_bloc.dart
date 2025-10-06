@@ -1,3 +1,4 @@
+import 'package:gptbanqbusiness/Models/profile/pay_with_model.dart';
 import 'package:gptbanqbusiness/Models/profile_info.dart';
 import 'package:gptbanqbusiness/Models/status_model.dart';
 import 'package:gptbanqbusiness/Screens/Profile_screen/bloc/profilee_respo.dart';
@@ -5,11 +6,9 @@ import 'package:gptbanqbusiness/utils/api_exception.dart';
 import 'package:gptbanqbusiness/utils/connectivity_manager.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:meta/meta.dart';
 
 import '../../../Models/profile/chnage_password_model.dart';
 import '../../../Models/profile/logout_model.dart';
-import '../../../Models/profile/pay_with_model.dart';
 
 part 'profile_event.dart';
 
@@ -36,12 +35,12 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is LogoutEvent) {
@@ -57,12 +56,12 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ChangePasswordEvent) {
@@ -81,36 +80,36 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
-    }  else if (event is ChangePasswordOtpEvent) {
+    } else if (event is ChangePasswordOtpEvent) {
       emit(state.update(
         isloading: true,
       ));
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response = await _profileRespo.changePasswordOtp(
-              requestId: event.requestId,
-              otp: event.otp,
-              );
+            requestId: event.requestId,
+            otp: event.otp,
+          );
 
           emit(state.update(isloading: false, statusModel: response));
         } else {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is PayWithEvent) {
@@ -128,12 +127,12 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     }

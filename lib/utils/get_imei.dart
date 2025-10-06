@@ -9,10 +9,10 @@ class DeviceIMEI {
     try {
       String imei = await UserDataManager().getImei();
 
-      if (imei == null || imei == '') {
-        final Random _random = Random.secure();
+      if (imei == '') {
+        final Random random = Random.secure();
 
-        var values = List<int>.generate(32, (i) => _random.nextInt(256));
+        var values = List<int>.generate(32, (i) => random.nextInt(256));
 
         UserDataManager().saveImei(base64Url.encode(values));
 
@@ -21,7 +21,7 @@ class DeviceIMEI {
         return imei;
       }
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       return '';
     }
   }

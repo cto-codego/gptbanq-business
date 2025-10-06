@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/buttons/secondary_button_widget.dart';
 import '../../widgets/main_logo_widget.dart';
 
 class WelcomeScreen extends StatefulWidget {
@@ -13,6 +12,8 @@ class WelcomeScreen extends StatefulWidget {
 }
 
 class _WelcomeScreenState extends State<WelcomeScreen> {
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,13 +36,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 },
                 buttonText: "Log In",
               ),
-              // SecondaryButtonWidget(
-              //   onPressed: () {
-              //     Navigator.pushNamed(context, 'signUpScreen');
-              //   },
-              //   buttonText: "Sign Up",
-              //   apiBackgroundColor: CustomColor.whiteColor,
-              // ),
             ],
           ),
         ),

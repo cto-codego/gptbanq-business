@@ -6,8 +6,10 @@ import 'package:gptbanqbusiness/networking/network_manager.dart';
 import 'package:gptbanqbusiness/utils/api_exception.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 
 import '../../../Models/convert/convert_currency_list_model.dart';
+import '../../../networking/app_config.dart';
 
 class ConverterRepository {
   Future getConvertCurrencyList({required String buyCurrency}) async {
@@ -24,22 +26,22 @@ class ConverterRepository {
         "buy_currency": buyCurrency,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.convertCurrencyList);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return ConvertCurrencyListModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     }
   }
 
@@ -59,27 +61,29 @@ class ConverterRepository {
         "sell_iban_id": sellCurrency,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.currencyRate);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CurrencyRateModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     }
   }
 
   Future currencyConvertConfirm(
-      {required String buyCurrencyId, required String sellCurrencyId, required String amount}) async {
+      {required String buyCurrencyId,
+      required String sellCurrencyId,
+      required String amount}) async {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
@@ -95,22 +99,22 @@ class ConverterRepository {
         "amount": amount,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.currencyConvertConfirm);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return ConvertConfirmModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     }
   }
 }

@@ -9,17 +9,17 @@ class Tokennetworks {
     if (json['user_addresses'] != null) {
       userAddresses =   <UserAddresses> [];
       json['user_addresses'].forEach((v) {
-        userAddresses!.add(new UserAddresses.fromJson(v));
+        userAddresses!.add(UserAddresses.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['status'] = this.status;
-    if (this.userAddresses != null) {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    if (userAddresses != null) {
       data['user_addresses'] =
-          this.userAddresses!.map((v) => v.toJson()).toList();
+          userAddresses!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -41,11 +41,11 @@ class UserAddresses {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['address'] = this.address;
-    data['currency_name'] = this.currencyName;
-    data['network'] = this.network;
-    data['qrcode'] = this.qrcode;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['address'] = address;
+    data['currency_name'] = currencyName;
+    data['network'] = network;
+    data['qrcode'] = qrcode;
     return data;
   }
 }

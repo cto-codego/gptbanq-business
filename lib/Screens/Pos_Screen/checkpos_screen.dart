@@ -19,7 +19,7 @@ class CheckposScreen extends StatefulWidget {
 }
 
 class _CheckposScreenState extends State<CheckposScreen> {
-  PosBloc _posBloc = new PosBloc();
+  final PosBloc _posBloc = PosBloc();
 
   @override
   void initState() {

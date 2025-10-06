@@ -4,7 +4,6 @@ import 'package:gptbanqbusiness/Screens/Pos_Screen/crypto_gateway/store_screen.d
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:gptbanqbusiness/constant_string/User.dart';
@@ -18,10 +17,10 @@ import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
 import '../../../widgets/input_fields/defult_input_field_with_title_widget.dart';
 import '../../../widgets/pos/crypto_gateway_currency_selector_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 
 class MerchantStoreScreen extends StatefulWidget {
-  MerchantStoreScreen();
+  const MerchantStoreScreen({super.key});
 
   // String profit;
   // String time;
@@ -281,7 +280,7 @@ class _MerchantStoreScreenState extends State<MerchantStoreScreen> {
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       padding: EdgeInsets.only(bottom: 20),
       child: Row(
@@ -323,8 +322,8 @@ class BottomSheetContentStep1 extends StatefulWidget {
 
 class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
   final PosBloc _posBloc = PosBloc();
-  TextEditingController _labelController = TextEditingController();
-  final _formkey = new GlobalKey<FormState>();
+  final TextEditingController _labelController = TextEditingController();
+  final _formkey = GlobalKey<FormState>();
   bool _isButtonEnabled = false;
 
   final TextEditingController _currencyController = TextEditingController();

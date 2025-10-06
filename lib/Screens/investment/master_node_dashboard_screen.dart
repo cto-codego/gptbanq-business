@@ -20,11 +20,13 @@ import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
 import '../../widgets/main/default_dropdown_field_with_title_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 import 'master_node_details_screen.dart';
 
 class MasterNodeDashboardScreen extends StatefulWidget {
-  const MasterNodeDashboardScreen({super.key});
+  MasterNodeDashboardScreen({super.key, this.isBackToInvestmentMenu = false});
+
+  bool isBackToInvestmentMenu;
 
   @override
   State<MasterNodeDashboardScreen> createState() =>
@@ -85,10 +87,18 @@ class _MasterNodeDashboardScreenState extends State<MasterNodeDashboardScreen> {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       DefaultBackButtonWidget(onTap: () {
-                                        Navigator.pushNamedAndRemoveUntil(
-                                            context,
-                                            'investmentScreen',
-                                            (route) => false);
+                                        if (widget.isBackToInvestmentMenu ==
+                                            true) {
+                                          Navigator.pushNamedAndRemoveUntil(
+                                              context,
+                                              'investmentMenuScreen',
+                                              (r) => false);
+                                        } else {
+                                          Navigator.pushNamedAndRemoveUntil(
+                                              context,
+                                              'investmentScreen',
+                                              (route) => false);
+                                        }
                                       }),
                                       Text(
                                         'MasterNode Dashboard',
@@ -228,8 +238,13 @@ class _MasterNodeDashboardScreenState extends State<MasterNodeDashboardScreen> {
                                       elevation: 5,
                                       builder: (context) {
                                         return SizedBox(
-                                          height: MediaQuery.of(context).size.height * 0.7, // 50% of screen height
-                                          child: const BottomSheetContentStep1(),
+                                          height: MediaQuery.of(context)
+                                                  .size
+                                                  .height *
+                                              0.7,
+                                          // 50% of screen height
+                                          child:
+                                              const BottomSheetContentStep1(),
                                         );
                                       },
                                     );
@@ -492,7 +507,7 @@ class _MasterNodeDashboardScreenState extends State<MasterNodeDashboardScreen> {
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
@@ -586,7 +601,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
   int totalPaymentDays = 0;
   double totalCostMasternode = 00.00;
 
-  SingleValueDropDownController _ibanAccountDropDownController =
+  final SingleValueDropDownController _ibanAccountDropDownController =
       SingleValueDropDownController();
 
   String selectedIban = '';
@@ -718,7 +733,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                   SizedBox(
                                     width: 70,
                                     child: DropdownButtonFormField<int>(
-                                      value: _selectedValue ?? 1,
+                                      initialValue: _selectedValue ?? 1,
                                       decoration: InputDecoration(
                                         contentPadding:
                                             const EdgeInsets.symmetric(
@@ -895,7 +910,6 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                             ],
                           ),
                         ),
-
                         if (state
                             .ibanGetCustomAccountsModel!.ibaninfo!.isNotEmpty)
                           Form(

@@ -14,7 +14,7 @@ import '../../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../../widgets/buttons/primary_button_widget.dart';
 import '../../../../../widgets/custom_image_widget.dart';
 import '../../../constant_string/User.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 
 class UpdateAddressProofScreen extends StatefulWidget {
   const UpdateAddressProofScreen({super.key});

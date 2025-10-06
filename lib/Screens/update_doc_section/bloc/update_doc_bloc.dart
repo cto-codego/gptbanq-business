@@ -1,28 +1,14 @@
-import 'package:gptbanqbusiness/Models/Plans_model.dart';
-import 'package:gptbanqbusiness/Models/Set_pin_model.dart';
-import 'package:gptbanqbusiness/Models/curruncy_model.dart';
-import 'package:gptbanqbusiness/Models/income_model.dart';
 import 'package:gptbanqbusiness/Models/kyc/kyc_get_user_image_model.dart';
 import 'package:gptbanqbusiness/Models/kyc/kyc_id_verify_model.dart';
 import 'package:gptbanqbusiness/Models/kyc/kyc_status_model.dart';
-import 'package:gptbanqbusiness/Models/login_response.dart';
-import 'package:gptbanqbusiness/Models/login_section/forgot_password_model.dart';
-import 'package:gptbanqbusiness/Models/login_section/forgot_password_otp_model.dart';
-import 'package:gptbanqbusiness/Models/planLinkModel.dart';
-import 'package:gptbanqbusiness/Models/signup_response_model.dart';
-import 'package:gptbanqbusiness/Models/sourceoffund.dart';
 import 'package:gptbanqbusiness/Models/status_model.dart';
 import 'package:gptbanqbusiness/Models/update_doc/update_doc_check_model.dart';
-import 'package:gptbanqbusiness/Models/user_get_pin_model.dart';
-import 'package:gptbanqbusiness/Screens/Sign_up_screens/bloc/Signup_respotary.dart';
 import 'package:gptbanqbusiness/Screens/update_doc_section/bloc/update_doc_repo.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
 import 'package:gptbanqbusiness/utils/api_exception.dart';
 import 'package:gptbanqbusiness/utils/connectivity_manager.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:meta/meta.dart';
 
 import '../../../Models/kyc/get_kyc_user_status_model.dart';
 import '../../../Models/kyc/kyc_address_verify_model.dart';
@@ -58,11 +44,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycDocumentTypeEvent) {
@@ -78,11 +64,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycIdVerifyEvent) {
@@ -99,11 +85,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycAddressVerifyEvent) {
@@ -120,11 +106,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycGetUserImageEvent) {
@@ -141,11 +127,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycFaceVerifyEvent) {
@@ -164,11 +150,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycSubmitEvent) {
@@ -184,11 +170,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycSubmitIsWalletEvent) {
@@ -204,11 +190,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycStatusCheckEvent) {
@@ -224,11 +210,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycCreateEvent) {
@@ -244,11 +230,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is UserKycCheckStatusEvent) {
@@ -268,11 +254,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is UpdateDocCheckStatusEvent) {
@@ -288,11 +274,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     }

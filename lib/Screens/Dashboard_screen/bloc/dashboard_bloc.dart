@@ -77,7 +77,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           DashboardModel dashboardModel =
-          await _dashboardRespotary.getdashboard();
+              await _dashboardRespotary.getdashboard();
 
           emit(state.update(
             isloading: false,
@@ -148,7 +148,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           DebitFees debitFees =
-          await _dashboardRespotary.ordercard(type: event.type);
+              await _dashboardRespotary.ordercard(type: event.type);
 
           emit(state.update(isloading: false, debitFees: debitFees));
         } else {
@@ -232,7 +232,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           DebitFees debitFees =
-          await _dashboardRespotary.debitcardfees(type: event.type);
+              await _dashboardRespotary.debitcardfees(type: event.type);
 
           emit(state.update(isloading: false, debitFees: debitFees));
         } else {
@@ -298,7 +298,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           CardDetails cardDetails =
-          await _dashboardRespotary.DebitCarddetails();
+              await _dashboardRespotary.DebitCarddetails();
 
           emit(state.update(isloading: false, cardDetails: cardDetails));
         } else {
@@ -361,8 +361,8 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           StatusModel statusModel =
-          await _dashboardRespotary.approveEurotocrypto(
-              completed: event.completed, uniqueId: event.uniqueId);
+              await _dashboardRespotary.approveEurotocrypto(
+                  completed: event.completed, uniqueId: event.uniqueId);
 
           emit(state.update(isloading: false, statusModel: statusModel));
         } else {
@@ -383,7 +383,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           Transactiondetailsmodel cardDetails =
-          await _dashboardRespotary.transactiondetails(id: event.uniqueId);
+              await _dashboardRespotary.transactiondetails(id: event.uniqueId);
 
           emit(state.update(
               isloading: false, transactiondetailsmodel: cardDetails));
@@ -405,7 +405,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           Pdfmodel statusModel =
-          await _dashboardRespotary.Dawnloadinvoice(id: event.uniqueId);
+              await _dashboardRespotary.Dawnloadinvoice(id: event.uniqueId);
 
           emit(state.update(isloading: false, pdfmodel: statusModel));
         } else {
@@ -468,10 +468,10 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           StatusModel debitcardinfo =
-          await _dashboardRespotary.updateCardSetting(
-              cardId: event.cardId,
-              settingName: event.settingName,
-              settingValue: event.settingValue);
+              await _dashboardRespotary.updateCardSetting(
+                  cardId: event.cardId,
+                  settingName: event.settingName,
+                  settingValue: event.settingValue);
 
           emit(state.update(isloading: false, statusModel: debitcardinfo));
         } else {
@@ -492,8 +492,8 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           StatusModel debitcardinfo =
-          await _dashboardRespotary.approvmovewalletsfun(
-              completed: event.completed, uniqueId: event.uniqueId);
+              await _dashboardRespotary.approvmovewalletsfun(
+                  completed: event.completed, uniqueId: event.uniqueId);
 
           emit(state.update(isloading: false, statusModel: debitcardinfo));
         } else {
@@ -818,7 +818,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response =
-          await _dashboardRespotary.cardOrderConfirm(ibanId: event.ibanId);
+              await _dashboardRespotary.cardOrderConfirm(ibanId: event.ibanId);
 
           if (response is StatusModel) {
             emit(state.update(isloading: false, statusModel: response));
@@ -990,7 +990,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response =
-          await _dashboardRespotary.cardTopupFee(ibanId: event.ibanId);
+              await _dashboardRespotary.cardTopupFee(ibanId: event.ibanId);
 
           if (response is StatusModel) {
             emit(state.update(isloading: false, statusModel: response));
@@ -1015,7 +1015,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response =
-          await _dashboardRespotary.cardTopupConfirm(ibanId: event.ibanId);
+              await _dashboardRespotary.cardTopupConfirm(ibanId: event.ibanId);
 
           if (response is StatusModel) {
             emit(state.update(isloading: false, statusModel: response));
@@ -1191,7 +1191,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic data =
-          await _dashboardRespotary.downloadTransactionStatement();
+              await _dashboardRespotary.downloadTransactionStatement();
 
           emit(state.update(isloading: false, transactionListModel: data));
         } else {
@@ -1283,7 +1283,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response =
-          await _dashboardRespotary.getIbanList(currency: event.currency);
+              await _dashboardRespotary.getIbanList(currency: event.currency);
 
           if (response is StatusModel) {
             emit(state.update(isloading: false, statusModel: response));
@@ -1450,7 +1450,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response =
-          await _dashboardRespotary.cardIbanGetCustomAccountDetails();
+              await _dashboardRespotary.cardIbanGetCustomAccountDetails();
 
           emit(state.update(
               isloading: false, cardIbanGetCustomAccountsModel: response));
@@ -1471,7 +1471,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response =
-          await _dashboardRespotary.cardTopUpIbanGetCustomAccountDetails();
+              await _dashboardRespotary.cardTopUpIbanGetCustomAccountDetails();
 
           emit(state.update(
               isloading: false, cardIbanGetCustomAccountsModel: response));
@@ -1641,7 +1641,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic dataModel =
-          await _dashboardRespotary.cardChangePinApi(pin: event.pin);
+              await _dashboardRespotary.cardChangePinApi(pin: event.pin);
 
           emit(state.update(
             isloading: false,

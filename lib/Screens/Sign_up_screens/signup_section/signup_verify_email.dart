@@ -2,7 +2,6 @@ import 'package:gptbanqbusiness/Screens/Sign_up_screens/bloc/signup_bloc.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/validator.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../Config/bloc/app_bloc.dart';
@@ -13,7 +12,7 @@ import '../../../utils/input_fields/custom_pincode_input_field_widget.dart';
 import '../../../utils/strings.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 
 class SignupEmailVerifyScreen extends StatefulWidget {
   const SignupEmailVerifyScreen(
@@ -32,7 +31,7 @@ class SignupEmailVerifyScreen extends StatefulWidget {
 }
 
 class _SignupEmailVerifyScreenState extends State<SignupEmailVerifyScreen> {
-  final _formKey = new GlobalKey<FormState>();
+  final _formKey = GlobalKey<FormState>();
 
   final TextEditingController _pinControl = TextEditingController();
 
@@ -192,7 +191,7 @@ class _SignupEmailVerifyScreenState extends State<SignupEmailVerifyScreen> {
                                 //           });
                                 //         },
                                 //         // onTap: () {
-                                //         //   print("Pressed");
+                                //         //   debugPrint("Pressed");
                                 //         // },
                                 //         onChanged: (value) {},
                                 //         enablePinAutofill: false,

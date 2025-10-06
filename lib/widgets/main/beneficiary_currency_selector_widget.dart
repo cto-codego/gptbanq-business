@@ -250,7 +250,7 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
         widget.controller.text = currency.code;
         selectedFlag = currency.name;
 
-        print(currency.code);
+        debugPrint(currency.code);
         setState(() {
           isBorderHighlighted = true;
         });

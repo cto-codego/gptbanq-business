@@ -1,5 +1,4 @@
 import 'package:barcode_scan2/platform_wrapper.dart';
-import 'package:gptbanqbusiness/Screens/Sign_up_screens/bloc/signup_bloc.dart';
 import 'package:gptbanqbusiness/Screens/investment/bloc/investment_bloc.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
@@ -11,12 +10,11 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../Models/cdg/cdg_accounts_model.dart';
 import '../../../utils/input_fields/custom_color.dart';
-import '../../../utils/strings.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
 import '../../../widgets/main/default_dropdown_field_with_title_widget.dart';
 import '../../../widgets/success/success_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 
 class ActiveCdgDeviceScreen extends StatefulWidget {
   const ActiveCdgDeviceScreen({super.key});
@@ -108,7 +106,7 @@ class _ActiveCdgDeviceScreenState extends State<ActiveCdgDeviceScreen> {
                               appBarSection(context, state),
                               const SizedBox(height: 10),
                               Text(
-                                "Activate your ${Strings.coinName} Device",
+                                "Activate your CDG Device",
                                 textAlign: TextAlign.left,
                                 style: GoogleFonts.inter(
                                   color: CustomColor.black,
@@ -436,14 +434,14 @@ class _ActiveMasternodeSheetState extends State<ActiveMasternodeSheet> {
           Navigator.pushAndRemoveUntil(
             context,
             MaterialPageRoute(
-              builder: (context) => SuccessWidget(
+              builder: (ctx) => SuccessWidget(
                 imageType: SuccessImageType.success,
                 title: 'Activation Success',
                 subTitle: state.statusModel!.message ?? 'Success',
                 btnText: 'Home',
                 onTap: () {
                   Navigator.pushNamedAndRemoveUntil(
-                      context, "dashboard", (route) => false);
+                      ctx, "dashboard", (route) => false);
                 },
                 disableButton: false,
               ),

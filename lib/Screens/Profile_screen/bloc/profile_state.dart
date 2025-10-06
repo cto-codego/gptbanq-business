@@ -12,11 +12,11 @@ class ProfileState {
 
   ProfileState(
       {this.profileModel,
-        this.isloading,
-        this.payWithModel,
-        this.statusModel,
-        this.logoutModel,
-        this.changePasswordModel});
+      this.isloading,
+      this.payWithModel,
+      this.statusModel,
+      this.logoutModel,
+      this.changePasswordModel});
 
   factory ProfileState.init() {
     return ProfileState(
@@ -39,7 +39,7 @@ class ProfileState {
           bankAddress: "",
           bankName: '',
           profileimage:
-          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp0xKoXUryp0JZ1Sxp-99eQiQcFrmA1M1qbQ&usqp=CAU',
+              'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp0xKoXUryp0JZ1Sxp-99eQiQcFrmA1M1qbQ&usqp=CAU',
           risk: '',
           status: 222,
           surname: '',
@@ -53,7 +53,7 @@ class ProfileState {
       payWithModel: PayWithModel(message: '', status: 222),
       logoutModel: LogoutModel(status: 222, message: ""),
       changePasswordModel:
-      ChangePasswordModel(status: 222, message: "", requestId: ""),
+          ChangePasswordModel(status: 222, message: "", requestId: ""),
     );
   }
 

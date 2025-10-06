@@ -50,6 +50,7 @@ import 'package:gptbanqbusiness/Models/transaction_approved_model.dart';
 import 'package:gptbanqbusiness/Models/transactiondetailsModel.dart';
 import 'package:gptbanqbusiness/Models/trx_biometric_confirmation_notifications_model.dart';
 import 'package:gptbanqbusiness/Models/wallet_transfer/wallet_transfer_iban_list_model.dart';
+import 'package:gptbanqbusiness/networking/app_config.dart';
 import 'package:gptbanqbusiness/networking/network_manager.dart';
 import 'package:gptbanqbusiness/utils/api_exception.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';

@@ -105,6 +105,7 @@ class CdgConvertEvent extends InvestmentEvent {
 }
 
 class CdgStakeListEvent extends InvestmentEvent {}
+
 class CdgUnStakeEvent extends InvestmentEvent {}
 
 class CdgStakeSelectedCdgIdEvent extends InvestmentEvent {
@@ -119,4 +120,23 @@ class CdgStakePayNowEvent extends InvestmentEvent {
 
   CdgStakePayNowEvent(
       {required this.cdgStakeSelectedCdgId, required this.boostPercentage});
+}
+
+//cloud mining
+
+class CloudMiningDashboardEvent extends InvestmentEvent {}
+
+class CloudMiningDeviceListEvent extends InvestmentEvent {}
+
+class CloudMiningDevicePreviewEvent extends InvestmentEvent {
+  String deviceId;
+
+  CloudMiningDevicePreviewEvent({required this.deviceId});
+}
+
+class CloudMiningOrderDeviceEvent extends InvestmentEvent {
+  String deviceId, ibanId, quantity;
+
+  CloudMiningOrderDeviceEvent(
+      {required this.deviceId, required this.ibanId, required this.quantity});
 }

@@ -11,8 +11,9 @@ import '../../cutom_weidget/cutom_progress_bar.dart';
 import '../../cutom_weidget/flip_card_widget.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
+import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/input_fields/defult_input_field_with_title_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class ShowGiftCardScreen extends StatefulWidget {
   const ShowGiftCardScreen({super.key});
@@ -186,247 +187,275 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                     }
                                     return InkWell(
                                       onTap: () {
-                                        AwesomeDialog(
-                                                context: context,
-                                                dialogType: DialogType.noHeader,
-                                                width: MediaQuery.of(context)
-                                                    .size
-                                                    .width,
-                                                padding: EdgeInsets.symmetric(
-                                                    horizontal: 16),
-                                                btnCancelColor: CustomColor
-                                                    .primaryColor,
-                                                dialogBackgroundColor: Colors
-                                                    .white,
-                                                animType: AnimType.scale,
-                                                body: Column(
-                                                  children: [
-                                                    Center(
-                                                      child: Text(
-                                                        "€${state.giftCardDetailsModel!.card!.trx![index].amount.toString() ?? ''}",
-                                                        style:
-                                                            GoogleFonts.inter(
-                                                                color: Colors
-                                                                    .black,
-                                                                fontSize: 50,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600),
+                                        showModalBottomSheet(
+                                          context: context,
+                                          isScrollControlled: true,
+                                          backgroundColor:
+                                              CustomColor.whiteColor,
+                                          barrierColor:
+                                              Colors.black.withOpacity(0.2),
+                                          builder: (context) {
+                                            return Container(
+                                              height: MediaQuery.of(context)
+                                                      .size
+                                                      .height *
+                                                  0.8,
+                                              padding: EdgeInsets.only(
+                                                top: 20,
+                                                right: 16,
+                                                left: 16,
+                                                bottom: MediaQuery.of(context)
+                                                    .viewInsets
+                                                    .bottom,
+                                              ),
+                                              child: Column(
+                                                children: [
+                                                  Container(
+                                                    alignment:
+                                                        Alignment.topLeft,
+                                                    child: InkWell(
+                                                      onTap: () {
+                                                        Navigator.pop(context);
+                                                      },
+                                                      child: CustomImageWidget(
+                                                        imagePath:
+                                                            StaticAssets.xClose,
+                                                        imageType: 'svg',
+                                                        height: 24,
                                                       ),
                                                     ),
-                                                    Container(
-                                                      margin: const EdgeInsets
-                                                          .symmetric(
-                                                          vertical: 10),
-                                                      child: Row(
-                                                          mainAxisAlignment:
-                                                              MainAxisAlignment
-                                                                  .spaceBetween,
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .center,
-                                                          children: [
-                                                            Text(
-                                                              'Transaction Type',
-                                                              style: GoogleFonts
-                                                                  .inter(
-                                                                fontSize: 14,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600,
-                                                                color: Color(
-                                                                    0xff2C2C2C),
+                                                  ),
+                                                  Center(
+                                                    child: Text(
+                                                      "€${state.giftCardDetailsModel!.card!.trx![index].amount.toString() ?? ''}",
+                                                      style: GoogleFonts.inter(
+                                                          color: Colors.black,
+                                                          fontSize: 50,
+                                                          fontWeight:
+                                                              FontWeight.w600),
+                                                    ),
+                                                  ),
+                                                  Container(
+                                                    margin: const EdgeInsets
+                                                        .symmetric(
+                                                        vertical: 10),
+                                                    child: Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .center,
+                                                        children: [
+                                                          Text(
+                                                            'Transaction Type',
+                                                            style: GoogleFonts
+                                                                .inter(
+                                                              fontSize: 14,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                              color: Color(
+                                                                  0xff2C2C2C),
+                                                            ),
+                                                          ),
+                                                          Expanded(
+                                                            child: Container(
+                                                              alignment: Alignment
+                                                                  .centerRight,
+                                                              child: Text(
+                                                                state
+                                                                    .giftCardDetailsModel!
+                                                                    .card!
+                                                                    .trx![index]
+                                                                    .type
+                                                                    .toString(),
+                                                                style:
+                                                                    GoogleFonts
+                                                                        .inter(
+                                                                  fontSize: 12,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  color: state
+                                                                              .giftCardDetailsModel!
+                                                                              .card!
+                                                                              .trx![
+                                                                                  index]
+                                                                              .type
+                                                                              .toString() ==
+                                                                          "Debit"
+                                                                      ? Colors
+                                                                          .red
+                                                                      : Colors
+                                                                          .green,
+                                                                ),
                                                               ),
                                                             ),
-                                                            Expanded(
-                                                              child: Container(
-                                                                alignment: Alignment
-                                                                    .centerRight,
-                                                                child: Text(
-                                                                  state
-                                                                      .giftCardDetailsModel!
-                                                                      .card!
-                                                                      .trx![
-                                                                          index]
-                                                                      .type
-                                                                      .toString(),
+                                                          )
+                                                        ]),
+                                                  ),
+                                                  state.giftCardDetailsModel!.card!
+                                                              .trx![index].trxid
+                                                              .toString() ==
+                                                          ""
+                                                      ? Container()
+                                                      : Container(
+                                                          margin:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                                  vertical: 10),
+                                                          child: Row(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                Text(
+                                                                  'Transaction Id',
                                                                   style:
                                                                       GoogleFonts
                                                                           .inter(
                                                                     fontSize:
-                                                                        12,
+                                                                        14,
                                                                     fontWeight:
                                                                         FontWeight
                                                                             .w600,
-                                                                    color: state.giftCardDetailsModel!.card!.trx![index].type.toString() ==
-                                                                            "Debit"
-                                                                        ? Colors
-                                                                            .red
-                                                                        : Colors
-                                                                            .green,
+                                                                    color: Color(
+                                                                        0xff2C2C2C),
                                                                   ),
                                                                 ),
-                                                              ),
-                                                            )
-                                                          ]),
-                                                    ),
-                                                    state
-                                                                .giftCardDetailsModel!
-                                                                .card!
-                                                                .trx![index]
-                                                                .trxid
-                                                                .toString() ==
-                                                            ""
-                                                        ? Container()
-                                                        : Container(
-                                                            margin:
-                                                                const EdgeInsets
-                                                                    .symmetric(
-                                                                    vertical:
-                                                                        10),
-                                                            child: Row(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .spaceBetween,
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .center,
-                                                                children: [
-                                                                  Text(
-                                                                    'Transaction Id',
-                                                                    style: GoogleFonts
-                                                                        .inter(
-                                                                      fontSize:
-                                                                          14,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .w600,
-                                                                      color: Color(
-                                                                          0xff2C2C2C),
-                                                                    ),
-                                                                  ),
-                                                                  Expanded(
-                                                                    child:
-                                                                        Container(
-                                                                      alignment:
-                                                                          Alignment
-                                                                              .centerRight,
-                                                                      child:
-                                                                          Text(
-                                                                        state
-                                                                            .giftCardDetailsModel!
-                                                                            .card!
-                                                                            .trx![index]
-                                                                            .trxid
-                                                                            .toString(),
-                                                                        maxLines:
-                                                                            2,
-                                                                        textAlign:
-                                                                            TextAlign.right,
-                                                                        style: GoogleFonts
-                                                                            .inter(
-                                                                          fontSize:
-                                                                              12,
-                                                                          fontWeight:
-                                                                              FontWeight.w600,
-                                                                          color:
-                                                                              Color(0xffC4C4C4),
-                                                                        ),
+                                                                Expanded(
+                                                                  child:
+                                                                      Container(
+                                                                    alignment:
+                                                                        Alignment
+                                                                            .centerRight,
+                                                                    child: Text(
+                                                                      state
+                                                                          .giftCardDetailsModel!
+                                                                          .card!
+                                                                          .trx![
+                                                                              index]
+                                                                          .trxid
+                                                                          .toString(),
+                                                                      maxLines:
+                                                                          2,
+                                                                      textAlign:
+                                                                          TextAlign
+                                                                              .right,
+                                                                      style: GoogleFonts
+                                                                          .inter(
+                                                                        fontSize:
+                                                                            12,
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                        color: Color(
+                                                                            0xffC4C4C4),
                                                                       ),
                                                                     ),
-                                                                  )
-                                                                ]),
-                                                          ),
-                                                    state
-                                                                .giftCardDetailsModel!
-                                                                .card!
-                                                                .trx![index]
-                                                                .transactionDate
-                                                                .toString() ==
-                                                            ""
-                                                        ? Container()
-                                                        : Container(
-                                                            margin:
-                                                                const EdgeInsets
-                                                                    .symmetric(
-                                                                    vertical:
-                                                                        10),
-                                                            child: Row(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .spaceBetween,
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .center,
-                                                                children: [
-                                                                  Text(
-                                                                    'Transaction Date',
-                                                                    style: GoogleFonts
-                                                                        .inter(
-                                                                      fontSize:
-                                                                          14,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .w600,
-                                                                      color: Color(
-                                                                          0xff2C2C2C),
-                                                                    ),
                                                                   ),
-                                                                  Expanded(
-                                                                    child:
-                                                                        Container(
-                                                                      alignment:
-                                                                          Alignment
-                                                                              .centerRight,
-                                                                      child:
-                                                                          Text(
-                                                                        state
-                                                                            .giftCardDetailsModel!
-                                                                            .card!
-                                                                            .trx![index]
-                                                                            .transactionDate
-                                                                            .toString(),
-                                                                        maxLines:
-                                                                            2,
-                                                                        textAlign:
-                                                                            TextAlign.right,
-                                                                        style: GoogleFonts
-                                                                            .inter(
-                                                                          fontSize:
-                                                                              12,
-                                                                          fontWeight:
-                                                                              FontWeight.w600,
-                                                                          color:
-                                                                              Color(0xffC4C4C4),
-                                                                        ),
+                                                                )
+                                                              ]),
+                                                        ),
+                                                  state
+                                                              .giftCardDetailsModel!
+                                                              .card!
+                                                              .trx![index]
+                                                              .transactionDate
+                                                              .toString() ==
+                                                          ""
+                                                      ? Container()
+                                                      : Container(
+                                                          margin:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                                  vertical: 10),
+                                                          child: Row(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                Text(
+                                                                  'Transaction Date',
+                                                                  style:
+                                                                      GoogleFonts
+                                                                          .inter(
+                                                                    fontSize:
+                                                                        14,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                    color: Color(
+                                                                        0xff2C2C2C),
+                                                                  ),
+                                                                ),
+                                                                Expanded(
+                                                                  child:
+                                                                      Container(
+                                                                    alignment:
+                                                                        Alignment
+                                                                            .centerRight,
+                                                                    child: Text(
+                                                                      state
+                                                                          .giftCardDetailsModel!
+                                                                          .card!
+                                                                          .trx![
+                                                                              index]
+                                                                          .transactionDate
+                                                                          .toString(),
+                                                                      maxLines:
+                                                                          2,
+                                                                      textAlign:
+                                                                          TextAlign
+                                                                              .right,
+                                                                      style: GoogleFonts
+                                                                          .inter(
+                                                                        fontSize:
+                                                                            12,
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                        color: Color(
+                                                                            0xffC4C4C4),
                                                                       ),
                                                                     ),
-                                                                  )
-                                                                ]),
-                                                          ),
-                                                    state
-                                                                .giftCardDetailsModel!
-                                                                .card!
-                                                                .trx![index]
-                                                                .merchant
-                                                                .toString() ==
-                                                            ""
-                                                        ? Container()
-                                                        : Container(
-                                                            margin:
-                                                                const EdgeInsets
-                                                                    .symmetric(
-                                                                    vertical:
-                                                                        10),
-                                                            child: Row(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .spaceBetween,
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .center,
-                                                                children: [
-                                                                  Text(
+                                                                  ),
+                                                                )
+                                                              ]),
+                                                        ),
+                                                  state
+                                                              .giftCardDetailsModel!
+                                                              .card!
+                                                              .trx![index]
+                                                              .merchant
+                                                              .toString() ==
+                                                          ""
+                                                      ? Container()
+                                                      : Container(
+                                                          margin:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                                  vertical: 10),
+                                                          child: Row(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                Padding(
+                                                                  padding:
+                                                                      const EdgeInsets
+                                                                          .only(
+                                                                          right:
+                                                                              30),
+                                                                  child: Text(
                                                                     'Merchant',
                                                                     style: GoogleFonts
                                                                         .inter(
@@ -439,262 +468,272 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                                                           0xff2C2C2C),
                                                                     ),
                                                                   ),
-                                                                  Expanded(
-                                                                    child:
-                                                                        Container(
-                                                                      alignment:
-                                                                          Alignment
-                                                                              .centerRight,
-                                                                      child:
-                                                                          Text(
-                                                                        state
-                                                                            .giftCardDetailsModel!
-                                                                            .card!
-                                                                            .trx![index]
-                                                                            .merchant
-                                                                            .toString(),
-                                                                        maxLines:
-                                                                            2,
-                                                                        textAlign:
-                                                                            TextAlign.right,
-                                                                        style: GoogleFonts
-                                                                            .inter(
-                                                                          fontSize:
-                                                                              12,
-                                                                          fontWeight:
-                                                                              FontWeight.w600,
-                                                                          color:
-                                                                              Color(0xffC4C4C4),
-                                                                        ),
+                                                                ),
+                                                                Expanded(
+                                                                  child:
+                                                                      Container(
+                                                                    alignment:
+                                                                        Alignment
+                                                                            .centerRight,
+                                                                    child: Text(
+                                                                      state
+                                                                          .giftCardDetailsModel!
+                                                                          .card!
+                                                                          .trx![
+                                                                              index]
+                                                                          .merchant
+                                                                          .toString(),
+                                                                      maxLines:
+                                                                          2,
+                                                                      textAlign:
+                                                                          TextAlign
+                                                                              .right,
+                                                                      style: GoogleFonts
+                                                                          .inter(
+                                                                        fontSize:
+                                                                            12,
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                        color: Color(
+                                                                            0xffC4C4C4),
                                                                       ),
-                                                                    ),
-                                                                  )
-                                                                ]),
-                                                          ),
-                                                    state
-                                                                .giftCardDetailsModel!
-                                                                .card!
-                                                                .trx![index]
-                                                                .merchantName
-                                                                .toString() ==
-                                                            ""
-                                                        ? Container()
-                                                        : Container(
-                                                            margin:
-                                                                const EdgeInsets
-                                                                    .symmetric(
-                                                                    vertical:
-                                                                        10),
-                                                            child: Row(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .spaceBetween,
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .center,
-                                                                children: [
-                                                                  Text(
-                                                                    'Merchant Name',
-                                                                    style: GoogleFonts
-                                                                        .inter(
-                                                                      fontSize:
-                                                                          14,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .w600,
-                                                                      color: Color(
-                                                                          0xff2C2C2C),
                                                                     ),
                                                                   ),
-                                                                  Expanded(
-                                                                    child:
-                                                                        Container(
-                                                                      alignment:
-                                                                          Alignment
-                                                                              .centerRight,
-                                                                      child:
-                                                                          Text(
-                                                                        state
-                                                                            .giftCardDetailsModel!
-                                                                            .card!
-                                                                            .trx![index]
-                                                                            .merchantName
-                                                                            .toString(),
-                                                                        maxLines:
-                                                                            2,
-                                                                        textAlign:
-                                                                            TextAlign.right,
-                                                                        style: GoogleFonts
-                                                                            .inter(
-                                                                          fontSize:
-                                                                              12,
-                                                                          fontWeight:
-                                                                              FontWeight.w600,
-                                                                          color:
-                                                                              Color(0xffC4C4C4),
-                                                                        ),
+                                                                )
+                                                              ]),
+                                                        ),
+                                                  state
+                                                              .giftCardDetailsModel!
+                                                              .card!
+                                                              .trx![index]
+                                                              .merchantName
+                                                              .toString() ==
+                                                          ""
+                                                      ? Container()
+                                                      : Container(
+                                                          margin:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                                  vertical: 10),
+                                                          child: Row(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                Text(
+                                                                  'Merchant Name',
+                                                                  style:
+                                                                      GoogleFonts
+                                                                          .inter(
+                                                                    fontSize:
+                                                                        14,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                    color: Color(
+                                                                        0xff2C2C2C),
+                                                                  ),
+                                                                ),
+                                                                Expanded(
+                                                                  child:
+                                                                      Container(
+                                                                    alignment:
+                                                                        Alignment
+                                                                            .centerRight,
+                                                                    child: Text(
+                                                                      state
+                                                                          .giftCardDetailsModel!
+                                                                          .card!
+                                                                          .trx![
+                                                                              index]
+                                                                          .merchantName
+                                                                          .toString(),
+                                                                      maxLines:
+                                                                          2,
+                                                                      textAlign:
+                                                                          TextAlign
+                                                                              .right,
+                                                                      style: GoogleFonts
+                                                                          .inter(
+                                                                        fontSize:
+                                                                            12,
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                        color: Color(
+                                                                            0xffC4C4C4),
                                                                       ),
-                                                                    ),
-                                                                  )
-                                                                ]),
-                                                          ),
-                                                    state
-                                                                .giftCardDetailsModel!
-                                                                .card!
-                                                                .trx![index]
-                                                                .merchantCity
-                                                                .toString() ==
-                                                            ""
-                                                        ? Container()
-                                                        : Container(
-                                                            margin:
-                                                                const EdgeInsets
-                                                                    .symmetric(
-                                                                    vertical:
-                                                                        10),
-                                                            child: Row(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .spaceBetween,
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .center,
-                                                                children: [
-                                                                  Text(
-                                                                    'Merchant City',
-                                                                    style: GoogleFonts
-                                                                        .inter(
-                                                                      fontSize:
-                                                                          14,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .w600,
-                                                                      color: Color(
-                                                                          0xff2C2C2C),
                                                                     ),
                                                                   ),
-                                                                  Expanded(
-                                                                    child:
-                                                                        Container(
-                                                                      alignment:
-                                                                          Alignment
-                                                                              .centerRight,
-                                                                      child:
-                                                                          Text(
-                                                                        state
-                                                                            .giftCardDetailsModel!
-                                                                            .card!
-                                                                            .trx![index]
-                                                                            .merchantCity
-                                                                            .toString(),
-                                                                        maxLines:
-                                                                            2,
-                                                                        textAlign:
-                                                                            TextAlign.right,
-                                                                        style: GoogleFonts
-                                                                            .inter(
-                                                                          fontSize:
-                                                                              12,
-                                                                          fontWeight:
-                                                                              FontWeight.w600,
-                                                                          color:
-                                                                              Color(0xffC4C4C4),
-                                                                        ),
+                                                                )
+                                                              ]),
+                                                        ),
+                                                  state
+                                                              .giftCardDetailsModel!
+                                                              .card!
+                                                              .trx![index]
+                                                              .merchantCity
+                                                              .toString() ==
+                                                          ""
+                                                      ? Container()
+                                                      : Container(
+                                                          margin:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                                  vertical: 10),
+                                                          child: Row(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                Text(
+                                                                  'Merchant City',
+                                                                  style:
+                                                                      GoogleFonts
+                                                                          .inter(
+                                                                    fontSize:
+                                                                        14,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                    color: Color(
+                                                                        0xff2C2C2C),
+                                                                  ),
+                                                                ),
+                                                                Expanded(
+                                                                  child:
+                                                                      Container(
+                                                                    alignment:
+                                                                        Alignment
+                                                                            .centerRight,
+                                                                    child: Text(
+                                                                      state
+                                                                          .giftCardDetailsModel!
+                                                                          .card!
+                                                                          .trx![
+                                                                              index]
+                                                                          .merchantCity
+                                                                          .toString(),
+                                                                      maxLines:
+                                                                          2,
+                                                                      textAlign:
+                                                                          TextAlign
+                                                                              .right,
+                                                                      style: GoogleFonts
+                                                                          .inter(
+                                                                        fontSize:
+                                                                            12,
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                        color: Color(
+                                                                            0xffC4C4C4),
                                                                       ),
-                                                                    ),
-                                                                  )
-                                                                ]),
-                                                          ),
-                                                    state
-                                                                .giftCardDetailsModel!
-                                                                .card!
-                                                                .trx![index]
-                                                                .merchantCountry
-                                                                .toString() ==
-                                                            ""
-                                                        ? Container()
-                                                        : Container(
-                                                            margin:
-                                                                const EdgeInsets
-                                                                    .symmetric(
-                                                                    vertical:
-                                                                        10),
-                                                            child: Row(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .spaceBetween,
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .center,
-                                                                children: [
-                                                                  Text(
-                                                                    'Merchant Country',
-                                                                    style: GoogleFonts
-                                                                        .inter(
-                                                                      fontSize:
-                                                                          14,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .w600,
-                                                                      color: Color(
-                                                                          0xff2C2C2C),
                                                                     ),
                                                                   ),
-                                                                  Expanded(
-                                                                    child:
-                                                                        Container(
-                                                                      alignment:
-                                                                          Alignment
-                                                                              .centerRight,
-                                                                      child:
-                                                                          Text(
-                                                                        state
-                                                                            .giftCardDetailsModel!
-                                                                            .card!
-                                                                            .trx![index]
-                                                                            .merchantCountry
-                                                                            .toString(),
-                                                                        maxLines:
-                                                                            2,
-                                                                        textAlign:
-                                                                            TextAlign.right,
-                                                                        style: GoogleFonts
-                                                                            .inter(
-                                                                          fontSize:
-                                                                              12,
-                                                                          fontWeight:
-                                                                              FontWeight.w600,
-                                                                          color:
-                                                                              Color(0xffC4C4C4),
-                                                                        ),
+                                                                )
+                                                              ]),
+                                                        ),
+                                                  state
+                                                              .giftCardDetailsModel!
+                                                              .card!
+                                                              .trx![index]
+                                                              .merchantCountry
+                                                              .toString() ==
+                                                          ""
+                                                      ? Container()
+                                                      : Container(
+                                                          margin:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                                  vertical: 10),
+                                                          child: Row(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                Text(
+                                                                  'Merchant Country',
+                                                                  style:
+                                                                      GoogleFonts
+                                                                          .inter(
+                                                                    fontSize:
+                                                                        14,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                    color: Color(
+                                                                        0xff2C2C2C),
+                                                                  ),
+                                                                ),
+                                                                Expanded(
+                                                                  child:
+                                                                      Container(
+                                                                    alignment:
+                                                                        Alignment
+                                                                            .centerRight,
+                                                                    child: Text(
+                                                                      state
+                                                                          .giftCardDetailsModel!
+                                                                          .card!
+                                                                          .trx![
+                                                                              index]
+                                                                          .merchantCountry
+                                                                          .toString(),
+                                                                      maxLines:
+                                                                          2,
+                                                                      textAlign:
+                                                                          TextAlign
+                                                                              .right,
+                                                                      style: GoogleFonts
+                                                                          .inter(
+                                                                        fontSize:
+                                                                            12,
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                        color: Color(
+                                                                            0xffC4C4C4),
                                                                       ),
                                                                     ),
-                                                                  )
-                                                                ]),
-                                                          ),
-                                                    state
-                                                                .giftCardDetailsModel!
-                                                                .card!
-                                                                .trx![index]
-                                                                .description
-                                                                .toString() ==
-                                                            ""
-                                                        ? Container()
-                                                        : Container(
-                                                            margin:
-                                                                const EdgeInsets
-                                                                    .symmetric(
-                                                                    vertical:
-                                                                        10),
-                                                            child: Row(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .spaceBetween,
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .center,
-                                                                children: [
-                                                                  Text(
+                                                                  ),
+                                                                )
+                                                              ]),
+                                                        ),
+                                                  state
+                                                              .giftCardDetailsModel!
+                                                              .card!
+                                                              .trx![index]
+                                                              .description
+                                                              .toString() ==
+                                                          ""
+                                                      ? Container()
+                                                      : Container(
+                                                          margin:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                                  vertical: 10),
+                                                          child: Row(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                Padding(
+                                                                  padding:
+                                                                      const EdgeInsets
+                                                                          .only(
+                                                                          right:
+                                                                              40),
+                                                                  child: Text(
                                                                     'Description',
                                                                     style: GoogleFonts
                                                                         .inter(
@@ -707,57 +746,51 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                                                           0xff2C2C2C),
                                                                     ),
                                                                   ),
-                                                                  Expanded(
-                                                                    child:
-                                                                        Container(
-                                                                      alignment:
-                                                                          Alignment
-                                                                              .centerRight,
-                                                                      child:
-                                                                          Text(
-                                                                        state
-                                                                            .giftCardDetailsModel!
-                                                                            .card!
-                                                                            .trx![index]
-                                                                            .description
-                                                                            .toString(),
-                                                                        maxLines:
-                                                                            2,
-                                                                        overflow:
-                                                                            TextOverflow.ellipsis,
-                                                                        textAlign:
-                                                                            TextAlign.right,
-                                                                        style: GoogleFonts
-                                                                            .inter(
-                                                                          fontSize:
-                                                                              12,
-                                                                          fontWeight:
-                                                                              FontWeight.w600,
-                                                                          color:
-                                                                              Color(0xffC4C4C4),
-                                                                        ),
+                                                                ),
+                                                                Expanded(
+                                                                  child:
+                                                                      Container(
+                                                                    alignment:
+                                                                        Alignment
+                                                                            .centerRight,
+                                                                    child: Text(
+                                                                      state
+                                                                          .giftCardDetailsModel!
+                                                                          .card!
+                                                                          .trx![
+                                                                              index]
+                                                                          .description
+                                                                          .toString(),
+                                                                      maxLines:
+                                                                          4,
+                                                                      overflow:
+                                                                          TextOverflow
+                                                                              .ellipsis,
+                                                                      textAlign:
+                                                                          TextAlign
+                                                                              .right,
+                                                                      style: GoogleFonts
+                                                                          .inter(
+                                                                        fontSize:
+                                                                            12,
+                                                                        fontWeight:
+                                                                            FontWeight.w600,
+                                                                        color: Color(
+                                                                            0xffC4C4C4),
                                                                       ),
                                                                     ),
-                                                                  )
-                                                                ]),
-                                                          ),
-                                                    const SizedBox(
-                                                      height: 15,
-                                                    ),
-                                                  ],
-                                                ),
-                                                // btnCancelText: 'Cancel',
-                                                btnOkText: 'Ok',
-                                                btnOkColor: Colors.green,
-                                                buttonsTextStyle:
-                                                    GoogleFonts.inter(
-                                                        fontSize: 14,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                        color: Colors.white),
-                                                btnCancelOnPress: () {},
-                                                btnOkOnPress: () {})
-                                            .show();
+                                                                  ),
+                                                                )
+                                                              ]),
+                                                        ),
+                                                  const SizedBox(
+                                                    height: 15,
+                                                  ),
+                                                ],
+                                              ),
+                                            );
+                                          },
+                                        );
                                       },
                                       child: Container(
                                         margin:
@@ -788,9 +821,10 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                                       alignment:
                                                           Alignment.center,
                                                       decoration: BoxDecoration(
-                                                         shape: BoxShape.circle,
-                                                        color: CustomColor.whiteColor,
-                                                         ),
+                                                        shape: BoxShape.circle,
+                                                        color: CustomColor
+                                                            .whiteColor,
+                                                      ),
                                                       child: Image.network(
                                                         state
                                                             .giftCardDetailsModel!
@@ -979,7 +1013,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
     );
   }
 
-  _detailsWidget(
+  Padding _detailsWidget(
       BuildContext context, String cardNumber, String expiryDate, String cvv) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -1012,17 +1046,36 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                 ],
               ),
               onPressed: () {
-                AwesomeDialog(
-                    context: context,
-                    dialogType: DialogType.noHeader,
-                    btnCancelColor: CustomColor.primaryColor,
-                    dialogBackgroundColor: Colors.white,
-                    animType: AnimType.scale,
-                    body: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 5),
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  backgroundColor: CustomColor.whiteColor,
+                  barrierColor: Colors.black.withOpacity(0.2),
+                  builder: (context) {
+                    return Container(
+                      height: MediaQuery.of(context).size.height * 0.5,
+                      padding: EdgeInsets.only(
+                        top: 20,
+                        right: 16,
+                        left: 16,
+                        bottom: MediaQuery.of(context).viewInsets.bottom,
+                      ),
                       child: Column(
                         children: [
+                          Container(
+                            alignment: Alignment.topLeft,
+                            margin: const EdgeInsets.symmetric(vertical: 10),
+                            child: InkWell(
+                              onTap: () {
+                                Navigator.pop(context);
+                              },
+                              child: CustomImageWidget(
+                                imagePath: StaticAssets.xClose,
+                                imageType: 'svg',
+                                height: 24,
+                              ),
+                            ),
+                          ),
                           Container(
                             margin: const EdgeInsets.symmetric(vertical: 10),
                             child: Row(
@@ -1113,34 +1166,35 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                   )
                                 ]),
                           ),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 10),
+                            child: PrimaryButtonWidget(
+                              onPressed: () {
+                                Clipboard.setData(ClipboardData(
+                                        text: "$cardNumber\n$expiryDate\n$cvv"))
+                                    .then((value) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        'Copied to clipboard!',
+                                        style: GoogleFonts.inter(
+                                            color: Colors.white),
+                                      ),
+                                    ),
+                                  );
+                                });
+                              },
+                              buttonText: 'Copy',
+                            ),
+                          ),
                           const SizedBox(
                             height: 15,
                           ),
                         ],
                       ),
-                    ),
-                    btnCancelText: 'Cancel',
-                    btnOkText: 'Copy',
-                    btnOkColor: Colors.green,
-                    buttonsTextStyle: GoogleFonts.inter(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white),
-                    btnCancelOnPress: () {},
-                    btnOkOnPress: () {
-                      Clipboard.setData(ClipboardData(
-                              text: "$cardNumber\n$expiryDate\n$cvv"))
-                          .then((value) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(
-                              'Copied to clipboard!',
-                              style: GoogleFonts.inter(color: Colors.white),
-                            ),
-                          ),
-                        );
-                      });
-                    }).show();
+                    );
+                  },
+                );
               },
             ),
           ),
@@ -1169,70 +1223,99 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                 ],
               ),
               onPressed: () {
-                final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-                final TextEditingController _emailController =
+                final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+                final TextEditingController emailController =
                     TextEditingController();
-                final TextEditingController _nameController =
+                final TextEditingController nameController =
                     TextEditingController();
 
-                AwesomeDialog(
-                    context: context,
-                    dialogType: DialogType.noHeader,
-                    btnCancelColor: Colors.red,
-                    dialogBackgroundColor: Colors.white,
-                    animType: AnimType.scale,
-                    body: Form(
-                      key: _formKey,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 5),
-                        child: Column(
-                          children: [
-                            Text(
-                              "Share Your Gift Card ",
-                              style: GoogleFonts.inter(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                  color: CustomColor.black),
-                            ),
-                            DefaultInputFieldWithTitleWidget(
-                              controller: _nameController,
-                              title: 'Name',
-                              hint: 'Enter Name',
-                              isEmail: false,
-                              keyboardType: TextInputType.name,
-                              autofocus: true,
-                              isPassword: false,
-                            ),
-                            DefaultInputFieldWithTitleWidget(
-                              controller: _emailController,
-                              title: 'Email',
-                              hint: 'Enter Email',
-                              isEmail: true,
-                              keyboardType: TextInputType.name,
-                              autofocus: true,
-                              isPassword: false,
-                            ),
-                          ],
-                        ),
+                showModalBottomSheet(
+                  context: context,
+                  isScrollControlled: true,
+                  backgroundColor: CustomColor.whiteColor,
+                  barrierColor: Colors.black.withOpacity(0.2),
+                  builder: (context) {
+                    return Container(
+                      height: MediaQuery.of(context).size.height * 0.8,
+                      padding: EdgeInsets.only(
+                        top: 20,
+                        right: 16,
+                        left: 16,
+                        bottom: MediaQuery.of(context).viewInsets.bottom,
                       ),
-                    ),
-                    btnCancelText: 'cancel',
-                    btnOkText: 'Share',
-                    btnOkColor: CustomColor.primaryColor,
-                    buttonsTextStyle: GoogleFonts.inter(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                        color: CustomColor.whiteColor),
-                    btnCancelOnPress: () {},
-                    btnOkOnPress: () {
-                      if (_formKey.currentState!.validate()) {
-                        _giftCardDetailsBloc.add(GiftCardShareEvent());
-                      } else {
-                        // _giftCardDetailsBloc.add(GiftCardShareEvent());
-                        print('cant do');
-                      }
-                    }).show();
+                      child: ListView(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Container(
+                                alignment: Alignment.topLeft,
+                                margin:
+                                    const EdgeInsets.symmetric(vertical: 10),
+                                child: InkWell(
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                  },
+                                  child: CustomImageWidget(
+                                    imagePath: StaticAssets.xClose,
+                                    imageType: 'svg',
+                                    height: 24,
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                "Share Your Gift Card ",
+                                style: GoogleFonts.inter(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                    color: CustomColor.black),
+                              ),
+                              SizedBox(
+                                width: 20,
+                              )
+                            ],
+                          ),
+                          DefaultInputFieldWithTitleWidget(
+                            controller: nameController,
+                            title: 'Name',
+                            hint: 'Enter Name',
+                            isEmail: false,
+                            keyboardType: TextInputType.name,
+                            autofocus: true,
+                            isPassword: false,
+                          ),
+                          DefaultInputFieldWithTitleWidget(
+                            controller: emailController,
+                            title: 'Email',
+                            hint: 'Enter Email',
+                            isEmail: true,
+                            keyboardType: TextInputType.name,
+                            autofocus: true,
+                            isPassword: false,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 10),
+                            child: PrimaryButtonWidget(
+                              onPressed: () {
+                                if (formKey.currentState!.validate()) {
+                                  _giftCardDetailsBloc
+                                      .add(GiftCardShareEvent());
+                                } else {
+                                  // _giftCardDetailsBloc.add(GiftCardShareEvent());
+                                  debugPrint('cant do');
+                                }
+                              },
+                              buttonText: 'Share',
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 15,
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                );
               },
             ),
           ),
@@ -1299,7 +1382,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
     );
   }
 
-  _transactionTitleWidget(BuildContext context) {
+  Container _transactionTitleWidget(BuildContext context) {
     return Container(
       alignment: Alignment.centerLeft,
       padding: const EdgeInsets.symmetric(horizontal: 20),

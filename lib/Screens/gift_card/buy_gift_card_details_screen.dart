@@ -1,4 +1,3 @@
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:gptbanqbusiness/Models/gift_card/gift_card_get_fee_type_model.dart';
 import 'package:gptbanqbusiness/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
 import 'package:gptbanqbusiness/constant_string/User.dart';
@@ -16,7 +15,7 @@ import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/input_fields/defult_input_field_with_title_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 import 'buy_gift_card_confirm_details_screen.dart';
 
 class BuyGiftCardDetailsScreen extends StatefulWidget {
@@ -235,7 +234,7 @@ class _BuyGiftCardDetailsScreenState extends State<BuyGiftCardDetailsScreen> {
           ),
         ),
         DropdownButtonFormField<String>(
-          value: controller.text.isNotEmpty
+          initialValue: controller.text.isNotEmpty
               ? controller.text
               : (cardTypes.isNotEmpty ? cardTypes[0] : null),
           iconEnabledColor: CustomColor.black,
@@ -278,7 +277,7 @@ class _BuyGiftCardDetailsScreenState extends State<BuyGiftCardDetailsScreen> {
     );
   }
 
-  _selectIBANWidget(BuildContext context, List<Iban> ibanList,
+  Column _selectIBANWidget(BuildContext context, List<Iban> ibanList,
       TextEditingController controller) {
     String? selectedLabel;
     return Column(
@@ -296,7 +295,7 @@ class _BuyGiftCardDetailsScreenState extends State<BuyGiftCardDetailsScreen> {
           ),
         ),
         DropdownButtonFormField<String>(
-          value: controller.text.isNotEmpty
+          initialValue: controller.text.isNotEmpty
               ? controller.text
               : ibanList.isNotEmpty
                   ? ibanList.first.ibanId!

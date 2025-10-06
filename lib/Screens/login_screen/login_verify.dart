@@ -12,7 +12,7 @@ import '../../utils/input_fields/custom_pincode_input_field_widget.dart';
 import '../../utils/strings.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 import 'login_face_verification_screen.dart';
 
 class LoginVerifyScreen extends StatefulWidget {
@@ -20,11 +20,11 @@ class LoginVerifyScreen extends StatefulWidget {
   var loginCode;
 
   LoginVerifyScreen({
-    Key? key,
+    super.key,
     required this.token,
     this.userId,
     required this.loginCode,
-  }) : super(key: key);
+  });
 
   @override
   State<LoginVerifyScreen> createState() => _LoginVerifyScreenState();
@@ -55,7 +55,9 @@ class _LoginVerifyScreenState extends State<LoginVerifyScreen> {
       bloc: _signupBloc,
       listener: (context, SignupState state) {
         if (state.statusModel?.status == 0) {
-          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
+
+          CustomToast.showError(
+              context, "Sorry!", state.statusModel!.message!);
         }
 
         if (state.loginEmailVerifiedModel?.status == 1) {

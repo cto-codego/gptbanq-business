@@ -20,7 +20,7 @@ class VerifyemailScreen extends StatefulWidget {
 }
 
 class _VerifyemailScreenState extends State<VerifyemailScreen> {
-  final _formkey = new GlobalKey<FormState>();
+  final _formkey = GlobalKey<FormState>();
 
   final TextEditingController _pincontrol = TextEditingController();
 
@@ -89,7 +89,7 @@ class _VerifyemailScreenState extends State<VerifyemailScreen> {
                   btnCancelOnPress: () {},
                 ).show();
               } else if (state.statusModel?.status == 1) {
-                print(_seonSession.toString());
+                debugPrint(_seonSession.toString());
                 _signupBloc
                     .add(SignupPersonalDataEvent());
               }
@@ -279,7 +279,7 @@ class _VerifyemailScreenState extends State<VerifyemailScreen> {
                                                 });
                                               },
                                               // onTap: () {
-                                              //   print("Pressed");
+                                              //   debugPrint("Pressed");
                                               // },
                                               onChanged: (value) {},
                                               enablePinAutofill: false,

@@ -7,7 +7,7 @@ import '../../utils/input_fields/custom_color.dart';
 
 @immutable
 class CardTransactionDetailsWidget extends StatelessWidget {
-  CardTransactionDetailsWidget({
+  const CardTransactionDetailsWidget({
     super.key,
     required this.Merch_Name_DE43,
     required this.merchantName,
@@ -118,7 +118,7 @@ class CardTransactionDetailsWidget extends StatelessWidget {
             child: TransactionSmallContainerWidget(
               child: Column(
                 children: [
-                  if (type != null && type.isNotEmpty)
+                  if (type.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 5),
                       child: TransactionTextRowWidget(
@@ -134,7 +134,7 @@ class CardTransactionDetailsWidget extends StatelessWidget {
                         value: transactionId,
                       ),
                     ),
-                  if (status != null && status.isNotEmpty)
+                  if (status.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 5),
                       child: TransactionTextRowWidget(

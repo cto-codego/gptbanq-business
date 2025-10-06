@@ -1,11 +1,9 @@
 import 'package:gptbanqbusiness/Models/terminal_trx_model.dart';
 import 'package:gptbanqbusiness/Screens/Pos_Screen/Pos_Screen.dart';
 import 'package:gptbanqbusiness/Screens/Pos_Screen/bloc/pos_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/custom_navigationBar.dart';
 import 'package:gptbanqbusiness/utils/validator.dart';
 import 'package:dropdown_textfield/dropdown_textfield.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -23,12 +21,12 @@ class PosMainScreen extends StatefulWidget {
 }
 
 class _PosMainScreenState extends State<PosMainScreen> {
-  SingleValueDropDownController _terminalcontrol =
-      new SingleValueDropDownController();
-  TextEditingController _dob = TextEditingController();
+  final SingleValueDropDownController _terminalcontrol =
+      SingleValueDropDownController();
+  final TextEditingController _dob = TextEditingController();
 
-  SingleValueDropDownController _date = new SingleValueDropDownController();
-  PosBloc _posBloc = new PosBloc();
+  final SingleValueDropDownController _date = SingleValueDropDownController();
+  final PosBloc _posBloc = PosBloc();
   String terminalid = '';
   String formattedDate = 'Custom Date';
 
@@ -51,7 +49,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
           _posBloc.add(GettransactionsEvent(
               date: formattedDate, page: nextpage, trid: terminalid));
         }
-        print('a7a');
+        debugPrint('a7a');
       }
     });
     _posBloc.add(
@@ -69,7 +67,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
           nextpage = int.parse(state.trxmodel!.nextpage.toString());
           previouspage = int.parse(state.trxmodel!.previouspage.toString());
 
-          print(alltrx.length);
+          debugPrint(alltrx.length.toString());
         } else if (state.trxmodel!.trx == []) {
           alltrx.addAll(state.trxmodel!.trx!);
         }
@@ -252,7 +250,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                           .termial![i].tid!),
                               ],
                               onChanged: (val) {
-                                print(val.value);
+                                debugPrint(val.value);
 
                                 terminalid = val.value.toString();
 
@@ -359,11 +357,11 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                   name: 'Custom Date', value: 'Custom'),
                             ],
                             onChanged: (val) async {
-                              print(val.value);
+                              debugPrint(val.value);
                               setState(() {});
                               alltrx.clear();
 
-                              print(alltrx.length);
+                              debugPrint(alltrx.length.toString());
 
                               if (val.value == 'Custom') {
                                 DateTime? pickedDate = await showDatePicker(
@@ -377,15 +375,15 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                     lastDate: DateTime.now());
 
                                 if (pickedDate != null) {
-                                  print(
-                                      pickedDate); //pickedDate output format => 2021-03-10 00:00:00.000
+                                  debugPrint(
+                                      pickedDate.toString()); //pickedDate output format => 2021-03-10 00:00:00.000
                                   //formatted date output using intl package =>  2021-03-16
                                   setState(() {
                                     formattedDate = DateFormat('dd-MM-yyyy')
                                         .format(pickedDate);
                                   });
 
-                                  print(formattedDate);
+                                  debugPrint(formattedDate);
 
                                   _posBloc.add(GettransactionsEvent(
                                       date: formattedDate,
@@ -423,7 +421,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                 color: CustomColor.black)),
                       ),
                       Expanded(
-                        child: alltrx.length > 0
+                        child: alltrx.isNotEmpty
                             ? ListView.builder(
                                 controller: _scrollController,
                                 padding: EdgeInsets.symmetric(vertical: 10),

@@ -2,7 +2,7 @@ import 'package:gptbanqbusiness/utils/custom_scroll_behavior.dart';
 import 'package:flutter/material.dart';
 
 class ApproveNotfications {
-  static approveTransaction({
+  static void approveTransaction({
     String title = '',
     String body = '',
     BuildContext? context,
@@ -18,7 +18,7 @@ class ApproveNotfications {
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
           child: Center(
-            child: Container(
+            child: SizedBox(
               width: MediaQuery.of(context).size.width,
               child: Material(
                 color: Colors.transparent,

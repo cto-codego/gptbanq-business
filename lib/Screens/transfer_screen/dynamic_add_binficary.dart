@@ -19,7 +19,7 @@ import '../../widgets/input_fields/dynamic_input_field_with_title_widget.dart';
 import '../../widgets/main/beneficiary_Identification_type_widget.dart';
 import '../../widgets/main/beneficiary_counntry_selector.dart';
 import '../../widgets/main/beneficiary_currency_selector_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class DynamicAddBeneficiaryScreen extends StatefulWidget {
   const DynamicAddBeneficiaryScreen({super.key});
@@ -59,7 +59,7 @@ class _DynamicAddBeneficiaryScreenState
   XFile? image;
 
   final ImagePicker picker = ImagePicker();
-  TransferBloc _transferBloc = TransferBloc();
+  final TransferBloc _transferBloc = TransferBloc();
 
   List<Country> _countryList = [];
   List<Curreny> currencies = [];
@@ -116,7 +116,7 @@ class _DynamicAddBeneficiaryScreenState
           if (state
               .dynamicBeneficiaryFieldModel!.recipientBankOptions!.isNotEmpty) {
             recipientDetailsOptions = true;
-            print(recipientDetailsOptions);
+            debugPrint(recipientDetailsOptions.toString());
             options = state.dynamicBeneficiaryFieldModel!.recipientBankOptions!;
             selectedOption = options[0].type!;
           } else {
@@ -621,7 +621,7 @@ class _DynamicAddBeneficiaryScreenState
                                                 onCurrencySelected: (value) {
                                                   recipientCountryCode = value;
                                                   // value == User.countryCode;
-                                                  print(
+                                                  debugPrint(
                                                       "recipient Country code:$recipientCountryCode");
                                                 });
                                           } else {
@@ -716,7 +716,7 @@ class _DynamicAddBeneficiaryScreenState
                                               dynamicFormData[key] = controller
                                                   .text; // Collect the values from controllers
                                             });
-                                            print(dynamicFormData.toString());
+                                            debugPrint(dynamicFormData.toString());
 
                                             if (_formkey.currentState!
                                                 .validate()) {

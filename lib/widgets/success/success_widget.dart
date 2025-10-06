@@ -6,7 +6,6 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../constant_string/User.dart';
 import '../../utils/custom_style.dart';
-import '../../utils/strings.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../buttons/primary_button_widget.dart';
 
@@ -18,7 +17,7 @@ enum SuccessImageType {
 }
 
 class SuccessWidget extends StatefulWidget {
-  SuccessWidget({
+  const SuccessWidget({
     super.key,
     required this.imageType, // Accepting image type as a parameter
     required this.title,

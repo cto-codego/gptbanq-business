@@ -11,7 +11,7 @@ import 'package:page_transition/page_transition.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class RequestposScreen extends StatefulWidget {
   const RequestposScreen({super.key});
@@ -21,7 +21,7 @@ class RequestposScreen extends StatefulWidget {
 }
 
 class _RequestposScreenState extends State<RequestposScreen> {
-  PosBloc _posBloc = PosBloc();
+  final PosBloc _posBloc = PosBloc();
 
   @override
   void initState() {

@@ -18,19 +18,19 @@ class BeneficiaryIbanSelector extends StatefulWidget {
   final List<Iban> ibans;
 
   const BeneficiaryIbanSelector({
-    Key? key,
+    super.key,
     required this.ibanController,
     required this.label,
     required this.hint,
     required this.ibans,
-  }) : super(key: key);
+  });
 
   @override
   State<BeneficiaryIbanSelector> createState() => _BeneficiaryIbanSelectorState();
 }
 
 class _BeneficiaryIbanSelectorState extends State<BeneficiaryIbanSelector> {
-  FocusNode _focusNode = FocusNode();
+  final FocusNode _focusNode = FocusNode();
   bool _showBorder = false;
 
   @override
@@ -144,10 +144,9 @@ class _IbanSelectionModal extends StatefulWidget {
   final ValueChanged<Iban> onSelectIban;
 
   const _IbanSelectionModal({
-    Key? key,
     required this.ibans,
     required this.onSelectIban,
-  }) : super(key: key);
+  });
 
   @override
   State<_IbanSelectionModal> createState() => _IbanSelectionModalState();

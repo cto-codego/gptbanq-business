@@ -22,8 +22,7 @@ import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/buttons/secondary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
 import '../../widgets/input_fields/crypto_search_input_field.dart';
-import '../../widgets/toast/toast_util.dart';
-import '../Dashboard_screen/bloc/dashboard_bloc.dart' as dashboard_bloc;
+import '../../widgets/toast/custom_toast.dart';
 
 class CryptoScreen extends StatefulWidget {
   CryptoScreen({super.key, required this.isCryptoCall});
@@ -44,13 +43,14 @@ class _CryptoScreenState extends State<CryptoScreen> {
   ];
 
   Future<void> _onRefresh() async {
-    debugPrint('_onRefresh');
-
+    // Clear search and refetch coins
+    _search.clear();
+    FocusScope.of(context).unfocus();
+    setState(() {}); // update visible text field
     _cryptoBloc.add(GetcoinsEvent());
   }
 
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-
 
   @override
   void initState() {
@@ -69,7 +69,8 @@ class _CryptoScreenState extends State<CryptoScreen> {
 
   @override
   void dispose() {
-    _cryptoBloc.close(); // Close the bloc
+    _search.dispose();
+    _cryptoBloc.close();
     super.dispose();
   }
 
@@ -78,314 +79,303 @@ class _CryptoScreenState extends State<CryptoScreen> {
     final isKeyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
 
     return Scaffold(
-        backgroundColor: CustomColor.notificationBgColor,
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-        body: BlocListener(
-            bloc: _cryptoBloc,
-            listener: (context, CryptoState state) async {
-              if (state.coins!.status == 1) {
-                Eurocoin = state.coins!.curruncylist!.where((element) {
-                  final title = element.currencyName!.toLowerCase();
+      backgroundColor: CustomColor.notificationBgColor,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      body: BlocListener(
+        bloc: _cryptoBloc,
+        listener: (context, CryptoState state) async {
+          if (state.coins?.status == 1) {
+            // maintain Eurocoin
+            Eurocoin = state.coins!.curruncylist!.where((element) {
+              final title = element.currencyName!.toLowerCase();
+              const searc = 'euro';
+              return title.contains(searc);
+            }).toList();
 
-                  const searc = 'euro';
-
-                  return title.contains(searc);
+            // Reapply filter after data refresh based on current search text
+            final q = _search.text.trim().toLowerCase();
+            setState(() {
+              if (q.isEmpty) {
+                state.coins!.coin = state.coins!.curruncylist;
+              } else {
+                state.coins!.coin = state.coins!.curruncylist!.where((e) {
+                  final title = e.currencyName?.toLowerCase() ?? '';
+                  final symbol = e.currencySymbol?.toLowerCase() ?? '';
+                  return title.contains(q) || symbol.contains(q);
                 }).toList();
               }
+            });
+          }
 
-              if (state.statusModel?.status == 0) {
-                CustomToast.showError(
-                    context, "Sorry!", state.statusModel!.message!);
-              }
-            },
-            child: BlocBuilder(
-                bloc: _cryptoBloc,
-                builder: (context, CryptoState state) {
-                  return SafeArea(
-                      child: ProgressHUD(
-                        inAsyncCall: state.isloading,
-                        child: RefreshIndicator(
-                          onRefresh: _onRefresh,
-                          child: Container(
-                            margin: EdgeInsets.only(top: 30, left: 16, right: 16),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  padding: EdgeInsets.only(bottom: 10),
-                                  alignment: Alignment.center,
-                                  child: Text(
-                                    'Currency',
-                                    style: GoogleFonts.inter(
-                                        color: CustomColor.black,
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w500),
-                                  ),
-                                ),
-
-                                Container(
-                                  margin: EdgeInsets.only(top: 10, bottom: 10),
-                                  padding: EdgeInsets.all(16),
-                                  decoration: BoxDecoration(
-                                    color: CustomColor.whiteColor,
-                                    borderRadius: BorderRadius.circular(
-                                        16.0), // Rounded corners (16.dp)
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: CustomColor.black.withOpacity(0.1),
-                                        // var(--sds-color-black-100) equivalent
-                                        offset: const Offset(0, 0.25),
-                                        // var(--sds-size-depth-0) and var(--sds-size-depth-025)
-                                        blurRadius: 10, // var(--sds-size-depth-100)
-                                      ),
-                                      // Second shadow definition
-                                      BoxShadow(
-                                        color: CustomColor.black.withOpacity(0.2),
-                                        // var(--sds-color-black-200) equivalent
-                                        offset: const Offset(0, 0.25),
-                                        // var(--sds-size-depth-0) and var(--sds-size-depth-025)
-                                        blurRadius: 10, // var(--sds-size-depth-100)
-                                      ),
-                                    ],
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                    children: [
-                                      Expanded(
-                                        child: Column(
-                                          mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-                                            Padding(
-                                              padding:
-                                              const EdgeInsets.only(bottom: 5),
-                                              child: Text(
-                                                'YOUR PORTFOLIO CRYPTO',
-                                                style: GoogleFonts.inter(
-                                                  color: CustomColor
-                                                      .inputFieldTitleTextColor,
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ),
-                                            ),
-                                            RichText(
-                                              text: TextSpan(
-                                                children: [
-                                                  if (state
-                                                      .coins!.portfolio!.isNotEmpty)
-                                                    TextSpan(
-                                                      text: state.coins!.portfolio!,
-                                                      style: GoogleFonts.inter(
-                                                        color: CustomColor.black,
-                                                        fontSize: 36,
-                                                        fontWeight: FontWeight.w500,
-                                                      ),
-                                                    ),
-                                                ],
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  margin: EdgeInsets.symmetric(vertical: 10),
-                                  padding: EdgeInsets.all(4),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(24),
-                                    color: CustomColor.currencyCustomSelectorColor,
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Expanded(
-                                        child: InkWell(
-                                          onTap: () {
-                                            setState(() {
-                                              cashPortfolio = true;
-                                            });
-                                          },
-                                          child: Container(
-                                            height: 41,
-                                            alignment: Alignment.center,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                              BorderRadius.circular(24),
-                                              color: cashPortfolio
-                                                  ? CustomColor.whiteColor
-                                                  : CustomColor
-                                                  .currencyCustomSelectorColor,
-                                              boxShadow: cashPortfolio
-                                                  ? [
-                                                BoxShadow(
-                                                  color: Color(0x0D000000),
-                                                  // Shadow color
-                                                  offset: Offset(0, 2),
-                                                  // Offset of the shadow
-                                                  blurRadius: 4,
-                                                  // Blur radius
-                                                  spreadRadius:
-                                                  0, // Spread radius (0px)
-                                                ),
-                                              ]
-                                                  : [],
-                                            ),
-                                            child: Text(
-                                              'Cash Portfolio',
-                                              style: GoogleFonts.inter(
-                                                  color: cashPortfolio
-                                                      ? CustomColor.black
-                                                      : CustomColor.black
-                                                      .withOpacity(0.6),
-                                                  fontSize: 13,
-                                                  fontWeight: FontWeight.w400),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: InkWell(
-                                          onTap: () {
-                                            setState(() {
-                                              cashPortfolio = false;
-                                            });
-                                          },
-                                          child: Container(
-                                            height: 41,
-                                            alignment: Alignment.center,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                              BorderRadius.circular(24),
-                                              color: cashPortfolio
-                                                  ? CustomColor
-                                                  .currencyCustomSelectorColor
-                                                  : CustomColor.whiteColor,
-                                              boxShadow: cashPortfolio
-                                                  ? []
-                                                  : [
-                                                BoxShadow(
-                                                  color: Color(0x0D000000),
-                                                  // Shadow color
-                                                  offset: Offset(0, 2),
-                                                  // Offset of the shadow
-                                                  blurRadius: 4,
-                                                  // Blur radius
-                                                  spreadRadius:
-                                                  0, // Spread radius (0px)
-                                                ),
-                                              ],
-                                            ),
-                                            child: Text(
-                                              'Crypto Portfolio',
-                                              style: GoogleFonts.inter(
-                                                  color: cashPortfolio
-                                                      ? CustomColor.black
-                                                      .withOpacity(0.6)
-                                                      : CustomColor.black,
-                                                  fontSize: 13,
-                                                  fontWeight: FontWeight.w400),
-                                            ),
-                                          ),
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                                //list section
-
-                                //cash portfolio section
-                                cashPortfolio
-                                    ? _cashPortfolioWidget(context, state)
-                                    :
-
-                                //crypto section
-                                Flexible(
-                                  child: Container(
-                                    padding: EdgeInsets.all(16), // Padding
-                                    decoration: BoxDecoration(
-                                      color: CustomColor.whiteColor,
-                                      borderRadius: BorderRadius.circular(16),
-                                      border: Border.all(
-                                        width: 1, // Border width
-                                        color: CustomColor.black
-                                            .withOpacity(0.1),
-                                      ),
-                                    ),
-                                    child: Column(
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                              bottom: 5),
-                                          child: CryptoSearchInputWidget(
-                                            controller: _search,
-                                            onChanged: (String v) {
-                                              if (v.isEmpty ||
-                                                  _search.text == '') {
-                                                setState(() {
-                                                  state.coins!.coin = state
-                                                      .coins!.curruncylist;
-                                                });
-                                              } else {
-                                                final list2 = state
-                                                    .coins!.curruncylist!
-                                                    .where((element) {
-                                                  final title = element
-                                                      .currencyName!
-                                                      .toLowerCase();
-                                                  final symbol = element
-                                                      .currencySymbol!
-                                                      .toLowerCase();
-
-                                                  final searc =
-                                                  v.toLowerCase();
-                                                  return title
-                                                      .contains(searc) ||
-                                                      symbol.contains(searc);
-                                                }).toList();
-
-                                                setState(() {
-                                                  state.coins!.coin = list2;
-                                                });
-                                              }
-                                            },
-                                          ),
-                                        ),
-                                        Expanded(
-                                            child: CoinListView(
-                                              coins: state.coins!.coin!,
-                                            )),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ],
+          if (state.statusModel?.status == 0) {
+            CustomToast.showError(
+                context, "Sorry!", state.statusModel!.message!);
+          }
+        },
+        child: BlocBuilder(
+          bloc: _cryptoBloc,
+          builder: (context, CryptoState state) {
+            return SafeArea(
+              child: ProgressHUD(
+                inAsyncCall: state.isloading,
+                child: RefreshIndicator(
+                  onRefresh: _onRefresh,
+                  child: Container(
+                    margin: const EdgeInsets.only(top: 30, left: 16, right: 16),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.only(bottom: 10),
+                          alignment: Alignment.center,
+                          child: Text(
+                            'Currency',
+                            style: GoogleFonts.inter(
+                              color: CustomColor.black,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ),
-                      ));
-                })),
-        floatingActionButton:
-        isKeyboardOpen ? null : CustomFloatingActionButton()
 
-      // bottomNavigationBar: CustomBottomBar(index: 1),
+                        Container(
+                          margin: const EdgeInsets.only(top: 10, bottom: 10),
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: CustomColor.whiteColor,
+                            borderRadius: BorderRadius.circular(16.0),
+                            boxShadow: [
+                              BoxShadow(
+                                color: CustomColor.black.withOpacity(0.1),
+                                offset: const Offset(0, 0.25),
+                                blurRadius: 10,
+                              ),
+                              BoxShadow(
+                                color: CustomColor.black.withOpacity(0.2),
+                                offset: const Offset(0, 0.25),
+                                blurRadius: 10,
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(bottom: 5),
+                                      child: Text(
+                                        'YOUR PORTFOLIO CRYPTO',
+                                        style: GoogleFonts.inter(
+                                          color: CustomColor
+                                              .inputFieldTitleTextColor,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ),
+                                    ),
+                                    RichText(
+                                      text: TextSpan(
+                                        children: [
+                                          if (state.coins?.portfolio
+                                                  ?.isNotEmpty ==
+                                              true)
+                                            TextSpan(
+                                              text: state.coins!.portfolio!,
+                                              style: GoogleFonts.inter(
+                                                color: CustomColor.black,
+                                                fontSize: 36,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        Container(
+                          margin: const EdgeInsets.symmetric(vertical: 10),
+                          padding: const EdgeInsets.all(4),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(24),
+                            color: CustomColor.currencyCustomSelectorColor,
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: InkWell(
+                                  onTap: () {
+                                    setState(() {
+                                      cashPortfolio = true;
+                                    });
+                                  },
+                                  child: Container(
+                                    height: 41,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(24),
+                                      color: cashPortfolio
+                                          ? CustomColor.whiteColor
+                                          : CustomColor
+                                              .currencyCustomSelectorColor,
+                                      boxShadow: cashPortfolio
+                                          ? [
+                                              const BoxShadow(
+                                                color: Color(0x0D000000),
+                                                offset: Offset(0, 2),
+                                                blurRadius: 4,
+                                              ),
+                                            ]
+                                          : [],
+                                    ),
+                                    child: Text(
+                                      'Cash Portfolio',
+                                      style: GoogleFonts.inter(
+                                        color: cashPortfolio
+                                            ? CustomColor.black
+                                            : CustomColor.black
+                                                .withOpacity(0.6),
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: InkWell(
+                                  onTap: () {
+                                    setState(() {
+                                      cashPortfolio = false;
+                                    });
+                                  },
+                                  child: Container(
+                                    height: 41,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(24),
+                                      color: cashPortfolio
+                                          ? CustomColor
+                                              .currencyCustomSelectorColor
+                                          : CustomColor.whiteColor,
+                                      boxShadow: cashPortfolio
+                                          ? []
+                                          : [
+                                              const BoxShadow(
+                                                color: Color(0x0D000000),
+                                                offset: Offset(0, 2),
+                                                blurRadius: 4,
+                                              ),
+                                            ],
+                                    ),
+                                    child: Text(
+                                      'Crypto Portfolio',
+                                      style: GoogleFonts.inter(
+                                        color: cashPortfolio
+                                            ? CustomColor.black.withOpacity(0.6)
+                                            : CustomColor.black,
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w400,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        // list section
+                        cashPortfolio
+                            ? _cashPortfolioWidget(context, state)
+                            : Flexible(
+                                child: Container(
+                                  padding: const EdgeInsets.all(16),
+                                  decoration: BoxDecoration(
+                                    color: CustomColor.whiteColor,
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(
+                                      width: 1,
+                                      color: CustomColor.black.withOpacity(0.1),
+                                    ),
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(bottom: 5),
+                                        child: CryptoSearchInputWidget(
+                                          controller: _search,
+                                          onChanged: (String v) {
+                                            if (v.isEmpty ||
+                                                _search.text == '') {
+                                              setState(() {
+                                                state.coins!.coin =
+                                                    state.coins!.curruncylist;
+                                              });
+                                            } else {
+                                              final list2 = state
+                                                  .coins!.curruncylist!
+                                                  .where((element) {
+                                                final title = element
+                                                    .currencyName!
+                                                    .toLowerCase();
+                                                final symbol = element
+                                                    .currencySymbol!
+                                                    .toLowerCase();
+                                                final searc = v.toLowerCase();
+                                                return title.contains(searc) ||
+                                                    symbol.contains(searc);
+                                              }).toList();
+
+                                              setState(() {
+                                                state.coins!.coin = list2;
+                                              });
+                                            }
+                                          },
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: CoinListView(
+                                          coins: state.coins?.coin ?? const [],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+      floatingActionButton:
+          isKeyboardOpen ? null : CustomFloatingActionButton(),
     );
   }
 
-  _cashPortfolioWidget(BuildContext context, CryptoState state) {
+  Container _cashPortfolioWidget(BuildContext context, CryptoState state) {
     return Container(
-      padding: EdgeInsets.all(16), // Padding
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: CustomColor.whiteColor,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          width: 1, // Border width
+          width: 1,
           color: CustomColor.black.withOpacity(0.1),
         ),
       ),
@@ -404,7 +394,6 @@ class _CryptoScreenState extends State<CryptoScreen> {
                   final list2 = state.coins!.curruncylist!.where((element) {
                     final title = element.currencyName!.toLowerCase();
                     final symbol = element.currencySymbol!.toLowerCase();
-
                     final searc = v.toLowerCase();
                     return title.contains(searc) || symbol.contains(searc);
                   }).toList();
@@ -432,14 +421,14 @@ class _CryptoScreenState extends State<CryptoScreen> {
               });
             },
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              margin: EdgeInsets.only(top: 10), // Optional margin
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              margin: const EdgeInsets.only(top: 10),
               decoration: BoxDecoration(
                 color: CustomColor.whiteColor,
-                borderRadius: BorderRadius.circular(10), // Border radius
+                borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color: CustomColor.black.withOpacity(0.1),
-                  width: 1, // Border width
+                  width: 1,
                 ),
               ),
               child: Row(
@@ -451,18 +440,18 @@ class _CryptoScreenState extends State<CryptoScreen> {
                       Eurocoin![0].image!.isEmpty
                           ? Container()
                           : Container(
-                        width: 48,
-                        height: 48,
-                        margin: const EdgeInsets.only(right: 10),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          image: DecorationImage(
-                            image: NetworkImage(Eurocoin![0].image!),
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      ),
+                              width: 48,
+                              height: 48,
+                              margin: const EdgeInsets.only(right: 10),
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                image: DecorationImage(
+                                  image: NetworkImage(Eurocoin![0].image!),
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -507,7 +496,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
     NotificationSettings settings = await _firebaseMessaging.requestPermission(
         alert: true, badge: true, sound: true);
 
-    print("123Settings registered: ${settings.authorizationStatus}");
+    debugPrint("123Settings registered: ${settings.authorizationStatus}");
   }
 
   void firebaseCloudMessaging_Listeners(BuildContext context) {
@@ -524,46 +513,28 @@ class _CryptoScreenState extends State<CryptoScreen> {
             } else if (message.data['category'] == 'confirm_transaction') {
               Approvecoinconvert(message);
             }
-            // else if (message.data['category'] == 'move_cryptoeur_to_iban') {
-            //   ApprovetransferEurotoiban(message);
-            // }
-            // else if (message.data['category'] ==
-            //     'iban_confirm_transaction_crypto') {
-            //   ApproveEurotocrypto(message);
-            // }
           }
         } catch (e) {
-          debugPrint(e.toString());
+          debugPrint(e.toString().toString());
         }
       }
     });
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       debugPrint('A new onmessage event was published!');
-
       debugPrint('message *** ${message.data}');
-
       try {
         if (message.notification != null) {
           debugPrint(message.data['category']);
-
           if (message.data['category'] == 'iban_confirm_transaction') {
             approveMovefromwallets(message);
           } else if (message.data['category'] == 'confirm_transaction') {
             log.log(' Message data: ${message.toMap()}', name: "onMessage");
-
             Approvecoinconvert(message);
           }
-          // else if (message.data['category'] == 'move_cryptoeur_to_iban') {
-          //   ApprovetransferEurotoiban(message);
-          // }
-          // else if (message.data['category'] ==
-          //     'iban_confirm_transaction_crypto') {
-          //   ApproveEurotocrypto(message);
-          // }
         }
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
       }
     });
 
@@ -571,7 +542,6 @@ class _CryptoScreenState extends State<CryptoScreen> {
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       debugPrint('A new onMessageOpenedApp event was published!');
-
       try {
         if (message.notification != null) {
           if (message.data['category'] == 'iban_confirm_transaction') {
@@ -579,341 +549,14 @@ class _CryptoScreenState extends State<CryptoScreen> {
           } else if (message.data['category'] == 'confirm_transaction') {
             Approvecoinconvert(message);
           }
-          // else if (message.data['category'] == 'move_cryptoeur_to_iban') {
-          //   ApprovetransferEurotoiban(message);
-          // }
-          // else if (message.data['category'] ==
-          //     'iban_confirm_transaction_crypto') {
-          //   ApproveEurotocrypto(message);
-          // }
         }
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
       }
     });
   }
 
-  // ApprovetransferEurotoiban(RemoteMessage message) {
-  //   try {
-  //     showGeneralDialog(
-  //       context: context,
-  //       pageBuilder: (BuildContext buildContext, Animation<double> animation,
-  //           Animation<double> secondaryAnimation) {
-  //         return Container(
-  //           color: Colors.white,
-  //           height: MediaQuery.of(context).size.height,
-  //           width: MediaQuery.of(context).size.width,
-  //           child: Center(
-  //             child: SizedBox(
-  //               width: MediaQuery.of(context).size.width,
-  //               child: Material(
-  //                 color: Colors.transparent,
-  //                 child: Column(
-  //                   children: [
-  //                     Expanded(
-  //                       child: ScrollConfiguration(
-  //                         behavior: CustomScrollBehavior(),
-  //                         child: Padding(
-  //                           padding: const EdgeInsets.only(left: 18, right: 18),
-  //                           child: ListView(
-  //                             // crossAxisAlignment: CrossAxisAlignment.center,
-  //                             children: [
-  //                               const SizedBox(height: 20),
-  //                               Text(
-  //                                 message.notification!.title!,
-  //                                 style: const TextStyle(
-  //                                   fontSize: 18,
-  //                                   color: Colors.black,
-  //                                   fontWeight: FontWeight.w600,
-  //                                   fontFamily: 'pop',
-  //                                 ),
-  //                                 textAlign: TextAlign.center,
-  //                               ),
-  //                               const SizedBox(height: 40),
-  //                               Image.asset(
-  //                                 'images/bell.png',
-  //                                 color: const Color(0xff090B78),
-  //                                 width: 100,
-  //                                 height: 100,
-  //                               ),
-  //                               const SizedBox(height: 40),
-  //                               Container(
-  //                                 padding: const EdgeInsets.all(10),
-  //                                 decoration: BoxDecoration(
-  //                                     color: Colors.white,
-  //                                     borderRadius: BorderRadius.circular(10)),
-  //                                 child: Column(
-  //                                   crossAxisAlignment:
-  //                                       CrossAxisAlignment.center,
-  //                                   mainAxisAlignment: MainAxisAlignment.center,
-  //                                   children: [
-  //                                     const SizedBox(height: 20),
-  //                                     Text(
-  //                                       message.notification!.body!,
-  //                                       textAlign: TextAlign.center,
-  //                                       style: const TextStyle(
-  //                                         fontSize: 14,
-  //                                         color: Colors.black,
-  //                                         fontWeight: FontWeight.w500,
-  //                                         fontFamily: 'pop',
-  //                                       ),
-  //                                     ),
-  //                                     const SizedBox(
-  //                                       height: 20,
-  //                                     ),
-  //                                   ],
-  //                                 ),
-  //                               ),
-  //                               const SizedBox(height: 100),
-  //                               Container(
-  //                                 margin: const EdgeInsets.symmetric(
-  //                                     horizontal: 10),
-  //                                 alignment: Alignment.center,
-  //                                 decoration: BoxDecoration(
-  //                                     borderRadius: BorderRadius.circular(100),
-  //                                     gradient: const LinearGradient(colors: [
-  //                                       Color(0xff090B78),
-  //                                       Color(0xff090B78)
-  //                                     ])),
-  //                                 child: ElevatedButton(
-  //                                   onPressed: () {
-  //                                     _cryptoBloc.add(ApproveEurotoIbanEvent(
-  //                                       uniqueId: message.data['unique_id'],
-  //                                       completed: 'Completed',
-  //                                     ));
-  //                                     Navigator.popUntil(
-  //                                         context, (route) => route.isFirst);
-  //                                   },
-  //                                   style: ElevatedButton.styleFrom(
-  //                                       shape: RoundedRectangleBorder(
-  //                                           borderRadius:
-  //                                               BorderRadius.circular(15.0)),
-  //                                       elevation: 0,
-  //                                       shadowColor: Colors.transparent,
-  //                                       // : Colorprimarys.transparent,
-  //                                       backgroundColor:
-  //                                           const Color(0xff191C32),
-  //                                       minimumSize: const Size.fromHeight(50)),
-  //                                   child: const Text(
-  //                                     "Confirm",
-  //                                     style: TextStyle(
-  //                                         color: Colors.white,
-  //                                         fontSize: 16,
-  //                                         fontFamily: 'pop',
-  //                                         fontWeight: FontWeight.w600),
-  //                                   ),
-  //                                 ),
-  //                               ),
-  //                               const SizedBox(height: 50),
-  //                               InkWell(
-  //                                 onTap: () {
-  //                                   Navigator.popUntil(
-  //                                       context, (route) => route.isFirst);
-  //                                   _cryptoBloc.add(ApproveEurotoIbanEvent(
-  //                                     uniqueId: message.data['unique_id'],
-  //                                     completed: 'Canceled',
-  //                                   ));
-  //                                 },
-  //                                 child: Container(
-  //                                   alignment: Alignment.center,
-  //                                   width: double.infinity,
-  //                                   height: 40,
-  //                                   child: Text(
-  //                                     'Cancel',
-  //                                     style: TextStyle(
-  //                                       color: Colors.black.withOpacity(0.7),
-  //                                       fontSize: 16,
-  //                                       decoration: TextDecoration.underline,
-  //                                       fontFamily: 'pop',
-  //                                     ),
-  //                                   ),
-  //                                 ),
-  //                               )
-  //                             ],
-  //                           ),
-  //                         ),
-  //                       ),
-  //                     ),
-  //                   ],
-  //                 ),
-  //               ),
-  //             ),
-  //           ),
-  //         );
-  //       },
-  //       barrierDismissible: true,
-  //       barrierLabel:
-  //           MaterialLocalizations.of(context).modalBarrierDismissLabel,
-  //       barrierColor: Colors.black.withOpacity(0.1),
-  //       transitionDuration: const Duration(milliseconds: 0),
-  //     );
-  //   } catch (e) {
-  //     debugPrint(e.toString());
-  //   }
-  //   ;
-  // }
-
-  // ApproveEurotocrypto(
-  //     {required String title, required String body, required String uniqueId}) {
-  //   try {
-  //     showGeneralDialog(
-  //       context: context,
-  //       pageBuilder: (BuildContext buildContext, Animation<double> animation,
-  //           Animation<double> secondaryAnimation) {
-  //         return Container(
-  //           color: Colors.white,
-  //           height: MediaQuery.of(context).size.height,
-  //           width: MediaQuery.of(context).size.width,
-  //           child: Center(
-  //             child: SizedBox(
-  //               width: MediaQuery.of(context).size.width,
-  //               child: Material(
-  //                 color: Colors.transparent,
-  //                 child: Column(
-  //                   children: [
-  //                     Expanded(
-  //                       child: ScrollConfiguration(
-  //                         behavior: CustomScrollBehavior(),
-  //                         child: Padding(
-  //                           padding: const EdgeInsets.only(left: 18, right: 18),
-  //                           child: ListView(
-  //                             // crossAxisAlignment: CrossAxisAlignment.center,
-  //                             children: [
-  //                               const SizedBox(height: 20),
-  //                               Text(
-  //                                 title,
-  //                                 style: const TextStyle(
-  //                                   fontSize: 18,
-  //                                   color: Colors.black,
-  //                                   fontWeight: FontWeight.w600,
-  //                                   fontFamily: 'pop',
-  //                                 ),
-  //                                 textAlign: TextAlign.center,
-  //                               ),
-  //                               const SizedBox(height: 40),
-  //                               Image.asset(
-  //                                 'images/bell.png',
-  //                                 color: const Color(0xff090B78),
-  //                                 width: 100,
-  //                                 height: 100,
-  //                               ),
-  //                               const SizedBox(height: 40),
-  //                               Container(
-  //                                 padding: const EdgeInsets.all(10),
-  //                                 decoration: BoxDecoration(
-  //                                     color: Colors.white,
-  //                                     borderRadius: BorderRadius.circular(10)),
-  //                                 child: Column(
-  //                                   crossAxisAlignment:
-  //                                       CrossAxisAlignment.center,
-  //                                   mainAxisAlignment: MainAxisAlignment.center,
-  //                                   children: [
-  //                                     const SizedBox(height: 20),
-  //                                     Text(
-  //                                       body,
-  //                                       textAlign: TextAlign.center,
-  //                                       style: const TextStyle(
-  //                                         fontSize: 14,
-  //                                         color: Colors.black,
-  //                                         fontWeight: FontWeight.w500,
-  //                                         fontFamily: 'pop',
-  //                                       ),
-  //                                     ),
-  //                                     const SizedBox(
-  //                                       height: 20,
-  //                                     ),
-  //                                   ],
-  //                                 ),
-  //                               ),
-  //                               const SizedBox(height: 100),
-  //                               Container(
-  //                                 margin: const EdgeInsets.symmetric(
-  //                                     horizontal: 10),
-  //                                 alignment: Alignment.center,
-  //                                 decoration: BoxDecoration(
-  //                                     borderRadius: BorderRadius.circular(100),
-  //                                     gradient: const LinearGradient(colors: [
-  //                                       Color(0xff090B78),
-  //                                       Color(0xff090B78)
-  //                                     ])),
-  //                                 child: ElevatedButton(
-  //                                   onPressed: () {
-  //                                     _cryptoBloc.add(ApproveEurotoCryptoEvent(
-  //                                       uniqueId: uniqueId,
-  //                                       completed: 'Completed',
-  //                                     ));
-  //                                     Navigator.popUntil(
-  //                                         context, (route) => route.isFirst);
-  //                                   },
-  //                                   style: ElevatedButton.styleFrom(
-  //                                       shape: RoundedRectangleBorder(
-  //                                           borderRadius:
-  //                                               BorderRadius.circular(15.0)),
-  //                                       backgroundColor: Colors.transparent,
-  //                                       elevation: 0,
-  //                                       shadowColor: Colors.transparent,
-  //                                       minimumSize: const Size.fromHeight(50)),
-  //                                   child: const Text(
-  //                                     "Confirm",
-  //                                     style: TextStyle(
-  //                                         color: Colors.white,
-  //                                         fontSize: 16,
-  //                                         fontFamily: 'pop',
-  //                                         fontWeight: FontWeight.w600),
-  //                                   ),
-  //                                 ),
-  //                               ),
-  //                               const SizedBox(height: 50),
-  //                               InkWell(
-  //                                 onTap: () {
-  //                                   // Navigator.pop(context);
-  //                                   _cryptoBloc.add(ApproveEurotoCryptoEvent(
-  //                                     uniqueId: uniqueId,
-  //                                     completed: 'Canceled',
-  //                                   ));
-  //
-  //                                   Navigator.popUntil(
-  //                                       context, (route) => route.isFirst);
-  //                                 },
-  //                                 child: Container(
-  //                                   alignment: Alignment.center,
-  //                                   width: double.infinity,
-  //                                   height: 40,
-  //                                   child: Text(
-  //                                     'Cancel',
-  //                                     style: TextStyle(
-  //                                       color: Colors.black.withOpacity(0.7),
-  //                                       fontSize: 16,
-  //                                       decoration: TextDecoration.underline,
-  //                                       fontFamily: 'pop',
-  //                                     ),
-  //                                   ),
-  //                                 ),
-  //                               )
-  //                             ],
-  //                           ),
-  //                         ),
-  //                       ),
-  //                     ),
-  //                   ],
-  //                 ),
-  //               ),
-  //             ),
-  //           ),
-  //         );
-  //       },
-  //       barrierDismissible: true,
-  //       barrierLabel:
-  //           MaterialLocalizations.of(context).modalBarrierDismissLabel,
-  //       barrierColor: Colors.black.withOpacity(0.1),
-  //       transitionDuration: const Duration(milliseconds: 0),
-  //     );
-  //   } catch (e) {
-  //     debugPrint(e.toString());
-  //   }
-  // }
-
-  approveMovefromwallets(RemoteMessage message) {
+  void approveMovefromwallets(RemoteMessage message) {
     try {
       showGeneralDialog(
         context: context,
@@ -936,7 +579,6 @@ class _CryptoScreenState extends State<CryptoScreen> {
                           child: Padding(
                             padding: const EdgeInsets.only(left: 16, right: 16),
                             child: ListView(
-                              // crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 const SizedBox(height: 20),
                                 Text(
@@ -970,7 +612,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                       borderRadius: BorderRadius.circular(10)),
                                   child: Column(
                                     crossAxisAlignment:
-                                    CrossAxisAlignment.center,
+                                        CrossAxisAlignment.center,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       const SizedBox(height: 20),
@@ -983,23 +625,24 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                           fontWeight: FontWeight.w500,
                                         ),
                                       ),
-                                      const SizedBox(
-                                        height: 20,
-                                      ),
+                                      const SizedBox(height: 20),
                                     ],
                                   ),
                                 ),
                                 const SizedBox(height: 100),
                                 PrimaryButtonWidget(
                                   onPressed: () {
-                                    _cryptoBloc.add(ApproveMoveWalletsEvent(
-                                      uniqueId: message.data['unique_id'],
-                                      completed: 'Completed',
-                                    ));
+                                    _cryptoBloc.add(
+                                      ApproveMoveWalletsEvent(
+                                        uniqueId: message.data['unique_id'],
+                                        completed: 'Completed',
+                                      ),
+                                    );
                                     CustomToast.showSuccess(
-                                        context,
-                                        "Thank You!",
-                                        "Transaction has been confirmed");
+                                      context,
+                                      "Thank You!",
+                                      "Transaction has been confirmed",
+                                    );
                                     Navigator.popUntil(
                                         context, (route) => route.isFirst);
                                   },
@@ -1007,14 +650,19 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                 ),
                                 SecondaryButtonWidget(
                                   onPressed: () {
-                                    CustomToast.showError(context, "Sorry!!",
-                                        "Transaction has been cancelled");
+                                    CustomToast.showError(
+                                      context,
+                                      "Sorry!!",
+                                      "Transaction has been cancelled",
+                                    );
                                     Navigator.popUntil(
                                         context, (route) => route.isFirst);
-                                    _cryptoBloc.add(ApproveMoveWalletsEvent(
-                                      uniqueId: message.data['unique_id'],
-                                      completed: 'Canceled',
-                                    ));
+                                    _cryptoBloc.add(
+                                      ApproveMoveWalletsEvent(
+                                        uniqueId: message.data['unique_id'],
+                                        completed: 'Canceled',
+                                      ),
+                                    );
                                   },
                                   buttonText: "Cancel",
                                   apiBackgroundColor: CustomColor.whiteColor,
@@ -1033,17 +681,16 @@ class _CryptoScreenState extends State<CryptoScreen> {
         },
         barrierDismissible: true,
         barrierLabel:
-        MaterialLocalizations.of(context).modalBarrierDismissLabel,
+            MaterialLocalizations.of(context).modalBarrierDismissLabel,
         barrierColor: Colors.black.withOpacity(0.1),
         transitionDuration: const Duration(milliseconds: 0),
       );
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
     }
-    ;
   }
 
-  Approvecoinconvert(RemoteMessage message) {
+  void Approvecoinconvert(RemoteMessage message) {
     try {
       showGeneralDialog(
         context: context,
@@ -1066,7 +713,6 @@ class _CryptoScreenState extends State<CryptoScreen> {
                           child: Padding(
                             padding: const EdgeInsets.only(left: 16, right: 16),
                             child: ListView(
-                              // crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 const SizedBox(height: 20),
                                 Text(
@@ -1100,7 +746,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                       borderRadius: BorderRadius.circular(10)),
                                   child: Column(
                                     crossAxisAlignment:
-                                    CrossAxisAlignment.center,
+                                        CrossAxisAlignment.center,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       const SizedBox(height: 20),
@@ -1113,23 +759,24 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                           fontWeight: FontWeight.w500,
                                         ),
                                       ),
-                                      const SizedBox(
-                                        height: 20,
-                                      ),
+                                      const SizedBox(height: 20),
                                     ],
                                   ),
                                 ),
                                 const SizedBox(height: 100),
                                 PrimaryButtonWidget(
                                   onPressed: () {
-                                    _cryptoBloc.add(ApproveTransactionEvent(
-                                      uniqueId: message.data['unique_id'],
-                                      completed: 'Completed',
-                                    ));
+                                    _cryptoBloc.add(
+                                      ApproveTransactionEvent(
+                                        uniqueId: message.data['unique_id'],
+                                        completed: 'Completed',
+                                      ),
+                                    );
                                     CustomToast.showSuccess(
-                                        context,
-                                        "Thank You!",
-                                        "Transaction has been confirmed");
+                                      context,
+                                      "Thank You!",
+                                      "Transaction has been confirmed",
+                                    );
                                     Navigator.popUntil(
                                         context, (route) => route.isFirst);
                                   },
@@ -1137,14 +784,19 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                 ),
                                 SecondaryButtonWidget(
                                   onPressed: () {
-                                    CustomToast.showError(context, "Sorry!!",
-                                        "Transaction has been cancelled");
+                                    CustomToast.showError(
+                                      context,
+                                      "Sorry!!",
+                                      "Transaction has been cancelled",
+                                    );
                                     Navigator.popUntil(
                                         context, (route) => route.isFirst);
-                                    _cryptoBloc.add(ApproveTransactionEvent(
-                                      uniqueId: message.data['unique_id'],
-                                      completed: 'Canceled',
-                                    ));
+                                    _cryptoBloc.add(
+                                      ApproveTransactionEvent(
+                                        uniqueId: message.data['unique_id'],
+                                        completed: 'Canceled',
+                                      ),
+                                    );
                                   },
                                   buttonText: "Cancel",
                                   apiBackgroundColor: CustomColor.whiteColor,
@@ -1163,21 +815,20 @@ class _CryptoScreenState extends State<CryptoScreen> {
         },
         barrierDismissible: true,
         barrierLabel:
-        MaterialLocalizations.of(context).modalBarrierDismissLabel,
+            MaterialLocalizations.of(context).modalBarrierDismissLabel,
         barrierColor: Colors.black.withOpacity(0.1),
         transitionDuration: const Duration(milliseconds: 0),
       );
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
     }
-    ;
   }
 }
 
 class CoinListView extends StatelessWidget {
-  final List<Coin> coins; // Replace 'Coin' with your actual model class
+  final List<Coin> coins;
 
-  const CoinListView({Key? key, required this.coins}) : super(key: key);
+  const CoinListView({super.key, required this.coins});
 
   @override
   Widget build(BuildContext context) {
@@ -1199,19 +850,20 @@ class CoinListView extends StatelessWidget {
                   duration: const Duration(milliseconds: 500),
                   child: CoinDetails(
                     symbol: coins[index].currencySymbol!,
+                    isMemoShow: coins[index].isMemo!,
                   ),
                 ),
               );
             },
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              margin: EdgeInsets.only(top: 10), // Optional margin
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              margin: const EdgeInsets.only(top: 10),
               decoration: BoxDecoration(
                 color: CustomColor.whiteColor,
-                borderRadius: BorderRadius.circular(10), // Border radius
+                borderRadius: BorderRadius.circular(10),
                 border: Border.all(
                   color: CustomColor.black.withOpacity(0.1),
-                  width: 1, // Border width
+                  width: 1,
                 ),
               ),
               child: Row(
@@ -1224,18 +876,18 @@ class CoinListView extends StatelessWidget {
                         coins[index].image!.isEmpty
                             ? Container()
                             : Container(
-                          width: 48,
-                          height: 48,
-                          margin: const EdgeInsets.only(right: 10),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            image: DecorationImage(
-                              image: NetworkImage(coins[index].image!),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                        ),
+                                width: 48,
+                                height: 48,
+                                margin: const EdgeInsets.only(right: 10),
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  image: DecorationImage(
+                                    image: NetworkImage(coins[index].image!),
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
                         Expanded(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.start,
@@ -1297,18 +949,12 @@ class CoinListView extends StatelessWidget {
 
 Future myBackgroundMessageHandler(RemoteMessage message) async {
   if (message.data.isNotEmpty) {
-    // Handle data message
     debugPrint(
         'dashboard screen on myBackgroundMessageHandler dashboed $message');
-    // final dynamic data = message.data;
   }
 
   if (message.notification != null) {
-    // Handle notification message
     debugPrint(
         'dashboard screen on myBackgroundMessageHandler dashbord $message');
-    // final dynamic notification = message.notification;
   }
-
-  // Or do other work.
 }

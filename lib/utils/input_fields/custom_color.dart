@@ -50,7 +50,7 @@ class CustomColor {
       return Color(int.parse(colorString, radix: 16));
     } catch (e) {
       // Handle any parsing errors
-      print("Error parsing color: $e");
+      debugPrint("Error parsing color: $e");
       return null; // Return null if there's an error
     }
   }

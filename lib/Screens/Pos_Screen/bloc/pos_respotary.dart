@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:gptbanqbusiness/Models/Card_details_model.dart';
 import 'package:gptbanqbusiness/Models/pos/check_pos_module_model.dart';
 import 'package:gptbanqbusiness/Models/pos/coin_list_model.dart';
 import 'package:gptbanqbusiness/Models/pos/crypto_gateway_currency_list_model.dart';
@@ -13,7 +12,6 @@ import 'package:gptbanqbusiness/Models/status_model.dart';
 import 'package:gptbanqbusiness/Models/terminal_models.dart';
 import 'package:gptbanqbusiness/Models/terminal_trx_model.dart';
 import 'package:gptbanqbusiness/Models/trx_model.dart';
-import 'package:gptbanqbusiness/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
 import 'package:gptbanqbusiness/networking/network_manager.dart';
 import 'package:gptbanqbusiness/utils/api_exception.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
@@ -23,6 +21,7 @@ import 'package:flutter/cupertino.dart';
 import '../../../Models/pos/create_qr_model.dart';
 import '../../../Models/pos/crypto_order_cancel_model.dart';
 import '../../../Models/pos/get_crypto_transaction_info_model.dart';
+import '../../../networking/app_config.dart';
 
 class PosRespo {
   Future checkpos() async {
@@ -38,22 +37,22 @@ class PosRespo {
         "token": token,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointCheckpos);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return PosstatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -70,22 +69,22 @@ class PosRespo {
         "token": token,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointRequestpos);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -102,22 +101,22 @@ class PosRespo {
         "token": token,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointTerminaldevices);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return TerminalDevicesmodel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -137,22 +136,22 @@ class PosRespo {
         "page": page
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointTerminaltrx);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return Trxmodel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -173,22 +172,22 @@ class PosRespo {
         "status": status
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointTerminallog);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return Trxlogmodel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -205,22 +204,22 @@ class PosRespo {
         "token": token,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointposplan);
 
-      print("response : $response");
+      debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return PosFeesModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -237,14 +236,14 @@ class PosRespo {
         "token": token,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.checkPosModule);
 
-      print("check pos module response : $response");
+      debugPrint("check pos module response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
 
       if (jsonResponse["status"] == 0) {
@@ -253,11 +252,11 @@ class PosRespo {
         return CheckPosModuleModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -274,14 +273,14 @@ class PosRespo {
         "token": token,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cryptoCheckList);
 
-      print("crypto pos response : $response");
+      debugPrint("crypto pos response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
 
       if (jsonResponse["status"] == 0) {
@@ -290,11 +289,11 @@ class PosRespo {
         return CryptoPosListModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -313,22 +312,22 @@ class PosRespo {
         "currency": currency,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.createCryptoStore);
 
-      print("create crypto store response : $response");
+      debugPrint("create crypto store response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -345,23 +344,23 @@ class PosRespo {
         "token": token,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.coinList);
 
-      print("create crypto store response : $response");
+      debugPrint("create crypto store response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
 
       return CoinListModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -384,14 +383,14 @@ class PosRespo {
         "email": email ?? "",
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.createQr);
 
-      print("create Qr response : $response");
+      debugPrint("create Qr response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
 
       if (jsonResponse["status"] == 0) {
@@ -400,11 +399,11 @@ class PosRespo {
         return CreateQrModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -427,8 +426,8 @@ class PosRespo {
         "email": email,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -443,11 +442,11 @@ class PosRespo {
         return RemotePaymentModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -465,14 +464,14 @@ class PosRespo {
         "unique_id": uniqueId,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.getCryptoTransactionInfo);
 
-      print("get crypto transaction info response : $response");
+      debugPrint("get crypto transaction info response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
 
       if (jsonResponse["status"] == 0) {
@@ -481,11 +480,11 @@ class PosRespo {
         return GetCryptoTransactionInfoModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -503,14 +502,14 @@ class PosRespo {
         "unique_id": uniqueId,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cryptoOrderCancel);
 
-      print("crypto order cancel response : $response");
+      debugPrint("crypto order cancel response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
 
       if (jsonResponse["status"] == 0) {
@@ -519,11 +518,11 @@ class PosRespo {
         return CryptoOrderCancelModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -541,14 +540,14 @@ class PosRespo {
         "storeId": storeId,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.storeTransactionLogs);
 
-      print("store transaction logs response : $response");
+      debugPrint("store transaction logs response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
 
       if (jsonResponse["status"] == 0) {
@@ -557,11 +556,11 @@ class PosRespo {
         return StoreTransactionLogModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -579,14 +578,14 @@ class PosRespo {
         "unique_id": uniqueId,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.transactionDetails);
 
-      print("store transaction logs response : $response");
+      debugPrint("store transaction logs response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
 
       if (jsonResponse["status"] == 0) {
@@ -595,11 +594,11 @@ class PosRespo {
         return StoreTransactionLogModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 
@@ -616,23 +615,23 @@ class PosRespo {
         "token": token,
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cryptoGatewayCurrencyList);
 
-      print("store transaction logs response : $response");
+      debugPrint("store transaction logs response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
 
       return CryptoGatewayCurrencyListModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString());
+      rethrow;
     }
   }
 }

@@ -22,7 +22,7 @@ import '../../widgets/input_fields/amount_input_field_widget.dart';
 import '../../widgets/input_fields/defult_input_field_with_title_widget.dart';
 import '../../widgets/main/purpose_drodown_widget.dart';
 import '../../widgets/main/transaction_user_data_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class SendMoneyScreen extends StatefulWidget {
   String? image, name, account, accountType, symbol;
@@ -30,12 +30,12 @@ class SendMoneyScreen extends StatefulWidget {
 
   SendMoneyScreen(
       {super.key,
-      this.account,
-      required this.id,
-      this.image,
-      this.name,
-      this.accountType,
-      this.symbol});
+        this.account,
+        required this.id,
+        this.image,
+        this.name,
+        this.accountType,
+        this.symbol});
 
   @override
   State<SendMoneyScreen> createState() => _SendMoneyScreenState();
@@ -66,9 +66,9 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
 
   Uint8List? bytes;
 
-  getimage() async {
+  Future<void> getimage() async {
     bytes = (await NetworkAssetBundle(Uri.parse(User.profileimage!))
-            .load(User.profileimage!))
+        .load(User.profileimage!))
         .buffer
         .asUint8List();
   }
@@ -88,7 +88,7 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
       _seonSdkFlutterPlugin.setGeolocationTimeout(500);
       getFingerprint();
     } catch (e) {
-      print('$e');
+      debugPrint('$e');
     }
   }
 
@@ -116,7 +116,7 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
     String fingerprint;
     try {
       fingerprint = await _seonSdkFlutterPlugin
-              .getFingerprint("User-seon-session-data") ??
+          .getFingerprint("User-seon-session-data") ??
           'Error getting fingerprint';
     } catch (e) {
       fingerprint = 'Failed to get fingerprint $e';
@@ -241,382 +241,380 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
               backgroundColor: CustomColor.whiteColor,
               body: SafeArea(
                   child: Container(
-                margin:
+                    margin:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: SingleChildScrollView(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding:
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding:
                                   const EdgeInsets.only(bottom: 30, top: 10),
-                              child: Row(
-                                mainAxisAlignment:
+                                  child: Row(
+                                    mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
-                                children: [
-                                  DefaultBackButtonWidget(onTap: () {
-                                    Navigator.pushNamedAndRemoveUntil(
-                                        context,
-                                        'beneficiaryListScreen',
-                                        (route) => false);
-                                  }),
-                                  Text(
-                                    '',
-                                    style: GoogleFonts.inter(
-                                        color: CustomColor.black,
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w500),
-                                  ),
-                                  Container(
-                                    width: 20,
-                                  )
-                                ],
-                              ),
-                            ),
-                            TransactionUserDataWidget(
-                              name: widget.name!,
-                              iban: widget.account!,
-                              accountType: widget.accountType!,
-                              image: widget.image!,
-                            ),
-                            Form(
-                              key: _formKey,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  AmountInputField(
-                                      controller: _amount,
-                                      label: "Transfer Amount",
-                                      // Custom label
-                                      currencySymbol: widget.symbol!,
-                                      autofocus: true,
-                                      minAmount: 0,
-                                      onChanged: (value) {
-                                        _updateButtonState();
+                                    children: [
+                                      DefaultBackButtonWidget(onTap: () {
+                                        Navigator.pushNamedAndRemoveUntil(
+                                            context,
+                                            'beneficiaryListScreen',
+                                                (route) => false);
                                       }),
-                                  const SizedBox(
-                                    height: 20,
-                                  ),
-                                  DefaultInputFieldWithTitleWidget(
-                                      controller: _refrence,
-                                      title: 'Reference',
-                                      hint: 'Reference',
-                                      isEmail: false,
-                                      keyboardType: TextInputType.name,
-                                      isPassword: false,
-                                      onChanged: (value) {
-                                        _updateButtonState();
-                                      }),
-                                  if (showPaymentCode == true &&
-                                      (state.swiftSendMoneyUserModel?.pc
-                                              ?.isNotEmpty ??
-                                          false))
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        PurposeDropdownWidget(
-                                          controller: _purposeController,
-                                          label: "Purpose of Payment",
-                                          hint: 'Select your purpose',
-                                          dataLList: state
-                                              .swiftSendMoneyUserModel!.pc!,
-                                          onChanged: (value) {
-                                            paymentCode = value;
-                                          },
-                                        )
-                                      ],
-                                    ),
-                                  if (state.ibanlistModel!.ibaninfo!.isNotEmpty)
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                              top: 10, bottom: 5),
-                                          child: Text(
-                                            "Select Account",
-                                            style: GoogleFonts.inter(
-                                              color: CustomColor
-                                                  .inputFieldTitleTextColor,
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                        ),
-                                        DropDownTextField(
-                                          controller: _iban,
-                                          clearOption: false,
-                                          validator: (value) {
-                                            return Validator.validateValues(
-                                                value: value);
-                                          },
-                                          readOnly: true,
-                                          dropDownIconProperty: IconProperty(
-                                            icon: Icons.keyboard_arrow_down,
+                                      Text(
+                                        '',
+                                        style: GoogleFonts.inter(
                                             color: CustomColor.black,
-                                          ),
-                                          textFieldDecoration: InputDecoration(
-                                            filled: true,
-                                            fillColor: bordershoww
-                                                ? CustomColor.whiteColor
-                                                : CustomColor
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w500),
+                                      ),
+                                      Container(
+                                        width: 20,
+                                      )
+                                    ],
+                                  ),
+                                ),
+                                TransactionUserDataWidget(
+                                  name: widget.name!,
+                                  iban: widget.account!,
+                                  accountType: widget.accountType!,
+                                  image: widget.image!,
+                                ),
+                                Form(
+                                  key: _formKey,
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      AmountInputField(
+                                          controller: _amount,
+                                          label: "Transfer Amount",
+                                          // Custom label
+                                          currencySymbol: widget.symbol!,
+                                          autofocus: true,
+                                          minAmount: 0,
+                                          onChanged: (value) {
+                                            _updateButtonState();
+                                          }),
+                                      const SizedBox(
+                                        height: 20,
+                                      ),
+                                      DefaultInputFieldWithTitleWidget(
+                                          controller: _refrence,
+                                          title: 'Reference',
+                                          hint: 'Reference',
+                                          isEmail: false,
+                                          keyboardType: TextInputType.name,
+                                          isPassword: false,
+                                          onChanged: (value) {
+                                            _updateButtonState();
+                                          }),
+                                      if (showPaymentCode == true &&
+                                          (state.swiftSendMoneyUserModel?.pc
+                                              ?.isNotEmpty ??
+                                              false))
+                                        Column(
+                                          crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                          children: [
+                                            PurposeDropdownWidget(
+                                              controller: _purposeController,
+                                              label: "Purpose of Payment",
+                                              hint: 'Select your purpose',
+                                              dataLList: state
+                                                  .swiftSendMoneyUserModel!.pc!,
+                                              onChanged: (value) {
+                                                paymentCode = value;
+                                              },
+                                            )
+                                          ],
+                                        ),
+                                      if (state.ibanlistModel!.ibaninfo!.isNotEmpty)
+                                        Column(
+                                          crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                          children: [
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                  top: 10, bottom: 5),
+                                              child: Text(
+                                                "Select Account",
+                                                style: GoogleFonts.inter(
+                                                  color: CustomColor
+                                                      .inputFieldTitleTextColor,
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              ),
+                                            ),
+                                            DropDownTextField(
+                                              controller: _iban,
+                                              clearOption: false,
+                                              validator: (value) {
+                                                return Validator.validateValues(
+                                                    value: value);
+                                              },
+                                              readOnly: true,
+                                              dropDownIconProperty: IconProperty(
+                                                icon: Icons.keyboard_arrow_down,
+                                                color: CustomColor.black,
+                                              ),
+                                              textFieldDecoration: InputDecoration(
+                                                filled: true,
+                                                fillColor: bordershoww
+                                                    ? CustomColor.whiteColor
+                                                    : CustomColor
                                                     .primaryInputHintColor,
-                                            contentPadding:
+                                                contentPadding:
                                                 const EdgeInsets.symmetric(
                                                     horizontal: 20),
-                                            hintText: 'Select Account',
-                                            hintStyle: CustomStyle
-                                                .loginInputTextHintStyle,
-                                            enabledBorder: OutlineInputBorder(
-                                              borderSide: BorderSide(
-                                                color: bordershoww
-                                                    ? CustomColor.primaryColor
-                                                    : CustomColor
+                                                hintText: 'Select Account',
+                                                hintStyle: CustomStyle
+                                                    .loginInputTextHintStyle,
+                                                enabledBorder: OutlineInputBorder(
+                                                  borderSide: BorderSide(
+                                                    color: bordershoww
+                                                        ? CustomColor.primaryColor
+                                                        : CustomColor
                                                         .primaryInputHintBorderColor,
-                                                width: 1,
-                                              ),
-                                              borderRadius:
+                                                    width: 1,
+                                                  ),
+                                                  borderRadius:
                                                   BorderRadius.circular(11),
-                                            ),
-                                            errorBorder: OutlineInputBorder(
-                                              borderSide: const BorderSide(
-                                                  color: CustomColor.errorColor,
-                                                  width: 1),
-                                              borderRadius:
+                                                ),
+                                                errorBorder: OutlineInputBorder(
+                                                  borderSide: const BorderSide(
+                                                      color: CustomColor.errorColor,
+                                                      width: 1),
+                                                  borderRadius:
                                                   BorderRadius.circular(11),
-                                            ),
-                                            focusedErrorBorder:
+                                                ),
+                                                focusedErrorBorder:
                                                 OutlineInputBorder(
-                                              borderSide: const BorderSide(
-                                                  color: CustomColor.errorColor,
-                                                  width: 1),
-                                              borderRadius:
+                                                  borderSide: const BorderSide(
+                                                      color: CustomColor.errorColor,
+                                                      width: 1),
+                                                  borderRadius:
                                                   BorderRadius.circular(11),
-                                            ),
-                                            focusedBorder: OutlineInputBorder(
-                                              borderSide: const BorderSide(
-                                                  color: CustomColor
-                                                      .primaryInputHintBorderColor,
-                                                  width: 1),
-                                              borderRadius:
+                                                ),
+                                                focusedBorder: OutlineInputBorder(
+                                                  borderSide: const BorderSide(
+                                                      color: CustomColor
+                                                          .primaryInputHintBorderColor,
+                                                      width: 1),
+                                                  borderRadius:
                                                   BorderRadius.circular(11),
-                                            ),
-                                            border: OutlineInputBorder(
-                                              borderSide: const BorderSide(
-                                                  color: CustomColor
-                                                      .primaryInputHintBorderColor,
-                                                  width: 1),
-                                              borderRadius:
+                                                ),
+                                                border: OutlineInputBorder(
+                                                  borderSide: const BorderSide(
+                                                      color: CustomColor
+                                                          .primaryInputHintBorderColor,
+                                                      width: 1),
+                                                  borderRadius:
                                                   BorderRadius.circular(11),
-                                            ),
-                                            disabledBorder: OutlineInputBorder(
-                                              borderSide: const BorderSide(
-                                                  color: CustomColor
-                                                      .primaryInputHintBorderColor,
-                                                  width: 1),
-                                              borderRadius:
+                                                ),
+                                                disabledBorder: OutlineInputBorder(
+                                                  borderSide: const BorderSide(
+                                                      color: CustomColor
+                                                          .primaryInputHintBorderColor,
+                                                      width: 1),
+                                                  borderRadius:
                                                   BorderRadius.circular(11),
-                                            ),
-                                            enabled: true,
-                                          ),
-                                          textStyle: GoogleFonts.inter(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                            color: CustomColor.black,
-                                          ),
-                                          autovalidateMode: AutovalidateMode
-                                              .onUserInteraction,
-                                          dropDownItemCount: state
-                                              .ibanlistModel!.ibaninfo!.length,
-                                          dropDownList: state
-                                              .ibanlistModel!.ibaninfo!
-                                              .map((ibanInfo) {
-                                            return DropDownValueModel(
-                                              name:
-                                                  "${ibanInfo.label} (${ibanInfo.balance} ${ibanInfo.currency})",
-                                              value: ibanInfo.ibanId,
-                                            );
-                                          }).toList(),
-                                          onChanged: (val) {
-                                            print(val.value);
-                                            _updateButtonState();
-
-                                            setState(() {
-                                              ibanid = val.value.toString();
-
-                                              // Find the selected IBAN info based on the selected value
-                                              var selectedIbanInfo = state
+                                                ),
+                                                enabled: true,
+                                              ),
+                                              textStyle: GoogleFonts.inter(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w500,
+                                                color: CustomColor.black,
+                                              ),
+                                              autovalidateMode: AutovalidateMode
+                                                  .onUserInteraction,
+                                              dropDownItemCount: state
+                                                  .ibanlistModel!.ibaninfo!.length,
+                                              dropDownList: state
                                                   .ibanlistModel!.ibaninfo!
-                                                  .firstWhere(
-                                                (iban) => iban.ibanId == ibanid,
-                                              );
+                                                  .map((ibanInfo) {
+                                                return DropDownValueModel(
+                                                  name:
+                                                  "${ibanInfo.label} (${ibanInfo.balance} ${ibanInfo.currency})",
+                                                  value: ibanInfo.ibanId,
+                                                );
+                                              }).toList(),
+                                              onChanged: (val) {
+                                                debugPrint(val.value);
+                                                _updateButtonState();
 
-                                              if (selectedIbanInfo != null) {
-                                                String provider = selectedIbanInfo
-                                                    .provider!; // Update the provider string
+                                                setState(() {
+                                                  ibanid = val.value.toString();
 
-                                                // Check the provider of the selected IBAN
-                                                if (provider == 'pvnt') {
-                                                  showSepaOption = true;
-                                                } else {
-                                                  showSepaOption = false;
-                                                }
+                                                  // Find the selected IBAN info based on the selected value
+                                                  var selectedIbanInfo = state
+                                                      .ibanlistModel!.ibaninfo!
+                                                      .firstWhere(
+                                                        (iban) => iban.ibanId == ibanid,
+                                                  );
 
-                                                // Update border visibility based on selection
-                                                bordershoww = val != null;
-                                              }
+                                                  String provider = selectedIbanInfo
+                                                      .provider!; // Update the provider string
+
+                                                  // Check the provider of the selected IBAN
+                                                  if (provider == 'pvnt') {
+                                                    showSepaOption = true;
+                                                  } else {
+                                                    showSepaOption = false;
+                                                  }
+
+                                                  // Update border visibility based on selection
+                                                  bordershoww = val != null;
+                                                                                                });
+                                              },
+                                            ),
+                                          ],
+                                        )
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                if (widget.accountType == "sepa" &&
+                                    showSepaOption == true)
+                                  SizedBox(
+                                    height: 41,
+                                    child: Row(
+                                      children: [
+                                        state.sepatypesmodel!.types!.instant == ''
+                                            ? Container()
+                                            : SelectableButton(
+                                          title: state.sepatypesmodel!.types!
+                                              .instant!,
+                                          isSelected: instant,
+                                          onTap: () {
+                                            _updateButtonState();
+                                            setState(() {
+                                              instant = true;
+                                            });
+                                          },
+                                        ),
+                                        SizedBox(
+                                          width: 5,
+                                        ),
+                                        state.sepatypesmodel!.types!.sepa == ''
+                                            ? Container()
+                                            : SelectableButton(
+                                          title: state
+                                              .sepatypesmodel!.types!.sepa!,
+                                          isSelected: !instant,
+                                          onTap: () {
+                                            _updateButtonState();
+                                            setState(() {
+                                              instant = false;
                                             });
                                           },
                                         ),
                                       ],
-                                    )
-                                ],
-                              ),
-                            ),
-                            const SizedBox(
-                              height: 20,
-                            ),
-                            if (widget.accountType == "sepa" &&
-                                showSepaOption == true)
-                              SizedBox(
-                                height: 41,
-                                child: Row(
-                                  children: [
-                                    state.sepatypesmodel!.types!.instant == ''
-                                        ? Container()
-                                        : SelectableButton(
-                                            title: state.sepatypesmodel!.types!
-                                                .instant!,
-                                            isSelected: instant,
-                                            onTap: () {
-                                              _updateButtonState();
-                                              setState(() {
-                                                instant = true;
-                                              });
-                                            },
-                                          ),
-                                    SizedBox(
-                                      width: 5,
                                     ),
-                                    state.sepatypesmodel!.types!.sepa == ''
-                                        ? Container()
-                                        : SelectableButton(
-                                            title: state
-                                                .sepatypesmodel!.types!.sepa!,
-                                            isSelected: !instant,
-                                            onTap: () {
-                                              _updateButtonState();
-                                              setState(() {
-                                                instant = false;
-                                              });
-                                            },
-                                          ),
-                                  ],
-                                ),
-                              ),
-                            if (widget.accountType == "swift")
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 10),
-                                child: Text(
-                                  "Shared cost",
-                                  style: GoogleFonts.inter(
-                                    color: CustomColor.black,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 14,
                                   ),
+                                if (widget.accountType == "swift")
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 10),
+                                    child: Text(
+                                      "Shared cost",
+                                      style: GoogleFonts.inter(
+                                        color: CustomColor.black,
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 14,
+                                      ),
+                                    ),
+                                  ),
+                                if (widget.accountType == "swift")
+                                  SizedBox(
+                                    height: 41,
+                                    child: Row(
+                                      children: [
+                                        SelectableButton(
+                                          title: "Yes",
+                                          isSelected: sharedCost,
+                                          onTap: () {
+                                            _updateButtonState();
+                                            setState(() {
+                                              sharedCost = true;
+                                            });
+                                          },
+                                        ),
+                                        SizedBox(
+                                          width: 5,
+                                        ),
+                                        SelectableButton(
+                                          title: "No",
+                                          isSelected: !sharedCost,
+                                          onTap: () {
+                                            _updateButtonState();
+                                            setState(() {
+                                              sharedCost = false;
+                                            });
+                                          },
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                const SizedBox(
+                                  height: 40,
                                 ),
-                              ),
-                            if (widget.accountType == "swift")
-                              SizedBox(
-                                height: 41,
-                                child: Row(
-                                  children: [
-                                    SelectableButton(
-                                      title: "Yes",
-                                      isSelected: sharedCost,
-                                      onTap: () {
-                                        _updateButtonState();
-                                        setState(() {
-                                          sharedCost = true;
-                                        });
-                                      },
-                                    ),
-                                    SizedBox(
-                                      width: 5,
-                                    ),
-                                    SelectableButton(
-                                      title: "No",
-                                      isSelected: !sharedCost,
-                                      onTap: () {
-                                        _updateButtonState();
-                                        setState(() {
-                                          sharedCost = false;
-                                        });
-                                      },
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            const SizedBox(
-                              height: 40,
+                              ],
                             ),
-                          ],
+                          ),
                         ),
-                      ),
-                    ),
-                    PrimaryButtonWidget(
-                      onPressed: active
-                          ? () {
-                              if (_formKey.currentState!.validate()) {
-                                active = false;
+                        PrimaryButtonWidget(
+                          onPressed: active
+                              ? () {
+                            if (_formKey.currentState!.validate()) {
+                              active = false;
 
-                                if (widget.accountType == "swift" ||
-                                    widget.accountType == "local faster") {
-                                  _transferBloc.add(SwiftSendmoneyEvent(
+                              if (widget.accountType == "swift" ||
+                                  widget.accountType == "local faster") {
+                                _transferBloc.add(SwiftSendmoneyEvent(
+                                    amount: _amount.text,
+                                    paymentoption: widget.accountType,
+                                    refrence: _refrence.text,
+                                    uniquid: widget.id,
+                                    iban: ibanid,
+                                    swiftShared: sharedCost ? 1 : 0,
+                                    sendNotification: "",
+                                    seOnSession: _seonSession,
+                                    paymentCode: paymentCode ?? " "));
+                              } else {
+                                if (showSepaOption == true) {
+                                  _transferBloc.add(SendmoneyEvent(
                                       amount: _amount.text,
-                                      paymentoption: widget.accountType,
+                                      paymentoption: instant
+                                          ? 'sepa instant'
+                                          : 'sepa normal',
                                       refrence: _refrence.text,
                                       uniquid: widget.id,
-                                      iban: ibanid,
-                                      swiftShared: sharedCost ? 1 : 0,
-                                      sendNotification: "",
-                                      seOnSession: _seonSession,
-                                      paymentCode: paymentCode ?? " "));
+                                      iban: ibanid));
                                 } else {
-                                  if (showSepaOption == true) {
-                                    _transferBloc.add(SendmoneyEvent(
-                                        amount: _amount.text,
-                                        paymentoption: instant
-                                            ? 'sepa instant'
-                                            : 'sepa normal',
-                                        refrence: _refrence.text,
-                                        uniquid: widget.id,
-                                        iban: ibanid));
-                                  } else {
-                                    _transferBloc.add(SendmoneyEvent(
-                                        amount: _amount.text,
-                                        paymentoption: 'sepa normal',
-                                        refrence: _refrence.text,
-                                        uniquid: widget.id,
-                                        iban: ibanid));
-                                  }
+                                  _transferBloc.add(SendmoneyEvent(
+                                      amount: _amount.text,
+                                      paymentoption: 'sepa normal',
+                                      refrence: _refrence.text,
+                                      uniquid: widget.id,
+                                      iban: ibanid));
                                 }
                               }
                             }
-                          : null,
-                      buttonText: 'Next',
+                          }
+                              : null,
+                          buttonText: 'Next',
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              )),
+                  )),
               // bottomNavigationBar: CustomBottomBar(index: 0),
             ),
           );

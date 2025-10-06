@@ -8,14 +8,14 @@ import '../../../../utils/user_data_manager.dart';
 import '../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../widgets/buttons/primary_button_widget.dart';
 import '../../../../widgets/buttons/secondary_button_widget.dart';
-import '../../../../widgets/toast/toast_util.dart';
+import '../../../../widgets/toast/custom_toast.dart';
 import '../../bloc/signup_bloc.dart';
 
 class BackPreviewScreen extends StatefulWidget {
   final File? idCapture;
   final String title;
 
-  BackPreviewScreen({super.key, this.idCapture, required this.title});
+  const BackPreviewScreen({super.key, this.idCapture, required this.title});
 
   @override
   State<BackPreviewScreen> createState() => _BackPreviewScreenState();
@@ -37,8 +37,7 @@ class _BackPreviewScreenState extends State<BackPreviewScreen> {
         if (state.kycIdVerifyModel?.status == 1) {
           Navigator.pushNamedAndRemoveUntil(
               context, 'kycStartScreen', (route) => false);
-        }
-        if (state.kycIdVerifyModel?.status == 0) {
+        } else if (state.kycIdVerifyModel?.status == 0) {
           CustomToast.showError(
               context, "Sorry!", state.kycIdVerifyModel!.message!);
         }

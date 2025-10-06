@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:gptbanqbusiness/Screens/login_screen/reset_password_screen.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
@@ -17,7 +16,7 @@ import '../../utils/user_data_manager.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/main_logo_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 import '../Sign_up_screens/bloc/signup_bloc.dart';
 
 class ForgotPasswordFaceVerificationScreen extends StatefulWidget {
@@ -77,8 +76,9 @@ class _ForgotPasswordFaceVerificationScreenState
   Future<void> _loadImageFromUrl(String url, int number) async {
     try {
       final r = await http.get(Uri.parse(url));
-      if (r.statusCode == 200)
+      if (r.statusCode == 200) {
         _setImage(r.bodyBytes, ImageType.PRINTED, number);
+      }
     } catch (e) {
       debugPrint('Error loading image from URL: $e');
     }

@@ -12,6 +12,7 @@ import '../../../../utils/input_fields/custom_color.dart';
 import '../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../widgets/buttons/primary_button_widget.dart';
 import '../../../../widgets/buttons/secondary_button_widget.dart';
+import '../../../../widgets/toast/custom_toast.dart';
 import '../../bloc/signup_bloc.dart';
 import '../id_verify/capture_view_back_screen.dart';
 
@@ -50,6 +51,9 @@ class _FrontPreviewScreenState extends State<FrontPreviewScreen> {
         if (state.kycIdVerifyModel?.status == 1) {
           Navigator.pushNamedAndRemoveUntil(
               context, 'kycStartScreen', (route) => false);
+        } else if (state.kycIdVerifyModel?.status == 0) {
+          CustomToast.showError(
+              context, "Sorry!", state.kycIdVerifyModel!.message!);
         }
       },
       child: Scaffold(
@@ -119,8 +123,8 @@ class _FrontPreviewScreenState extends State<FrontPreviewScreen> {
                                     // String imagePath = widget.idCapture!.path;
 
                                     // Save the image bytes to your data manager
-                                    UserDataManager()
-                                        .passportImageSave(widget.idCapture!.path);
+                                    UserDataManager().passportImageSave(
+                                        widget.idCapture!.path);
 
                                     _kycIdVerifyBloc.add(KycIdVerifyEvent());
                                   },
@@ -131,10 +135,9 @@ class _FrontPreviewScreenState extends State<FrontPreviewScreen> {
                                     // String imagePath =
                                     //     await widget.idCapture!.path;
 
-
                                     // Save the base64 encoded image to your data manager
-                                    UserDataManager()
-                                        .idCardFrontImageSave(widget.idCapture!.path);
+                                    UserDataManager().idCardFrontImageSave(
+                                        widget.idCapture!.path);
 
                                     debugPrint(UserDataManager()
                                         .getIdCardFrontImageCheck()

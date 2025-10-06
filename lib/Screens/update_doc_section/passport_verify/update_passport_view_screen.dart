@@ -21,7 +21,8 @@ class UpdatePassportViewScreen extends StatefulWidget {
   final bool? hideIdWidget;
 
   @override
-  State<UpdatePassportViewScreen> createState() => _UpdatePassportViewScreenState();
+  State<UpdatePassportViewScreen> createState() =>
+      _UpdatePassportViewScreenState();
 }
 
 class _UpdatePassportViewScreenState extends State<UpdatePassportViewScreen> {
@@ -57,7 +58,7 @@ class _UpdatePassportViewScreenState extends State<UpdatePassportViewScreen> {
         _isCameraInitialized = true;
       });
     } catch (e) {
-      print('Error initializing camera: $e');
+      debugPrint('Error initializing camera: $e');
     }
   }
 
@@ -94,7 +95,7 @@ class _UpdatePassportViewScreenState extends State<UpdatePassportViewScreen> {
         ),
       );
     } catch (e) {
-      print('Error capturing image: $e');
+      debugPrint('Error capturing image: $e');
     } finally {
       setState(() {
         _isCapturing = false;

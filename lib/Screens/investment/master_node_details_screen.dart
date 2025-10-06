@@ -10,7 +10,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../utils/assets.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/custom_image_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class MasterNodeDetailsScreen extends StatefulWidget {
   MasterNodeDetailsScreen({
@@ -271,7 +271,7 @@ class _MasterNodeDetailsScreenState extends State<MasterNodeDetailsScreen> {
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Row appBarSection(BuildContext context, state) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [

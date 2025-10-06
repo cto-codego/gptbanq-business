@@ -14,7 +14,7 @@ import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
 import '../../../widgets/success/success_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 
 class BuyCdgMasternodeInputAddressScreen extends StatefulWidget {
   BuyCdgMasternodeInputAddressScreen(
@@ -89,13 +89,13 @@ class _BuyCdgMasternodeInputAddressScreenState
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => SuccessWidget(
+                  builder: (ctx) => SuccessWidget(
                     imageType: SuccessImageType.success,
                     title: 'Order Success',
                     subTitle: state.statusModel!.message!,
                     btnText: 'Home',
                     onTap: () {
-                      Navigator.pushNamedAndRemoveUntil(context,
+                      Navigator.pushNamedAndRemoveUntil(ctx,
                           "cdgMasternodeDashboardScreen", (route) => false);
                     },
                     disableButton: false,
@@ -244,7 +244,7 @@ class _BuyCdgMasternodeInputAddressScreenState
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Padding appBarSection(BuildContext context, state) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 30, top: 10),
       child: Row(

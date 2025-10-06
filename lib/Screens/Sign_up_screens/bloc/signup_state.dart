@@ -40,7 +40,7 @@ class SignupState {
   final ForgotPasswordModel? forgotPasswordModel;
   final ForgotPasswordOtpModel? forgotPasswordOtpModel;
 
-  SignupState({
+  const SignupState({
     this.isloading,
     this.statusModel,
     this.currunciesModel,
@@ -93,7 +93,7 @@ class SignupState {
           isSetpin: 222,
           sendlink: 222,
         ),
-        kycDocumentTypeModel: KycDocumentTypeModel(status: 222, message: "", doc: []),
+        kycDocumentTypeModel: KycDocumentTypeModel(status: 222, doc: []),
         kycIdVerifyModel: KycIdVerifyModel(status: 222, message: ''),
         kycAddressVerifyModel: KycAddressVerifyModel(
           status: 222,

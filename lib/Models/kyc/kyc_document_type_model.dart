@@ -8,19 +8,16 @@ String kycDocumentTypeModelToJson(KycDocumentTypeModel data) =>
 
 class KycDocumentTypeModel {
   int? status;
-  String? message;
   List<Doc>? doc;
 
   KycDocumentTypeModel({
     this.status,
-    this.message,
     this.doc,
   });
 
   factory KycDocumentTypeModel.fromJson(Map<String, dynamic> json) =>
       KycDocumentTypeModel(
         status: json["status"],
-        message: json["message"],
         doc: json["doc"] == null
             ? []
             : List<Doc>.from(json["doc"]!.map((x) => Doc.fromJson(x))),
@@ -28,7 +25,6 @@ class KycDocumentTypeModel {
 
   Map<String, dynamic> toJson() => {
         "status": status,
-        "message": message,
         "doc":
             doc == null ? [] : List<dynamic>.from(doc!.map((x) => x.toJson())),
       };

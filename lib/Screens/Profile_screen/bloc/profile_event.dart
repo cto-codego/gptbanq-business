@@ -8,7 +8,7 @@ class getprofileEvent extends ProfileEvent {}
 class LogoutEvent extends ProfileEvent {}
 
 class ChangePasswordEvent extends ProfileEvent {
-  String oldPassword, newPassword, confirmPassword;
+  final String oldPassword, newPassword, confirmPassword;
 
   ChangePasswordEvent(
       {required this.oldPassword,
@@ -17,7 +17,7 @@ class ChangePasswordEvent extends ProfileEvent {
 }
 
 class ChangePasswordOtpEvent extends ProfileEvent {
-  String otp, requestId;
+  final String otp, requestId;
 
   ChangePasswordOtpEvent({required this.otp, required this.requestId});
 }

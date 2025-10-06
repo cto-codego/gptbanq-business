@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:gptbanqbusiness/Models/binficary_model.dart';
 import 'package:gptbanqbusiness/Models/status_model.dart';
 import 'package:gptbanqbusiness/Models/wallet_transfer/wallet_transfer_iban_list_model.dart';
 import 'package:gptbanqbusiness/networking/network_manager.dart';
@@ -8,6 +7,8 @@ import 'package:gptbanqbusiness/utils/api_exception.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
+
+import '../../../networking/app_config.dart';
 
 
 class WalletTransferRepo {
@@ -26,7 +27,7 @@ class WalletTransferRepo {
       };
 
       debugPrint(" 📒📒📒 bodyData 📒📒📒");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -36,11 +37,11 @@ class WalletTransferRepo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return WalletTransferIbanListModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -61,7 +62,7 @@ class WalletTransferRepo {
       };
 
       debugPrint(" 📒📒📒 bodyData 📒📒📒");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -71,11 +72,11 @@ class WalletTransferRepo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }

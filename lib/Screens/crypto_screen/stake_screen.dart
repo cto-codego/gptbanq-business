@@ -1,17 +1,13 @@
-import 'dart:async';
-
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/stake_confirm_screen.dart';
-import 'package:gptbanqbusiness/cutom_weidget/custom_navigationBar.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanqbusiness/widgets/buttons/default_back_button_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:page_transition/page_transition.dart';
 
 import '../../utils/input_fields/custom_color.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class StakingScreen extends StatefulWidget {
   final String symbol;
@@ -25,8 +21,6 @@ class StakingScreen extends StatefulWidget {
 class _StakingScreenState extends State<StakingScreen> {
   final CryptoBloc _cryptoBloc = CryptoBloc();
   final TextEditingController _amountController = TextEditingController();
-
-
 
   @override
   void initState() {
@@ -99,15 +93,8 @@ class _StakingScreenState extends State<StakingScreen> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                InkWell(
-                                  onTap: () {
-                                    Navigator.pop(context);
-                                  },
-                                  child: SizedBox(
-                                      width: 30,
-                                      child:
-                                      Image.asset('images/backarrow.png')),
-                                ),
+                                DefaultBackButtonWidget(
+                                    onTap: () => Navigator.pop(context)),
                                 const Text(
                                   "Staking",
                                   style: TextStyle(
@@ -130,7 +117,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                   Radius.circular(10),
                                 ),
                                 color:
-                                const Color(0xFF263159).withOpacity(0.05),
+                                    const Color(0xFF263159).withOpacity(0.05),
                               ),
                               child: Column(
                                 // mainAxisAlignment:
@@ -140,7 +127,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                     padding: const EdgeInsets.all(10.0),
                                     child: Row(
                                       mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         const Text(
                                           "Amount",
@@ -167,9 +154,9 @@ class _StakingScreenState extends State<StakingScreen> {
                                       autofocus: true,
                                       controller: _amountController,
                                       readOnly:
-                                      state.stakeOverviewModel!.isEdit == 0
-                                          ? false
-                                          : true,
+                                          state.stakeOverviewModel!.isEdit == 0
+                                              ? false
+                                              : true,
                                       keyboardType: TextInputType.number,
                                       validator: (value) {
                                         if (value == null || value.isEmpty) {
@@ -190,7 +177,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                           fontWeight: FontWeight.bold),
                                       decoration: InputDecoration(
                                           contentPadding:
-                                          const EdgeInsets.all(0),
+                                              const EdgeInsets.all(0),
                                           hintText: '000.00',
                                           hintStyle: const TextStyle(
                                               fontFamily: 'pop',
@@ -199,7 +186,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                               fontWeight: FontWeight.w900,
                                               color: Color(0xffC4C4C4)),
                                           enabledBorder:
-                                          const OutlineInputBorder(
+                                              const OutlineInputBorder(
                                             borderSide: BorderSide(
                                               color: Colors.transparent,
                                               width: 0,
@@ -218,14 +205,14 @@ class _StakingScreenState extends State<StakingScreen> {
                                             color: Colors.transparent,
                                           ),
                                           focusedBorder:
-                                          const OutlineInputBorder(
+                                              const OutlineInputBorder(
                                             borderSide: BorderSide(
                                               color: Colors.transparent,
                                               width: 0,
                                             ),
                                           ),
                                           suffixText:
-                                          state.stakeFeeBalanceModel!.coin!,
+                                              state.stakeFeeBalanceModel!.coin!,
                                           suffixStyle: const TextStyle(
                                               color: Colors.black,
                                               fontSize: 12,
@@ -246,7 +233,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                   Radius.circular(10),
                                 ),
                                 color:
-                                const Color(0xFF263159).withOpacity(0.05),
+                                    const Color(0xFF263159).withOpacity(0.05),
                               ),
                               child: Column(
                                 children: [
@@ -254,7 +241,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                     padding: const EdgeInsets.all(10.0),
                                     child: Row(
                                       mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         const Text(
                                           "Price",
@@ -282,7 +269,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                     padding: const EdgeInsets.all(10.0),
                                     child: Row(
                                       mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         const Text(
                                           "Available Balance",
@@ -310,7 +297,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                     padding: const EdgeInsets.all(10.0),
                                     child: Row(
                                       mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         const Text(
                                           "Staking Profit",
@@ -338,7 +325,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                     padding: const EdgeInsets.all(10.0),
                                     child: Row(
                                       mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         const Text(
                                           "Period",
@@ -393,7 +380,6 @@ class _StakingScreenState extends State<StakingScreen> {
                   ),
                 );
               })),
-      bottomNavigationBar: CustomBottomBar(index: 1),
     );
   }
 }

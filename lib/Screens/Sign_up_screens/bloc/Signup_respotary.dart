@@ -42,6 +42,7 @@ import '../../../Models/login_section/forgot_password_otp_model.dart';
 import '../../../Models/login_section/login_email_verified_model.dart';
 import '../../../Models/signup_models/signup_email_verified_model.dart';
 import '../../../Models/signup_models/user_signup_account_model.dart';
+import '../../../networking/app_config.dart';
 
 class SignupRespo {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
@@ -67,7 +68,7 @@ class SignupRespo {
       };
 
       debugPrint("loginRequest bodyData");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -77,11 +78,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return LoginEmailVerifiedModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -101,8 +102,8 @@ class SignupRespo {
         'imei': imei,
         'ipaddress': ipAddress,
       };
-      print("bodyData : ");
-      print(bodyData);
+      debugPrint("bodyData : ");
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -112,11 +113,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -135,7 +136,7 @@ class SignupRespo {
 
       debugPrint(
           "✍️✍️✍️🐞️user refresh sum sub token request bodyData 🐞️✍️✍️✍️");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -150,11 +151,11 @@ class SignupRespo {
         return RefreshSumSubTokenModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -190,7 +191,7 @@ class SignupRespo {
       };
 
       debugPrint("loginRequest bodyData");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -200,11 +201,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return LoginResponse.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -237,7 +238,7 @@ class SignupRespo {
       };
 
       debugPrint("getNewPin bodyData");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -252,11 +253,11 @@ class SignupRespo {
           "------------------------------------testing ap-------------------");
       return UserGetPinModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -270,7 +271,7 @@ class SignupRespo {
         "whitelablel": AppConfig.whiteLabel,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -280,11 +281,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return IncomeModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -301,7 +302,7 @@ class SignupRespo {
         'user_id': userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -311,11 +312,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return SourceFund.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -372,11 +373,11 @@ class SignupRespo {
         debugPrint(response.reasonPhrase);
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString());
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     } catch (e) {
-      debugPrint(e.toString());
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     }
   }
 
@@ -399,7 +400,7 @@ class SignupRespo {
         'device_token': deviceToken,
       };
       debugPrint("email verification data : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -413,11 +414,11 @@ class SignupRespo {
         return SignupEmailVerifiedModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -437,7 +438,7 @@ class SignupRespo {
         'email': User.email,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -447,11 +448,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -473,7 +474,7 @@ class SignupRespo {
         'pin': pincode
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -483,11 +484,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return SetUserPinResponseModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -508,7 +509,7 @@ class SignupRespo {
         'user_id': userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -518,11 +519,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -544,7 +545,7 @@ class SignupRespo {
         "unique_id": unquid
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -554,11 +555,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -579,7 +580,7 @@ class SignupRespo {
         'user_id': userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -589,11 +590,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return PlansModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -607,7 +608,7 @@ class SignupRespo {
         "whitelablel": AppConfig.whiteLabel,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -617,11 +618,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return Planlinkmodel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -664,11 +665,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -713,11 +714,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -758,7 +759,7 @@ class SignupRespo {
       };
 
       debugPrint("✍️✍️✍️🐞️user signup account request bodyData 🐞️✍️✍️✍️");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -773,11 +774,11 @@ class SignupRespo {
         return UserSignupAccountModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -834,7 +835,7 @@ class SignupRespo {
         "sessiondata": sessionData,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -844,11 +845,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return SignUpResponseModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -862,7 +863,7 @@ class SignupRespo {
         "whitelablel": AppConfig.whiteLabel,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -872,11 +873,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CurrunciesModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -895,7 +896,7 @@ class SignupRespo {
         "imei": imei,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -905,11 +906,11 @@ class SignupRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return GetKycUserStatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -927,7 +928,7 @@ class SignupRespo {
         "user_id": userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -938,14 +939,14 @@ class SignupRespo {
 
       UserDataManager().kycDocTypeSave(jsonResponse["doc"][0]["type"] ?? "");
 
-      print(jsonResponse["doc"][0]["type"]);
+      debugPrint(jsonResponse["doc"][0]["type"]);
       return KycDocumentTypeModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -967,12 +968,12 @@ class SignupRespo {
   //       ? isFront = await UserDataManager().getPassportImage()
   //       : isFront = await UserDataManager().getIdCardFrontImageCheck();
   //
-  //   print(isFront);
+  //   debugPrint(isFront);
   //
   //   String isBack;
   //   isBack = await UserDataManager().getIdCardBackImage();
   //
-  //   print(isBack);
+  //   debugPrint(isBack);
   //
   //   try {
   //     Map<String, dynamic> bodyData = {
@@ -986,7 +987,7 @@ class SignupRespo {
   //       "idback": type == "passport" ? " " : "data:image/png;base64,$isBack",
   //     };
   //     debugPrint("bodyData : ");
-  //     debugPrint(bodyData.toString());
+  //     debugPrint(bodyData.toString().toString());
   //     Response? response = await NetworkManager().callApi(
   //         method: HttpMethod.Post,
   //         body: bodyData,
@@ -1000,11 +1001,11 @@ class SignupRespo {
   //     UserDataManager().clearPassportImage();
   //     return KycIdVerifyModel.fromJson(jsonResponse);
   //   } on ApiException catch (e) {
-  //     debugPrint(e.toString());
+  //     debugPrint(e.toString().toString());
   //     // ignore: use_rethrow_when_possible
   //     throw (e);
   //   } catch (e) {
-  //     debugPrint(e.toString());
+  //     debugPrint(e.toString().toString());
   //     // ignore: use_rethrow_when_possible
   //     throw (e);
   //   }
@@ -1100,11 +1101,11 @@ class SignupRespo {
         debugPrint("Error: ${response.reasonPhrase}");
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString());
-      throw e; // Rethrow ApiException for handling in higher-level code
+      debugPrint(e.toString().toString());
+      rethrow; // Rethrow ApiException for handling in higher-level code
     } catch (e) {
-      debugPrint(e.toString());
-      throw e; // Rethrow other exceptions for handling in higher-level code
+      debugPrint(e.toString().toString());
+      rethrow; // Rethrow other exceptions for handling in higher-level code
     }
   }
 
@@ -1118,7 +1119,7 @@ class SignupRespo {
   //   // String addressImage;
   //   // addressImage = await UserDataManager().getAddressImage();
   //
-  //   // print("addressImage : $addressImage");
+  //   // debugPrint("addressImage : $addressImage");
   //
   //   try {
   //     Map<String, dynamic> bodyData = {
@@ -1130,7 +1131,7 @@ class SignupRespo {
   //       "addressdoc": "data:image/png;base64,$addressImage",
   //     };
   //     debugPrint("bodyData : ");
-  //     debugPrint(bodyData.toString());
+  //     debugPrint(bodyData.toString().toString());
   //     Response? response = await NetworkManager().callApi(
   //         method: HttpMethod.Post,
   //         body: bodyData,
@@ -1142,11 +1143,11 @@ class SignupRespo {
   //     UserDataManager().clearAddressImage();
   //     return KycAddressVerifyModel.fromJson(jsonResponse);
   //   } on ApiException catch (e) {
-  //     debugPrint(e.toString());
+  //     debugPrint(e.toString().toString());
   //     // ignore: use_rethrow_when_possible
   //     throw (e);
   //   } catch (e) {
-  //     debugPrint(e.toString());
+  //     debugPrint(e.toString().toString());
   //     // ignore: use_rethrow_when_possible
   //     throw (e);
   //   }
@@ -1228,11 +1229,11 @@ class SignupRespo {
         debugPrint("Error: ${response.reasonPhrase}");
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString());
-      throw e; // Rethrow ApiException for handling in higher-level code
+      debugPrint(e.toString().toString());
+      rethrow; // Rethrow ApiException for handling in higher-level code
     } catch (e) {
-      debugPrint(e.toString());
-      throw e; // Rethrow other exceptions for handling in higher-level code
+      debugPrint(e.toString().toString());
+      rethrow; // Rethrow other exceptions for handling in higher-level code
     }
   }
 
@@ -1248,7 +1249,7 @@ class SignupRespo {
         "user_id": userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -1257,14 +1258,14 @@ class SignupRespo {
       debugPrint("response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
 
-      print("${jsonResponse["profileimage"]}");
+      debugPrint("${jsonResponse["profileimage"]}");
       return KycGetUserImageModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -1285,7 +1286,7 @@ class SignupRespo {
       };
 
       debugPrint("loginRequest bodyData");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -1296,11 +1297,11 @@ class SignupRespo {
 
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -1315,7 +1316,7 @@ class SignupRespo {
     String similarity;
     similarity = await UserDataManager().getSimilarityData();
 
-    print(userImage);
+    debugPrint(userImage);
 
     try {
       Map<String, dynamic> bodyData = {
@@ -1327,7 +1328,7 @@ class SignupRespo {
         "userimage": "data:image/png;base64,$userImage",
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -1342,11 +1343,11 @@ class SignupRespo {
 
       return KycFaceVerifyModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -1364,7 +1365,7 @@ class SignupRespo {
         "user_id": userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -1375,11 +1376,11 @@ class SignupRespo {
 
       return KycSubmitModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -1397,7 +1398,7 @@ class SignupRespo {
         "user_id": userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -1408,11 +1409,11 @@ class SignupRespo {
 
       return KycSubmitModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -1432,7 +1433,7 @@ class SignupRespo {
         "user_id": userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -1443,11 +1444,11 @@ class SignupRespo {
 
       return UserKycCheckStatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -1464,7 +1465,7 @@ class SignupRespo {
         "imei": imei,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -1475,11 +1476,11 @@ class SignupRespo {
 
       return KycStatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -1497,7 +1498,7 @@ class SignupRespo {
         "user_id": userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -1508,11 +1509,11 @@ class SignupRespo {
 
       return KycCreateModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -1531,7 +1532,7 @@ class SignupRespo {
         "ip_address": ipAddress,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -1542,11 +1543,11 @@ class SignupRespo {
 
       return ForgotPasswordModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -1572,7 +1573,7 @@ class SignupRespo {
         "seonsession": seonData,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -1583,11 +1584,11 @@ class SignupRespo {
 
       return ForgotPasswordOtpModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -1604,7 +1605,7 @@ class SignupRespo {
         "status": status,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -1615,11 +1616,11 @@ class SignupRespo {
 
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -1639,7 +1640,7 @@ class SignupRespo {
         "confirm_password": confirmPassword,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -1650,11 +1651,11 @@ class SignupRespo {
 
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -1677,17 +1678,17 @@ class SignupRespo {
   }
 
   Future<void> firebaseCloudMessaging_Listeners() async {
-    if (Platform.isIOS) iOS_Permission();
+    if (Platform.isIOS) iosPermission();
 
     User.deviceToken = await _firebaseMessaging.getToken();
   }
 
-  void iOS_Permission() {
+  void iosPermission() {
     _firebaseMessaging.requestPermission(alert: true, badge: true, sound: true);
   }
 
   Future<String?> getDeviceToken() async {
-    if (Platform.isIOS) iOS_Permission();
+    if (Platform.isIOS) iosPermission();
 
     String? deviceToken = await _firebaseMessaging.getToken();
 

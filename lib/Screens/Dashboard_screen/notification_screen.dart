@@ -6,10 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../utils/assets.dart';
+import '../../utils/webview_screen.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
 import '../../widgets/toast/custom_dialog_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -123,6 +124,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                       },
                                       child: InkWell(
                                         onTap: () {
+                                          final url = state.dashboardModel!
+                                                  .notifications?[index].url ??
+                                              "";
                                           CustomDialogWidget.showWarningDialog(
                                               context: context,
                                               title: state.dashboardModel!
@@ -131,7 +135,18 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                                   .dashboardModel!
                                                   .notifications![index]
                                                   .description!,
-                                              btnOkText: 'Ok');
+                                              btnOkText: url.isNotEmpty ? "View" :'Ok',
+                                          btnOkOnPress: url.isNotEmpty ? (){
+                                            Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) => WebViewScreen(url: url),
+                                              ),
+                                            );
+                                          } : null,
+                                          );
+
+
                                         },
                                         child: Container(
                                           margin:
@@ -204,7 +219,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                                         color: CustomColor
                                                             .subtitleTextColor,
                                                       ),
-                                                    ),  Text(
+                                                    ),
+                                                    Text(
                                                       state
                                                           .dashboardModel!
                                                           .notifications![index]
@@ -239,7 +255,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),

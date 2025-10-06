@@ -3,21 +3,18 @@ import 'package:gptbanqbusiness/Screens/Pos_Screen/bloc/pos_bloc.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/custom_navigationBar.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:screenshot/screenshot.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../Models/pos/store_transaction_log_model.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/custom_floating_action_button.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 
 class StoresTransactionLogsScreen extends StatefulWidget {
   StoresTransactionLogsScreen({
@@ -495,7 +492,7 @@ class _StoresTransactionLogsScreenState
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Padding appBarSection(BuildContext context, state) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 30, top: 10),
       child: Row(
@@ -520,13 +517,13 @@ class _StoresTransactionLogsScreenState
     );
   }
 
-  _selectStoreNameWidget(BuildContext context, List<Storename> storeName,
+  Container _selectStoreNameWidget(BuildContext context, List<Storename> storeName,
       TextEditingController controller) {
     String? selectedLabel;
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 30, vertical: 10),
       child: DropdownButtonFormField<String>(
-        value: controller.text.isNotEmpty
+        initialValue: controller.text.isNotEmpty
             ? controller.text
             : storeName.isNotEmpty
                 ? storeName.first.storeId!

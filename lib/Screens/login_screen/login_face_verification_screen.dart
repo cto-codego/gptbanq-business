@@ -1,3 +1,5 @@
+import 'package:gptbanqbusiness/utils/assets.dart';
+import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,10 +8,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../../cutom_weidget/cutom_progress_bar.dart';
-import '../../utils/assets.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/custom_image_widget.dart';
 import '../../widgets/toast/custom_dialog_widget.dart';
 import '../Profile_screen/bloc/profile_bloc.dart';
 
@@ -82,8 +82,9 @@ class _LoginFaceVerificationScreenState
   Future<void> _loadImageFromUrl(String url, int number) async {
     try {
       final r = await http.get(Uri.parse(url));
-      if (r.statusCode == 200)
+      if (r.statusCode == 200) {
         _setImage(r.bodyBytes, ImageType.PRINTED, number);
+      }
     } catch (e) {
       debugPrint('Error loading image from URL: $e');
     }

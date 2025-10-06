@@ -17,7 +17,7 @@ import '../../widgets/custom_image_widget.dart';
 import '../../widgets/main/swift_transaction_details_widget.dart';
 import '../../widgets/main/transaction_card_widget.dart';
 import '../../widgets/main/transaction_details_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class TransactionScreen extends StatefulWidget {
   const TransactionScreen({super.key});
@@ -67,22 +67,22 @@ class _TransactionScreenState extends State<TransactionScreen> {
       final String fromDate = _dateFormat.format(_fromDate!);
       final String toDate = _dateFormat.format(_toDate!);
       // Add your export logic here
-      print('Exporting data from $fromDate to $toDate');
+      debugPrint('Exporting data from $fromDate to $toDate');
     } else {
       // Handle empty fields
-      print('Please select both dates.');
+      debugPrint('Please select both dates.');
     }
   }
 
   void _onDateSelected(DateTime date) {
     // Add your logic when a date is selected, if needed
-    print('Selected date: $date');
+    debugPrint('Selected date: $date');
   }
 
   final TextEditingController _fromDateController = TextEditingController();
   final TextEditingController _toDateController = TextEditingController();
 
-  String trx_uniquid = '';
+  String trxUniqueId = '';
 
   final DashboardBloc _dashboardBloc = DashboardBloc();
 
@@ -143,7 +143,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
                         transactionType: data.mode!,
                         onTap: () {
                           _dashboardBloc
-                              .add(DawnloadEvent(uniqueId: trx_uniquid));
+                              .add(DawnloadEvent(uniqueId: trxUniqueId));
 
                           Navigator.pop(context);
                         },
@@ -191,7 +191,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
                         receiverAccountHolder: data.beneficiaryName!,
                         onTap: () {
                           _dashboardBloc
-                              .add(DawnloadEvent(uniqueId: trx_uniquid));
+                              .add(DawnloadEvent(uniqueId: trxUniqueId));
 
                           Navigator.pop(context);
                         },
@@ -291,7 +291,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                                       DownloadTransactionStatementEvent());
 
                                                   // Add your search logic here
-                                                  print(
+                                                  debugPrint(
                                                       'Searching from $fromDate to $toDate');
                                                 } else {
                                                   // Handle empty fields
@@ -503,13 +503,13 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                         status: today.status!,
                                         type: today.type!,
                                         onTap: () {
-                                          trx_uniquid = today.uniqueId!;
+                                          trxUniqueId = today.uniqueId!;
                                           _dashboardBloc.add(
                                               transactiondetailsEvent(
-                                                  uniqueId: trx_uniquid));
+                                                  uniqueId: trxUniqueId));
                                         },
                                       );
-                                    }).toList(),
+                                    }),
 
                                   // Yesterday's List
                                   if (state.transactionListModel!.transaction!
@@ -529,13 +529,13 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                         status: yesterday.status!,
                                         type: yesterday.type!,
                                         onTap: () {
-                                          trx_uniquid = yesterday.uniqueId!;
+                                          trxUniqueId = yesterday.uniqueId!;
                                           _dashboardBloc.add(
                                               transactiondetailsEvent(
-                                                  uniqueId: trx_uniquid));
+                                                  uniqueId: trxUniqueId));
                                         },
                                       );
-                                    }).toList(),
+                                    }),
 
                                   // Past List
                                   ...state
@@ -552,13 +552,13 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                       status: past.status!,
                                       type: past.type!,
                                       onTap: () {
-                                        trx_uniquid = past.uniqueId!;
+                                        trxUniqueId = past.uniqueId!;
                                         _dashboardBloc.add(
                                             transactiondetailsEvent(
-                                                uniqueId: trx_uniquid));
+                                                uniqueId: trxUniqueId));
                                       },
                                     );
-                                  }).toList(),
+                                  }),
                                 ],
                               ),
                             )
@@ -572,7 +572,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 20),

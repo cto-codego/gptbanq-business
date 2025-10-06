@@ -159,7 +159,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 child: imageUrl == null
                     ? Icon(Icons.person,
-                    size: 48, color: CustomColor.black.withOpacity(0.3))
+                        size: 48, color: CustomColor.black.withOpacity(0.3))
                     : null,
               ),
               Positioned(
@@ -204,7 +204,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   Container(
                     padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: const Color(0xffE3FFEA).withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
@@ -671,14 +671,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               context,
                               'EUR',
                               profile.paywith == '0',
-                                  () => _updatePayWith(context, 0),
+                              () => _updatePayWith(context, 0),
                             ),
                             const SizedBox(width: 4),
                             _buildPayWithButton(
                               context,
                               Strings.coinName,
                               profile.paywith == '1',
-                                  () => _updatePayWith(context, 1),
+                              () => _updatePayWith(context, 1),
                             ),
                           ],
                         ),
@@ -694,11 +694,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildPayWithButton(
-      BuildContext context,
-      String text,
-      bool isSelected,
-      VoidCallback onTap,
-      ) {
+    BuildContext context,
+    String text,
+    bool isSelected,
+    VoidCallback onTap,
+  ) {
     return GestureDetector(
       onTap: onTap,
       child: Padding(

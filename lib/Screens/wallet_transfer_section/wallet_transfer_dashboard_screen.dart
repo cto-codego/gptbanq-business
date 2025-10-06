@@ -14,11 +14,10 @@ import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
 import '../../widgets/input_fields/exchange_input_field_widget.dart';
-import '../../widgets/toast/custom_dialog_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class WalletTransferDashboardScreen extends StatefulWidget {
-  WalletTransferDashboardScreen({
+  const WalletTransferDashboardScreen({
     super.key,
   });
 
@@ -54,8 +53,8 @@ class _WalletTransferDashboardScreenState
   double fromIbanBalance = 0.00;
   double toIbanBalance = 0.00;
 
-  FocusNode _amountFocusNode = FocusNode();
-  FocusNode _receiverAmountFocusNode = FocusNode();
+  final FocusNode _amountFocusNode = FocusNode();
+  final FocusNode _receiverAmountFocusNode = FocusNode();
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _receiverAmountController =
       TextEditingController();
@@ -72,9 +71,9 @@ class _WalletTransferDashboardScreenState
     _walletTransferBloc.add(WalletTransferIbanListEvent(ibanId: User.ibanId));
     _receiverAmountFocusNode.addListener(() {
       if (_receiverAmountFocusNode.hasFocus) {
-        print('Receiver amount field is focused');
+        debugPrint('Receiver amount field is focused');
       } else {
-        print('Receiver amount field lost focus');
+        debugPrint('Receiver amount field lost focus');
       }
     });
   }
@@ -309,7 +308,7 @@ class _WalletTransferDashboardScreenState
                                                                   _receiverAmountController
                                                                       .text);
 
-                                                          print("textfield $v");
+                                                          debugPrint("textfield $v");
 
                                                           if (_receiverAmountController
                                                               .text
@@ -389,7 +388,7 @@ class _WalletTransferDashboardScreenState
     );
   }
 
-  _appBarTextSectionWidget() {
+  Container _appBarTextSectionWidget() {
     return Container(
       padding: const EdgeInsets.only(top: 10, bottom: 16),
       margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -503,10 +502,10 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
         widget.ibanController!.text = currencyIbanId;
         widget.balanceController!.text = selectedCurrency.balance!;
         widget.currencySymbol!.text = selectedCurrency.currency!;
-        print("Currency list  ${widget.ibanController!.text}");
+        debugPrint("Currency list  ${widget.ibanController!.text}");
       }
     } else {
-      print("Currency list is empty. Please check the data source.");
+      debugPrint("Currency list is empty. Please check the data source.");
       selectedCurrency =
           ErIban(currency: "Default Currency", label: "default_flag_url");
       currencyIbanId = selectedCurrency.ibanId!;
@@ -516,7 +515,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
         widget.ibanController!.text = currencyIbanId;
         widget.balanceController!.text = selectedCurrency.balance!;
         widget.currencySymbol!.text = selectedCurrency.currency!;
-        print(widget.ibanController!.text);
+        debugPrint(widget.ibanController!.text);
       }
     }
   }

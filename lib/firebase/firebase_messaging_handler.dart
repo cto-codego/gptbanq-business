@@ -1,4 +1,5 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/material.dart';
 
 class FirebaseMessagingHandler {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
@@ -6,7 +7,7 @@ class FirebaseMessagingHandler {
   void initialize() {
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       // Handle foreground messages
-      print('Message received: ${message.notification?.title}');
+      debugPrint('Message received: ${message.notification?.title}');
     });
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {

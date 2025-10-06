@@ -45,11 +45,11 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
   final TextEditingController _maxAttemptsCtrl = TextEditingController();
 
   final SingleValueDropDownController _typeCtrl =
-      SingleValueDropDownController();
+  SingleValueDropDownController();
   final SingleValueDropDownController _periodCtrl =
-      SingleValueDropDownController();
+  SingleValueDropDownController();
   final SingleValueDropDownController _currencyCtrl =
-      SingleValueDropDownController();
+  SingleValueDropDownController();
 
   List<DropDownValueModel> ddlType = [];
   List<DropDownValueModel> ddlPeriod = [];
@@ -88,7 +88,7 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
     return BlocConsumer<DashboardBloc, DashboardState>(
       bloc: _bloc,
       listenWhen: (prev, curr) =>
-          prev.statusModel?.status != curr.statusModel?.status ||
+      prev.statusModel?.status != curr.statusModel?.status ||
           prev.cardLimitTypeModel?.status != curr.cardLimitTypeModel?.status,
       listener: (context, state) {
         if (state.statusModel?.status == 1) {
@@ -105,9 +105,9 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
           setState(() {
             ddlType = (state.cardLimitTypeModel?.type ?? [])
                 .map((e) => DropDownValueModel(
-                      name: (e.label ?? e.type ?? '').toString(),
-                      value: (e.type ?? '').toString(),
-                    ))
+              name: (e.label ?? e.type ?? '').toString(),
+              value: (e.type ?? '').toString(),
+            ))
                 .toList();
 
             ddlPeriod = (state.cardLimitTypeModel?.period ?? [])
@@ -122,9 +122,9 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
             if (ddlType.isNotEmpty) {
               final initType = _trxType.isNotEmpty
                   ? ddlType.firstWhere(
-                      (d) => d.value == _trxType,
-                      orElse: () => ddlType.first,
-                    )
+                    (d) => d.value == _trxType,
+                orElse: () => ddlType.first,
+              )
                   : ddlType.first;
               _trxType = initType.value.toString();
               _typeCtrl.setDropDown(initType);
@@ -134,9 +134,9 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
             if (ddlPeriod.isNotEmpty) {
               final initPeriod = _period.isNotEmpty
                   ? ddlPeriod.firstWhere(
-                      (d) => d.value == _period,
-                      orElse: () => ddlPeriod.first,
-                    )
+                    (d) => d.value == _period,
+                orElse: () => ddlPeriod.first,
+              )
                   : ddlPeriod.first;
               _period = initPeriod.value.toString();
               _periodCtrl.setDropDown(initPeriod);
@@ -146,9 +146,9 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
             if (ddlCurrency.isNotEmpty) {
               final initCurrency = _currency.isNotEmpty
                   ? ddlCurrency.firstWhere(
-                      (d) => d.value == _currency,
-                      orElse: () => ddlCurrency.first,
-                    )
+                    (d) => d.value == _currency,
+                orElse: () => ddlCurrency.first,
+              )
                   : ddlCurrency.first;
               _currency = initCurrency.value.toString();
               _currencyCtrl.setDropDown(initCurrency);
@@ -227,7 +227,7 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
                         showBorder: true,
                         onChanged: (val) {
                           setState(() =>
-                              _currency = val?.value.toString() ?? _currency);
+                          _currency = val?.value.toString() ?? _currency);
                         },
                       ),
 
@@ -242,7 +242,7 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
                         showBorder: true,
                         onChanged: (val) {
                           setState(() =>
-                              _trxType = val?.value.toString() ?? _trxType);
+                          _trxType = val?.value.toString() ?? _trxType);
                         },
                       ),
 
@@ -257,7 +257,7 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
                         showBorder: true,
                         onChanged: (val) {
                           setState(
-                              () => _period = val?.value.toString() ?? _period);
+                                  () => _period = val?.value.toString() ?? _period);
                         },
                       ),
 

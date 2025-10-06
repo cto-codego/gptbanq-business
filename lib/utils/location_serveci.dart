@@ -1,18 +1,13 @@
 import 'dart:async';
-import 'dart:convert';
 import 'package:gptbanqbusiness/Models/application.dart';
 import 'package:gptbanqbusiness/Screens/Splash_screen/Splash_screen.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/utils/get_ip_address.dart';
-import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:location/location.dart' as Loc;
-import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
 
 class Locationservece with WidgetsBindingObserver {
-  check() async {
+  Future<void> check() async {
     WidgetsBinding.instance.addObserver(this);
     bool status = await Permission.location.isDenied;
 
@@ -37,7 +32,7 @@ class Locationservece with WidgetsBindingObserver {
     );
   }
 
-  getbgcurruntlocation() async {
+  Future<void> getbgcurruntlocation() async {
     Position position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
         forceAndroidLocationManager: true);

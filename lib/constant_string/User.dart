@@ -40,6 +40,8 @@ class User {
   static int cryptoGatewayHide = 0;
   static int tcInvestment = 0;
   static int tcCdg = 0;
+  static int hideshocloudmine = 0;
+  static int moduleinvestment = 0;
   static int tcCrypto = 0;
   static int isShowConversion = 0;
   static int showAddressProof = 0;

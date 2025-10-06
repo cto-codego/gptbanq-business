@@ -17,7 +17,7 @@ class UpdateDocState {
   //update doc section =>
   final UpdateDocCheckModel? updateDocCheckModel;
 
-  UpdateDocState({
+  const UpdateDocState({
     this.isloading,
     this.statusModel,
     this.kycDocumentTypeModel,

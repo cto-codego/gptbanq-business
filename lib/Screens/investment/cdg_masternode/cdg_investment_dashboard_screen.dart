@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:gptbanqbusiness/Screens/investment/bloc/investment_bloc.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -14,7 +15,7 @@ import '../../../utils/input_fields/custom_color.dart';
 import '../../../utils/strings.dart';
 import '../../../widgets/buttons/custom_floating_action_button.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 
 class CdgInvestmentDashboardScreen extends StatefulWidget {
   CdgInvestmentDashboardScreen({super.key, this.isTcInvestmentCall});
@@ -101,25 +102,18 @@ class _CdgInvestmentDashboardScreenState
             child: BlocBuilder(
                 bloc: _investmentBloc,
                 builder: (context, InvestmentState state) {
+                  final isInvestVisible = kDebugMode || User.hidecdg == 0;
+
                   return SafeArea(
-                    child: User.hidepage == 1
-                        ? Center(
-                            child: Text(
-                            'Service Not Available',
-                            style: GoogleFonts.inter(
-                              color: CustomColor.primaryTextHintColor,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ))
-                        : ProgressHUD(
-                            inAsyncCall: state.isloading,
-                            child: RefreshIndicator(
-                              onRefresh: _onRefresh,
-                              child: Padding(
-                                padding: EdgeInsets.only(
-                                    left: 16, right: 16, top: 10, bottom: 60),
-                                child: Column(
+                    child: ProgressHUD(
+                      inAsyncCall: state.isloading,
+                      child: RefreshIndicator(
+                        onRefresh: _onRefresh,
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                              left: 16, right: 16, top: 10, bottom: 60),
+                          child: isInvestVisible
+                              ? Column(
                                   children: [
                                     SizedBox(
                                       height:
@@ -129,7 +123,7 @@ class _CdgInvestmentDashboardScreenState
                                         itemCount: state
                                             .cdgDeviceListModel!.data!.length,
                                         itemBuilder: (context, index) {
-                                          print(state
+                                          debugPrint(state
                                               .cdgDeviceListModel!.data!.length
                                               .toString());
                                           return Padding(
@@ -437,16 +431,25 @@ class _CdgInvestmentDashboardScreenState
                                       buttonText: 'Dashboard',
                                     ),
                                   ],
-                                ),
-                              ),
-                            ),
-                          ),
+                                )
+                              : Center(
+                                  child: Text(
+                                  'Service Not Available',
+                                  style: GoogleFonts.inter(
+                                    color: CustomColor.primaryTextHintColor,
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                )),
+                        ),
+                      ),
+                    ),
                   );
                 })),
         floatingActionButton: CustomFloatingActionButton());
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.only(bottom: 20, top: 10),

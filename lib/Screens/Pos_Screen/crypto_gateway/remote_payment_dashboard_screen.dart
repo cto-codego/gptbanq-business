@@ -1,23 +1,17 @@
-import 'package:awesome_dialog/awesome_dialog.dart';
-import 'package:gptbanqbusiness/Screens/Pos_Screen/crypto_gateway/person_in_payment_option_screen.dart';
 import 'package:gptbanqbusiness/Screens/Pos_Screen/crypto_gateway/store_screen.dart';
 import 'package:gptbanqbusiness/cutom_weidget/input_textform.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/custom_navigationBar.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
-import '../../../cutom_weidget/custom_keyboard.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
 import '../../../widgets/input_fields/amount_input_field_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 import '../bloc/pos_bloc.dart';
 
 class RemotePaymentDashboardScreen extends StatefulWidget {
@@ -49,7 +43,7 @@ class _RemotePaymentDashboardScreenState
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _reasonController = TextEditingController();
   int selectedIndex = -1; // -1 means no container is selected initially
-  final _formkey = new GlobalKey<FormState>();
+  final _formkey = GlobalKey<FormState>();
   String symbol = "";
 
   Future<void> _onRefresh() async {
@@ -227,7 +221,7 @@ class _RemotePaymentDashboardScreenState
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       padding: const EdgeInsets.only(top: 20),

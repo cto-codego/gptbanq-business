@@ -8,7 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/main/transaction_card_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class BeneficiaryUserDetailsScreen extends StatefulWidget {
   BeneficiaryUserDetailsScreen({
@@ -267,13 +267,11 @@ class _BeneficiaryUserDetailsScreenState
                                                 ),
                                               ),
                                               Text(
-                                                "asdlkjfahskdf\nsdfhhsldjhf\nasjdhfdjhs\ajhdvfjahdf",
+                                                "asdlkjfahskdf\nsdfhhsldjhf\nasjdhfdjhsajhdvfjahdf",
                                                 style: GoogleFonts.inter(
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 15,
-                                                  color: CustomColor
-                                                      .transactionDetailsTextColor
-                                                      .withOpacity(0.7),
+                                                  color: CustomColor.transactionDetailsTextColor.withOpacity(0.7),
                                                 ),
                                               ),
                                             ],
@@ -486,7 +484,7 @@ class _BeneficiaryUserDetailsScreenState
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       padding: EdgeInsets.only(bottom: 20),
       child: Row(

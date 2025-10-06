@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 import 'package:gptbanqbusiness/Screens/update_doc_section/bloc/update_doc_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -16,7 +15,7 @@ import '../../../../../utils/user_data_manager.dart';
 import '../../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../../widgets/buttons/primary_button_widget.dart';
 import '../../../../../widgets/custom_image_widget.dart';
-import '../../../../../widgets/toast/toast_util.dart';
+import '../../../../../widgets/toast/custom_toast.dart';
 import '../../../constant_string/User.dart';
 
 class UpdateFaceProofScreen extends StatefulWidget {
@@ -131,7 +130,6 @@ class _UpdateFaceProofScreenState extends State<UpdateFaceProofScreen> {
         setState(() => status = "Please set the second image before matching!");
         if (mounted) _showToastError();
       }
-
     } catch (e) {
       if (mounted) {
         _showToastError();

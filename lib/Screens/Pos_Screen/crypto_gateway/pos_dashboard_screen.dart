@@ -1,20 +1,17 @@
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:gptbanqbusiness/Screens/Pos_Screen/bloc/pos_bloc.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/custom_navigationBar.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/custom_floating_action_button.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 import '../checkpos_screen.dart';
 
 class PosDashboardScreen extends StatefulWidget {
@@ -130,7 +127,7 @@ class _PosDashboardScreenState extends State<PosDashboardScreen> {
         floatingActionButton: CustomFloatingActionButton());
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.only(top: 20),

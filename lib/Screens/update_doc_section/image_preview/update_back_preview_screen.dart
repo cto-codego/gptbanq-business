@@ -9,14 +9,14 @@ import '../../../../utils/user_data_manager.dart';
 import '../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../widgets/buttons/primary_button_widget.dart';
 import '../../../../widgets/buttons/secondary_button_widget.dart';
-import '../../../../widgets/toast/toast_util.dart';
+import '../../../../widgets/toast/custom_toast.dart';
 import '../../../constant_string/User.dart';
 
 class UpdateBackPreviewScreen extends StatefulWidget {
   final File? idCapture;
   final String title;
 
-  UpdateBackPreviewScreen({super.key, this.idCapture, required this.title});
+  const UpdateBackPreviewScreen({super.key, this.idCapture, required this.title});
 
   @override
   State<UpdateBackPreviewScreen> createState() =>

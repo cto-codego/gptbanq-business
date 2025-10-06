@@ -14,7 +14,7 @@ import '../../../utils/input_fields/tax_country_selector_widget.dart';
 import '../../../utils/strings.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 import '../bloc/signup_bloc.dart';
 
 class SignupUserInfoPage3Screen extends StatefulWidget {
@@ -31,9 +31,9 @@ class _SignupUserInfoPage3ScreenState extends State<SignupUserInfoPage3Screen> {
   final TextEditingController _taxCountry = TextEditingController();
   final TextEditingController _taxNumberController = TextEditingController();
   final TextEditingController _sourceOfFundsController =
-      TextEditingController();
+  TextEditingController();
   final TextEditingController _purposeOfAccountController =
-      TextEditingController();
+  TextEditingController();
 
   bool active = false;
 
@@ -115,7 +115,7 @@ class _SignupUserInfoPage3ScreenState extends State<SignupUserInfoPage3Screen> {
                                 controller: _taxNumberController,
                                 hint: 'Tax Number',
                                 label:
-                                    'Tax number (If you don\'t have write "N/A")',
+                                'Tax number (If you don\'t have write "N/A")',
                                 isEmail: false,
                                 isPassword: false,
                                 onChanged: () {
@@ -130,7 +130,7 @@ class _SignupUserInfoPage3ScreenState extends State<SignupUserInfoPage3Screen> {
                                 hint: 'Source of funds',
                                 label: 'Source of funds',
                                 listItems:
-                                    state.incomeModel?.incomeSource ?? const [],
+                                state.incomeModel?.incomeSource ?? const [],
                                 selectString: 'Source of funds',
                               ),
                               InputTextCustom(
@@ -148,7 +148,7 @@ class _SignupUserInfoPage3ScreenState extends State<SignupUserInfoPage3Screen> {
                               ),
                               Padding(
                                 padding:
-                                    const EdgeInsets.symmetric(vertical: 20),
+                                const EdgeInsets.symmetric(vertical: 20),
                                 child: PrimaryButtonWidget(
                                   onPressed: () {
                                     if (_signupUserInfoPage3Key.currentState!

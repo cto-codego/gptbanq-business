@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/custom_navigationBar.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -67,10 +66,10 @@ class _ProfitLogScreenState extends State<ProfitLogScreen> {
                           children: [
                             Padding(
                               padding:
-                              const EdgeInsets.only(bottom: 30, top: 10),
+                                  const EdgeInsets.only(bottom: 30, top: 10),
                               child: Row(
                                 mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   DefaultBackButtonWidget(onTap: () {
                                     Navigator.pop(context);
@@ -91,142 +90,142 @@ class _ProfitLogScreenState extends State<ProfitLogScreen> {
                             Expanded(
                                 child: state.stakeProfitLog!.logs!.isNotEmpty
                                     ? ListView.builder(
-                                  itemCount:
-                                  state.stakeProfitLog!.logs!.length,
-                                  itemBuilder:
-                                      (BuildContext context, int index) {
-                                    return Container(
-                                      margin: const EdgeInsets.symmetric(
-                                          vertical: 6),
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 12, vertical: 8),
-                                      decoration: BoxDecoration(
-                                          color: CustomColor
-                                              .cryptoListContainerColor,
-                                          borderRadius:
-                                          BorderRadius.circular(12)),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                        MainAxisAlignment
-                                            .spaceBetween,
-                                        crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                        children: [
-                                          Expanded(
-                                              child: Row(
-                                                children: [
-                                                  Container(
-                                                      width: 50,
-                                                      height: 50,
-                                                      decoration:
-                                                      BoxDecoration(
-                                                        shape:
-                                                        BoxShape.circle,
-                                                        color: CustomColor
-                                                            .notificationBellBgColor,
-                                                      ),
-                                                      alignment:
-                                                      Alignment.center,
-                                                      child: const Icon(
-                                                        Icons
-                                                            .arrow_downward_rounded,
-                                                        color:
-                                                        Color(0xff9F9DF3),
-                                                      )),
-                                                  const SizedBox(
-                                                    width: 19,
-                                                  ),
-                                                  Expanded(
-                                                    child: Column(
-                                                      mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .start,
-                                                      crossAxisAlignment:
-                                                      CrossAxisAlignment
-                                                          .start,
-                                                      children: [
-                                                        Text(
-                                                          "Profit",
-                                                          style: GoogleFonts.inter(
-                                                              color: Color(
-                                                                  0xff26273C),
-                                                              fontSize: 16,
-                                                              fontWeight:
-                                                              FontWeight
-                                                                  .w500),
+                                        itemCount:
+                                            state.stakeProfitLog!.logs!.length,
+                                        itemBuilder:
+                                            (BuildContext context, int index) {
+                                          return Container(
+                                            margin: const EdgeInsets.symmetric(
+                                                vertical: 6),
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 12, vertical: 8),
+                                            decoration: BoxDecoration(
+                                                color: CustomColor
+                                                    .cryptoListContainerColor,
+                                                borderRadius:
+                                                    BorderRadius.circular(12)),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.center,
+                                              children: [
+                                                Expanded(
+                                                    child: Row(
+                                                  children: [
+                                                    Container(
+                                                        width: 50,
+                                                        height: 50,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          shape:
+                                                              BoxShape.circle,
+                                                          color: CustomColor
+                                                              .notificationBellBgColor,
                                                         ),
-                                                        Text(
-                                                          "Period",
-                                                          style: GoogleFonts.inter(
-                                                              color: CustomColor
-                                                                  .black
-                                                                  .withOpacity(
-                                                                  0.7),
-                                                              fontSize: 12,
-                                                              fontWeight:
-                                                              FontWeight
-                                                                  .w500),
-                                                        )
-                                                      ],
+                                                        alignment:
+                                                            Alignment.center,
+                                                        child: const Icon(
+                                                          Icons
+                                                              .arrow_downward_rounded,
+                                                          color:
+                                                              Color(0xff9F9DF3),
+                                                        )),
+                                                    const SizedBox(
+                                                      width: 19,
                                                     ),
-                                                  )
-                                                ],
-                                              )),
-                                          Column(
-                                            crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                            children: [
-                                              Text(
-                                                "${state.stakeProfitLog!.logs![index].profit} ${state.stakeProfitLog!.logs![index].coin}"
-                                                    .toUpperCase(),
-                                                style: GoogleFonts.inter(
-                                                    color:
-                                                    Color(0xff26273C),
-                                                    fontSize: 15,
-                                                    fontWeight:
-                                                    FontWeight.w500),
-                                              ),
-                                              Text(
-                                                "${state.stakeProfitLog!.logs![index].period}",
-                                                style: GoogleFonts.inter(
-                                                    color: CustomColor
-                                                        .black
-                                                        .withOpacity(0.7),
-                                                    fontSize: 11,
-                                                    fontWeight:
-                                                    FontWeight.w500),
-                                              ),
-                                            ],
-                                          )
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                )
+                                                    Expanded(
+                                                      child: Column(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .start,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Text(
+                                                            "Profit",
+                                                            style: GoogleFonts.inter(
+                                                                color: Color(
+                                                                    0xff26273C),
+                                                                fontSize: 16,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500),
+                                                          ),
+                                                          Text(
+                                                            "Period",
+                                                            style: GoogleFonts.inter(
+                                                                color: CustomColor
+                                                                    .black
+                                                                    .withOpacity(
+                                                                        0.7),
+                                                                fontSize: 12,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500),
+                                                          )
+                                                        ],
+                                                      ),
+                                                    )
+                                                  ],
+                                                )),
+                                                Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.end,
+                                                  children: [
+                                                    Text(
+                                                      "${state.stakeProfitLog!.logs![index].profit} ${state.stakeProfitLog!.logs![index].coin}"
+                                                          .toUpperCase(),
+                                                      style: GoogleFonts.inter(
+                                                          color:
+                                                              Color(0xff26273C),
+                                                          fontSize: 15,
+                                                          fontWeight:
+                                                              FontWeight.w500),
+                                                    ),
+                                                    Text(
+                                                      "${state.stakeProfitLog!.logs![index].period}",
+                                                      style: GoogleFonts.inter(
+                                                          color: CustomColor
+                                                              .black
+                                                              .withOpacity(0.7),
+                                                          fontSize: 11,
+                                                          fontWeight:
+                                                              FontWeight.w500),
+                                                    ),
+                                                  ],
+                                                )
+                                              ],
+                                            ),
+                                          );
+                                        },
+                                      )
                                     : Container(
-                                  alignment: Alignment.center,
-                                  padding:
-                                  EdgeInsets.symmetric(vertical: 20),
-                                  child: Column(
-                                    children: [
-                                      CustomImageWidget(
-                                        imagePath:
-                                        StaticAssets.noTransaction,
-                                        imageType: 'svg',
-                                        height: 130,
-                                      ),
-                                      Text(
-                                        "No Transactions",
-                                        style: GoogleFonts.inter(
-                                          color: CustomColor.black
-                                              .withOpacity(0.6),
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 14,
+                                        alignment: Alignment.center,
+                                        padding:
+                                            EdgeInsets.symmetric(vertical: 20),
+                                        child: Column(
+                                          children: [
+                                            CustomImageWidget(
+                                              imagePath:
+                                                  StaticAssets.noTransaction,
+                                              imageType: 'svg',
+                                              height: 130,
+                                            ),
+                                            Text(
+                                              "No Transactions",
+                                              style: GoogleFonts.inter(
+                                                color: CustomColor.black
+                                                    .withOpacity(0.6),
+                                                fontWeight: FontWeight.w500,
+                                                fontSize: 14,
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                ))
+                                      ))
                           ],
                         ),
                       ),

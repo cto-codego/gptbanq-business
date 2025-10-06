@@ -14,7 +14,7 @@ class CaptureController {
   /// ```dart
   /// File imageFile = ...; // The original image file
   /// XFile? savedImage = await CaptureController.saveImage(imageFile);
-  /// print('Saved image path: ${savedImage?.path}');
+  /// debugPrint('Saved image path: ${savedImage?.path}');
   /// ```
   static Future<File?> saveImage(File imageFile) async {
     // Generate a unique filename using the current timestamp

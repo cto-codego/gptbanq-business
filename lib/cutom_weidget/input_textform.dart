@@ -38,7 +38,7 @@ class InputTextCustom extends StatefulWidget {
 }
 
 class _InputTextCustomState extends State<InputTextCustom> {
-  FocusNode _focusNode = FocusNode();
+  final FocusNode _focusNode = FocusNode();
   bool _isBorderVisible = false;
 
   @override

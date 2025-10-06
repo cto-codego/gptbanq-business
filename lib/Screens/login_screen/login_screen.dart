@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/bloc/signup_bloc.dart';
 import 'package:gptbanqbusiness/Screens/login_screen/login_verify.dart';
 import 'package:gptbanqbusiness/constant_string/User.dart';
@@ -8,6 +7,7 @@ import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:gptbanqbusiness/widgets/buttons/default_back_button_widget.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:page_transition/page_transition.dart';
@@ -102,7 +102,7 @@ class _LoginScreenState extends State<LoginScreen> {
     String fingerprint;
     try {
       fingerprint = await _seonSdkFlutterPlugin
-          .getFingerprint("${Strings.appName}-$seonSessionId") ??
+              .getFingerprint("${Strings.appName}-$seonSessionId") ??
           'Error getting fingerprint';
     } catch (e) {
       fingerprint = 'Failed to get fingerprint $e';
@@ -180,7 +180,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       width: double.maxFinite,
                       height: double.maxFinite,
                       padding:
-                      const EdgeInsets.only(left: 16, right: 16, top: 40),
+                          const EdgeInsets.only(left: 16, right: 16, top: 40),
                       child: Column(
                         children: [
                           Row(
@@ -249,7 +249,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                         Navigator.pushNamedAndRemoveUntil(
                                             context,
                                             'forgotPasswordScreen',
-                                                (route) => true);
+                                            (route) => true);
                                       },
                                       child: Text(Strings.forgotPassword,
                                           style: CustomStyle
@@ -266,20 +266,20 @@ class _LoginScreenState extends State<LoginScreen> {
                           PrimaryButtonWidget(
                             onPressed: isButtonEnabled
                                 ? () {
-                              if (_loginFormKey.currentState!
-                                  .validate()) {
-                                UserDataManager()
-                                    .setUserEmailSave(_email.text);
-                                _signupBloc.add(siginInEvent(
-                                  email: _email.text,
-                                  password: _password.text,
-                                  devictype: Platform.isAndroid
-                                      ? 'android'
-                                      : 'ios',
-                                  seonSession: _seonSession,
-                                ));
-                              }
-                            }
+                                    if (_loginFormKey.currentState!
+                                        .validate()) {
+                                      UserDataManager()
+                                          .setUserEmailSave(_email.text);
+                                      _signupBloc.add(siginInEvent(
+                                        email: _email.text,
+                                        password: _password.text,
+                                        devictype: Platform.isAndroid
+                                            ? 'android'
+                                            : 'ios',
+                                        seonSession: _seonSession,
+                                      ));
+                                    }
+                                  }
                                 : null,
                             buttonText: 'Log In',
                           ),

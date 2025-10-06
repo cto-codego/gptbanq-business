@@ -39,12 +39,12 @@ class ConverterBloc extends Bloc<ConverterEvent, ConverterState> {
           emit(state.update(isLoading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isLoading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isLoading: false));
       }
     } else if (event is CurrencyRateEvent) {
@@ -64,12 +64,12 @@ class ConverterBloc extends Bloc<ConverterEvent, ConverterState> {
           emit(state.update(isLoading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isLoading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isLoading: false));
       }
     }else if (event is CurrencyRateNoLoadingEvent) {
@@ -89,12 +89,12 @@ class ConverterBloc extends Bloc<ConverterEvent, ConverterState> {
           emit(state.update(isLoading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isLoading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isLoading: false));
       }
     } else if (event is CurrencyConvertConfirmEvent) {
@@ -116,12 +116,12 @@ class ConverterBloc extends Bloc<ConverterEvent, ConverterState> {
           emit(state.update(isLoading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isLoading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isLoading: false));
       }
     }

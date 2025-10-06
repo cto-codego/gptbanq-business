@@ -1,26 +1,21 @@
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:gptbanqbusiness/Screens/Pos_Screen/bloc/pos_bloc.dart';
 import 'package:gptbanqbusiness/Screens/Pos_Screen/crypto_gateway/person_in_payment_dashboard_screen.dart';
-import 'package:gptbanqbusiness/Screens/Pos_Screen/crypto_gateway/pos_dashboard_screen.dart';
 import 'package:gptbanqbusiness/Screens/Pos_Screen/crypto_gateway/remote_payment_dashboard_screen.dart';
 import 'package:gptbanqbusiness/Screens/Pos_Screen/crypto_gateway/stores_transaction_logs_screen.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/custom_navigationBar.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
-import 'package:screenshot/screenshot.dart';
 
 import '../../../widgets/buttons/custom_floating_action_button.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 
 class StoreScreen extends StatefulWidget {
   StoreScreen({
@@ -164,7 +159,7 @@ class _StoreScreenState extends State<StoreScreen> {
         floatingActionButton: CustomFloatingActionButton());
   }
 
-  appBarSection(BuildContext context, state) {
+  Row appBarSection(BuildContext context, state) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,

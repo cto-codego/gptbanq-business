@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:gptbanqbusiness/Screens/update_doc_section/bloc/update_doc_bloc.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -13,11 +12,12 @@ import '../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../widgets/buttons/primary_button_widget.dart';
 import '../../../../widgets/buttons/secondary_button_widget.dart';
 import '../../../constant_string/User.dart';
+import '../../../widgets/toast/custom_toast.dart';
 
 class UpdateAddressPreviewScreen extends StatefulWidget {
   final File imageFile;
 
-  UpdateAddressPreviewScreen({super.key, required this.imageFile});
+  const UpdateAddressPreviewScreen({super.key, required this.imageFile});
 
   @override
   State<UpdateAddressPreviewScreen> createState() =>
@@ -41,6 +41,9 @@ class _UpdateAddressPreviewScreenState
         if (state.kycAddressVerifyModel?.status == 1) {
           Navigator.pushNamedAndRemoveUntil(
               context, 'updateDocScreen', (route) => false);
+        } else if (state.kycAddressVerifyModel?.status == 0) {
+          CustomToast.showError(
+              context, "Sorry!", state.kycAddressVerifyModel!.message!);
         }
       },
       child: Scaffold(

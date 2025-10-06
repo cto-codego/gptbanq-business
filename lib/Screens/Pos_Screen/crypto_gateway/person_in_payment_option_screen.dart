@@ -1,7 +1,6 @@
 import 'package:gptbanqbusiness/Screens/Pos_Screen/bloc/pos_bloc.dart';
 import 'package:gptbanqbusiness/Screens/Pos_Screen/crypto_gateway/store_screen.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
-import 'package:gptbanqbusiness/widgets/input_fields/amount_input_field_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -10,10 +9,9 @@ import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
-import '../../../cutom_weidget/custom_keyboard.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 import 'person_make_payment_screen.dart';
 
 class PersonInPaymentOptionScreen extends StatefulWidget {
@@ -142,7 +140,7 @@ class _PersonInPaymentOptionScreenState
                                         selectedIndex = index;
                                         symbol = state.coinListModel!
                                             .coinlist![index].symbol!;
-                                        print(symbol);
+                                        debugPrint(symbol);
                                       });
                                     },
                                     child: Container(
@@ -247,7 +245,7 @@ class _PersonInPaymentOptionScreenState
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       // margin: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       padding: const EdgeInsets.only(top: 20),

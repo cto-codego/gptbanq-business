@@ -18,7 +18,7 @@ class PosPendingScreen extends StatefulWidget {
 }
 
 class _PosPendingScreenState extends State<PosPendingScreen> {
-  PosBloc _posBloc = new PosBloc();
+  final PosBloc _posBloc = PosBloc();
 
   @override
   void initState() {

@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 
 class NoNetworkConnectionScreen extends StatefulWidget {
   static const id = 'NoNetworkConnectionScreen';
+
+  const NoNetworkConnectionScreen({super.key});
   @override
   _NoNetworkConnectionScreenState createState() =>
       _NoNetworkConnectionScreenState();

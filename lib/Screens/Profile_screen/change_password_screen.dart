@@ -3,16 +3,15 @@ import 'package:gptbanqbusiness/Screens/Profile_screen/change_password_otp_scree
 import 'package:gptbanqbusiness/constant_string/User.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
+import 'package:gptbanqbusiness/widgets/buttons/default_back_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
-import '../../utils/assets.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/custom_image_widget.dart';
 import '../../widgets/input_fields/password_input_field_with_title_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
   const ChangePasswordScreen({super.key});
@@ -91,15 +90,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                GestureDetector(
-                                    onTap: () {
-                                      Navigator.pop(context);
-                                    },
-                                    child: CustomImageWidget(
-                                      imagePath: StaticAssets.arrowNarrowLeft,
-                                      imageType: 'svg',
-                                      height: 20,
-                                    )),
+                                DefaultBackButtonWidget(onTap: () {
+                                  Navigator.pop(context);
+                                }),
                                 Text(
                                   'Change Password',
                                   style: GoogleFonts.inter(

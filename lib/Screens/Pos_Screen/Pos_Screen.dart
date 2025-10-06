@@ -4,7 +4,6 @@ import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/utils/validator.dart';
 import 'package:dropdown_textfield/dropdown_textfield.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -21,14 +20,14 @@ class PosScreen extends StatefulWidget {
 }
 
 class _PosScreenState extends State<PosScreen> {
-  SingleValueDropDownController _terminalcontrol =
-      new SingleValueDropDownController();
+  final SingleValueDropDownController _terminalcontrol =
+      SingleValueDropDownController();
 
-  SingleValueDropDownController _statuscontrol =
-      new SingleValueDropDownController();
-  TextEditingController _dob = TextEditingController();
+  final SingleValueDropDownController _statuscontrol =
+      SingleValueDropDownController();
+  final TextEditingController _dob = TextEditingController();
 
-  PosBloc _posBloc = new PosBloc();
+  final PosBloc _posBloc = PosBloc();
   String terminalid = '';
   String status = '';
 
@@ -55,7 +54,7 @@ class _PosScreenState extends State<PosScreen> {
           _posBloc.add(GettrxlogEvent(
               date: widget.date, page: nextpage, trid: widget.tid));
         }
-        print('a7a');
+        debugPrint('a7a');
       }
     });
   }
@@ -72,7 +71,7 @@ class _PosScreenState extends State<PosScreen> {
           previouspage =
               int.parse(state.trxlogmodel!.previouspage.toString());
 
-          print(alltrx.length);
+          debugPrint(alltrx.length.toString());
         }
       },
       child: BlocBuilder(
@@ -403,7 +402,7 @@ class _PosScreenState extends State<PosScreen> {
                                         .termial![i].tid!),
                             ],
                             onChanged: (val) {
-                              print(val.value);
+                              debugPrint(val.value);
 
                               terminalid = val.value.toString();
                               alltrx.clear();
@@ -508,7 +507,7 @@ class _PosScreenState extends State<PosScreen> {
                                   name: 'pending', value: 'pending'),
                             ],
                             onChanged: (val) {
-                              print(val.value);
+                              debugPrint(val.value);
 
                               alltrx.clear();
 
@@ -636,7 +635,7 @@ class _PosScreenState extends State<PosScreen> {
                                         CrossAxisAlignment.center,
                                     children: [
                                       Text(
-                                        "€" + i.amount!,
+                                        "€${i.amount!}",
                                         textAlign: TextAlign.center,
                                         style: GoogleFonts.inter(
                                             color: CustomColor.black,
@@ -647,7 +646,7 @@ class _PosScreenState extends State<PosScreen> {
                                         height: 5,
                                       ),
                                       Text(
-                                        "€" + i.commision!,
+                                        "€${i.commision!}",
                                         textAlign: TextAlign.center,
                                         style: GoogleFonts.inter(
                                             color: CustomColor.black,
@@ -657,7 +656,7 @@ class _PosScreenState extends State<PosScreen> {
                                     ],
                                   ),
                                   Text(
-                                    "€" + i.creditAmount!,
+                                    "€${i.creditAmount!}",
                                     textAlign: TextAlign.center,
                                     style: GoogleFonts.inter(
                                         color: CustomColor.black,
@@ -665,7 +664,7 @@ class _PosScreenState extends State<PosScreen> {
                                         fontWeight: FontWeight.w500),
                                   ),
                                   Text(
-                                    "€" + i.holdAmount!,
+                                    "€${i.holdAmount!}",
                                     textAlign: TextAlign.center,
                                     style: GoogleFonts.inter(
                                         color: CustomColor.black,

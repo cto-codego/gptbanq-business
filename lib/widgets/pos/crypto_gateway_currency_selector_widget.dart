@@ -1,6 +1,5 @@
 // ignore_for_file: camel_case_types, must_be_immutable
 
-import 'package:gptbanqbusiness/Models/beneficiary/swift_add_beneficiary_model.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -252,7 +251,7 @@ class _CryptoGatewayCurrencySelectorWidgetState
         widget.controller.text = currency.currency!;
         selectedFlag = currency.flag;
 
-        print(currency.currency);
+        debugPrint(currency.currency);
         setState(() {
           isBorderHighlighted = true;
         });

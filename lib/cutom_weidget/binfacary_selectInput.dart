@@ -7,7 +7,7 @@ class BinificarySelectinput extends StatefulWidget {
 
   final List listitems;
 
-  BinificarySelectinput(
+  const BinificarySelectinput(
       {super.key,
       required this.controller,
       required this.label,

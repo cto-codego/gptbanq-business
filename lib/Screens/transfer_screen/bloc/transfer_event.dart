@@ -35,9 +35,9 @@ class SendmoneyEvent extends TransferEvent {
 }
 
 class SwipconfirmEvent extends TransferEvent {
-  String? unique_id;
+  String? uniqueId;
 
-  SwipconfirmEvent({this.unique_id});
+  SwipconfirmEvent({this.uniqueId});
 }
 
 class DeleteBeneficiaryEvent extends TransferEvent {

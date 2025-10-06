@@ -1,10 +1,9 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import 'package:http/http.dart' as http;
 
-import '../cutom_weidget/custom_navigationBar.dart';
+import '../widgets/buttons/custom_floating_action_button.dart';
+import '../widgets/buttons/default_back_button_widget.dart';
+import 'input_fields/custom_color.dart';
 
 class WebViewScreen extends StatefulWidget {
   final String url;
@@ -17,8 +16,9 @@ class WebViewScreen extends StatefulWidget {
 
 class _WebViewScreenState extends State<WebViewScreen> {
   late final WebViewController controller;
-  bool _isLoading = true;
-  String _htmlContent = '';
+
+  // bool _isLoading = true;true
+  // String _htmlContent = '';
 
   @override
   void initState() {
@@ -51,23 +51,20 @@ class _WebViewScreenState extends State<WebViewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        leading: InkWell(
-          onTap: () {
-            Navigator.pushNamedAndRemoveUntil(
-                context, 'debitCardScreen', (route) => false);
-          },
-          child: Image.asset(
-            "images/backarrow.png",
-            color: const Color(0xff373737),
-            height: 24,
-            width: 24,
+        backgroundColor: CustomColor.scaffoldBg,
+        floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+        appBar: AppBar(
+          backgroundColor: Colors.white,
+          leading: Padding(
+            padding: const EdgeInsets.all(12.0),
+            child: DefaultBackButtonWidget(
+                iconSize: 24,
+                onTap: () {
+                  Navigator.pop(context);
+                }),
           ),
         ),
-      ),
-      body: WebViewWidget(controller: controller),
-      bottomNavigationBar: CustomBottomBar(index: 2),
-    );
+        body: WebViewWidget(controller: controller),
+        floatingActionButton: CustomFloatingActionButton());
   }
 }

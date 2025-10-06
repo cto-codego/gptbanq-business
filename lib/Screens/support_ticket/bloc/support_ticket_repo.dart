@@ -13,6 +13,7 @@ import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 import 'package:mime/mime.dart';
 
+import '../../../networking/app_config.dart';
 
 class SupportTicketRepo {
   Future supportTicketListApi() async {

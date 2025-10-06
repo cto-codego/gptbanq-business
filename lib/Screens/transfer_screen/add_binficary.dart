@@ -13,7 +13,7 @@ import '../../Models/country_info_model.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/input_fields/defult_input_field_with_title_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class AddBeneficiaryScreen extends StatefulWidget {
   const AddBeneficiaryScreen({super.key});
@@ -292,7 +292,7 @@ class _AddBeneficiaryScreenState extends State<AddBeneficiaryScreen> {
                                           });
                                         } else {
                                           // Optional: Handle the case where no image was selected
-                                          print("No image selected");
+                                          debugPrint("No image selected");
                                         }
                                       },
                                     ),

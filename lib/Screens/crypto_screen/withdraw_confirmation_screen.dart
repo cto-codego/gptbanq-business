@@ -1,7 +1,6 @@
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -50,7 +49,7 @@ class _WithdrawConfirmationScreenState
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => SuccessWidget(
+                  builder: (ctx) => SuccessWidget(
                     disableButton: false,
                     imageType: SuccessImageType.success,
                     title: 'Hey!',
@@ -58,7 +57,7 @@ class _WithdrawConfirmationScreenState
                     btnText: 'Go Back',
                     onTap: () {
                       Navigator.pushNamedAndRemoveUntil(
-                          context, 'cryptoScreen', (route) => false);
+                          ctx, 'cryptoScreen', (route) => false);
                     },
                   ),
                 ),
@@ -68,7 +67,7 @@ class _WithdrawConfirmationScreenState
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => SuccessWidget(
+                  builder: (ctx) => SuccessWidget(
                     disableButton: false,
                     imageType: SuccessImageType.error,
                     title: 'Sorry!',
@@ -76,7 +75,7 @@ class _WithdrawConfirmationScreenState
                     btnText: 'Go Back',
                     onTap: () {
                       Navigator.pushNamedAndRemoveUntil(
-                          context, 'cryptoScreen', (route) => false);
+                          ctx, 'cryptoScreen', (route) => false);
                     },
                   ),
                 ),

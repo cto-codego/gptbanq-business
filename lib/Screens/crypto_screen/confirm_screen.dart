@@ -8,7 +8,7 @@ import 'package:slidable_button/slidable_button.dart';
 
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 // ignore: must_be_immutable
 class ConfirmScreen extends StatefulWidget {
@@ -28,7 +28,7 @@ class ConfirmScreen extends StatefulWidget {
 }
 
 class _ConfirmScreenState extends State<ConfirmScreen> {
-  CryptoBloc _cryptoBloc = CryptoBloc();
+  final CryptoBloc _cryptoBloc = CryptoBloc();
 
   bool value = false;
 
@@ -327,7 +327,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                               const SizedBox(
                                 height: 10,
                               ),
-                              Container(
+                              SizedBox(
                                 width: double.infinity,
                                 child: HorizontalSlidableButton(
                                   width: MediaQuery.of(context).size.width / 3,

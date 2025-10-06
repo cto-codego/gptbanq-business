@@ -68,7 +68,6 @@ class _ExchangeInputFieldWidgetState extends State<ExchangeInputFieldWidget> {
             controller: widget.controller,
             focusNode: widget.focusNode,
             keyboardType: widget.keyboardType,
-
             obscureText: widget.isHide ?? false,
             onChanged: widget.onChanged,
             onTap: widget.onTap == null

@@ -12,7 +12,7 @@ import 'package:local_auth/local_auth.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 class CardPinVerifyScreen extends StatefulWidget {
-  CardPinVerifyScreen();
+  const CardPinVerifyScreen({super.key});
 
   @override
   _TransactionPinVerifyScreenState createState() =>
@@ -33,7 +33,7 @@ class _TransactionPinVerifyScreenState extends State<CardPinVerifyScreen> {
   String isUsingBiometric = '0';
   final LocalAuthentication _localAuthentication = LocalAuthentication();
 
-  getIsUsingBiometricAuth() async {
+  Future<void> getIsUsingBiometricAuth() async {
     String isBioMetric = await UserDataManager().getIsUsingBiometricAuth();
 
     if (isBioMetric == '1') {
@@ -319,7 +319,7 @@ class _TransactionPinVerifyScreenState extends State<CardPinVerifyScreen> {
                                                     }
                                                   },
                                                   // onTap: () {
-                                                  //   print("Pressed");
+                                                  //   debugPrint("Pressed");
                                                   // },
                                                   onChanged: (value) {},
 

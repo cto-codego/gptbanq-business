@@ -17,8 +17,8 @@ class CardCountryWidget extends StatefulWidget {
   final String? variable;
   final List listitems;
 
-  CardCountryWidget({
-    Key? key,
+  const CardCountryWidget({
+    super.key,
     required this.controller,
     required this.label,
     required this.hint,
@@ -26,7 +26,7 @@ class CardCountryWidget extends StatefulWidget {
     required this.selectString,
     this.nationality,
     this.variable,
-  }) : super(key: key);
+  });
 
   @override
   State<CardCountryWidget> createState() => _CardCountryWidgetState();
@@ -121,9 +121,9 @@ class _CardCountryWidgetState extends State<CardCountryWidget> {
                             itemBuilder: (BuildContext context, int index) {
                               return InkWell(
                                 onTap: () {
-                                  print(
+                                  debugPrint(
                                       'Selected Country: ${widget.listitems[index].countryName}');
-                                  print(
+                                  debugPrint(
                                       'Selected Country code: ${widget.listitems[index].countryCode}');
 
                                   UserDataManager().userCountySave(widget
@@ -192,7 +192,7 @@ class _CardCountryWidgetState extends State<CardCountryWidget> {
             setState(() {
               v == '' ? bordershoww = false : bordershoww = true;
             });
-            print('New Value: $v');
+            debugPrint('New Value: $v');
           },
           style: const TextStyle(
             fontFamily: 'pop',

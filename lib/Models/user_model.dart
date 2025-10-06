@@ -11,7 +11,7 @@ class UserModel {
 
   Map<String, dynamic> toJson() {
     return {
-      "user_id": this.userID,
+      "user_id": userID,
     };
   }
 
@@ -33,7 +33,7 @@ class UserModel {
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
-      userID: json['user_id'] == null ? 0 : json['user_id'],
+      userID: json['user_id'] ?? 0,
     );
   }
 }

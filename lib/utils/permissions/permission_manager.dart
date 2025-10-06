@@ -468,7 +468,7 @@ class _PermissionBottomSheetState extends State<_PermissionBottomSheet> {
         ),
       ),
       trailing: Switch(
-        activeColor: CustomColor.primaryColor,
+        activeThumbColor: CustomColor.primaryColor,
         activeTrackColor: CustomColor.primaryColor.withOpacity(0.2),
         inactiveTrackColor: CustomColor.black.withOpacity(0.2),
         inactiveThumbColor: CustomColor.black.withOpacity(0.5),

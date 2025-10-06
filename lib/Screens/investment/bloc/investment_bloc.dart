@@ -17,6 +17,9 @@ import '../../../Models/cdg/cdg_qr_code_model.dart';
 import '../../../Models/stake/iban_get_custom_account_model.dart';
 import '../models/cdg_stake_list_model.dart';
 import '../models/cdg_stake_overview_model.dart';
+import '../models/cloud_mining_dasboard_model.dart';
+import '../models/cloud_mining_device_list_model.dart';
+import '../models/cloud_mining_device_preview_model.dart';
 import '../models/unstake_model.dart';
 
 part 'investment_event.dart';
@@ -49,12 +52,12 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is NodeLogsEvent) {
@@ -73,12 +76,12 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is NodeProfitLogsEvent) {
@@ -98,12 +101,12 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is BuyMasterNodeInfoEvent) {
@@ -122,12 +125,12 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is NodeOrderEvent) {
@@ -143,12 +146,12 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is SwiftTermsEvent) {
@@ -164,11 +167,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is IbanGetCustomAccountEvent) {
@@ -185,11 +188,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     }
@@ -206,11 +209,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CdgAccountsEvent) {
@@ -225,11 +228,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CdgActiveEvent) {
@@ -244,11 +247,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CdgMasternodeOrderEvent) {
@@ -274,11 +277,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CdgDashboardEvent) {
@@ -293,11 +296,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CdgProfitLogEvent) {
@@ -313,11 +316,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CdgInviteEvent) {
@@ -333,11 +336,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CdgQrCodeEvent) {
@@ -354,11 +357,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CdgDeviceActiveEvent) {
@@ -377,11 +380,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CdgConvertEvent) {
@@ -398,11 +401,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CdgStakeListEvent) {
@@ -417,11 +420,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CdgStakeSelectedCdgIdEvent) {
@@ -437,11 +440,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CdgStakePayNowEvent) {
@@ -459,11 +462,11 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     } else if (event is CdgUnStakeEvent) {
@@ -478,11 +481,94 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
-        print(e);
+        debugPrint(e.toString().toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CloudMiningDashboardEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await investmentRepo.cloudMiningDashboardApi();
+
+          emit(state.update(
+              isloading: false, cloudMiningDashboardModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString().toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString().toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CloudMiningDeviceListEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await investmentRepo.cloudMiningDeviceListApi();
+
+          emit(state.update(
+              isloading: false, cloudMiningDeviceListModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString().toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString().toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CloudMiningDevicePreviewEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await investmentRepo.cloudMiningDevicePreviewApi(
+              deviceId: event.deviceId);
+
+          emit(state.update(
+              isloading: false, cloudMiningDevicePreviewModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString().toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString().toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CloudMiningOrderDeviceEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await investmentRepo.cloudMiningOrderDeviceApi(
+              deviceId: event.deviceId,
+              ibanId: event.ibanId,
+              quantity: event.quantity);
+
+          emit(state.update(isloading: false, statusModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString().toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString().toString());
         emit(state.update(isloading: false));
       }
     }

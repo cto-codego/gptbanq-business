@@ -90,7 +90,7 @@ class ConnectionStatusSingleton {
       hasConnection = false;
       connectionChangeController.add(false);
     }
-    // print(hasConnection);
+    // debugPrint(hasConnection);
     return hasConnection;
   }
 
@@ -101,18 +101,18 @@ class ConnectionStatusSingleton {
         milliseconds: 100,
       ));
       if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
-        // print('Has Connection');
+        // debugPrint('Has Connection');
         hasConnection = true;
       } else {
-        //  print('No Connection');
+        //  debugPrint('No Connection');
         hasConnection = false;
       }
     } on SocketException catch (_) {
-      // print('No Connection');
+      // debugPrint('No Connection');
       if (!isFromSync) {} //Get.dialog(internetNotAvailableDialoge());
       return false;
     } on TimeoutException catch (_) {
-      // print('No Connection');
+      // debugPrint('No Connection');
       if (!isFromSync) {} // Get.dialog(internetNotAvailableDialoge());
       return false;
     }

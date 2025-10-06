@@ -9,7 +9,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 
 class CdgMasternodeOrderScreen extends StatefulWidget {
   const CdgMasternodeOrderScreen({super.key});
@@ -165,7 +165,7 @@ class _CdgMasternodeOrderScreenState extends State<CdgMasternodeOrderScreen> {
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Padding appBarSection(BuildContext context, state) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 30, top: 10),
       child: Row(

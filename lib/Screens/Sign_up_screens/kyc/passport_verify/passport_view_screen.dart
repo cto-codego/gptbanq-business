@@ -57,7 +57,7 @@ class _PassportViewScreenState extends State<PassportViewScreen> {
         _isCameraInitialized = true;
       });
     } catch (e) {
-      print('Error initializing camera: $e');
+      debugPrint('Error initializing camera: $e');
     }
   }
 
@@ -94,7 +94,7 @@ class _PassportViewScreenState extends State<PassportViewScreen> {
         ),
       );
     } catch (e) {
-      print('Error capturing image: $e');
+      debugPrint('Error capturing image: $e');
     } finally {
       setState(() {
         _isCapturing = false;

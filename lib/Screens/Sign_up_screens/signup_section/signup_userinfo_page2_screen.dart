@@ -25,7 +25,7 @@ class _SignupUserInfoPage2ScreenState extends State<SignupUserInfoPage2Screen> {
   bool? show = false;
 
   final TextEditingController _residenceAddressController =
-      TextEditingController();
+  TextEditingController();
   final TextEditingController _countryController = TextEditingController();
   final TextEditingController _cityController = TextEditingController();
   final TextEditingController _postalCodeController = TextEditingController();

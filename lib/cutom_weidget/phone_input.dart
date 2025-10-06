@@ -1,6 +1,5 @@
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../Models/base_model.dart';
@@ -22,7 +21,7 @@ class CustomPhoneInputFieldWidget extends StatefulWidget {
   final appRepo; // Accept the appRepo as a parameter to load countries dynamically
 
   const CustomPhoneInputFieldWidget({
-    Key? key,
+    super.key,
     required this.controller,
     required this.label,
     required this.hint,
@@ -31,7 +30,7 @@ class CustomPhoneInputFieldWidget extends StatefulWidget {
     this.readOnly = false,
     required this.onCountrySelected,
     required this.appRepo, // Required field for appRepo
-  }) : super(key: key);
+  });
 
   @override
   State<CustomPhoneInputFieldWidget> createState() =>
@@ -43,7 +42,7 @@ class _CustomPhoneInputFieldWidgetState
   late CountryInfoModel
       _selectedCountry; // Stores the selected country information
   final FocusNode _focusNode = FocusNode(); // Focus node for TextField
-  bool _showBorder = false; // Indicates if border should be shown
+  final bool _showBorder = false; // Indicates if border should be shown
   bool _isCountryListLoaded =
       false; // Indicates if country list has been loaded
   List<CountryInfoModel> _countryList =
@@ -336,8 +335,9 @@ class _CustomPhoneInputFieldWidgetState
                       width: 28,
                       loadingBuilder: (BuildContext context, Widget child,
                           ImageChunkEvent? loadingProgress) {
-                        if (loadingProgress == null)
+                        if (loadingProgress == null) {
                           return child; // Image is loaded, return the child.
+                        }
                         return Center(
                           child: CircularProgressIndicator(
                             value: loadingProgress.expectedTotalBytes != null

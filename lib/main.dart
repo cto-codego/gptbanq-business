@@ -83,18 +83,18 @@ class _MyAppState extends State<MyApp> {
     return ScreenUtilInit(
         designSize: const Size(414, 896),
         builder: (_, child) => BlocProvider(
-          create: (context) => AppBloc(),
-          child: MaterialApp(
-            title: Strings.appName,
-            debugShowCheckedModeBanner: false,
-            onGenerateRoute: generatroutecustomRoute,
-            initialRoute: '/',
-            navigatorKey: Application.navKey,
-            theme: ThemeData(
-              colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
-              useMaterial3: true,
-            ),
-          ),
-        ));
+              create: (context) => AppBloc(),
+              child: MaterialApp(
+                title: Strings.appName,
+                debugShowCheckedModeBanner: false,
+                onGenerateRoute: generatroutecustomRoute,
+                initialRoute: '/',
+                navigatorKey: Application.navKey,
+                theme: ThemeData(
+                  colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
+                  useMaterial3: true,
+                ),
+              ),
+            ));
   }
 }

@@ -134,11 +134,9 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Center(
-                                child: MainLogoWidget(
-                                  width: 250.w,
-                                  height: 120.h,
-                                ),
+                              Image.asset(
+                                StaticAssets.appIcon,
+                                height: 34,
                               ),
                               const SizedBox(
                                 height: 42,
@@ -156,10 +154,11 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                       child: Text(
                                         state.updateDocCheckModel!
                                             .updateDocData!.message!,
-                                        maxLines: 5,
+                                        maxLines: 2,
                                         textAlign: TextAlign.center,
-                                        style: GoogleFonts.inter(
+                                        style: const TextStyle(
                                             color: Colors.black,
+                                            fontFamily: 'pop',
                                             fontSize: 14,
                                             fontWeight: FontWeight.w500),
                                       ),

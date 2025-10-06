@@ -7,6 +7,8 @@ import 'package:permission_handler/permission_handler.dart';
 class LocationDeniedScreen extends StatefulWidget {
   static const id = 'LocationDeniedScreen';
 
+  const LocationDeniedScreen({super.key});
+
   @override
   _LocationDeniedScreenState createState() => _LocationDeniedScreenState();
 }

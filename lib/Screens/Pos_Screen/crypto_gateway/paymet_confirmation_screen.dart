@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/custom_navigationBar.dart';
+
 
 class PaymentConfirmationScreen extends StatefulWidget {
   PaymentConfirmationScreen(
@@ -141,7 +141,6 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: CustomBottomBar(index: 1),
     );
   }
 }

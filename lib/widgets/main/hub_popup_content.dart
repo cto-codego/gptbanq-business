@@ -1,537 +1,557 @@
-import 'dart:convert';
-
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 import '../../Screens/crypto_screen/Crypto_screen.dart';
-import '../../Screens/investment/cdg_masternode/cdg_investment_dashboard_screen.dart';
-import '../../Screens/investment/investment_screen.dart';
 import '../../constant_string/User.dart';
 import '../../utils/assets.dart';
 import '../../utils/input_fields/custom_color.dart';
-import '../../utils/strings.dart';
 import '../buttons/primary_button_widget.dart';
-import 'hub_container_widget.dart';
 
 class HubPopupContent extends StatefulWidget {
   const HubPopupContent({super.key});
 
   @override
-  _HubPopupContentState createState() => _HubPopupContentState();
+  State<HubPopupContent> createState() => _HubPopupContentState();
 }
 
 class _HubPopupContentState extends State<HubPopupContent>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _fadeAnimation;
-  Map<String, dynamic>? termsData;
-
-  bool isAccepted = false;
-  String? pageName;
+    with TickerProviderStateMixin {
+  late final AnimationController _sheetCtl;
+  late final AnimationController _gridCtl;
+  late final Animation<double> _sheetSlide;
+  late final Animation<double> _closeFade;
 
   @override
   void initState() {
     super.initState();
-    loadTermsData();
-
-    _controller = AnimationController(
-      duration: const Duration(milliseconds: 300),
-      vsync: this,
-    );
-
-    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: Curves.easeInOut,
-      ),
-    );
-
-    // Delay the animation of the close button
-    Future.delayed(const Duration(seconds: 1), () {
-      _controller.forward();
-    });
+    _sheetCtl = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 500));
+    _gridCtl = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 800));
+    _sheetSlide = CurvedAnimation(parent: _sheetCtl, curve: Curves.easeOutExpo);
+    _closeFade = CurvedAnimation(
+        parent: _sheetCtl,
+        curve: const Interval(0.6, 1.0, curve: Curves.easeIn));
+    _sheetCtl.forward();
+    _gridCtl.forward();
   }
 
   @override
   void dispose() {
-    _controller.dispose();
-
+    _sheetCtl.dispose();
+    _gridCtl.dispose();
     super.dispose();
-  }
-
-  Future<void> loadTermsData() async {
-    try {
-      final jsonString = await rootBundle.loadString('assets/json/terms.json');
-      final jsonData = json.decode(jsonString);
-      setState(() {
-        termsData = jsonData;
-      });
-    } catch (e) {
-      print("Error loading terms data: $e");
-    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: ModalRoute.of(context)!.animation!,
-      builder: (context, child) {
-        return SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(0, 1), // Start from below the screen
-            end: Offset.zero, // End at the original position
-          ).animate(CurvedAnimation(
-            parent: ModalRoute.of(context)!.animation!,
-            curve: Curves.easeInOut,
-          )),
-          child: Container(
-            padding: const EdgeInsets.all(16.0),
-            height: MediaQuery.of(context).size.height * 0.80,
+    final items = <_MenuItem>[
+      _MenuItem(
+        title: "Home",
+        iconPath: StaticAssets.home,
+        onTap: () => Navigator.pushNamedAndRemoveUntil(
+            context, 'dashboard', (r) => false),
+        visible: true,
+      ),
+
+      // Currency visible if tcCrypto==0 OR debug
+      _MenuItem(
+        title: "Currency",
+        iconPath: StaticAssets.currencyArrow,
+        visible: (User.hidepage == 0) || kDebugMode,
+        onTap: () => TermsNavigator.maybeShowTermsThenNavigate(
+            context: context,
+            flagValue: User.tcCrypto,
+            pdf: User.termsPdf,
+            setAcceptedFlag: () => User.tcCrypto = 1,
+            navigate: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (_) => CryptoScreen(isCryptoCall: true)),
+                ),
+            directNavigate: () {
+              Navigator.pushNamedAndRemoveUntil(
+                  context, 'cryptoScreen', (route) => false);
+            }),
+      ),
+
+      _MenuItem(
+        title: "Send",
+        iconPath: StaticAssets.send,
+        visible: true,
+        onTap: () => Navigator.pushNamedAndRemoveUntil(
+            context, 'beneficiaryListScreen', (r) => false),
+      ),
+
+      _MenuItem(
+        title: "Pos",
+        iconPath: StaticAssets.posIcon,
+        visible: true,
+        onTap: () => Navigator.pushNamedAndRemoveUntil(
+            context, 'posDashboardScreen', (r) => false),
+      ),
+
+      // Cards visible if isCardEu==1 OR debug
+      _MenuItem(
+        title: "Cards",
+        iconPath: StaticAssets.cards,
+        visible: (User.isCardEu == 1) || kDebugMode,
+        onTap: () => Navigator.pushNamedAndRemoveUntil(
+            context, 'cardScreen', (r) => false),
+      ),
+
+      // Gift Cards visible if showGc==0 OR debug
+      _MenuItem(
+        title: "Gift Cards",
+        iconPath: StaticAssets.giftCards,
+        visible: (User.showGc == 0) || kDebugMode,
+        onTap: () => Navigator.pushNamedAndRemoveUntil(
+            context, 'buyGiftCardScreen', (r) => false),
+      ),
+
+      _MenuItem(
+        title: "Beneficiary",
+        iconPath: StaticAssets.addPeople,
+        visible: true,
+        onTap: () => Navigator.pushNamedAndRemoveUntil(
+            context, 'beneficiaryListScreen', (r) => false),
+      ),
+      // Investment visible if moduleinvestment==0 OR debug
+      _MenuItem(
+        title: "Investment",
+        iconPath: StaticAssets.mianInvestmentIcon,
+        visible: (User.moduleinvestment == 0) || kDebugMode,
+        onTap: () => Navigator.pushNamedAndRemoveUntil(
+            context, 'investmentMenuScreen', (r) => false),
+      ),
+      _MenuItem(
+        title: "Profile",
+        iconPath: StaticAssets.profile,
+        visible: true,
+        onTap: () => Navigator.pushNamedAndRemoveUntil(
+            context, 'profileScreen', (r) => false),
+      ),
+    ].where((m) => m.visible).toList();
+
+    return SlideTransition(
+      position: Tween<Offset>(begin: const Offset(0, 0.12), end: Offset.zero)
+          .animate(_sheetSlide),
+      child: FadeTransition(
+        opacity: _sheetSlide,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+          height: MediaQuery.of(context).size.height * 0.80,
+          decoration: BoxDecoration(
+            color: CustomColor.scaffoldBg,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            boxShadow: [
+              BoxShadow(
+                  color: Colors.black.withOpacity(0.06),
+                  blurRadius: 24,
+                  offset: const Offset(0, -4))
+            ],
+          ),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const _Grabber(),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8, top: 4),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text("Dashboard Menu",
+                            style: GoogleFonts.inter(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w600,
+                                color: CustomColor.black)),
+                        const SizedBox(width: 48),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Expanded(
+                    child: GridView.builder(
+                      padding: const EdgeInsets.only(top: 8),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 3,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 14,
+                        childAspectRatio: 0.92,
+                      ),
+                      itemCount: items.length,
+                      itemBuilder: (context, i) {
+                        final delay = i / (items.length.clamp(1, 12)) * 0.6;
+                        return _StaggerItem(
+                          controller: _gridCtl,
+                          delay: delay,
+                          child: _HubTile(
+                            title: items[i].title,
+                            imagePath: items[i].iconPath,
+                            onTap: items[i].onTap,
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              Positioned(
+                bottom: 0,
+                child: FadeTransition(
+                  opacity: _closeFade,
+                  child: InkWell(
+                    onTap: () => Navigator.pop(context),
+                    borderRadius: BorderRadius.circular(28),
+                    child: Container(
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: CustomColor.primaryColor,
+                        boxShadow: [
+                          BoxShadow(
+                              color: CustomColor.primaryColor.withOpacity(0.35),
+                              blurRadius: 18)
+                        ],
+                      ),
+                      child: const _CloseIcon(),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/* ---------- Supporting widgets ---------- */
+
+class _CloseIcon extends StatelessWidget {
+  const _CloseIcon();
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomImageWidget(
+        imagePath: StaticAssets.close, imageType: 'svg', height: 22);
+  }
+}
+
+class _HubTile extends StatefulWidget {
+  final String title;
+  final String imagePath;
+  final VoidCallback onTap;
+
+  const _HubTile(
+      {required this.title, required this.imagePath, required this.onTap});
+
+  @override
+  State<_HubTile> createState() => _HubTileState();
+}
+
+class _HubTileState extends State<_HubTile>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pressCtl = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 120));
+
+  @override
+  void dispose() {
+    _pressCtl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ScaleTransition(
+      scale: Tween<double>(begin: 1, end: 0.97)
+          .animate(CurvedAnimation(parent: _pressCtl, curve: Curves.easeOut)),
+      child: Material(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTapDown: (_) => _pressCtl.forward(),
+          onTapCancel: () => _pressCtl.reverse(),
+          onTap: () {
+            _pressCtl.reverse();
+            HapticFeedback.selectionClick();
+            widget.onTap();
+          },
+          child: Ink(
             decoration: BoxDecoration(
-              color: CustomColor.scaffoldBg,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(16),
-                topRight: Radius.circular(16),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: const Color(0x11000000)),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CustomImageWidget(
+                      imagePath: widget.imagePath,
+                      imageType: 'svg',
+                      height: 24),
+                  const SizedBox(height: 10),
+                  Text(
+                    widget.title,
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.inter(
+                        fontSize: 13.5,
+                        fontWeight: FontWeight.w600,
+                        color: CustomColor.black.withOpacity(0.85),
+                        height: 1.2),
+                    maxLines: 2,
+                  ),
+                ],
               ),
             ),
-            child: Stack(
-              alignment: Alignment.center,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StaggerItem extends StatelessWidget {
+  final AnimationController controller;
+  final double delay; // 0..1
+  final Widget child;
+
+  const _StaggerItem(
+      {required this.controller, required this.delay, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final curved = CurvedAnimation(
+      parent: controller,
+      curve: Interval(delay, (delay + 0.6).clamp(0, 1),
+          curve: Curves.easeOutCubic),
+    );
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: Tween<Offset>(begin: const Offset(0, 0.15), end: Offset.zero)
+            .animate(curved),
+        child: ScaleTransition(
+          scale: Tween<double>(begin: 0.98, end: 1).animate(curved),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+class _Grabber extends StatelessWidget {
+  const _Grabber();
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Container(
+        width: 42,
+        height: 5,
+        margin: const EdgeInsets.only(bottom: 8),
+        decoration: BoxDecoration(
+            color: Colors.black.withOpacity(0.12),
+            borderRadius: BorderRadius.circular(100)),
+      ),
+    );
+  }
+}
+
+class _MenuItem {
+  final String title;
+  final String iconPath;
+  final bool visible;
+  final VoidCallback onTap;
+
+  _MenuItem(
+      {required this.title,
+      required this.iconPath,
+      required this.onTap,
+      this.visible = true});
+}
+
+/* ---------- Frosted wrapper for modals ---------- */
+
+class _Frosted extends StatelessWidget {
+  final Widget child;
+
+  const _Frosted({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
+        child: child);
+  }
+}
+
+/* ---------- Draggable T&C viewer ---------- */
+
+class _DraggableTerms extends StatefulWidget {
+  final String pdfLink;
+  final VoidCallback onAccept;
+
+  const _DraggableTerms({required this.pdfLink, required this.onAccept});
+
+  @override
+  State<_DraggableTerms> createState() => _DraggableTermsState();
+}
+
+class _DraggableTermsState extends State<_DraggableTerms> {
+  bool _accepted = false;
+
+  // keep these stable
+  final _pdfKey = GlobalKey<SfPdfViewerState>();
+  final _pdfController = PdfViewerController();
+
+  void _toggle() => setState(() => _accepted = !_accepted);
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.white,
+      child: Column(
+        children: [
+          const SizedBox(height: 8),
+          const _Grabber(),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            child: Row(
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 5),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "Dashboard Menu",
-                            style: GoogleFonts.inter(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w500,
-                              color: CustomColor.black,
-                            ),
-                          ),
-                          Container(),
-                        ],
-                      ),
-                    ),
-                    Expanded(
-                      child: GridView(
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          crossAxisSpacing: 10,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: 1,
-                        ),
-                        children: [
-                          HubContainerWidget(
-                            title: "Home",
-                            imagePath: StaticAssets.home,
-                            isHubContainerBorderColor: false,
-                            onTap: () {
-                              Navigator.pushNamedAndRemoveUntil(
-                                  context, 'dashboard', (route) => false);
-                            },
-                          ),
-                          if (User.hidepage == 0)
-                            HubContainerWidget(
-                              title: "Currency",
-                              imagePath: StaticAssets.currencyArrow,
-                              isHubContainerBorderColor: false,
-                              onTap: () {
-                                if (User.tcCrypto == 0) {
-                                  showModalBottomSheet(
-                                    context: context,
-                                    isScrollControlled: true,
-                                    backgroundColor: Colors.white,
-                                    barrierColor: Colors.black.withOpacity(0.2),
-                                    builder: (context) {
-                                      return TermsContent(
-                                        pdfLink: User.termsPdf,
-                                        isAccepted: isAccepted,
-                                        onAcceptedChanged: (value) {
-                                          isAccepted = value;
-                                        },
-                                        onSubmit: () {
-                                          pageName = "crypto";
-                                          User.tcCrypto = 1;
-                                          print("crypto");
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  CryptoScreen(
-                                                isCryptoCall: true,
-                                              ), // Navigate to CryptoScreen
-                                            ),
-                                          );
-                                        },
-                                      );
-                                    },
-                                  );
-                                } else {
-                                  Navigator.pushNamedAndRemoveUntil(context,
-                                      'cryptoScreen', (route) => false);
-                                }
-                              },
-                            ),
-                          if (User.hideinvest == 0)
-                            HubContainerWidget(
-                              title: "Invest",
-                              imagePath: StaticAssets.investment,
-                              isHubContainerBorderColor: false,
-                              onTap: () {
-                                if (User.tcInvestment == 0) {
-                                  showModalBottomSheet(
-                                    context: context,
-                                    isScrollControlled: true,
-                                    backgroundColor: Colors.white,
-                                    barrierColor: Colors.black.withOpacity(0.2),
-                                    builder: (context) {
-                                      return TermsContent(
-                                        pdfLink: User.termsPdf,
-                                        isAccepted: isAccepted,
-                                        onAcceptedChanged: (value) {
-                                          isAccepted = value;
-                                        },
-                                        onSubmit: () {
-                                          pageName = "investment";
-                                          User.tcInvestment = 1;
-                                          print("investment");
-
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  InvestmentScreen(
-                                                isTcInvestmentCall: true,
-                                              ), // Navigate to CryptoScreen
-                                            ),
-                                          );
-                                        },
-                                      );
-                                    },
-                                  );
-                                } else {
-                                  Navigator.pushNamedAndRemoveUntil(context,
-                                      'investmentScreen', (route) => false);
-                                }
-                              },
-                            ),
-                          if (User.hidecdg == 0)
-                            HubContainerWidget(
-                              title: Strings.coinName,
-                              imagePath: StaticAssets.dataMining,
-                              isHubContainerBorderColor: false,
-                              onTap: () {
-                                if (User.tcCdg == 0) {
-                                  showModalBottomSheet(
-                                    context: context,
-                                    isScrollControlled: true,
-                                    backgroundColor: Colors.white,
-                                    barrierColor: Colors.black.withOpacity(0.2),
-                                    builder: (context) {
-                                      return TermsContent(
-                                        pdfLink: User.tccdgpdf,
-                                        isAccepted: isAccepted,
-                                        onAcceptedChanged: (value) {
-                                          isAccepted = value;
-                                        },
-                                        onSubmit: () {
-                                          pageName = "cdg";
-                                          User.tcCdg = 1;
-                                          debugPrint("CDG");
-
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  CdgInvestmentDashboardScreen(
-                                                isTcInvestmentCall: true,
-                                              ), // Navigate to CryptoScreen
-                                            ),
-                                          );
-                                        },
-                                      );
-                                    },
-                                  );
-                                } else {
-                                  Navigator.pushNamedAndRemoveUntil(
-                                      context,
-                                      'cdgInvestmentDashboardScreen',
-                                      (route) => false);
-                                }
-                              },
-                            ),
-                          HubContainerWidget(
-                            title: "Pos",
-                            imagePath: StaticAssets.posIcon,
-                            isHubContainerBorderColor: false,
-                            onTap: () {
-                              Navigator.pushNamedAndRemoveUntil(context,
-                                  'posDashboardScreen', (route) => false);
-                            },
-                          ),
-                          HubContainerWidget(
-                            title: "Send",
-                            imagePath: StaticAssets.send,
-                            isHubContainerBorderColor: false,
-                            onTap: () {
-                              Navigator.pushNamedAndRemoveUntil(context,
-                                  'beneficiaryListScreen', (route) => false);
-                            },
-                          ),
-                          if (User.isCardEu == 1)
-                            HubContainerWidget(
-                              title: "Cards",
-                              imagePath: StaticAssets.cards,
-                              isHubContainerBorderColor: false,
-                              onTap: () {
-                                Navigator.pushNamedAndRemoveUntil(
-                                    context, 'cardScreen', (route) => false);
-                              },
-                            ),
-                          if (User.showGc == 0)
-                            HubContainerWidget(
-                              title: "Gift Cards",
-                              imagePath: StaticAssets.giftCards,
-                              isHubContainerBorderColor: false,
-                              onTap: () {
-                                Navigator.pushNamedAndRemoveUntil(context,
-                                    'buyGiftCardScreen', (route) => false);
-                              },
-                            ),
-                          HubContainerWidget(
-                            title: "Beneficiary",
-                            imagePath: StaticAssets.addPeople,
-                            isHubContainerBorderColor: false,
-                            onTap: () {
-                              Navigator.pushNamedAndRemoveUntil(context,
-                                  'beneficiaryListScreen', (route) => false);
-                            },
-                          ),
-                          HubContainerWidget(
-                            title: "Profile",
-                            imagePath: StaticAssets.profile,
-                            isHubContainerBorderColor: false,
-                            onTap: () {
-                              Navigator.pushNamedAndRemoveUntil(
-                                  context, 'profileScreen', (route) => false);
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                Text("Terms and Conditions",
+                    style: GoogleFonts.inter(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.black87,
+                    )),
+                const Spacer(),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => Navigator.of(context).pop(),
+                  icon: const Icon(Icons.close_rounded),
                 ),
-                Positioned(
-                  bottom: 0,
-                  child: FadeTransition(
-                    opacity: _fadeAnimation,
-                    child: InkWell(
-                      onTap: () {
-                        Navigator.pop(context);
-                      },
-                      child: Container(
-                        alignment: Alignment.center,
-                        padding: EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: CustomColor.primaryColor,
-                        ),
-                        child: CustomImageWidget(
-                          imagePath: StaticAssets.close,
-                          imageType: 'svg',
-                          height: 24,
-                        ),
+              ],
+            ),
+          ),
+
+          // viewer keeps its state and does not reload on checkbox taps
+          Expanded(
+            child: SfPdfViewer.network(
+              widget.pdfLink,
+              key: _pdfKey,
+              controller: _pdfController,
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.only(left: 30, top: 15),
+            child: GestureDetector(
+              onTap: _toggle,
+              child: Row(
+                children: [
+                  Container(
+                    width: 22,
+                    height: 22,
+                    decoration: BoxDecoration(
+                      color: _accepted
+                          ? CustomColor.primaryColor
+                          : Colors.transparent,
+                      border:
+                          Border.all(color: CustomColor.primaryColor, width: 2),
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    alignment: Alignment.center,
+                    child: _accepted
+                        ? const Icon(Icons.check, size: 18, color: Colors.white)
+                        : null,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      "I accept the Terms & Conditions",
+                      style: GoogleFonts.inter(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.black87,
                       ),
                     ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+            child: Row(
+              children: [
+                Expanded(
+                  child: PrimaryButtonWidget(
+                    onPressed: _accepted ? widget.onAccept : null,
+                    buttonText: 'Continue',
                   ),
                 ),
               ],
             ),
           ),
-        );
-      },
-    );
-  }
-}
-
-class SectionWidget extends StatelessWidget {
-  final Map<String, dynamic> section;
-
-  const SectionWidget({Key? key, required this.section}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Section Title
-          Text(
-            section['title'],
-            style: GoogleFonts.inter(
-              fontSize: 18,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          SizedBox(height: 8.0),
-          // Section Content
-          if (section.containsKey('content'))
-            ...section['content'].map<Widget>((item) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 4.0),
-                child: Text(
-                  "● $item",
-                  style: GoogleFonts.inter(
-                    fontSize: 16,
-                    height: 1.5,
-                  ),
-                ),
-              );
-            }).toList(),
-          // Subsections
-          if (section.containsKey('subsections'))
-            ...section['subsections'].map<Widget>((subsection) {
-              return Padding(
-                padding: const EdgeInsets.only(left: 16.0, top: 8.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      subsection['title'],
-                      style: GoogleFonts.inter(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    SizedBox(height: 4.0),
-                    ...subsection['content'].map<Widget>((subItem) {
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 4.0),
-                        child: Text(
-                          "○ $subItem",
-                          style: GoogleFonts.inter(
-                            fontSize: 16,
-                            height: 1.5,
-                          ),
-                        ),
-                      );
-                    }).toList(),
-                  ],
-                ),
-              );
-            }).toList(),
         ],
       ),
     );
   }
 }
 
-class TermsContent extends StatefulWidget {
-  bool isAccepted;
-  String pdfLink;
-  final ValueChanged<bool> onAcceptedChanged;
-  final VoidCallback onSubmit;
+class TermsNavigator {
+  static void maybeShowTermsThenNavigate({
+    required BuildContext context,
+    required int flagValue,
+    required String pdf,
+    required VoidCallback setAcceptedFlag,
+    required VoidCallback navigate,
+    required VoidCallback directNavigate,
+  }) {
+    final needsTc = flagValue == 0;
 
-  TermsContent(
-      {super.key,
-      required this.isAccepted,
-      required this.pdfLink,
-      required this.onAcceptedChanged,
-      required this.onSubmit});
-
-  @override
-  State<TermsContent> createState() => _TermsContentState();
-}
-
-class _TermsContentState extends State<TermsContent> {
-  final GlobalKey<SfPdfViewerState> _pdfViewerKey = GlobalKey();
-
-  @override
-  Widget build(BuildContext context) {
-    return StatefulBuilder(
-      builder: (context, setState) {
-        return Container(
-          height: MediaQuery.of(context).size.height * 0.74,
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.52,
-                  child: SfPdfViewer.network(
-                    widget.pdfLink,
-                    key: _pdfViewerKey,
-                  ),
-                ),
-                // Accept Checkbox
-                SizedBox(height: 20),
-                Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          widget.isAccepted =
-                              !widget.isAccepted; // Toggle the state
-                          widget.onAcceptedChanged(widget.isAccepted);
-                        });
-                      },
-                      child: Container(
-                        width: 22,
-                        height: 22,
-                        decoration: BoxDecoration(
-                          color: widget.isAccepted
-                              ? CustomColor.primaryColor
-                              : Colors.transparent,
-                          border: Border.all(
-                            color: CustomColor.primaryColor,
-                            width: 2,
-                          ),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: widget.isAccepted
-                            ? Icon(
-                                Icons.check,
-                                color: Colors.white,
-                                size: 18,
-                              )
-                            : null, // Show checkmark only if accepted
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        "I accept the Terms and Conditions",
-                        style: GoogleFonts.inter(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.black.withOpacity(0.8),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 20),
-                // Submit Button
-                PrimaryButtonWidget(
-                  onPressed: widget.isAccepted ? widget.onSubmit : null,
-                  buttonText: 'Submit',
-                ),
-              ],
+    if (needsTc) {
+      showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        barrierColor: Colors.black.withOpacity(0.25),
+        backgroundColor: Colors.transparent,
+        builder: (_) {
+          final screenHeight = MediaQuery.of(context).size.height;
+          return FractionallySizedBox(
+            heightFactor: 0.7, // 70% of screen
+            child: _Frosted(
+              child: _DraggableTerms(
+                pdfLink: pdf,
+                onAccept: () {
+                  setAcceptedFlag();
+                  Navigator.of(context).pop();
+                  navigate();
+                },
+              ),
             ),
-          ),
-        );
-      },
-    );
+          );
+        },
+      );
+    } else {
+      directNavigate();
+    }
   }
 }

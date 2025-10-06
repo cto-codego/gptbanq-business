@@ -26,7 +26,7 @@ import '../../utils/input_fields/custom_pincode_input_field_widget.dart';
 import '../../utils/strings.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 import 'forgot_password_face_verification_screen.dart';
 
 class ForgotPasswordOtpScreen extends StatefulWidget {
@@ -44,27 +44,27 @@ class ForgotPasswordOtpScreen extends StatefulWidget {
 }
 
 class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
-  final _formkey = new GlobalKey<FormState>();
+  final _formkey = GlobalKey<FormState>();
   final String seonSessionId = const Uuid().v4();
   String _seonSession = 'Unknown';
   bool _isLoading = false; // Add this state variable
 
   final _seonSdkFlutterPlugin = SeonSdkFlutterPlugin();
 
-  TextEditingController _pincontrol = TextEditingController();
+  final TextEditingController _pincontrol = TextEditingController();
 
-  SignupBloc _signupBloc = new SignupBloc();
+  final SignupBloc _signupBloc = SignupBloc();
 
-  FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
+  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
   FocusNode focusNode = FocusNode();
-  LocalAuthentication _localAuthentication = LocalAuthentication();
+  final LocalAuthentication _localAuthentication = LocalAuthentication();
 
   String currunttext = '';
 
   // Userstates _userstates = new Userstates();
 
-  getIsUsingBiometricAuth() async {
+  Future<void> getIsUsingBiometricAuth() async {
     String isBioMetric = await UserDataManager().getIsUsingBiometricAuth();
 
     if (isBioMetric == '1') {
@@ -72,7 +72,7 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
     }
   }
 
-  getNewToken() async {
+  Future<void> getNewToken() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
 
     UserDataManager().getPin().then((pin) {
@@ -82,16 +82,16 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
   }
 
   void firebaseCloudMessaging_Listeners(BuildContext context) {
-    iOS_Permission();
+    iosPermission();
 
     _firebaseMessaging.getToken().then((token) {
       User.deviceToken = token;
-      print("_123firebaseMessaging.getToken:  " + token!);
+      debugPrint("_123firebaseMessaging.getToken:  ${token!}");
     });
 
     FirebaseMessaging.instance.getInitialMessage().then((message) async {
       if (message != null) {
-        print('on Lunch');
+        debugPrint('on Lunch');
 
         if (message.notification != null) {
           if (message.data['category'] == 'current-location') {
@@ -115,7 +115,7 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
     });
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) async {
-      print('dashboard screen on onResume $message');
+      debugPrint('dashboard screen on onResume $message');
 
       if (message.notification != null) {
         if (message.data['category'] == 'current-location') {
@@ -132,11 +132,11 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
     FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
   }
 
-  void iOS_Permission() async {
+  void iosPermission() async {
     NotificationSettings settings = await _firebaseMessaging.requestPermission(
         alert: true, badge: true, sound: true);
 
-    print("123Settings registered: ${settings.authorizationStatus}");
+    debugPrint("123Settings registered: ${settings.authorizationStatus}");
   }
 
   // Map modifyIosJson(Map<String, dynamic> message) {
@@ -149,14 +149,14 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
 
   Future<void> _authorizeNow() async {
     final canCheckBiometrics = await _localAuthentication.canCheckBiometrics;
-    FocusScope.of(context).requestFocus(new FocusNode());
+    FocusScope.of(context).requestFocus(FocusNode());
 
     if (canCheckBiometrics) {
       List<BiometricType> availableBiometricTypes =
           await _localAuthentication.getAvailableBiometrics();
 
       if (Platform.isIOS) {
-        print("ABABA **************** iOS");
+        debugPrint("ABABA **************** iOS");
 
         if (availableBiometricTypes.contains(BiometricType.face)) {
           final isAuthenticated = await _localAuthentication.authenticate(
@@ -167,9 +167,9 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
           if (isAuthenticated) {
             getNewToken();
 
-            print("store data in storage");
+            debugPrint("store data in storage");
           } else {
-            print("Not authenticated");
+            debugPrint("Not authenticated");
           }
           // Face ID.
         } else if (availableBiometricTypes
@@ -182,13 +182,13 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
           if (isAuthenticated) {
             getNewToken();
           } else {
-            print("Not authenticated");
+            debugPrint("Not authenticated");
           }
 
           // Touch ID.
         }
       } else if (Platform.isAndroid) {
-        print("ABABA **************** Android");
+        debugPrint("ABABA **************** Android");
 
         if (availableBiometricTypes.contains(BiometricType.strong)) {
           final isAuthenticated = await _localAuthentication.authenticate(
@@ -199,7 +199,7 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
           if (isAuthenticated) {
             getNewToken();
           } else {
-            print("Not authenticated");
+            debugPrint("Not authenticated");
           }
           // Face ID.
         } else if (availableBiometricTypes
@@ -212,7 +212,7 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
           if (isAuthenticated) {
             getNewToken();
           } else {
-            print("Not authenticated");
+            debugPrint("Not authenticated");
           }
           // Touch ID.
         }
@@ -250,7 +250,7 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
     String fingerprint;
     try {
       fingerprint = await _seonSdkFlutterPlugin
-          .getFingerprint("${Strings.appName}-$seonSessionId") ??
+              .getFingerprint("${Strings.appName}-$seonSessionId") ??
           'Error getting fingerprint';
     } catch (e) {
       fingerprint = 'Failed to get fingerprint $e';
@@ -408,7 +408,7 @@ class _ForgotPasswordOtpScreenState extends State<ForgotPasswordOtpScreen> {
 Future myBackgroundMessageHandler(RemoteMessage message) async {
   if (message.data != null) {
     // Handle data message
-    print('get pin screen on myBackgroundMessageHandler   $message');
+    debugPrint('get pin screen on myBackgroundMessageHandler   $message');
     final dynamic data = message.data;
     if (message.data['category'] == 'current-location') {
       if (await Permission.location.isGranted) {
@@ -422,7 +422,7 @@ Future myBackgroundMessageHandler(RemoteMessage message) async {
 
   if (message.notification != null) {
     // Handle notification message
-    print('get pin on myBackgroundMessageHandler   $message');
+    debugPrint('get pin on myBackgroundMessageHandler   $message');
     final dynamic notification = message.notification;
 
     if (message.data['category'] == 'current-location') {

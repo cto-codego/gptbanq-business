@@ -21,9 +21,9 @@ import '../id_verify/capture_view_front_screen.dart';
 ///   info: 'Align the document within the frame and tap the capture button.',
 /// );
 /// if (capturedImage != null) {
-///   print('Captured image path: ${capturedImage.path}');
+///   debugPrint('Captured image path: ${capturedImage.path}');
 /// } else {
-///   print('Capture canceled.');
+///   debugPrint('Capture canceled.');
 /// }
 /// ```
 Future<File?> showCapture({

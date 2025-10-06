@@ -14,7 +14,7 @@ import 'package:gptbanqbusiness/Screens/Pos_Screen/bloc/pos_respotary.dart';
 import 'package:gptbanqbusiness/utils/api_exception.dart';
 import 'package:gptbanqbusiness/utils/connectivity_manager.dart';
 import 'package:bloc/bloc.dart';
-import 'package:meta/meta.dart';
+import 'package:flutter/material.dart';
 
 import '../../../Models/pos/remote_payment_model.dart';
 import '../../../Models/pos/store_transaction_log_model.dart';
@@ -26,14 +26,14 @@ part '../pos_state.dart';
 
 class PosBloc extends Bloc<PosEvent, PosState> {
   PosBloc() : super(PosState.init()) {
-    PosRespo _posrespo = new PosRespo();
+    PosRespo posrespo = PosRespo();
     on<PosEvent>((event, emit) async {
       if (event is checkposEvent) {
         emit(state.update(isloading: true));
 
         try {
           if (ConnectivityManager.isNetworkAvailable) {
-            PosstatusModel posstatusModel = await _posrespo.checkpos();
+            PosstatusModel posstatusModel = await posrespo.checkpos();
 
             emit(
                 state.update(isloading: false, posstatusModel: posstatusModel));
@@ -41,11 +41,11 @@ class PosBloc extends Bloc<PosEvent, PosState> {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is RequestposEvent) {
@@ -53,18 +53,18 @@ class PosBloc extends Bloc<PosEvent, PosState> {
 
         try {
           if (ConnectivityManager.isNetworkAvailable) {
-            StatusModel posstatusModel = await _posrespo.Requestpos();
+            StatusModel posstatusModel = await posrespo.Requestpos();
 
             emit(state.update(isloading: false, statusModel: posstatusModel));
           } else {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is GetterminalEvent) {
@@ -73,7 +73,7 @@ class PosBloc extends Bloc<PosEvent, PosState> {
         try {
           if (ConnectivityManager.isNetworkAvailable) {
             TerminalDevicesmodel posstatusModel =
-                await _posrespo.terminadevices();
+                await posrespo.terminadevices();
 
             emit(state.update(
                 isloading: false, terminalDevicesmodel: posstatusModel));
@@ -81,11 +81,11 @@ class PosBloc extends Bloc<PosEvent, PosState> {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is GettransactionsEvent) {
@@ -94,7 +94,7 @@ class PosBloc extends Bloc<PosEvent, PosState> {
 
         try {
           if (ConnectivityManager.isNetworkAvailable) {
-            Trxmodel posstatusModel = await _posrespo.gettransactions(
+            Trxmodel posstatusModel = await posrespo.gettransactions(
                 date: event.date, page: event.page, tid: event.trid);
 
             emit(state.update(isloading: false, trxmodel: posstatusModel));
@@ -102,11 +102,11 @@ class PosBloc extends Bloc<PosEvent, PosState> {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is GettrxlogEvent) {
@@ -121,7 +121,7 @@ class PosBloc extends Bloc<PosEvent, PosState> {
 
         try {
           if (ConnectivityManager.isNetworkAvailable) {
-            Trxlogmodel posstatusModel = await _posrespo.getlog(
+            Trxlogmodel posstatusModel = await posrespo.getlog(
                 date: event.date,
                 page: event.page,
                 tid: event.trid,
@@ -132,11 +132,11 @@ class PosBloc extends Bloc<PosEvent, PosState> {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is posplanEvent) {
@@ -144,18 +144,18 @@ class PosBloc extends Bloc<PosEvent, PosState> {
 
         try {
           if (ConnectivityManager.isNetworkAvailable) {
-            PosFeesModel posstatusModel = await _posrespo.posplan();
+            PosFeesModel posstatusModel = await posrespo.posplan();
 
             emit(state.update(isloading: false, posFeesModel: posstatusModel));
           } else {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is CheckPosModuleEvent) {
@@ -163,7 +163,7 @@ class PosBloc extends Bloc<PosEvent, PosState> {
 
         try {
           if (ConnectivityManager.isNetworkAvailable) {
-            dynamic response = await _posrespo.checkPosModule();
+            dynamic response = await posrespo.checkPosModule();
 
             if (response is StatusModel) {
               emit(state.update(isloading: false, statusModel: response));
@@ -175,11 +175,11 @@ class PosBloc extends Bloc<PosEvent, PosState> {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is CryptoPosListEvent) {
@@ -187,18 +187,18 @@ class PosBloc extends Bloc<PosEvent, PosState> {
 
         try {
           if (ConnectivityManager.isNetworkAvailable) {
-            dynamic response = await _posrespo.cryptoPosList();
+            dynamic response = await posrespo.cryptoPosList();
 
             emit(state.update(isloading: false, cryptoPosListModel: response));
           } else {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is CreateCryptoStoreEvent) {
@@ -206,7 +206,7 @@ class PosBloc extends Bloc<PosEvent, PosState> {
 
         try {
           if (ConnectivityManager.isNetworkAvailable) {
-            dynamic response = await _posrespo.createCryptoStore(
+            dynamic response = await posrespo.createCryptoStore(
                 label: event.label, currency: event.currency);
 
             emit(state.update(isloading: false, statusModel: response));
@@ -214,11 +214,11 @@ class PosBloc extends Bloc<PosEvent, PosState> {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is CoinListEvent) {
@@ -226,18 +226,18 @@ class PosBloc extends Bloc<PosEvent, PosState> {
 
         try {
           if (ConnectivityManager.isNetworkAvailable) {
-            dynamic response = await _posrespo.coinList();
+            dynamic response = await posrespo.coinList();
 
             emit(state.update(isloading: false, coinListModel: response));
           } else {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is CreateQrEvent) {
@@ -245,7 +245,7 @@ class PosBloc extends Bloc<PosEvent, PosState> {
 
         try {
           if (ConnectivityManager.isNetworkAvailable) {
-            dynamic response = await _posrespo.createQr(
+            dynamic response = await posrespo.createQr(
               symbol: event.symbol,
               storeId: event.storeId,
               amount: event.amount,
@@ -262,11 +262,11 @@ class PosBloc extends Bloc<PosEvent, PosState> {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is GetCryptoTransactionInfoEvent) {
@@ -274,7 +274,7 @@ class PosBloc extends Bloc<PosEvent, PosState> {
 
         try {
           if (ConnectivityManager.isNetworkAvailable) {
-            dynamic response = await _posrespo.getCryptoTransactionInfo(
+            dynamic response = await posrespo.getCryptoTransactionInfo(
                 uniqueId: event.uniqueId);
 
             if (response is StatusModel) {
@@ -287,11 +287,11 @@ class PosBloc extends Bloc<PosEvent, PosState> {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is CryptoOrderCancelEvent) {
@@ -300,7 +300,7 @@ class PosBloc extends Bloc<PosEvent, PosState> {
         try {
           if (ConnectivityManager.isNetworkAvailable) {
             dynamic response =
-                await _posrespo.cryptoOrderCancel(uniqueId: event.uniqueId);
+                await posrespo.cryptoOrderCancel(uniqueId: event.uniqueId);
 
             if (response is StatusModel) {
               emit(state.update(isloading: false, statusModel: response));
@@ -312,11 +312,11 @@ class PosBloc extends Bloc<PosEvent, PosState> {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is StoreTransactionLogEvent) {
@@ -325,7 +325,7 @@ class PosBloc extends Bloc<PosEvent, PosState> {
         try {
           if (ConnectivityManager.isNetworkAvailable) {
             dynamic response =
-                await _posrespo.storeTransactionLogs(storeId: event.storeId);
+                await posrespo.storeTransactionLogs(storeId: event.storeId);
 
             if (response is StatusModel) {
               emit(state.update(isloading: false, statusModel: response));
@@ -337,11 +337,11 @@ class PosBloc extends Bloc<PosEvent, PosState> {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is TransactionDetailsEvent) {
@@ -350,7 +350,7 @@ class PosBloc extends Bloc<PosEvent, PosState> {
         try {
           if (ConnectivityManager.isNetworkAvailable) {
             dynamic response =
-                await _posrespo.transactionDetails(uniqueId: event.uniqueId);
+                await posrespo.transactionDetails(uniqueId: event.uniqueId);
 
             if (response is StatusModel) {
               emit(state.update(isloading: false, statusModel: response));
@@ -362,11 +362,11 @@ class PosBloc extends Bloc<PosEvent, PosState> {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is RemotePaymentEvent) {
@@ -374,7 +374,7 @@ class PosBloc extends Bloc<PosEvent, PosState> {
 
         try {
           if (ConnectivityManager.isNetworkAvailable) {
-            dynamic response = await _posrespo.remotePayment(
+            dynamic response = await posrespo.remotePayment(
                 reason: event.reason,
                 amount: event.amount,
                 storeId: event.storeId,
@@ -391,11 +391,11 @@ class PosBloc extends Bloc<PosEvent, PosState> {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       } else if (event is CryptoGatewayCurrencyListEvent) {
@@ -403,7 +403,7 @@ class PosBloc extends Bloc<PosEvent, PosState> {
 
         try {
           if (ConnectivityManager.isNetworkAvailable) {
-            dynamic response = await _posrespo.cryptoGatewayCurrencyList();
+            dynamic response = await posrespo.cryptoGatewayCurrencyList();
 
             emit(state.update(
                 isloading: false, cryptoGatewayCurrencyListModel: response));
@@ -411,11 +411,11 @@ class PosBloc extends Bloc<PosEvent, PosState> {
             emit(state.update(isloading: false));
           }
         } on ApiException catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
-          throw (e);
+          rethrow;
         } catch (e) {
-          print(e);
+          debugPrint(e.toString());
           emit(state.update(isloading: false));
         }
       }

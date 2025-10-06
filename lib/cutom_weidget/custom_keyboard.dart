@@ -6,7 +6,7 @@ class KeyPad2 extends StatelessWidget {
   final TextEditingController? pinController;
   final Function(String)? onChange;
 
-  KeyPad2({
+  const KeyPad2({super.key, 
     this.onChange,
     this.pinController,
   });
@@ -54,7 +54,7 @@ class KeyPad2 extends StatelessWidget {
             ),
           ),
           onPressed: () {
-            pinController!.text = '${pinController!.text + buttonText}';
+            pinController!.text = pinController!.text + buttonText;
             if (onChange != null) {
               onChange!(pinController!.text); // Call onChange with the updated text
             }
@@ -74,7 +74,7 @@ class KeyPad2 extends StatelessWidget {
     }
 
     // Main widget structure
-    return Container(
+    return SizedBox(
       width: double.infinity,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -124,9 +124,9 @@ class KeyPad2 extends StatelessWidget {
                       return;
                     }
                     if (pinController!.text.isEmpty) {
-                      pinController!.text = pinController!.text + '0.';
+                      pinController!.text = '${pinController!.text}0.';
                     } else {
-                      pinController!.text = pinController!.text + '.';
+                      pinController!.text = '${pinController!.text}.';
                     }
                     if (onChange != null) {
                       onChange!(pinController!.text); // Call onChange with the updated text

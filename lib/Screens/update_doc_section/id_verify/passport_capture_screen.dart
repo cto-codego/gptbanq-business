@@ -8,7 +8,7 @@ import 'package:path_provider/path_provider.dart';
 class CameraScreen extends StatefulWidget {
   final CameraController controller;
 
-  const CameraScreen({Key? key, required this.controller}) : super(key: key);
+  const CameraScreen({super.key, required this.controller});
 
   @override
   _CameraScreenState createState() => _CameraScreenState();

@@ -21,6 +21,7 @@ import 'package:http/http.dart' as http;
 
 import '../../../Models/beneficiary/swift_add_beneficiary_model.dart';
 import '../../../Models/iban_list/iban_list.dart';
+import '../../../networking/app_config.dart';
 
 class TransferRespo {
   Future getbinficiarylist({required String ibanId}) async {
@@ -38,7 +39,7 @@ class TransferRespo {
       };
 
       debugPrint(" 📒📒📒 bodyData 📒📒📒");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -48,11 +49,11 @@ class TransferRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return BinficaryModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -72,7 +73,7 @@ class TransferRespo {
       };
 
       debugPrint(" bodyData");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -82,11 +83,11 @@ class TransferRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return Sepatypesmodel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -107,7 +108,7 @@ class TransferRespo {
       };
 
       debugPrint(" bodyData");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -117,11 +118,11 @@ class TransferRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -151,7 +152,7 @@ class TransferRespo {
       };
 
       debugPrint(" bodyData");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -161,11 +162,11 @@ class TransferRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return SendmoneyModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -187,8 +188,8 @@ class TransferRespo {
         'userimage': userimage
       };
 
-      print(" bodyData");
-      print(bodyData);
+      debugPrint(" bodyData");
+      debugPrint(bodyData.toString().toString());
       log(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
@@ -199,11 +200,11 @@ class TransferRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return RegulaModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     }
   }
 
@@ -211,7 +212,7 @@ class TransferRespo {
     String? uniqueId,
   }) async {
     try {
-      print("deleteBeneficiary formData");
+      debugPrint("deleteBeneficiary formData");
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
       Map<String, dynamic> bodyData = {
@@ -223,22 +224,22 @@ class TransferRespo {
         "unique_id": uniqueId,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
         method: HttpMethod.Post,
         body: bodyData,
         urlEndPoint: AppConfig.endPointDeleteBeneficiary,
       );
 
-      print("deleteBeneficiary response : $response");
+      debugPrint("deleteBeneficiary response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     }
   }
 
@@ -261,22 +262,22 @@ class TransferRespo {
         "status": completed,
       };
 
-      print("approveBrowserLogin bodyData");
-      print(bodyData);
+      debugPrint("approveBrowserLogin bodyData");
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointApproveibanTransaction);
 
-      print("response confirmpush: $response");
+      debugPrint("response confirmpush: $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return PushModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     }
   }
 
@@ -299,22 +300,22 @@ class TransferRespo {
         // "status": completed,
       };
 
-      print("approveBrowserLogin bodyData");
-      print(bodyData);
+      debugPrint("approveBrowserLogin bodyData");
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointApproveIbanSwiftTransaction);
 
-      print("response confirmpush: $response");
+      debugPrint("response confirmpush: $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return PushModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     }
   }
 
@@ -336,14 +337,14 @@ class TransferRespo {
       if (response.statusCode == 200) {
         log(await response.stream.bytesToString());
       } else {
-        print(response.reasonPhrase);
+        debugPrint(response.reasonPhrase);
       }
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     } catch (e) {
       log(e.toString());
-      throw (e);
+      rethrow;
     }
   }
 
@@ -394,17 +395,17 @@ class TransferRespo {
       if (response.statusCode == 200) {
         Map<String, dynamic> jsonResponse =
             jsonDecode(await response.stream.bytesToString());
-        print("This is response from add beneficiary: $jsonResponse");
+        debugPrint("This is response from add beneficiary: $jsonResponse");
         return StatusModel.fromJson(jsonResponse);
       } else {
-        print("Error: ${response.reasonPhrase}");
+        debugPrint("Error: ${response.reasonPhrase}");
       }
     } on ApiException catch (e) {
-      print("API Exception: $e");
-      throw e;
+      debugPrint("API Exception: $e");
+      rethrow;
     } catch (e) {
-      print("General Exception: $e");
-      throw e;
+      debugPrint("General Exception: $e");
+      rethrow;
     }
   }
 
@@ -422,23 +423,23 @@ class TransferRespo {
         "beneficiary_id": beneficiaryId,
       };
 
-      print("allWallet bodyData");
-      print(bodyData);
+      debugPrint("allWallet bodyData");
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.endPointIbanlist);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return IbanlistModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     }
   }
 
@@ -455,22 +456,22 @@ class TransferRespo {
         "token": token,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.swiftCountry);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return SwiftAddBeneficiaryModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     }
   }
 
@@ -493,22 +494,22 @@ class TransferRespo {
         "accountType": accountType,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.dynamicBeneficiaryFieldList);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return DynamicBeneficiaryFieldModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     }
   }
 
@@ -542,22 +543,22 @@ class TransferRespo {
         "image": image,
       };
 
-      print(bodyData);
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.dynamicAddBeneficiary);
 
-      print("response : $response");
+      debugPrint("response : $response");
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return DynamicAddBeneficiaryModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     } catch (e) {
-      print(e);
-      throw (e);
+      debugPrint(e.toString().toString());
+      rethrow;
     }
   }
 
@@ -593,7 +594,7 @@ class TransferRespo {
       };
 
       debugPrint(" bodyData");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -603,11 +604,11 @@ class TransferRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return SwiftPaymentModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -637,11 +638,11 @@ class TransferRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return SwiftSendMoneyUserModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }

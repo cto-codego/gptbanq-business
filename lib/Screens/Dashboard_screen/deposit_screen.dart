@@ -9,7 +9,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../utils/assets.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class DashboardDepositScreen extends StatefulWidget {
   const DashboardDepositScreen({
@@ -66,21 +66,21 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                   local = true;
                 });
 
-                print(local.toString());
+                debugPrint(local.toString());
               } else if (state.depositDashboardModel!.isLocal! == 0 &&
                   state.depositDashboardModel!.isSwift == 1) {
                 setState(() {
                   local = false;
                 });
 
-                print(local.toString());
+                debugPrint(local.toString());
               } else if (state.depositDashboardModel!.isLocal! == 1 &&
                   state.depositDashboardModel!.isSwift == 0) {
                 setState(() {
                   local = true;
                 });
 
-                print(local.toString());
+                debugPrint(local.toString());
               }
             }
           },
@@ -721,7 +721,7 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       padding: EdgeInsets.only(bottom: 20),
       child: Row(

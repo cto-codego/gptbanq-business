@@ -1,11 +1,9 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:gptbanqbusiness/Screens/transfer_screen/bloc/transfer_bloc.dart';
 import 'package:gptbanqbusiness/constant_string/User.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
-import 'package:gptbanqbusiness/widgets/toast/toast_util.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:gptbanqbusiness/widgets/toast/custom_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -254,7 +252,7 @@ class _TransferConfirmationScreenState
           Navigator.pushAndRemoveUntil(
             context,
             MaterialPageRoute(
-              builder: (_) => SuccessWidget(
+              builder: (ctx) => SuccessWidget(
                 disableButton: false,
                 imageType: SuccessImageType.success,
                 title: 'Transaction Success',
@@ -262,7 +260,7 @@ class _TransferConfirmationScreenState
                 btnText: 'Home',
                 onTap: () {
                   Navigator.pushNamedAndRemoveUntil(
-                      context, "dashboard", (route) => false);
+                      ctx, "dashboard", (route) => false);
                 },
               ),
             ),
@@ -273,7 +271,7 @@ class _TransferConfirmationScreenState
           Navigator.pushAndRemoveUntil(
             context,
             MaterialPageRoute(
-              builder: (_) => SuccessWidget(
+              builder: (ctx) => SuccessWidget(
                 disableButton: false,
                 imageType: SuccessImageType.error,
                 title: 'Transaction Failed!',
@@ -281,7 +279,7 @@ class _TransferConfirmationScreenState
                 btnText: 'Home',
                 onTap: () {
                   Navigator.pushNamedAndRemoveUntil(
-                      context, "dashboard", (route) => false);
+                      ctx, "dashboard", (route) => false);
                 },
               ),
             ),

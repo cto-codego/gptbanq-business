@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'dart:ffi';
 
 import 'package:gptbanqbusiness/Models/crypto/stake_custom_period_model.dart';
+import 'package:gptbanqbusiness/Models/stake/iban_get_custom_account_model.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/staking_overivew.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
@@ -14,12 +14,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
-import 'package:gptbanqbusiness/Models/stake/iban_get_custom_account_model.dart';
 
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/main/default_dropdown_field_with_title_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 // ignore: must_be_immutable
 class NewStakingScreen extends StatefulWidget {
@@ -34,10 +33,10 @@ class NewStakingScreen extends StatefulWidget {
 class _NewStakingScreenState extends State<NewStakingScreen> {
   final CryptoBloc _cryptoBloc = CryptoBloc();
   final TextEditingController _amountController = TextEditingController();
-  SingleValueDropDownController _dropDownController =
+  final SingleValueDropDownController _dropDownController =
       SingleValueDropDownController();
 
-  SingleValueDropDownController _ibanAccountDropDownController =
+  final SingleValueDropDownController _ibanAccountDropDownController =
       SingleValueDropDownController();
 
   final _formKey = GlobalKey<FormState>();

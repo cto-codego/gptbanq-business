@@ -16,7 +16,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/input_fields/defult_input_field_with_title_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 // ignore: must_be_immutable
 class SendCoinScreen extends StatefulWidget {
@@ -44,13 +44,14 @@ class _DepositScreenState extends State<SendCoinScreen> {
 
   final TextEditingController _amount = TextEditingController();
   final TextEditingController _address = TextEditingController();
-  final TextEditingController _memoController = TextEditingController();
+   final TextEditingController _memoController = TextEditingController();
 
   int network = 0;
 
   List<Coin>? Eurocoin = [
     Coin(image: '', currencyName: '', currencySymbol: '', fiatBalance: '')
   ];
+
 
   Future saveandshare(Uint8List beyts) async {
     final directory = await getApplicationSupportDirectory();
@@ -350,7 +351,7 @@ class _DepositScreenState extends State<SendCoinScreen> {
                                     ),
                                   ),
                                 ),
-                                if (widget.isMemoShow == "1")
+                                if(widget.isMemoShow == "1")
                                   DefaultInputFieldWithTitleWidget(
                                     controller: _memoController,
                                     title: 'Memo',
@@ -382,13 +383,11 @@ class _DepositScreenState extends State<SendCoinScreen> {
                                       _cryptoBloc.add(SendCoinEvent(
                                           address: _address.text,
                                           amount: _amount.text,
-                                          memo: _memoController.text ?? "",
+                                          memo:  _memoController.text ?? "",
                                           currencyId: widget.symbol,
-                                          network: state.sendNetwork!.network!
-                                                  .isNotEmpty
-                                              ? state.sendNetwork!
-                                                  .network![network].network
-                                              : ""));
+                                          network:  state.sendNetwork!
+                                              .network!.isNotEmpty ? state.sendNetwork!
+                                              .network![network].network : ""));
                                     }
                                   }
                                 : null,

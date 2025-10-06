@@ -17,7 +17,7 @@ import '../../../Models/kyc/kyc_document_type_model.dart';
 import '../../../cutom_weidget/cutom_progress_bar.dart';
 import '../../../utils/strings.dart';
 import '../../../utils/user_data_manager.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 import '../bloc/signup_bloc.dart';
 import 'id_verify/capture_view_front_screen.dart';
 import 'passport_verify/passport_view_screen.dart';
@@ -94,7 +94,7 @@ class _KycScreenState extends State<KycScreen> {
         });
       }
     } catch (e) {
-      print('Error taking picture: $e');
+      debugPrint('Error taking picture: $e');
     }
   }
 
@@ -104,7 +104,7 @@ class _KycScreenState extends State<KycScreen> {
       bloc: _kycScreenBloc,
       listener: (context, SignupState state) {
         if (state.kycDocumentTypeModel?.status == 0) {
-          CustomToast.showError(context, "Sorry!", state.kycDocumentTypeModel!.message!);
+          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
         } else if (state.kycDocumentTypeModel?.status == 1) {
           setState(() {
             // Populate _cardTypes with the document types received from the API response
@@ -119,15 +119,15 @@ class _KycScreenState extends State<KycScreen> {
             _selectCardController.text =
                 state.kycDocumentTypeModel!.doc![0].type!.toString();
 
-            print("checking again");
-            print(state.kycDocumentTypeModel!.doc![0].type!);
-            print("checking again");
+            debugPrint("checking again");
+            debugPrint(state.kycDocumentTypeModel!.doc![0].type!);
+            debugPrint("checking again");
           });
         }
 
         // _selectCardController.text = _selectedCard.toString();
-        // print("$_selectedCard");
-        // print(_selectCardController.text);
+        // debugPrint("$_selectedCard");
+        // debugPrint(_selectCardController.text);
       },
       child: Scaffold(
         backgroundColor: CustomColor.scaffoldBg,

@@ -23,13 +23,13 @@ class Validator {
       return ConstantStrings.FIELD_CAN_NOT_BLANK;
     } else if (isEmail && value.isNotEmpty) {
       if (!RegExp(
-              r"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")
+          r"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")
           .hasMatch(value.toLowerCase())) {
         return ConstantStrings.INVALID_EMAIL;
       }
     } else if (isPhoneOrEmail && value.isNotEmpty) {
       if (!RegExp(
-              r"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")
+          r"[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")
           .hasMatch(value)) {
         if ((!RegExp("^[+]*(0|[1-9][0-9]*)\$").hasMatch(value)) ||
             (value.length < 8)) {
@@ -44,7 +44,7 @@ class Validator {
       return "The field must be exactly 16 digits.";
     } else if (isChangePassword) {
       if (!RegExp(
-              "^(?=.*[0-9])(?=.*[!@#\$%^&\*\(\)_\+=,\.<>\/{}?;:~\'\"])(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{6,}\$")
+          "^(?=.*[0-9])(?=.*[!@#\$%^&*()_+=,.<>/{}?;:~'\"])(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{6,}\$")
           .hasMatch(value)) {
         return ConstantStrings.INVALID_PASSWORD;
       }
@@ -75,7 +75,7 @@ class Validator {
       if (amount < minAmount) {
         return "Min. amount is ${minAmount.toString()}.";
       }
-      if (maxAmount != null && amount > maxAmount) {
+      if (amount > maxAmount) {
         return "Max. amount is ${maxAmount.toString()}.";
       }
     }

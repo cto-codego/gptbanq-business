@@ -17,7 +17,7 @@ import '../../../../Models/kyc/kyc_document_type_model.dart';
 import '../../../../cutom_weidget/cutom_progress_bar.dart';
 import '../../../../utils/strings.dart';
 import '../../../../utils/user_data_manager.dart';
-import '../../../../widgets/toast/toast_util.dart';
+import '../../../../widgets/toast/custom_toast.dart';
 import '../bloc/update_doc_bloc.dart';
 import 'update_capture_view_front_screen.dart';
 import '../passport_verify/update_passport_view_screen.dart';
@@ -95,7 +95,7 @@ class _UpdateIdProofScreenState extends State<UpdateIdProofScreen> {
         });
       }
     } catch (e) {
-      print('Error taking picture: $e');
+      debugPrint('Error taking picture: $e');
     }
   }
 
@@ -120,15 +120,15 @@ class _UpdateIdProofScreenState extends State<UpdateIdProofScreen> {
             _selectCardController.text =
                 state.kycDocumentTypeModel!.doc![0].type!.toString();
 
-            print("checking again");
-            print(state.kycDocumentTypeModel!.doc![0].type!);
-            print("checking again");
+            debugPrint("checking again");
+            debugPrint(state.kycDocumentTypeModel!.doc![0].type!);
+            debugPrint("checking again");
           });
         }
 
         // _selectCardController.text = _selectedCard.toString();
-        // print("$_selectedCard");
-        // print(_selectCardController.text);
+        // debugPrint("$_selectedCard");
+        // debugPrint(_selectCardController.text);
       },
       child: Scaffold(
         backgroundColor: CustomColor.scaffoldBg,

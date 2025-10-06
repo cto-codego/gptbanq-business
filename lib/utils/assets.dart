@@ -114,7 +114,6 @@ class StaticAssets {
   static const String coinIcon = 'assets/svg/coin.svg';
   static const String supportTicketIcon = 'assets/svg/support_ticket.svg';
 
-
   //png image
   static const String successDialog = 'assets/images/success-dialog.png';
   static const String dashboardNotification =

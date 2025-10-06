@@ -1,4 +1,3 @@
-import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:gptbanqbusiness/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
 import 'package:gptbanqbusiness/constant_string/User.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
@@ -9,12 +8,12 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../cutom_weidget/cutom_progress_bar.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/toast/toast_util.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class BuyGiftCardConfirmDetailsScreen extends StatefulWidget {
-  BuyGiftCardConfirmDetailsScreen({super.key, required this.amount});
+  const BuyGiftCardConfirmDetailsScreen({super.key, required this.amount});
 
-  String amount;
+  final String amount;
 
   @override
   State<BuyGiftCardConfirmDetailsScreen> createState() =>
@@ -303,7 +302,7 @@ class _BuyGiftCardConfirmDetailsScreenState
     );
   }
 
-  _confirmButtonWidget(BuildContext context) {
+  Container _confirmButtonWidget(BuildContext context) {
     return Container(
       height: 60,
       margin: const EdgeInsets.symmetric(horizontal: 15),

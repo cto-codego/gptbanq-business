@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../constant_string/User.dart';
 import '../utils/input_fields/custom_color.dart';
 
 class CustomCryptoKeyboard extends StatelessWidget {
@@ -57,7 +56,7 @@ class CustomCryptoKeyboard extends StatelessWidget {
             ),
           ),
           onPressed: () {
-            pinController!.text = '${pinController!.text + buttonText}';
+            pinController!.text = pinController!.text + buttonText;
             if (onChange != null) {
               onChange!(
                   pinController!.text); // Call onChange with the updated text
@@ -78,7 +77,7 @@ class CustomCryptoKeyboard extends StatelessWidget {
     }
 
     // Main widget structure
-    return Container(
+    return SizedBox(
       width: double.infinity,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -130,9 +129,9 @@ class CustomCryptoKeyboard extends StatelessWidget {
                       return;
                     }
                     if (pinController!.text.isEmpty) {
-                      pinController!.text = pinController!.text + '0.';
+                      pinController!.text = '${pinController!.text}0.';
                     } else {
-                      pinController!.text = pinController!.text + '.';
+                      pinController!.text = '${pinController!.text}.';
                     }
                     if (onChange != null) {
                       onChange!(pinController!

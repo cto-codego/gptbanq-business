@@ -32,7 +32,7 @@ class _CoinDetailsState extends State<EuroScreen> {
   ];
 
   Future<void> _onRefresh() async {
-    print('_onRefresh');
+    debugPrint('_onRefresh');
   }
 
   @override

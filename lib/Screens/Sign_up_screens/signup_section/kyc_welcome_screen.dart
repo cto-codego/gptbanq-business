@@ -51,7 +51,7 @@ class _KycWelcomeScreenState extends State<KycWelcomeScreen> {
     });
   }
 
-  bool _isLoading = false;
+  final bool _isLoading = false;
 
   @override
   Widget build(BuildContext context) {
@@ -162,7 +162,7 @@ class _KycWelcomeScreenState extends State<KycWelcomeScreen> {
             }
           }
         } catch (e) {
-          debugPrint(e.toString());
+          debugPrint(e.toString().toString());
         }
       }
     });
@@ -184,7 +184,7 @@ class _KycWelcomeScreenState extends State<KycWelcomeScreen> {
           }
         }
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
       }
     });
 
@@ -203,7 +203,7 @@ class _KycWelcomeScreenState extends State<KycWelcomeScreen> {
           }
         }
       } catch (e) {
-        debugPrint(e.toString());
+        debugPrint(e.toString().toString());
       }
     });
   }

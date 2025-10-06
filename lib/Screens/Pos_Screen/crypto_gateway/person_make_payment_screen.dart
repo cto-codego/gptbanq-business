@@ -4,20 +4,18 @@ import 'package:gptbanqbusiness/Screens/Pos_Screen/bloc/pos_bloc.dart';
 import 'package:gptbanqbusiness/Screens/Pos_Screen/crypto_gateway/paymet_confirmation_screen.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
-import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/custom_navigationBar.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
-import '../../../widgets/toast/toast_util.dart';
+import '../../../widgets/toast/custom_toast.dart';
 
 class PersonMakePaymentScreen extends StatefulWidget {
   PersonMakePaymentScreen({super.key, required this.uniqueId});
@@ -118,10 +116,6 @@ class _PersonMakePaymentScreenState extends State<PersonMakePaymentScreen> {
           child: BlocBuilder(
               bloc: _posBloc,
               builder: (context, PosState state) {
-                if (state == null) {
-                  return const CircularProgressIndicator(); // or some other loading state
-                }
-
                 return state.cryptoOrderCancelModel?.status == 2
                     ? const Center(child: CircularProgressIndicator())
                     : state.cryptoOrderCancelModel?.status == 3
@@ -412,7 +406,7 @@ class _PersonMakePaymentScreenState extends State<PersonMakePaymentScreen> {
     );
   }
 
-  appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(

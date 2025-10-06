@@ -1,10 +1,9 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:gptbanqbusiness/Models/user_model.dart';
 import 'package:gptbanqbusiness/constant_string/constant_strings.dart';
 import 'package:gptbanqbusiness/utils/secure_st_manager.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:flutter/material.dart';
 
 class UserDataManager {
   static final UserDataManager _singleton = UserDataManager._internal();
@@ -638,7 +637,7 @@ class UserDataManager {
 
   // Clear iban account
   Future<void> clearUserIbanAccount() async {
-    print("useriban deleted");
+    debugPrint("useriban deleted");
     await SecureSt().getInstance().delete(key: 'userIban');
   }
 
@@ -672,7 +671,7 @@ class UserDataManager {
   }
 
   Future<void> clearUserIbanData() async {
-    print("user iban data deleted");
+    debugPrint("user iban data deleted");
     await SecureSt().getInstance().delete(key: 'ibanData');
   }
 
@@ -696,6 +695,7 @@ class UserDataManager {
     return statusMessage;
   }
 
+
   void statusTitleSave(String statusTitle) async {
     SecureSt().getInstance().write(key: 'statusTitle', value: statusTitle);
   }
@@ -705,7 +705,6 @@ class UserDataManager {
         await SecureSt().getInstance().read(key: 'statusTitle') ?? '';
     return statusTitle;
   }
-
 
   void setUserEmailSave(String email) async {
     SecureSt().getInstance().write(key: 'email', value: email);
@@ -727,7 +726,7 @@ class UserDataManager {
   }
 
   Future<void> clearForgotPassUniqueId() async {
-    print("user uniqueId deleted");
+    debugPrint("user uniqueId deleted");
     await SecureSt().getInstance().delete(key: 'uniqueId');
   }
 
@@ -741,7 +740,7 @@ class UserDataManager {
   }
 
   Future<void> clearForgotPassUserId() async {
-    print("user user id deleted");
+    debugPrint("user user id deleted");
     await SecureSt().getInstance().delete(key: 'userId');
   }
 

@@ -10,6 +10,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 
 import '../../Models/user_status/user_app_status_model.dart';
+import '../../networking/app_config.dart';
 
 class AppRespo {
   Future<UserAppStatusModel> getUserStatus() async {
@@ -34,11 +35,11 @@ class AppRespo {
 
       return UserAppStatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -48,10 +49,10 @@ class AppRespo {
     try {
       String imei = await UserDataManager().getImei();
 
-      if (imei == null || imei == '') {
-        final Random _random = Random.secure();
+      if (imei == '') {
+        final Random random = Random.secure();
 
-        var values = List<int>.generate(32, (i) => _random.nextInt(256));
+        var values = List<int>.generate(32, (i) => random.nextInt(256));
 
         UserDataManager().saveImei(base64Url.encode(values));
 
@@ -72,7 +73,7 @@ class AppRespo {
         "whitelablel": AppConfig.whiteLabel,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString());
+      debugPrint(bodyData.toString().toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -82,11 +83,11 @@ class AppRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return BaseModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString());
+      debugPrint(e.toString().toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
