@@ -6,7 +6,8 @@ import 'package:gptbanqbusiness/utils/connectionStatusSingleton.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
-import '../Screens/Splash_screen/Welcom_screen.dart';
+import '../utils/user_data_manager.dart';
+import '../widgets/toast/custom_server_toast.dart';
 import 'app_config.dart';
 import 'logger.dart';
 
@@ -15,9 +16,7 @@ enum HttpMethod { Get, Post, Put, Patch, Delete }
 class NetworkManager {
   static final NetworkManager _singleton = NetworkManager._internal();
 
-  factory NetworkManager() {
-    return _singleton;
-  }
+  factory NetworkManager() => _singleton;
 
   NetworkManager._internal();
 
@@ -26,17 +25,56 @@ class NetworkManager {
   static bool _navigatingToLogin = false;
   bool _interceptorAdded = false;
 
+  // 🔒 Minimal additions:
+  static bool _toastLock = false;
+
+  // Show toast once (throttle ~1.1s)
+  void _showToastOnce(String title, String message) {
+    if (_toastLock) return;
+    _toastLock = true;
+
+    final overlay = Application.navKey.currentState?.overlay;
+    if (overlay != null) {
+      CustomServerToast.showError(
+        Application.navKey.currentContext ??
+            Application.navKey.currentState!.context,
+        title,
+        message,
+      );
+    } else {
+      debugPrint("⚠️ Skipped toast: No Overlay found.");
+    }
+
+    Future.delayed(const Duration(milliseconds: 1100))
+        .then((_) => _toastLock = false);
+  }
+
+  // Debounced navigation that keeps your onGenerateRoute transitions
+  void _safePushNamedAndRemoveUntil(String routeName) {
+    if (_navigatingToLogin) return;
+    final nav = Application.navKey.currentState;
+    if (nav == null) return;
+
+    _navigatingToLogin = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!nav.mounted) {
+        _navigatingToLogin = false;
+        return;
+      }
+      nav.pushNamedAndRemoveUntil(routeName, (route) => false);
+      Future.delayed(const Duration(milliseconds: 500))
+          .then((_) => _navigatingToLogin = false);
+    });
+  }
+
   void setDioOptions() {
     dio.options.contentType = Headers.jsonContentType;
-    dio.options.headers = {
-      'User-Agent': AppConfig.userAgent,
-    };
+    dio.options.headers = {'User-Agent': AppConfig.userAgent};
 
     if (!_interceptorAdded) {
       dio.interceptors.add(
         InterceptorsWrapper(
           onRequest: (options, handler) {
-            // log request
             AppLogger.instance.httpRequest(
               method: options.method,
               uri: options.uri,
@@ -47,22 +85,19 @@ class NetworkManager {
             handler.next(options);
           },
           onResponse: (response, handler) {
-            // 401 via payload or status
-            if (_isUnauthorizedPayload(response.data) ||
-                response.statusCode == 401) {
-              _redirectToLogin();
+            final data = response.data;
+            if (_handleStatusResponse(data, response.statusCode)) {
               handler.reject(
                 DioException(
                   requestOptions: response.requestOptions,
                   response: response,
                   type: DioExceptionType.badResponse,
-                  error: 'Unauthorized',
+                  error: 'Session or authorization issue',
                 ),
               );
               return;
             }
 
-            // log response (status + human label)
             final code = response.statusCode ?? 0;
             AppLogger.instance.httpResponse(
               method: response.requestOptions.method,
@@ -79,7 +114,6 @@ class NetworkManager {
             handler.next(response);
           },
           onError: (error, handler) {
-            // log error
             AppLogger.instance.httpError(
               method: error.requestOptions.method,
               uri: error.requestOptions.uri,
@@ -106,6 +140,7 @@ class NetworkManager {
     FormData? formData,
     bool isMedia = false,
     String? customUserAgent,
+    bool userBaseUrl2 = false,
   }) async {
     setDioOptions();
 
@@ -113,7 +148,9 @@ class NetworkManager {
       dio.options.headers['User-Agent'] = customUserAgent;
     }
 
-    var requestURL = AppConfig.baseUrl + urlEndPoint;
+    var requestURL =
+        (userBaseUrl2 == false ? AppConfig.baseUrl : AppConfig.subBaseUrl2) +
+            urlEndPoint;
     debugPrint("Request URL: $requestURL");
 
     if (await ConnectionStatusSingleton.getInstance().isConnectedToInternet()) {
@@ -159,7 +196,6 @@ class NetworkManager {
             break;
         }
 
-        // extra status log at call-site boundary
         final code = resp.statusCode ?? 0;
         AppLogger.instance.i(
           "API ${resp.requestOptions.method} ${resp.requestOptions.uri} → $code ${_statusLabel(code)}",
@@ -177,7 +213,6 @@ class NetworkManager {
           resp?.requestOptions ?? RequestOptions(path: requestURL),
         );
 
-        // log the mapped status for fallback too
         final code = fallback.statusCode ?? 0;
         AppLogger.instance.w(
           "API ${fallback.requestOptions.method} ${fallback.requestOptions.uri} → $code ${_statusLabel(code)}",
@@ -230,6 +265,10 @@ class NetworkManager {
         return 'Conflict';
       case 422:
         return 'Unprocessable Entity';
+      case 450:
+        return 'Session Refresh Required';
+      case 455:
+        return 'Session Expired (Logout)';
       case 500:
         return 'Internal Server Error';
       case 502:
@@ -245,7 +284,8 @@ class NetworkManager {
     }
   }
 
-  bool _isUnauthorizedPayload(dynamic data) {
+  // 🔹 Checks both status code & payload-based session cases
+  bool _handleStatusResponse(dynamic data, int? httpStatus) {
     if (data is String) {
       try {
         data = jsonDecode(data);
@@ -253,31 +293,77 @@ class NetworkManager {
         return false;
       }
     }
+
     if (data is Map) {
       final status = data['status'];
-      final msg = (data['text'] ?? data['message'])?.toString().toLowerCase();
-      if (status == 0 && msg != null) {
-        return msg.contains('unauthorized access') ||
-            msg.contains('unaurhorized access');
+      final message =
+      (data['message'] ?? data['text'] ?? 'Your session has expired.')
+          .toString()
+          .trim();
+
+      if (status == 450) {
+        _reloadFromSplash(message: message);
+        return true;
+      } else if (status == 455) {
+        _logoutAndClearAll(message: message);
+        return true;
+      } else if (status == 0 && message.isNotEmpty) {
+        final msg = message.toLowerCase();
+        if (msg.contains('unauthorized access') ||
+            msg.contains('unaurhorized access')) {
+          _handleUnauthorizedAccess(message: message);
+          return true;
+        }
       }
     }
+
+    // handle direct HTTP statuses too
+    if (httpStatus == 450) {
+      _reloadFromSplash(
+          message: "Your session is being refreshed. Please wait...");
+      return true;
+    } else if (httpStatus == 455 || httpStatus == 401) {
+      _logoutAndClearAll(
+          message: "Your session has expired. Please log in again.");
+      return true;
+    }
+
     return false;
   }
 
-  void _redirectToLogin() {
-    if (_navigatingToLogin) return;
-    _navigatingToLogin = true;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final nav = Application.navKey.currentState;
-      if (nav == null) {
-        _navigatingToLogin = false;
-        return;
-      }
-      nav.pushAndRemoveUntil(
-        MaterialPageRoute(builder: (context) => WelcomeScreen()),
-            (route) => false,
+  // 🔹 Unauthorized Access → clear all & redirect
+  void _handleUnauthorizedAccess({required String message}) async {
+    debugPrint("⚠️ Unauthorized access detected → clearing all secure data...");
+    await UserDataManager().clearUserSessionData();
+
+    // ✅ Minimal change: throttled toast + named route with transitions
+    _showToastOnce("Unauthorized!", message);
+    _safePushNamedAndRemoveUntil('welcomeScreen');
+  }
+
+  // 🔹 Handle 450 – Reload app
+  void _reloadFromSplash({String? message}) {
+    debugPrint("🔄 Session refresh triggered (450)");
+
+    // ✅ Minimal change: throttled toast + named route with transitions
+    _showToastOnce("Sorry!", message ?? "Your session is being refreshed.");
+    _safePushNamedAndRemoveUntil('/'); // SplashScreen in your router
+  }
+
+  // 🔹 Handle 455 – Logout completely
+  void _logoutAndClearAll({String? message}) async {
+    try {
+      debugPrint("🚪 Logging out user (455) and clearing secure data...");
+      await UserDataManager().clearUserSessionData();
+
+      // ✅ Minimal change: throttled toast + named route with transitions
+      _showToastOnce(
+        "Sorry!",
+        message ?? "Your session has expired. Please log in again.",
       );
-      _navigatingToLogin = false;
-    });
+      _safePushNamedAndRemoveUntil('welcomeScreen');
+    } catch (e) {
+      debugPrint("❌ Error during logout cleanup: $e");
+    }
   }
 }

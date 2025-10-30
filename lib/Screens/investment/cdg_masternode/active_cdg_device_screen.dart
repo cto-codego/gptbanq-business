@@ -50,7 +50,7 @@ class _ActiveCdgDeviceScreenState extends State<ActiveCdgDeviceScreen> {
                 _qrScanController.text = result.rawContent;
                 debugPrint(_qrScanController.text);
                 if (_qrScanController.text.isNotEmpty) {
-                  showModalBottomSheet(
+                  showModalBottomSheet(useSafeArea: true,
                     context: context,
                     isScrollControlled: true,
                     elevation: 5,
@@ -161,7 +161,7 @@ class _ActiveCdgDeviceScreenState extends State<ActiveCdgDeviceScreen> {
                                                     _qrScanController.text);
                                                 if (_qrScanController
                                                     .text.isNotEmpty) {
-                                                  showModalBottomSheet(
+                                                  showModalBottomSheet(useSafeArea: true,
                                                     context: context,
                                                     isScrollControlled: true,
                                                     elevation: 5,

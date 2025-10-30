@@ -19,6 +19,7 @@ class UserGetPinModel {
   String? risk;
   int? isIban;
   String? message;
+  String? uname;
   int? isCryptoMerchant;
   int? isEu;
   int? showgc;
@@ -34,6 +35,7 @@ class UserGetPinModel {
 
   UserGetPinModel({
     this.status,
+    this.uname,
     this.token,
     this.defaultWallet,
     this.symbol,
@@ -58,6 +60,7 @@ class UserGetPinModel {
   factory UserGetPinModel.fromJson(Map<String, dynamic> json) =>
       UserGetPinModel(
         status: json["status"],
+        uname: json["uname"],
         token: json["token"],
         defaultWallet: json["default_wallet"],
         symbol: json["symbol"],
@@ -80,25 +83,26 @@ class UserGetPinModel {
       );
 
   Map<String, dynamic> toJson() => {
-        "status": status,
-        "token": token,
-        "default_wallet": defaultWallet,
-        "symbol": symbol,
-        "hidepage": hidepage,
-        "risk": risk,
-        "is_iban": isIban,
-        "message": message,
-        "is_crypto_merchant": isCryptoMerchant,
-        "is_eu": isEu,
-        "showgc": showgc,
-        "tc_investment": tcInvestment,
-        "tc_crypto": tcCrypto,
-        "is_wallet": isWallet,
-        "is_card_eu": isCardEu,
-        "hidecdg": hidecdg,
-        "hideinvest": hideinvest,
-        "tc_cdg": tcCdg,
-        "hideshocloudmine": hideshocloudmine,
-        "moduleinvestment": moduleinvestment,
-      };
+    "status": status,
+    "uname": uname,
+    "token": token,
+    "default_wallet": defaultWallet,
+    "symbol": symbol,
+    "hidepage": hidepage,
+    "risk": risk,
+    "is_iban": isIban,
+    "message": message,
+    "is_crypto_merchant": isCryptoMerchant,
+    "is_eu": isEu,
+    "showgc": showgc,
+    "tc_investment": tcInvestment,
+    "tc_crypto": tcCrypto,
+    "is_wallet": isWallet,
+    "is_card_eu": isCardEu,
+    "hidecdg": hidecdg,
+    "hideinvest": hideinvest,
+    "tc_cdg": tcCdg,
+    "hideshocloudmine": hideshocloudmine,
+    "moduleinvestment": moduleinvestment,
+  };
 }

@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:gptbanqbusiness/Screens/Sign_up_screens/bloc/signup_bloc.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
@@ -9,9 +12,9 @@ import 'package:http/http.dart' as http;
 
 import '../../../../cutom_weidget/cutom_progress_bar.dart';
 import '../../utils/input_fields/custom_color.dart';
+import '../../utils/user_data_manager.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/toast/custom_dialog_widget.dart';
-import '../Profile_screen/bloc/profile_bloc.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 class LoginFaceVerificationScreen extends StatefulWidget {
   final String profileImage;
@@ -33,12 +36,13 @@ class LoginFaceVerificationScreen extends StatefulWidget {
 
 class _LoginFaceVerificationScreenState
     extends State<LoginFaceVerificationScreen> {
-  final ProfileBloc _profileBloc = ProfileBloc();
+  final SignupBloc _signupBloc = SignupBloc();
   final faceSdk = FaceSDK.instance;
 
   MatchFacesImage? image1; // profile
   MatchFacesImage? image2; // live selfie
   String _similarity = "nil";
+  String _status = "";
 
   @override
   void initState() {
@@ -92,73 +96,75 @@ class _LoginFaceVerificationScreenState
 
   Future<void> _startLiveness() async {
     try {
-      setState(() => _similarity = "Processing...");
+      setState(() => _status = "Processing...");
       final result = await faceSdk.startLiveness(
         config: LivenessConfig(skipStep: [LivenessSkipStep.ONBOARDING_STEP]),
         notificationCompletion: (n) => debugPrint(n.status.toString()),
       );
+
       if (result.image == null) {
-        if (mounted) setState(() => _similarity = "nil");
+        if (mounted) setState(() => _status = "nil");
         return;
       }
-      _setImage(result.image!, ImageType.LIVE, 2);
-      await _matchFaces();
+
+      // ✅ Convert the live image to Base64 correctly
+      final userImageB64 = base64Encode(result.image!);
+
+      // ✅ Trigger your backend verification API through Bloc
+      _signupBloc.add(
+        LoginRequestVerifyFaceBioEvent(
+          userImage: userImageB64.isNotEmpty
+              ? "data:image/png;base64,$userImageB64"
+              : "",
+          similarity: "90",
+        ),
+      );
+
+      if (mounted) setState(() => _status = "nil");
     } catch (e) {
-      if (mounted) setState(() => _similarity = "nil");
+      if (mounted) setState(() => _status = "nil");
       debugPrint("Liveness error: $e");
     }
   }
 
-  Future<void> _matchFaces() async {
-    if (image1 == null || image2 == null) {
-      _showFailAndLogout("Biometric not match");
-      setState(() => _similarity = "nil");
-      return;
-    }
-    final req = MatchFacesRequest([image1!, image2!]);
-    final resp = await faceSdk.matchFaces(req);
-    final split = await faceSdk.splitComparedFaces(resp.results, 0.75);
-    final matches = split.matchedFaces;
-    final simPct = matches.isNotEmpty ? matches.first.similarity * 100 : 0.0;
-
-    if (!mounted) return;
-    if (simPct >= 90.0) {
-      Navigator.pushNamedAndRemoveUntil(context, 'setpin', (route) => false);
-    } else {
-      _showFailAndLogout("Biometric not match");
-    }
-    setState(() => _similarity = "nil");
-  }
-
-  void _showFailAndLogout(String msg) {
-    CustomDialogWidget.showWarningDialog(
-      context: context,
-      title: "",
-      subTitle: msg,
-      btnCancelOnPress: () => _profileBloc.add(LogoutEvent()),
-    );
-  }
-
   @override
   void dispose() {
-    _profileBloc.close();
+    _signupBloc.close();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<ProfileBloc, ProfileState>(
-      bloc: _profileBloc,
+    return BlocListener<SignupBloc, SignupState>(
+      bloc: _signupBloc,
       listener: (context, state) {
-        if (state.logoutModel?.status == 1) {
-          Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
+        // if (state.logoutModel?.status == 1) {
+        //   Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
+        // }
+        //
+        // if (state.logoutModel?.status == 1) {
+        //   Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
+        // }
+
+        if (state.faceBioModel?.status == 1) {
+          Navigator.pushNamedAndRemoveUntil(
+              context, 'setPinScreen', (route) => false);
+        } else if (state.faceBioModel?.status == 2) {
+          CustomToast.showError(
+              context, "Sorry!", state.faceBioModel!.message!);
+        } else if (state.faceBioModel?.status == 0) {
+          CustomToast.showError(
+              context, "Sorry!", state.faceBioModel!.message!);
+          UserDataManager().clearUserSessionData();
+
+          Navigator.pushNamedAndRemoveUntil(context, 'login', (route) => false);
         }
       },
       child: Scaffold(
         backgroundColor: CustomColor.scaffoldBg,
         body: SafeArea(
-          child: BlocBuilder<ProfileBloc, ProfileState>(
-            bloc: _profileBloc,
+          child: BlocBuilder<SignupBloc, SignupState>(
+            bloc: _signupBloc,
             builder: (context, state) {
               return ProgressHUD(
                 inAsyncCall: state.isloading,
@@ -197,12 +203,11 @@ class _LoginFaceVerificationScreenState
                           ],
                         ),
                       ),
-                      _similarity == "nil"
-                          ? PrimaryButtonWidget(
-                              onPressed: _startLiveness,
-                              buttonText: 'Continue',
-                            )
-                          : const SizedBox.shrink(),
+                      PrimaryButtonWidget(
+                        onPressed:
+                            _status == "Processing..." ? null : _startLiveness,
+                        buttonText: 'Continue',
+                      ),
                     ],
                   ),
                 ),

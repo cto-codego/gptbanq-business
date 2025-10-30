@@ -1,4 +1,4 @@
-import 'package:gptbanqbusiness/Screens/Dashboard_screen/Dashboard_screen.dart';
+import 'package:gptbanqbusiness/Screens/dashboard/dashboard_screen.dart';
 import 'package:gptbanqbusiness/Screens/transfer_screen/binficiary_screen.dart';
 import 'package:gptbanqbusiness/Screens/transfer_screen/bloc/transfer_bloc.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';

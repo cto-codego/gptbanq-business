@@ -1392,7 +1392,7 @@ class DashboardRespotary {
 
         String dailyLimit = data['card']['card_setting']['daily_limit'];
         String contactlessLimit =
-        data['card']['card_setting']['contactless_limit'];
+            data['card']['card_setting']['contactless_limit'];
         String onlineValue = data['card']['card_setting']['online'];
         String contactlessValue = data['card']['card_setting']['contactless'];
         String recurringValue = data['card']['card_setting']['recurring'];
@@ -1495,6 +1495,86 @@ class DashboardRespotary {
     }
   }
 
+  Future deviceInfo() async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+      String deviceInfo = await UserDataManager().getUserDeviceInfo();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "device_info": deviceInfo,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.deiceInfo);
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+
+      debugPrint(jsonResponse.toString());
+
+      return StatusModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
+  Future userCurrentLocation({required String screen}) async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String email = await UserDataManager().getUserEmail();
+      String token = await UserDataManager().getToken();
+      String deviceInfo = await UserDataManager().getUserDeviceInfo();
+      String longs = await UserDataManager().getLongData();
+      String lat = await UserDataManager().getLetData();
+      String userName = await UserDataManager().getUserNameData();
+
+      Map<String, dynamic> bodyData = {
+        "uname": userName,
+        "user_id": userId,
+        "whitelabel_id": AppConfig.whiteLabel,
+        "email": email,
+        "longs": longs,
+        "lat": lat,
+        "screen": screen,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          userBaseUrl2: true,
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.userCurrentLocation);
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+
+      debugPrint(jsonResponse.toString());
+
+      return NoResponseModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
   Future cardActive() async {
     try {
       String userId = await UserDataManager().getUserId();
@@ -1546,7 +1626,7 @@ class DashboardRespotary {
       String cardId = await UserDataManager().getCardId();
       String dailyLimit = await UserDataManager().getCardDailyLimit();
       String contactlessLimit =
-      await UserDataManager().getCardContactlessLimit();
+          await UserDataManager().getCardContactlessLimit();
       String online = await UserDataManager().getCardOnline();
       String contactless = await UserDataManager().getCardContactless();
       String recurring = await UserDataManager().getCardRecurring();
@@ -1854,11 +1934,11 @@ class DashboardRespotary {
 
   Future addCardLimitType(
       {required String maxAmount,
-        required String type,
-        required String maxAttempts,
-        required String currency,
-        required String editType,
-        required String period}) async {
+      required String type,
+      required String maxAttempts,
+      required String currency,
+      required String editType,
+      required String period}) async {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
@@ -1903,8 +1983,8 @@ class DashboardRespotary {
 
   Future updateCardLimitType(
       {required String maxAmount,
-        required String maxAttempts,
-        required String limitId}) async {
+      required String maxAttempts,
+      required String limitId}) async {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();

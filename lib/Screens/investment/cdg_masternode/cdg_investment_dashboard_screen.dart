@@ -131,7 +131,7 @@ class _CdgInvestmentDashboardScreenState
                                                 vertical: 10),
                                             child: InkWell(
                                               onTap: () {
-                                                // showModalBottomSheet(
+                                                // showModalBottomSheet(useSafeArea: true,
                                                 //   context: context,
                                                 //   isScrollControlled: true,
                                                 //   elevation: 5,

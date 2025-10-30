@@ -1,14 +1,14 @@
-import 'package:gptbanqbusiness/Screens/Dashboard_screen/notification_screen.dart';
+import 'package:gptbanqbusiness/Screens/dashboard/notification_screen.dart';
 import 'package:gptbanqbusiness/Screens/Profile_screen/Profile_screen.dart';
 import 'package:gptbanqbusiness/Screens/Profile_screen/change_password_screen.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/kyc/address_proof/address_proof_screen.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/kyc/face_verify/face_proof_screen.dart';
 import 'package:gptbanqbusiness/Screens/investment/investment_screen.dart';
 
-import '../Screens/Dashboard_screen/Dashboard_screen.dart';
-import '../Screens/Dashboard_screen/create_iban_screen.dart';
-import '../Screens/Dashboard_screen/iban_kyc_screen.dart';
-import '../Screens/Dashboard_screen/transaction_screen.dart';
+import '../Screens/dashboard/dashboard_screen.dart';
+import '../Screens/dashboard/create_iban_screen.dart';
+import '../Screens/dashboard/iban_kyc_screen.dart';
+import '../Screens/dashboard/transaction_screen.dart';
 import '../Screens/Pos_Screen/crypto_gateway/merchant_store_screen.dart';
 import '../Screens/Pos_Screen/crypto_gateway/pos_dashboard_screen.dart';
 import '../Screens/Profile_screen/source_of_wealth_screen.dart';
@@ -18,8 +18,8 @@ import 'package:gptbanqbusiness/Screens/Sign_up_screens/plan_screen.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/receive_Address.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/step_one.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/verify_email.dart';
-import 'package:gptbanqbusiness/Screens/Splash_screen/Splash_screen.dart';
-import 'package:gptbanqbusiness/Screens/Splash_screen/Welcom_screen.dart';
+import 'package:gptbanqbusiness/Screens/Splash_screen/splash_screen.dart';
+import 'package:gptbanqbusiness/Screens/Splash_screen/welcome_screen.dart';
 import 'package:gptbanqbusiness/Screens/gift_card/buy_gift_card_details_screen.dart';
 import 'package:gptbanqbusiness/Screens/gift_card/buy_gift_card_screen.dart';
 import 'package:gptbanqbusiness/Screens/login_screen/Getpin_screen.dart';
@@ -57,6 +57,7 @@ import '../Screens/investment_menu/investment_menu_screen.dart';
 import '../Screens/login_screen/forgot_password_screen.dart';
 import '../Screens/maintenance/under_maintenance_screen.dart';
 import '../Screens/no_network_connection/updateapp_screen.dart';
+import '../Screens/splash_screen/loader_screen.dart';
 import '../Screens/support_ticket/support_ticket_dashboard_screen.dart';
 import '../Screens/transfer_screen/add_binficary.dart';
 import '../Screens/transfer_screen/binficiary_screen.dart';
@@ -80,7 +81,16 @@ Route generatroutecustomRoute(
         reverseDuration: const Duration(milliseconds: 200),
       );
 
-    case 'WelcomeScreen':
+    case 'loaderScreen':
+      return PageTransition(
+        child: const LoaderScreen(),
+        type: PageTransitionType.rightToLeft,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+
+    case 'welcomeScreen':
       return PageTransition(
         child: const WelcomeScreen(),
         type: PageTransitionType.fade,
@@ -124,6 +134,7 @@ Route generatroutecustomRoute(
     //     duration: const Duration(milliseconds: 300),
     //     reverseDuration: const Duration(milliseconds: 200),
     //   );
+
     case 'Step4':
       return PageTransition(
         child: const SourceOfWealthScreen(),
@@ -169,7 +180,7 @@ Route generatroutecustomRoute(
     //     reverseDuration: const Duration(milliseconds: 200),
     //   );
 
-    case 'setpin':
+    case 'setPinScreen':
       return PageTransition(
         child: const SetpinScreen(),
         type: PageTransitionType.bottomToTop,
@@ -187,7 +198,7 @@ Route generatroutecustomRoute(
         reverseDuration: const Duration(milliseconds: 200),
       );
 
-    case 'getpin':
+    case 'getPinScreen':
       return PageTransition(
         child: const GetpinScreen(),
         type: PageTransitionType.bottomToTop,

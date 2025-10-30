@@ -67,7 +67,7 @@ class _TaxinputState extends State<Taxinput> {
           focusNode: myFocusNode,
           readOnly: true,
           onTap: () {
-            showModalBottomSheet(
+            showModalBottomSheet(useSafeArea: true,
                 context: context,
                 isDismissible: true,
                 enableDrag: true,

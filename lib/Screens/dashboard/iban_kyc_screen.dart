@@ -421,13 +421,13 @@ class _IbanKycScreenState extends State<IbanKycScreen> {
           if (message.notification != null) {
             if (message.data['category'] == 'kyc_verified') {
               Navigator.pushNamedAndRemoveUntil(
-                  context, 'setpin', (route) => false);
+                  context, 'setPinScreen', (route) => false);
             } else if (message.data['category'] == 'kyc_rejected') {
               Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
             }
           }
         } catch (e) {
-          debugPrint(e.toString().toString());
+          debugPrint(e.toString());
         }
       }
     });
@@ -443,13 +443,13 @@ class _IbanKycScreenState extends State<IbanKycScreen> {
 
           if (message.data['category'] == 'kyc_verified') {
             Navigator.pushNamedAndRemoveUntil(
-                context, 'setpin', (route) => false);
+                context, 'setPinScreen', (route) => false);
           } else if (message.data['category'] == 'kyc_rejected') {
             Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
           }
         }
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
       }
     });
 
@@ -462,13 +462,13 @@ class _IbanKycScreenState extends State<IbanKycScreen> {
         if (message.notification != null) {
           if (message.data['category'] == 'kyc_verified') {
             Navigator.pushNamedAndRemoveUntil(
-                context, 'setpin', (route) => false);
+                context, 'setPinScreen', (route) => false);
           } else if (message.data['category'] == 'kyc_rejected') {
             Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
           }
         }
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
       }
     });
   }

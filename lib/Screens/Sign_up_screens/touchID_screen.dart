@@ -57,7 +57,7 @@ class _TouchidScreenState extends State<TouchidScreen> {
             ));
 
             Navigator.pushNamedAndRemoveUntil(
-                context, "getpin", (route) => false);
+                context, "getPinScreen", (route) => false);
 
             debugPrint("store data in storage");
           } else {
@@ -83,7 +83,7 @@ class _TouchidScreenState extends State<TouchidScreen> {
               content: Text("Your Face-Id is Ready to Use"),
             ));
             Navigator.pushNamedAndRemoveUntil(
-                context, "getpin", (route) => false);
+                context, "getPinScreen", (route) => false);
           } else {
             UserDataManager().saveIsUsingBiometricAuth('0');
             Application.isBioMetric = '0';
@@ -112,7 +112,7 @@ class _TouchidScreenState extends State<TouchidScreen> {
             ));
 
             Navigator.pushNamedAndRemoveUntil(
-                context, "getpin", (route) => false);
+                context, "getPinScreen", (route) => false);
           } else {
             UserDataManager().saveIsUsingBiometricAuth('0');
             Application.isBioMetric = '0';
@@ -140,7 +140,7 @@ class _TouchidScreenState extends State<TouchidScreen> {
             ));
 
             Navigator.pushNamedAndRemoveUntil(
-                context, "getpin", (route) => false);
+                context, "getPinScreen", (route) => false);
           } else {
             UserDataManager().saveIsUsingBiometricAuth('0');
             Application.isBioMetric = '0';
@@ -236,7 +236,7 @@ class _TouchidScreenState extends State<TouchidScreen> {
                 Application.isBioMetric = '0';
 
                 Navigator.pushNamedAndRemoveUntil(
-                    context, "getpin", (route) => false);
+                    context, "getPinScreen", (route) => false);
               },
               child: Text(
                 Strings.skip,

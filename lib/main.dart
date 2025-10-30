@@ -22,11 +22,11 @@ Future<void> main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   if (await Permission.location.isGranted) {
-    Locationservece().getCurrentLocation();
+    LocationService().getCurrentLocation();
   }
 
   geo.Geolocator.getServiceStatusStream().listen((geo.ServiceStatus status) {
-    Locationservece().check();
+    LocationService().check();
   });
 
   runApp(const MyApp());

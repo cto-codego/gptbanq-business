@@ -339,7 +339,7 @@ class _DynamicAddBeneficiaryScreenState
                                               Expanded(
                                                 child: InkWell(
                                                   onTap: () {
-                                                    showModalBottomSheet(
+                                                    showModalBottomSheet(useSafeArea: true,
                                                       context: context,
                                                       isScrollControlled: true,
                                                       backgroundColor:

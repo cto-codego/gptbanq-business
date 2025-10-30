@@ -6,7 +6,7 @@ import 'package:page_transition/page_transition.dart';
 
 import '../../constant_string/User.dart';
 import '../../cutom_weidget/cutom_progress_bar.dart';
-import '../Dashboard_screen/bloc/dashboard_bloc.dart';
+import '../dashboard/bloc/dashboard_bloc.dart';
 import '../Profile_screen/Profile_screen.dart';
 
 class PrepaidCardActivatedScreen extends StatefulWidget {

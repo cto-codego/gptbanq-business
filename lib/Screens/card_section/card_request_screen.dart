@@ -4,12 +4,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
-import 'package:gptbanqbusiness/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
+import 'package:gptbanqbusiness/Screens/dashboard/bloc/dashboard_bloc.dart';
 import 'package:gptbanqbusiness/Screens/Profile_screen/Profile_screen.dart';
 import 'package:gptbanqbusiness/constant_string/User.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 
-import '../Dashboard_screen/bloc/dashboard_bloc.dart';
+import '../dashboard/bloc/dashboard_bloc.dart';
 
 class CardRequestScreen extends StatefulWidget {
   const CardRequestScreen({super.key});

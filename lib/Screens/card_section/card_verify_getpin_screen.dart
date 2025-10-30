@@ -86,7 +86,7 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
         if (message.notification != null) {
           if (message.data['category'] == 'current-location') {
             if (await Permission.location.isGranted) {
-              Locationservece().getCurrentLocation();
+              LocationService().getCurrentLocation();
             }
           }
 
@@ -110,7 +110,7 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
       if (message.notification != null) {
         if (message.data['category'] == 'current-location') {
           if (await Permission.location.isGranted) {
-            Locationservece().getCurrentLocation();
+            LocationService().getCurrentLocation();
           }
         }
 
@@ -393,7 +393,7 @@ Future myBackgroundMessageHandler(RemoteMessage message) async {
     // final dynamic data = message.data;
     if (message.data['category'] == 'current-location') {
       if (await Permission.location.isGranted) {
-        Locationservece().getCurrentLocation();
+        LocationService().getCurrentLocation();
       }
     }
 
@@ -408,7 +408,7 @@ Future myBackgroundMessageHandler(RemoteMessage message) async {
 
     if (message.data['category'] == 'current-location') {
       if (await Permission.location.isGranted) {
-        Locationservece().getCurrentLocation();
+        LocationService().getCurrentLocation();
       }
     }
   }

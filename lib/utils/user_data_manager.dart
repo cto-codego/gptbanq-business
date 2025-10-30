@@ -57,7 +57,7 @@ class UserDataManager {
 
   Future<String> getToken() async {
     String? token =
-        await SecureSt().getInstance().read(key: ConstantStrings.USER_ID_TOKEN);
+    await SecureSt().getInstance().read(key: ConstantStrings.USER_ID_TOKEN);
     return token!;
   }
 
@@ -77,7 +77,7 @@ class UserDataManager {
 
   Future<String> getPin() async {
     String? pin =
-        await SecureSt().getInstance().read(key: ConstantStrings.PINK_KEY);
+    await SecureSt().getInstance().read(key: ConstantStrings.PINK_KEY);
     return pin!;
   }
 
@@ -88,8 +88,8 @@ class UserDataManager {
 
   Future<String> getIsUsingBiometricAuth() async {
     String usingBiometricAuth = await SecureSt()
-            .getInstance()
-            .read(key: ConstantStrings.USING_BIOMETRIC_AUTH) ??
+        .getInstance()
+        .read(key: ConstantStrings.USING_BIOMETRIC_AUTH) ??
         '';
     return usingBiometricAuth;
   }
@@ -695,7 +695,6 @@ class UserDataManager {
     return statusMessage;
   }
 
-
   void statusTitleSave(String statusTitle) async {
     SecureSt().getInstance().write(key: 'statusTitle', value: statusTitle);
   }
@@ -812,4 +811,80 @@ class UserDataManager {
     return userImage;
   }
 
+  //location data
+  void setLongDataSave(String long) async {
+    SecureSt().getInstance().write(key: 'long', value: long);
+  }
+
+  Future<String> getLongData() async {
+    String data =
+        await SecureSt().getInstance().read(key: 'long') ?? '';
+    return data;
+  }
+
+
+  void setLetDataSave(String let) async {
+    SecureSt().getInstance().write(key: 'let', value: let);
+  }
+
+  Future<String> getLetData() async {
+    String data =
+        await SecureSt().getInstance().read(key: 'let') ?? '';
+    return data;
+  }
+
+  void setUserNameSave(String username) async {
+    SecureSt().getInstance().write(key: 'username', value: username);
+  }
+
+  Future<String> getUserNameData() async {
+    String username =
+        await SecureSt().getInstance().read(key: 'username') ?? '';
+    return username;
+  }
+
+
+  Future<void> clearUserSessionData() async {
+    final storage = SecureSt().getInstance();
+
+    final keysToDelete = [
+      ConstantStrings.USER_ID_KEY,
+      ConstantStrings.USER_ID_TOKEN,
+      ConstantStrings.MOBILE_NUMBER_KEY,
+      ConstantStrings.PINK_KEY,
+      'chatid',
+      'fixedImei',
+      'username',
+      'long',
+      'let',
+      'userImage',
+      'similarityUserImage',
+      'similarity',
+      'similarityImage',
+      'idCardFrontsPath',
+      'idCardBackPath',
+      'passportImagePath',
+      'addressImagePath',
+      'userIban',
+      'ibanData',
+      'sumSubToken',
+      'statusMessage',
+      'statusTitle',
+      'email',
+      'uniqueId',
+      'userId',
+      'card',
+      'cardId',
+      'cardNumber',
+      'cardIban',
+      'amount',
+      // ... add more keys if needed
+    ];
+
+    for (final key in keysToDelete) {
+      await storage.delete(key: key);
+    }
+
+    debugPrint("✅ User session data cleared.");
+  }
 }

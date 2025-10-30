@@ -56,7 +56,7 @@ class _SetpinScreenState extends State<SetpinScreen> {
                         ),
                       )
                     : Navigator.pushNamedAndRemoveUntil(
-                        context, 'getpin', (route) => false);
+                        context, 'getPinScreen', (route) => false);
               } else if (state.setpinModel?.status == 0) {
                 CustomToast.showError(
                     context, "Sorry!", state.setpinModel!.message!);
@@ -80,16 +80,16 @@ class _SetpinScreenState extends State<SetpinScreen> {
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      DefaultBackButtonWidget(onTap: () {
-                                        Navigator.pop(context);
-                                      }),
-                                      Container()
-                                    ],
-                                  ),
+                                  // Row(
+                                  //   mainAxisAlignment:
+                                  //       MainAxisAlignment.spaceBetween,
+                                  //   children: [
+                                  //     DefaultBackButtonWidget(onTap: () {
+                                  //       Navigator.pop(context);
+                                  //     }),
+                                  //     Container()
+                                  //   ],
+                                  // ),
                                   const SizedBox(
                                     height: 50,
                                   ),

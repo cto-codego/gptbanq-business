@@ -148,9 +148,9 @@ class Sof {
     });
 
     factory Sof.fromJson(Map<String, dynamic> json) => Sof(
-        label: json["label"],
-        sourceOfWealth: json["source_of_wealth"],
-        sourceOfWealthMsg: json["source_of_wealth_msg"],
+        label: json["label"] ?? "",
+        sourceOfWealth: json["source_of_wealth"] ?? "",
+        sourceOfWealthMsg: json["source_of_wealth_msg"] ?? "",
     );
 
     Map<String, dynamic> toJson() => {

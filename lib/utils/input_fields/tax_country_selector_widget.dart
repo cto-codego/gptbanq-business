@@ -118,7 +118,7 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
           focusNode: myFocusNode,
           readOnly: true,
           onTap: () {
-            showModalBottomSheet(
+            showModalBottomSheet(useSafeArea: true,
               context: context,
               isDismissible: true,
               enableDrag: true,

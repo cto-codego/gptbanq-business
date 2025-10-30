@@ -156,7 +156,7 @@ class _KycWelcomeScreenState extends State<KycWelcomeScreen> {
           if (message.notification != null) {
             if (message.data['category'] == 'kyc_verified') {
               Navigator.pushNamedAndRemoveUntil(
-                  context, 'setpin', (route) => false);
+                  context, 'setPinScreen', (route) => false);
             } else if (message.data['category'] == 'kyc_rejected') {
               Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
             }
@@ -178,7 +178,7 @@ class _KycWelcomeScreenState extends State<KycWelcomeScreen> {
 
           if (message.data['category'] == 'kyc_verified') {
             Navigator.pushNamedAndRemoveUntil(
-                context, 'setpin', (route) => false);
+                context, 'setPinScreen', (route) => false);
           } else if (message.data['category'] == 'kyc_rejected') {
             Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
           }
@@ -197,7 +197,7 @@ class _KycWelcomeScreenState extends State<KycWelcomeScreen> {
         if (message.notification != null) {
           if (message.data['category'] == 'kyc_verified') {
             Navigator.pushNamedAndRemoveUntil(
-                context, 'setpin', (route) => false);
+                context, 'setPinScreen', (route) => false);
           } else if (message.data['category'] == 'kyc_rejected') {
             Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
           }

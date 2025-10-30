@@ -113,7 +113,7 @@ class _ConvertCurrencySelectorState extends State<ConvertCurrencySelector> {
   }
 
   void _showCurrencySelectionSheet(BuildContext context) {
-    showModalBottomSheet(
+    showModalBottomSheet(useSafeArea: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: CustomColor.whiteColor,

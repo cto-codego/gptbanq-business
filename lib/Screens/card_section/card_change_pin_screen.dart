@@ -8,7 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../utils/input_fields/custom_pincode_input_field_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
-import '../Dashboard_screen/bloc/dashboard_bloc.dart';
+import '../dashboard/bloc/dashboard_bloc.dart';
 
 class CardChangePinScreen extends StatefulWidget {
   const CardChangePinScreen({super.key});

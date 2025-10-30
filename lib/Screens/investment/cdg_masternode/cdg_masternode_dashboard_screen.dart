@@ -159,7 +159,7 @@ class _CdgMasternodeDashboardScreenState
                                             horizontal: 5),
                                         child: InkWell(
                                           onTap: () {
-                                            showModalBottomSheet(
+                                            showModalBottomSheet(useSafeArea: true,
                                               context: context,
                                               isScrollControlled: true,
                                               elevation: 5,
@@ -244,7 +244,7 @@ class _CdgMasternodeDashboardScreenState
                                         ),
                                         InkWell(
                                           onTap: () {
-                                            showModalBottomSheet(
+                                            showModalBottomSheet(useSafeArea: true,
                                               context: context,
                                               isScrollControlled: true,
                                               elevation: 5,
@@ -295,7 +295,7 @@ class _CdgMasternodeDashboardScreenState
                                   Expanded(
                                     child: ElevatedButton(
                                       onPressed: () {
-                                        showModalBottomSheet(
+                                        showModalBottomSheet(useSafeArea: true,
                                           context: context,
                                           isScrollControlled: true,
                                           elevation: 5,

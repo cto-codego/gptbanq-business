@@ -429,7 +429,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                 itemBuilder: (BuildContext context, int index) {
                                   return InkWell(
                                     onTap: () {
-                                      showModalBottomSheet(
+                                      showModalBottomSheet(useSafeArea: true,
                                           context: context,
                                           isDismissible: true,
                                           enableDrag: true,

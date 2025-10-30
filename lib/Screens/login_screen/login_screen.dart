@@ -188,7 +188,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             children: [
                               DefaultBackButtonWidget(onTap: () {
                                 Navigator.pushNamedAndRemoveUntil(
-                                    context, 'WelcomeScreen', (route) => false);
+                                    context, 'welcomeScreen', (route) => false);
                               }),
                               Container()
                             ],

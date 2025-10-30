@@ -1,4 +1,4 @@
-import 'package:gptbanqbusiness/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
+import 'package:gptbanqbusiness/Screens/dashboard/bloc/dashboard_bloc.dart';
 import 'package:gptbanqbusiness/constant_string/User.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';

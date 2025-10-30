@@ -335,7 +335,7 @@ class PermissionManager {
     Map<String, bool> permissionStates,
     Function(String, bool) onPermissionChanged,
   ) async {
-    await showModalBottomSheet(
+    await showModalBottomSheet(useSafeArea: true,
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(

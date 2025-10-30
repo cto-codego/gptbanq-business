@@ -1,5 +1,5 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
-import 'package:gptbanqbusiness/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
+import 'package:gptbanqbusiness/Screens/dashboard/bloc/dashboard_bloc.dart';
 import 'package:gptbanqbusiness/constant_string/User.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
@@ -187,7 +187,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                     }
                                     return InkWell(
                                       onTap: () {
-                                        showModalBottomSheet(
+                                        showModalBottomSheet(useSafeArea: true,
                                           context: context,
                                           isScrollControlled: true,
                                           backgroundColor:
@@ -1046,7 +1046,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                 ],
               ),
               onPressed: () {
-                showModalBottomSheet(
+                showModalBottomSheet(useSafeArea: true,
                   context: context,
                   isScrollControlled: true,
                   backgroundColor: CustomColor.whiteColor,
@@ -1229,7 +1229,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                 final TextEditingController nameController =
                     TextEditingController();
 
-                showModalBottomSheet(
+                showModalBottomSheet(useSafeArea: true,
                   context: context,
                   isScrollControlled: true,
                   backgroundColor: CustomColor.whiteColor,

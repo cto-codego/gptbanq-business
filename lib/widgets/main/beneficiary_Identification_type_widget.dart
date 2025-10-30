@@ -113,7 +113,7 @@ class _BeneficiaryIdentificationTypeWidgetState extends State<BeneficiaryIdentif
   }
 
   void _showIdentificationTypeSelectionSheet(BuildContext context) {
-    showModalBottomSheet(
+    showModalBottomSheet(useSafeArea: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: CustomColor.whiteColor,

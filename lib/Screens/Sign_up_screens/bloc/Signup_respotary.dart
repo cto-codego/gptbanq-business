@@ -37,6 +37,7 @@ import '../../../Models/dashboard/refresh_sumsub_token_model.dart';
 import '../../../Models/kyc/get_kyc_user_status_model.dart';
 import '../../../Models/kyc/kyc_create_model.dart';
 import '../../../Models/kyc/kyc_document_type_model.dart';
+import '../../../Models/login_section/face_bio_model.dart';
 import '../../../Models/login_section/forgot_password_model.dart';
 import '../../../Models/login_section/forgot_password_otp_model.dart';
 import '../../../Models/login_section/login_email_verified_model.dart';
@@ -83,6 +84,90 @@ class SignupRespo {
       throw (e);
     } catch (e) {
       debugPrint(e.toString().toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
+  Future loginRequestVerifyFaceBio(
+      {required String userImage, required String similarity}) async {
+    try {
+      String imei = (await UserDataManager().getImei()).trim();
+      if (imei.isEmpty) {
+        imei = await DeviceIMEI().creatrandom();
+      }
+      String? sessionData = await UserDataManager().getUserDeviceInfo();
+      String? userId = await UserDataManager().getUserId();
+      String? token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "imei": imei,
+        "user_id": userId,
+        "token": token,
+        "userimage": userImage,
+        "similarity": similarity,
+      };
+
+      debugPrint("loginRequest bodyData");
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.userLoginFaceBiometric);
+
+      debugPrint("response : $response");
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return FaceBioModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
+  Future forgotPassVerifyFaceBio(
+      {required String userImage,
+        required String similarity,
+        required String userId}) async {
+    try {
+      String imei = (await UserDataManager().getImei()).trim();
+      if (imei.isEmpty) {
+        imei = await DeviceIMEI().creatrandom();
+      }
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "imei": imei,
+        "user_id": userId,
+        "userimage": userImage,
+        "similarity": similarity,
+      };
+
+      debugPrint("loginRequest bodyData");
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.userForgotPassFaceBiometric);
+
+      debugPrint("response : $response");
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return FaceBioModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }

@@ -1,5 +1,5 @@
 import 'package:gptbanqbusiness/Models/gift_card/gift_card_get_fee_type_model.dart';
-import 'package:gptbanqbusiness/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
+import 'package:gptbanqbusiness/Screens/dashboard/bloc/dashboard_bloc.dart';
 import 'package:gptbanqbusiness/constant_string/User.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/utils/custom_scroll_behavior.dart';

@@ -93,10 +93,10 @@ class AppBloc extends Bloc<AppEvent, AppState> {
     final btn = s.button;
     if (btn == null) return;
     final udm = UserDataManager();
-    udm.darkButtonColorSave(btn.appDarkButtonColor);
-    udm.lightButtonColorSave(btn.appLightButtonColor);
-    udm.transferButtonColorSave(btn.transferButtonColor);
-    udm.depositButtonColorSave(btn.depositButtonColor);
+    udm.darkButtonColorSave(btn.appDarkButtonColor!);
+    udm.lightButtonColorSave(btn.appLightButtonColor!);
+    udm.transferButtonColorSave(btn.transferButtonColor!);
+    udm.depositButtonColorSave(btn.depositButtonColor!);
   }
 
   /// Save message/email to show on upcoming screens.

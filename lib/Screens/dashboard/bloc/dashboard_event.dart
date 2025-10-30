@@ -270,6 +270,14 @@ class CardToCardTransferConfirmEvent extends DashboardEvent {}
 
 class DownloadTransactionStatementEvent extends DashboardEvent {}
 
+class DeviceInfoEvent extends DashboardEvent {}
+
+class UserLocationEvent extends DashboardEvent {
+  String screen;
+
+  UserLocationEvent({required this.screen});
+}
+
 //iban
 class getibanlistEvent extends DashboardEvent {
   getibanlistEvent();

@@ -14,7 +14,7 @@ class CustomFloatingActionButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return FloatingActionButton(
       onPressed: () {
-        showModalBottomSheet(
+        showModalBottomSheet(useSafeArea: true,
             context: context,
             isScrollControlled: true,
             builder: (context) => HubPopupContent());

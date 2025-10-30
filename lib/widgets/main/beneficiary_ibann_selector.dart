@@ -115,7 +115,7 @@ class _BeneficiaryIbanSelectorState extends State<BeneficiaryIbanSelector> {
 
   void _showIbanSelection(BuildContext context) {
 
-    showModalBottomSheet(
+    showModalBottomSheet(useSafeArea: true,
       context: context,
       isDismissible: true,
       enableDrag: true,

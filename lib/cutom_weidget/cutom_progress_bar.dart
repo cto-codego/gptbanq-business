@@ -118,22 +118,22 @@ class _ProgressHUDState extends State<ProgressHUD> {
           switchOutCurve: Curves.easeInCubic,
           child: (widget.inAsyncCall ?? false)
               ? Stack(
-            fit: StackFit.expand,
-            children: [
-              ModalBarrier(
-                dismissible: widget.dismissible,
-                color: widget.color.withValues(alpha: widget.opacity),
-              ),
-              BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-                child: const SizedBox.expand(),
-              ),
-              indicatorLayout,
-              IgnorePointer(
-                  ignoring: widget.dismissible,
-                  child: const SizedBox.expand()),
-            ],
-          )
+                  fit: StackFit.expand,
+                  children: [
+                    ModalBarrier(
+                      dismissible: widget.dismissible,
+                      color: widget.color.withValues(alpha: widget.opacity),
+                    ),
+                    BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                      child: const SizedBox.expand(),
+                    ),
+                    indicatorLayout,
+                    IgnorePointer(
+                        ignoring: widget.dismissible,
+                        child: const SizedBox.expand()),
+                  ],
+                )
               : const SizedBox.shrink(),
         ),
       ],

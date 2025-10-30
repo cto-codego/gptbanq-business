@@ -15,7 +15,7 @@ import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
 import '../../widgets/input_fields/search_input_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
-import '../Dashboard_screen//bloc/dashboard_bloc.dart';
+import '../dashboard//bloc/dashboard_bloc.dart';
 import 'package:gptbanqbusiness/Models/card/card_beneficiary_list_model.dart';
 
 class PrepaidCardBeneficiaryScreen extends StatefulWidget {
@@ -172,7 +172,7 @@ class _PrepaidCardBeneficiaryScreenState
                                                         _filteredBeneficiaries[
                                                                 index]
                                                             .cbeneficaryId!);
-                                                showModalBottomSheet(
+                                                showModalBottomSheet(useSafeArea: true,
                                                   context: context,
                                                   isDismissible: true,
                                                   enableDrag: true,
@@ -302,7 +302,7 @@ class _PrepaidCardBeneficiaryScreenState
                           bottom: 0,
                           child: InkWell(
                             onTap: () {
-                              showModalBottomSheet(
+                              showModalBottomSheet(useSafeArea: true,
                                 context: context,
                                 isScrollControlled: true,
                                 backgroundColor: CustomColor.whiteColor,
@@ -517,7 +517,7 @@ class _SendMoneyBottomSheetState extends State<SendMoneyBottomSheet> {
         }
 
         if (state.cardToCardTransferFeeModel?.status == 1) {
-          showModalBottomSheet(
+          showModalBottomSheet(useSafeArea: true,
             context: context,
             isDismissible: true,
             enableDrag: true,

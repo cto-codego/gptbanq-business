@@ -160,7 +160,7 @@ class _SignupScreenState extends State<SignupScreen> {
                                 children: [
                                   DefaultBackButtonWidget(onTap: () {
                                     Navigator.pushNamedAndRemoveUntil(context,
-                                        'WelcomeScreen', (route) => false);
+                                        'welcomeScreen', (route) => false);
                                   }),
                                   Container(),
                                 ],

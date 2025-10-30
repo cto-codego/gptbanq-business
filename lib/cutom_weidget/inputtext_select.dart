@@ -117,7 +117,7 @@ class _InputSelectState extends State<InputSelect> {
           focusNode: myFocusNode,
           readOnly: true,
           onTap: () {
-            showModalBottomSheet(
+            showModalBottomSheet(useSafeArea: true,
               context: context,
               isDismissible: true,
               enableDrag: true,

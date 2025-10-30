@@ -55,14 +55,12 @@ class _LoginVerifyScreenState extends State<LoginVerifyScreen> {
       bloc: _signupBloc,
       listener: (context, SignupState state) {
         if (state.statusModel?.status == 0) {
-
-          CustomToast.showError(
-              context, "Sorry!", state.statusModel!.message!);
+          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
         }
 
         if (state.loginEmailVerifiedModel?.status == 1) {
           Navigator.pushNamedAndRemoveUntil(
-              context, 'setpin', (route) => false);
+              context, 'setPinScreen', (route) => false);
         } else if (state.loginEmailVerifiedModel?.status == 2) {
           Navigator.push(
             context,
@@ -79,6 +77,9 @@ class _LoginVerifyScreenState extends State<LoginVerifyScreen> {
               reverseDuration: const Duration(milliseconds: 200),
             ),
           );
+        } else if (state.loginEmailVerifiedModel?.status == 0) {
+          CustomToast.showError(
+              context, "Sorry!", state.loginEmailVerifiedModel!.message!);
         }
       },
       child: Scaffold(

@@ -89,7 +89,7 @@ class _CustomPhoneInputFieldWidgetState
   }
 
   void _showCountrySelector(BuildContext context) {
-    showModalBottomSheet(
+    showModalBottomSheet(useSafeArea: true,
       context: context,
       isDismissible: true,
       enableDrag: true,

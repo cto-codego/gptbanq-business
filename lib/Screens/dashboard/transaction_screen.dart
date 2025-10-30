@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:gptbanqbusiness/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
+import 'package:gptbanqbusiness/Screens/dashboard/bloc/dashboard_bloc.dart';
 import 'package:gptbanqbusiness/constant_string/User.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
@@ -113,6 +113,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
               if (state.transactiondetailsmodel?.trxdata!.paymentMode ==
                   "sepa") {
                 showModalBottomSheet(
+                    useSafeArea: true,
                     context: context,
                     isDismissible: true,
                     enableDrag: true,
@@ -151,6 +152,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
                     });
               } else {
                 showModalBottomSheet(
+                    useSafeArea: true,
                     context: context,
                     isDismissible: true,
                     enableDrag: true,

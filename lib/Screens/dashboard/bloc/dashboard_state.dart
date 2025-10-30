@@ -167,6 +167,8 @@ class DashboardState {
         showDeposit: 0,
         isShowConversion: 0,
         isShowMoveBalance: 0,
+        isCustomMsg: 0,
+        customMsg: "",
         accountLabel: "",
         bic: '',
         currency: '',

@@ -62,7 +62,7 @@ class _SelectplaninputState extends State<Selectplaninput> {
           focusNode: myFocusNode,
           readOnly: true,
           onTap: () {
-            showModalBottomSheet(
+            showModalBottomSheet(useSafeArea: true,
                 context: context,
                 isDismissible: true,
                 enableDrag: true,

@@ -1,5 +1,5 @@
 
-import 'package:gptbanqbusiness/Screens/Dashboard_screen/Dashboard_screen.dart';
+import 'package:gptbanqbusiness/Screens/dashboard/dashboard_screen.dart';
 import 'package:gptbanqbusiness/Screens/Profile_screen/Profile_screen.dart';
 import 'package:gptbanqbusiness/Screens/card_section/card_screen.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/Crypto_screen.dart';

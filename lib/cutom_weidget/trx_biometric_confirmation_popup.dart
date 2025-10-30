@@ -3,7 +3,7 @@ import 'package:gptbanqbusiness/utils/custom_scroll_behavior.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
+import '../Screens/dashboard/bloc/dashboard_bloc.dart';
 import 'cutom_progress_bar.dart';
 
 // class TrxBiometricConfirmationNotifications {

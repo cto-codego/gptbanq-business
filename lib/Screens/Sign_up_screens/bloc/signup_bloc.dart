@@ -28,6 +28,7 @@ import '../../../Models/kyc/kyc_document_type_model.dart';
 import '../../../Models/kyc/kyc_face_verify_model.dart';
 import '../../../Models/kyc/kyc_submit_model.dart';
 import '../../../Models/kyc/user_kyc_check_status_model.dart';
+import '../../../Models/login_section/face_bio_model.dart';
 import '../../../Models/login_section/login_email_verified_model.dart';
 import '../../../Models/signup_models/signup_email_verified_model.dart';
 import '../../../Models/signup_models/user_signup_account_model.dart';
@@ -517,6 +518,53 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
         rethrow;
       } catch (e) {
         debugPrint(e.toString().toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is LoginRequestVerifyFaceBioEvent) {
+      emit(state.update(
+        isloading: true,
+      ));
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await _signupRespo.loginRequestVerifyFaceBio(
+            userImage: event.userImage,
+            similarity: event.similarity,
+          );
+
+          emit(state.update(isloading: false, faceBioModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is ForgotPassVerifyFaceBioEvent) {
+      emit(state.update(
+        isloading: true,
+      ));
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await _signupRespo.forgotPassVerifyFaceBio(
+            userImage: event.userImage,
+            similarity: event.similarity,
+            userId: event.userId,
+          );
+
+          emit(state.update(isloading: false, faceBioModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is LoginBioStatusEvent) {

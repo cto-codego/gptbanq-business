@@ -2,6 +2,7 @@ class AppConfig {
   static String baseUrl = "https://api7645348654.codegotech.com/biban/";
 
   static String subBaseUrl = "https://api7645348654.codegotech.com/biban";
+  static String subBaseUrl2 = "https://api7645348654.codegotech.com/faceapi/";
 
   // For cardapi
 
@@ -51,7 +52,7 @@ class AppConfig {
   static const String endPointApproveeurotocrypto =
       'iban_confirm_transaction_crypto';
 
-  static const String updateSof = 'sdkkyc_updateSource';
+  static const String updateSof = 'iban_updateSource';
 
   static const String getIbanMultipleCurrency = 'cycloud_getavailablecurrency';
   static const String getIbanMultipleList = 'cycloud_getavailableIban';
@@ -63,7 +64,7 @@ class AppConfig {
   static const String endPointcreatiban = 'iban_createiban';
   static const String getIbanCurrency = 'iban_getIbanCurrency';
 
-  static const String ibanCheckSumSubVerified = 'sdkkyc_checkSumsubverfied';
+  static const String ibanCheckSumSubVerified = 'iban_checkSumsubverfied';
 
   static const String endPointApproveIbanSwiftTransaction =
       'cycloud_confirmmulitswiftpayment';
@@ -354,14 +355,18 @@ class AppConfig {
   static const String changePassword = 'iban_changePassword';
   static const String changePasswordOtp = 'iban_confirmchangePassword';
 
-  /*new api system with sumsub section*/
+  /*new api system with sumsub section => signup section*/
   static const String getUserAppStatus = 'iban_getStatusoct';
   static const String userSignupAccount = 'sdkkyc_signupemail';
   static const String userSignupOnboardProfile = 'sdkkyc_onboardProfile';
   static const String userSignupEmailVerification = 'sdkkyc_verifyemail';
   static const String refreshSumSubToken = 'sdkkyc_sumsubRefreshToken';
   static const String userLoginAccount = 'iban_appsignin';
-  static const String userLoginVerify = 'iban_verifyaccount';
+  // static const String userLoginVerify = 'iban_verifyaccount';
+  static const String userLoginVerify = 'iban_verifylogin';
+
+  static const String userLoginFaceBiometric = 'iban_facebiometric';
+  static const String userForgotPassFaceBiometric = 'iban_forgot_facebiometric';
 
   static const String userKycCheckStatus = 'sdkkyc_checkKycstatus';
   static const String kycUploadIdDoc = 'sdkkyc_uploadIdDocument';
@@ -372,11 +377,11 @@ class AppConfig {
   static const String kycSubmitDataIsWallet = 'sdkkyc_IdProofsubmitForm';
 
   //forgot password section
-  static const String forgotPasswordApi = 'sdkkyc_forgotPassword';
-  static const String forgotPasswordVerifyOtpApi = 'sdkkyc_verifyotp';
+  static const String forgotPasswordApi = 'iban_forgotPassword';
+  static const String forgotPasswordVerifyOtpApi = 'iban_verifyotp';
   static const String forgotPasswordBiometricStatusApi =
-      'sdkkyc_updateForgotpasswordBioStatus';
-  static const String updatePasswordApi = 'sdkkyc_updatePassword';
+      'iban_updateForgotpasswordBioStatus';
+  static const String updatePasswordApi = 'iban_updatePassword';
 
   static const String userLoginBiometric = 'iban_updateBioStatus';
 
@@ -438,7 +443,6 @@ class AppConfig {
 
   //update doc section
   static String updateDocCheckStatus = 'iban_checkreKycstatus';
-
   static const String updateDocUploadApi = 'iban_upload_kyc_document';
 
   //device info
@@ -459,6 +463,11 @@ class AppConfig {
   static const String supportTicketChatDetailsApi = 'ticket_getTicketdetail';
   static const String supportTicketSendMessageApi = 'ticket_sendMsg';
   static const String supportTicketSendFileApi = 'ticket_sendFile';
+
+  //device info
+  static const String deiceInfo = 'device_info';
+  static const String userCurrentLocation = 'sendLocation';
+
 
 
 }

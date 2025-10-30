@@ -842,7 +842,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
 
   void _showCurrencyPicker(BuildContext context,
       Function(String, String, String, String)? onChanged, String currencyId) {
-    showModalBottomSheet(
+    showModalBottomSheet(useSafeArea: true,
       context: context,
       backgroundColor: CustomColor.whiteColor,
       shape: RoundedRectangleBorder(

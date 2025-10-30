@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:gptbanqbusiness/Screens/login_screen/reset_password_screen.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
@@ -44,6 +46,7 @@ class _ForgotPasswordFaceVerificationScreenState
   MatchFacesImage? image1; // profile
   MatchFacesImage? image2; // live selfie
   String _similarity = "nil";
+  String _status = "";
 
   @override
   void initState() {
@@ -97,48 +100,36 @@ class _ForgotPasswordFaceVerificationScreenState
 
   Future<void> _startLiveness() async {
     try {
-      setState(() => _similarity = "Processing...");
+      setState(() => _status = "Processing...");
       final result = await faceSdk.startLiveness(
         config: LivenessConfig(skipStep: [LivenessSkipStep.ONBOARDING_STEP]),
         notificationCompletion: (n) => debugPrint(n.status.toString()),
       );
+
       if (result.image == null) {
-        if (mounted) setState(() => _similarity = "nil");
+        if (mounted) setState(() => _status = "nil");
         return;
       }
-      _setImage(result.image!, ImageType.LIVE, 2);
-      await _matchFaces();
+
+      // ✅ Convert the live image to Base64 correctly
+      final userImageB64 = base64Encode(result.image!);
+
+      // ✅ Trigger your backend verification API through Bloc
+      _signupBloc.add(
+        ForgotPassVerifyFaceBioEvent(
+          userId: widget.userId,
+          userImage: userImageB64.isNotEmpty
+              ? "data:image/png;base64,$userImageB64"
+              : "",
+          similarity: "90",
+        ),
+      );
+
+      if (mounted) setState(() => _status = "nil");
     } catch (e) {
-      if (mounted) setState(() => _similarity = "nil");
+      if (mounted) setState(() => _status = "nil");
       debugPrint("Liveness error: $e");
     }
-  }
-
-  Future<void> _matchFaces() async {
-    if (image1 == null || image2 == null) {
-      UserDataManager().similaritySave("00.00");
-      _signupBloc.add(
-          ForgotPasswordBiometricEvent(userId: widget.userId, status: "0"));
-      setState(() => _similarity = "nil");
-      return;
-    }
-    final req = MatchFacesRequest([image1!, image2!]);
-    final resp = await faceSdk.matchFaces(req);
-    final split = await faceSdk.splitComparedFaces(resp.results, 0.75);
-    final matches = split.matchedFaces;
-    final simPct = matches.isNotEmpty ? matches.first.similarity * 100 : 0.0;
-
-    if (!mounted) return;
-    if (simPct >= 90.0) {
-      UserDataManager().similaritySave(simPct.toStringAsFixed(2));
-      _signupBloc.add(
-          ForgotPasswordBiometricEvent(userId: widget.userId, status: "1"));
-    } else {
-      UserDataManager().similaritySave("00.00");
-      _signupBloc.add(
-          ForgotPasswordBiometricEvent(userId: widget.userId, status: "0"));
-    }
-    setState(() => _similarity = "nil");
   }
 
   @override
@@ -168,6 +159,31 @@ class _ForgotPasswordFaceVerificationScreenState
               reverseDuration: const Duration(milliseconds: 200),
             ),
           );
+        }
+
+        if (state.faceBioModel?.status == 1) {
+          Navigator.push(
+            context,
+            PageTransition(
+              child: ResetPasswordScreen(
+                userId: widget.userId,
+                message: state.faceBioModel!.message!,
+              ),
+              type: PageTransitionType.fade,
+              alignment: Alignment.center,
+              duration: const Duration(milliseconds: 300),
+              reverseDuration: const Duration(milliseconds: 200),
+            ),
+          );
+        } else if (state.faceBioModel?.status == 2) {
+          CustomToast.showError(
+              context, "Sorry!", state.faceBioModel!.message!);
+        } else if (state.faceBioModel?.status == 0) {
+          CustomToast.showError(
+              context, "Sorry!", state.faceBioModel!.message!);
+          UserDataManager().clearUserSessionData();
+
+          Navigator.pushNamedAndRemoveUntil(context, 'forgotPasswordScreen', (route) => false);
         }
       },
       child: Scaffold(
@@ -206,30 +222,34 @@ class _ForgotPasswordFaceVerificationScreenState
                               ),
                             ),
                             Text("Let's Verify facial biometric",
+                                textAlign: TextAlign.center,
                                 style: CustomStyle.loginTitleStyle),
                             const SizedBox(height: 20),
                             Text(widget.message,
+                                textAlign: TextAlign.center,
                                 style: CustomStyle.loginSubTitleStyle),
                             const SizedBox(height: 10),
                           ],
                         ),
                       ),
-                      if (_similarity == "nil")
-                        PrimaryButtonWidget(
-                            onPressed: _startLiveness, buttonText: 'Continue'),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Text(
-                          _similarity,
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.inter(
-                            fontSize: 18,
-                            color: _similarity == "Processing?"
-                                ? CustomColor.black
-                                : Colors.transparent,
-                          ),
-                        ),
+                      PrimaryButtonWidget(
+                        onPressed:
+                            _status == "Processing..." ? null : _startLiveness,
+                        buttonText: 'Continue',
                       ),
+                      // Padding(
+                      //   padding: const EdgeInsets.all(8.0),
+                      //   child: Text(
+                      //     _status,
+                      //     textAlign: TextAlign.center,
+                      //     style: GoogleFonts.inter(
+                      //       fontSize: 18,
+                      //       color: _status == "Processing..."
+                      //           ? CustomColor.black
+                      //           : Colors.transparent,
+                      //     ),
+                      //   ),
+                      // ),
                     ],
                   ),
                 ),

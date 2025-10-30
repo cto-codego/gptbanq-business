@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'package:gptbanqbusiness/Screens/Dashboard_screen/bloc/dashboard_bloc.dart';
+import 'package:gptbanqbusiness/Screens/dashboard/bloc/dashboard_bloc.dart';
 import 'package:gptbanqbusiness/constant_string/User.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 
@@ -22,7 +22,7 @@ import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/main/default_dropdown_field_with_title_widget.dart';
 import '../../widgets/main_logo_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
-import '../Dashboard_screen/bloc/dashboard_bloc.dart';
+import '../dashboard/bloc/dashboard_bloc.dart';
 
 class CardScreen extends StatefulWidget {
   const CardScreen({super.key});
@@ -265,7 +265,7 @@ class _CardScreenState extends State<CardScreen> {
                                       } else {
                                         return GestureDetector(
                                           onTap: () {
-                                            showModalBottomSheet(
+                                            showModalBottomSheet(useSafeArea: true,
                                               context: context,
                                               elevation: 5,
                                               builder: (context) {
@@ -637,7 +637,7 @@ class _BottomSheetContentState extends State<BottomSheetContent> {
                                 String isVirtualCard =
                                     await UserDataManager().getCardType();
 
-                                showModalBottomSheet(
+                                showModalBottomSheet(useSafeArea: true,
                                   context: context,
                                   elevation: 5,
                                   builder: (context) {
@@ -748,7 +748,7 @@ class _BottomSheetContentState extends State<BottomSheetContent> {
                                 String isVirtualCard =
                                     await UserDataManager().getCardType();
 
-                                showModalBottomSheet(
+                                showModalBottomSheet(useSafeArea: true,
                                   context: context,
                                   elevation: 5,
                                   builder: (context) {
@@ -933,7 +933,7 @@ class _BottomSheetContentStep2State extends State<BottomSheetContentStep2> {
                           onTap: () {
                             UserDataManager().cardholderSave("0");
 
-                            showModalBottomSheet(
+                            showModalBottomSheet(useSafeArea: true,
                               context: context,
                               elevation: 5,
                               isScrollControlled: true,
@@ -1025,7 +1025,7 @@ class _BottomSheetContentStep2State extends State<BottomSheetContentStep2> {
                         GestureDetector(
                           onTap: () {
                             UserDataManager().cardholderSave("1");
-                            showModalBottomSheet(
+                            showModalBottomSheet(useSafeArea: true,
                               context: context,
                               elevation: 5,
                               builder: (context) {
@@ -1159,7 +1159,7 @@ class _BottomSheetContentStep3State extends State<BottomSheetContentStep3> {
         }
 
         if (state.cardOderDetailsModel?.status == 1) {
-          showModalBottomSheet(
+          showModalBottomSheet(useSafeArea: true,
             context: context,
             elevation: 5,
             builder: (context) {

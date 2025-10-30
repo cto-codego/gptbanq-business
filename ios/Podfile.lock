@@ -1203,7 +1203,7 @@ PODS:
   - BoringSSL-GRPC/Interface (0.0.37)
   - camera_avfoundation (0.0.1):
     - Flutter
-  - cloud_firestore (6.0.1):
+  - cloud_firestore (6.0.2):
     - Firebase/Firestore (= 12.2.0)
     - firebase_core
     - Flutter
@@ -1243,9 +1243,9 @@ PODS:
   - DKPhotoGallery/Resource (0.0.19):
     - SDWebImage
     - SwiftyGif
-  - FaceCoreBasic (7.1.1501)
-  - FaceSDK (7.1.2940):
-    - RegulaCommon (= 8.2.1410)
+  - FaceCoreBasic (7.2.1622)
+  - FaceSDK (7.2.3134):
+    - RegulaCommon (= 8.3.1543)
   - file_picker (0.0.1):
     - DKImagePickerController/PhotoGallery
     - Flutter
@@ -1257,10 +1257,10 @@ PODS:
   - Firebase/Messaging (12.2.0):
     - Firebase/CoreOnly
     - FirebaseMessaging (~> 12.2.0)
-  - firebase_core (4.1.0):
+  - firebase_core (4.1.1):
     - Firebase/CoreOnly (= 12.2.0)
     - Flutter
-  - firebase_messaging (16.0.1):
+  - firebase_messaging (16.0.2):
     - Firebase/Messaging (= 12.2.0)
     - firebase_core
     - Flutter
@@ -1309,11 +1309,11 @@ PODS:
     - nanopb (~> 3.30910.0)
   - FirebaseSharedSwift (12.2.0)
   - Flutter (1.0.0)
-  - flutter_face_api (7.1.325):
-    - FaceSDK (= 7.1.2940)
+  - flutter_face_api (7.2.407):
+    - FaceSDK (= 7.2.3134)
     - Flutter
-  - flutter_face_core_basic (7.1.168):
-    - FaceCoreBasic (= 7.1.1501)
+  - flutter_face_core_basic (7.2.235):
+    - FaceCoreBasic (= 7.2.1622)
     - Flutter
   - flutter_idensic_mobile_sdk_plugin (1.37.1):
     - Flutter
@@ -1489,12 +1489,12 @@ PODS:
     - Flutter
   - PromisesObjC (2.4.0)
   - ReachabilitySwift (5.2.4)
-  - RegulaCommon (8.2.1410)
-  - rive_common (0.0.1):
+  - RegulaCommon (8.3.1543)
+  - rive_native (0.0.1):
     - Flutter
-  - SDWebImage (5.21.1):
-    - SDWebImage/Core (= 5.21.1)
-  - SDWebImage/Core (5.21.1)
+  - SDWebImage (5.21.3):
+    - SDWebImage/Core (= 5.21.3)
+  - SDWebImage/Core (5.21.3)
   - seon_sdk_flutter_plugin (1.1.0):
     - Flutter
     - SeonSDK (~> 5.5.1)
@@ -1504,12 +1504,12 @@ PODS:
   - shared_preferences_foundation (0.0.1):
     - Flutter
     - FlutterMacOS
-  - SwiftProtobuf (1.31.0)
+  - SwiftProtobuf (1.32.0)
   - SwiftyGif (5.4.5)
   - syncfusion_flutter_pdfviewer (0.0.1):
     - Flutter
   - TOCropViewController (2.7.4)
-  - TwilioVideo (5.10.0)
+  - TwilioVideo (5.10.2)
   - url_launcher_ios (0.0.1):
     - Flutter
   - webview_flutter_wkwebview (0.0.1):
@@ -1542,7 +1542,7 @@ DEPENDENCIES:
   - package_info_plus (from `.symlinks/plugins/package_info_plus/ios`)
   - path_provider_foundation (from `.symlinks/plugins/path_provider_foundation/darwin`)
   - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
-  - rive_common (from `.symlinks/plugins/rive_common/ios`)
+  - rive_native (from `.symlinks/plugins/rive_native/ios`)
   - seon_sdk_flutter_plugin (from `.symlinks/plugins/seon_sdk_flutter_plugin/ios`)
   - share_plus (from `.symlinks/plugins/share_plus/ios`)
   - shared_preferences_foundation (from `.symlinks/plugins/shared_preferences_foundation/darwin`)
@@ -1639,8 +1639,8 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/path_provider_foundation/darwin"
   permission_handler_apple:
     :path: ".symlinks/plugins/permission_handler_apple/ios"
-  rive_common:
-    :path: ".symlinks/plugins/rive_common/ios"
+  rive_native:
+    :path: ".symlinks/plugins/rive_native/ios"
   seon_sdk_flutter_plugin:
     :path: ".symlinks/plugins/seon_sdk_flutter_plugin/ios"
   share_plus:
@@ -1661,17 +1661,17 @@ SPEC CHECKSUMS:
   battery_plus: b42253f6d2dde71712f8c36fef456d99121c5977
   BoringSSL-GRPC: dded2a44897e45f28f08ae87a55ee4bcd19bc508
   camera_avfoundation: be3be85408cd4126f250386828e9b1dfa40ab436
-  cloud_firestore: 15f49a9d824f4173238f15c2616dfc20ff9a0d0d
+  cloud_firestore: 0ae27252a2f1c0484af67b4a23b6e3589f102e37
   connectivity_plus: 481668c94744c30c53b8895afb39159d1e619bdf
   device_info_plus: 21fcca2080fbcd348be798aa36c3e5ed849eefbe
   DKImagePickerController: 946cec48c7873164274ecc4624d19e3da4c1ef3c
   DKPhotoGallery: b3834fecb755ee09a593d7c9e389d8b5d6deed60
-  FaceCoreBasic: 935c6d76e3b3e7ad71ea807a5cd4606471c99a44
-  FaceSDK: 0a123cecf7830bb931bf98ca0c9fa4e73c419a9f
+  FaceCoreBasic: 8dd4be50401c8ca6021ca9fb8cc005aefe3f020d
+  FaceSDK: 61c4087444b187aedfaef73b72577b40d264c7ff
   file_picker: a0560bc09d61de87f12d246fc47d2119e6ef37be
   Firebase: 26f6f8d460603af3df970ad505b16b15f5e2e9a1
-  firebase_core: 3ff52146406557dddd01d570e807e203ec7e1302
-  firebase_messaging: 3dcc998dd98e1e54af75d0cccae8606eba43553c
+  firebase_core: dfc4bd142bee4bc53a5d482397ca322c2dd3165d
+  firebase_messaging: 38c66c1184695b0c87abe51d40fc590718abed1a
   FirebaseAppCheckInterop: a1b2598c64c5a8c42fd6f6a1c3d0938ae4324678
   FirebaseCore: 311c48a147ad4a0ab7febbaed89e8025c67510cd
   FirebaseCoreExtension: 73af080c22a2f7b44cefa391dc08f7e4ee162cb5
@@ -1682,8 +1682,8 @@ SPEC CHECKSUMS:
   FirebaseMessaging: 43ec73bbfedd0c385a849bb91593ab4ad4b9e48e
   FirebaseSharedSwift: 52d868d4c269fcb4e4e1310c548435a9c1f46e25
   Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
-  flutter_face_api: 859502d1dcc6a02d01194e11e3270e1c34477f17
-  flutter_face_core_basic: 87177d0b73a5f1a21f0fd98cb80b273c396a3096
+  flutter_face_api: ad712e747e663ef18242ac428a964f7b927b5211
+  flutter_face_core_basic: e86f4c426917ac6c7b8dd8f114d366495cd315d1
   flutter_idensic_mobile_sdk_plugin: 4b833669b29cfc0f4346242529bd2654561824aa
   flutter_secure_storage: 1ed9476fba7e7a782b22888f956cce43e2c62f13
   geocoding_ios: 33776c9ebb98d037b5e025bb0e7537f6dd19646e
@@ -1707,18 +1707,18 @@ SPEC CHECKSUMS:
   permission_handler_apple: 4ed2196e43d0651e8ff7ca3483a069d469701f2d
   PromisesObjC: f5707f49cb48b9636751c5b2e7d227e43fba9f47
   ReachabilitySwift: 32793e867593cfc1177f5d16491e3a197d2fccda
-  RegulaCommon: 2fdfa8c0e79da83034e5577240135f40b22b7304
-  rive_common: dd421daaf9ae69f0125aa761dd96abd278399952
-  SDWebImage: f29024626962457f3470184232766516dee8dfea
+  RegulaCommon: 9ba6c4bad5856cc64487dfbd833ddf1c9cddf06f
+  rive_native: a57df296c558867395bfe82fafe857ec67640f58
+  SDWebImage: 16309af6d214ba3f77a7c6f6fdda888cb313a50a
   seon_sdk_flutter_plugin: a9a1607991c6118ff87eb24a30259ac857d3ad95
   SeonSDK: bd3636bd494c994af9263e45e2e872b3b7f11e97
   share_plus: 50da8cb520a8f0f65671c6c6a99b3617ed10a58a
   shared_preferences_foundation: 9e1978ff2562383bd5676f64ec4e9aa8fa06a6f7
-  SwiftProtobuf: caa61117d9a5eeb60a52375f6685991a1fd4bd7b
+  SwiftProtobuf: 81e341191afbddd64aa031bd12862dccfab2f639
   SwiftyGif: 706c60cf65fa2bc5ee0313beece843c8eb8194d4
   syncfusion_flutter_pdfviewer: 90dc48305d2e33d4aa20681d1e98ddeda891bc14
   TOCropViewController: 80b8985ad794298fb69d3341de183f33d1853654
-  TwilioVideo: 0143285400b8e072b9a645c5bd71ec09233b8514
+  TwilioVideo: dba977baf7ffd59522e4ecf304e841f2c92fbe2a
   url_launcher_ios: 694010445543906933d732453a59da0a173ae33d
   webview_flutter_wkwebview: 1821ceac936eba6f7984d89a9f3bcb4dea99ebb2
 

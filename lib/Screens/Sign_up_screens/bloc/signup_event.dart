@@ -122,6 +122,23 @@ class LoginRequestVerifyEvent extends SignupEvent {
   });
 }
 
+class LoginRequestVerifyFaceBioEvent extends SignupEvent {
+  final String userImage, similarity;
+
+  LoginRequestVerifyFaceBioEvent(
+      {required this.userImage, required this.similarity});
+}
+
+class ForgotPassVerifyFaceBioEvent extends SignupEvent {
+  final String userImage, similarity, userId;
+
+  ForgotPassVerifyFaceBioEvent(
+      {required this.userImage,
+        required this.similarity,
+        required this.userId});
+}
+
+
 //kyc section
 
 class KycStatusCheckEvent extends SignupEvent {}

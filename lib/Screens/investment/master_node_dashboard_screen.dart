@@ -232,7 +232,7 @@ class _MasterNodeDashboardScreenState extends State<MasterNodeDashboardScreen> {
                                 ),
                                 PrimaryButtonWidget(
                                   onPressed: () {
-                                    showModalBottomSheet(
+                                    showModalBottomSheet(useSafeArea: true,
                                       context: context,
                                       isScrollControlled: true,
                                       elevation: 5,

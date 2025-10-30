@@ -4,6 +4,7 @@ import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -14,7 +15,7 @@ import '../../utils/strings.dart';
 import '../../utils/webview_screen.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
 import '../../widgets/toast/custom_toast.dart';
-import '../Dashboard_screen/deposit_screen.dart';
+import '../dashboard/deposit_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -130,10 +131,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         borderRadius: BorderRadius.circular(10),
         boxShadow: const [
           BoxShadow(
-              color: Color(0x0D000000),
-              offset: Offset(0, 2),
-              blurRadius: 4,
-              spreadRadius: -2),
+            color: Color(0x0D000000),
+            offset: Offset(0, 2),
+            blurRadius: 4,
+            spreadRadius: -2,
+          ),
         ],
       ),
       child: Row(
@@ -159,7 +161,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 child: imageUrl == null
                     ? Icon(Icons.person,
-                        size: 48, color: CustomColor.black.withOpacity(0.3))
+                    size: 48, color: CustomColor.black.withOpacity(0.3))
                     : null,
               ),
               Positioned(
@@ -181,9 +183,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         profileModel.accountStatus ?? '',
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.inter(
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w500),
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ],
                   ),
@@ -192,6 +195,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ],
           ),
           const SizedBox(width: 10),
+          // Right side fills remaining space
           Expanded(
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -202,25 +206,31 @@ class _ProfileScreenState extends State<ProfileScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: const Color(0xffE3FFEA).withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xffAEEBBD)),
-                    ),
-                    child: Text(
-                      profileModel.planName ?? '',
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.inter(
+                  // Plan chip
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: const Color(0xffE3FFEA).withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: const Color(0xffAEEBBD)),
+                      ),
+                      child: Text(
+                        profileModel.planName ?? '',
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.inter(
                           color: const Color(0xff34C759),
                           fontSize: 12,
-                          fontWeight: FontWeight.w500),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 5),
                   Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       CustomImageWidget(
                           imagePath: StaticAssets.wallet,
@@ -242,9 +252,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     "€ ${profileModel.balance ?? '0'}",
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.inter(
-                        color: CustomColor.black,
-                        fontSize: 25,
-                        fontWeight: FontWeight.bold),
+                      color: CustomColor.black,
+                      fontSize: 25,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const SizedBox(height: 2),
                   Text(
@@ -252,9 +263,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.inter(
-                        color: CustomColor.black,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500),
+                      color: CustomColor.black,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                   if (profileModel.needShowUpgrade == 1) ...[
                     const SizedBox(height: 10),
@@ -267,9 +279,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       child: Text(
                         'Upgrade Plan',
                         style: GoogleFonts.inter(
-                            color: CustomColor.green,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500),
+                          color: CustomColor.green,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
                   ],
@@ -292,9 +305,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           child: Text(
             "My Address",
             style: GoogleFonts.inter(
-                color: CustomColor.black,
-                fontSize: 16,
-                fontWeight: FontWeight.w500),
+              color: CustomColor.black,
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ),
         InkWell(
@@ -321,10 +335,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
               borderRadius: BorderRadius.circular(16),
               boxShadow: const [
                 BoxShadow(
-                    color: Color(0x0D000000),
-                    offset: Offset(0, 2),
-                    blurRadius: 4,
-                    spreadRadius: -2),
+                  color: Color(0x0D000000),
+                  offset: Offset(0, 2),
+                  blurRadius: 4,
+                  spreadRadius: -2,
+                ),
               ],
             ),
             child: Row(
@@ -342,20 +357,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       height: 20),
                 ),
                 const SizedBox(width: 6),
+                // Middle takes the remaining room
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [
+                          // Long names won’t push the chip out
                           Expanded(
                             child: Text(
                               "${profileModel.name ?? ''} ${profileModel.surname ?? ''}",
                               overflow: TextOverflow.ellipsis,
                               style: GoogleFonts.inter(
-                                  color: CustomColor.black,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500),
+                                color: CustomColor.black,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 6),
@@ -369,9 +387,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             child: Text(
                               "Main Address",
                               style: GoogleFonts.inter(
-                                  color: CustomColor.primaryColor,
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w400),
+                                color: CustomColor.primaryColor,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w400,
+                              ),
                             ),
                           ),
                         ],
@@ -382,9 +401,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.inter(
-                            color: CustomColor.black.withOpacity(0.7),
-                            fontSize: 13,
-                            fontWeight: FontWeight.w500),
+                          color: CustomColor.black.withOpacity(0.7),
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ],
                   ),
@@ -415,10 +435,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
           borderRadius: BorderRadius.circular(16),
           boxShadow: const [
             BoxShadow(
-                color: Color(0x0D000000),
-                offset: Offset(0, 2),
-                blurRadius: 4,
-                spreadRadius: -2),
+              color: Color(0x0D000000),
+              offset: Offset(0, 2),
+              blurRadius: 4,
+              spreadRadius: -2,
+            ),
           ],
         ),
         child: Row(
@@ -437,18 +458,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.inter(
-                        color: CustomColor.black,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500),
+                      color: CustomColor.black,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                   Text(
                     message,
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.inter(
-                        color: CustomColor.black.withOpacity(0.7),
-                        fontSize: 13,
-                        fontWeight: FontWeight.w400),
+                      color: CustomColor.black.withOpacity(0.7),
+                      fontSize: 13,
+                      fontWeight: FontWeight.w400,
+                    ),
                   ),
                 ],
               ),
@@ -465,13 +488,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
       children: [
         const Padding(
           padding: EdgeInsets.only(bottom: 5, left: 5),
-          child: Text('Details',
-              style: TextStyle(
-                  color: Color(0x4D000000),
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500)),
+          child: Text(
+            'Details',
+            style: TextStyle(
+              color: Color(0x4D000000),
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
         ),
-        Container(
+        Container
+          (
           width: MediaQuery.of(context).size.width,
           margin: const EdgeInsets.only(bottom: 16),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
@@ -481,10 +508,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
             border: Border.all(color: CustomColor.primaryInputHintBorderColor),
             boxShadow: const [
               BoxShadow(
-                  color: Color(0x0D000000),
-                  offset: Offset(0, 2),
-                  blurRadius: 4,
-                  spreadRadius: -2),
+                color: Color(0x0D000000),
+                offset: Offset(0, 2),
+                blurRadius: 4,
+                spreadRadius: -2,
+              ),
             ],
           ),
           child: Column(
@@ -497,7 +525,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
               Divider(color: CustomColor.black.withValues(alpha: 0.2)),
 
-              // NEW: Support Ticket
+              // NEW: Support Ticket (kept commented exactly as provided)
               // CustomActionButton(
               //   icon: StaticAssets.supportTicketIcon,
               //   label: 'Support Ticket',
@@ -512,8 +540,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                      builder: (context) =>
-                          WebViewScreen(url: state.profileModel!.contactUs!)),
+                    builder: (context) =>
+                        WebViewScreen(url: state.profileModel!.contactUs!),
+                  ),
                 ),
               ),
               Divider(color: CustomColor.black.withValues(alpha: 0.2)),
@@ -523,8 +552,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                      builder: (context) =>
-                          WebViewScreen(url: state.profileModel!.helpFaq!)),
+                    builder: (context) =>
+                        WebViewScreen(url: state.profileModel!.helpFaq!),
+                  ),
                 ),
               ),
               Divider(color: CustomColor.black.withValues(alpha: 0.2)),
@@ -533,32 +563,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(4.0),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          CustomImageWidget(
-                              imagePath: StaticAssets.logout,
-                              imageType: 'svg',
-                              height: 25),
-                          const SizedBox(width: 7),
-                          SizedBox(
-                            width: MediaQuery.of(context).size.width * 0.5,
-                            child: Text(
-                              "Log Out",
-                              overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.inter(
+                      // Left cluster expands, arrow stays at end
+                      Expanded(
+                        child: Row(
+                          children: [
+                            CustomImageWidget(
+                                imagePath: StaticAssets.logout,
+                                imageType: 'svg',
+                                height: 25),
+                            const SizedBox(width: 7),
+                            Expanded(
+                              child: Text(
+                                "Log Out",
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.inter(
                                   color: CustomColor.errorColor,
                                   fontSize: 14,
-                                  fontWeight: FontWeight.w500),
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                      CustomImageWidget(
-                          imagePath: StaticAssets.arrowRight,
-                          imageType: 'svg',
-                          height: 24),
                     ],
                   ),
                 ),
@@ -570,7 +598,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  /// Fixed: prevents horizontal overflow by constraining left and right parts.
+  /// Prevents horizontal overflow by constraining left and right parts.
   Widget _buildFeePaySection(BuildContext context, ProfileState state) {
     final profile = state.profileModel!;
     return Column(
@@ -578,11 +606,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
       children: [
         const Padding(
           padding: EdgeInsets.only(bottom: 5, left: 5),
-          child: Text('Settings',
-              style: TextStyle(
-                  color: Color(0x4D000000),
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500)),
+          child: Text(
+            'Settings',
+            style: TextStyle(
+              color: Color(0x4D000000),
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
         ),
         Container(
           margin: const EdgeInsets.only(bottom: 16),
@@ -592,10 +623,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
             borderRadius: BorderRadius.circular(16),
             boxShadow: const [
               BoxShadow(
-                  color: Color(0x0D000000),
-                  offset: Offset(0, 2),
-                  blurRadius: 4,
-                  spreadRadius: -2),
+                color: Color(0x0D000000),
+                offset: Offset(0, 2),
+                blurRadius: 4,
+                spreadRadius: -2,
+              ),
             ],
           ),
           child: Row(
@@ -671,14 +703,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               context,
                               'EUR',
                               profile.paywith == '0',
-                              () => _updatePayWith(context, 0),
+                                  () => _updatePayWith(context, 0),
                             ),
                             const SizedBox(width: 4),
                             _buildPayWithButton(
                               context,
                               Strings.coinName,
                               profile.paywith == '1',
-                              () => _updatePayWith(context, 1),
+                                  () => _updatePayWith(context, 1),
                             ),
                           ],
                         ),
@@ -694,11 +726,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildPayWithButton(
-    BuildContext context,
-    String text,
-    bool isSelected,
-    VoidCallback onTap,
-  ) {
+      BuildContext context,
+      String text,
+      bool isSelected,
+      VoidCallback onTap,
+      ) {
     return GestureDetector(
       onTap: onTap,
       child: Padding(
@@ -754,32 +786,38 @@ class CustomActionButton extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(4.0),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Row(
-              children: [
-                CustomImageWidget(
-                    imagePath: icon, imageType: 'svg', height: 18),
-                const SizedBox(width: 15),
-                SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.5,
-                  child: Text(
-                    label,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.inter(
-                      color: CustomColor.black,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
+            // Left cluster expands safely
+            Expanded(
+              child: Row(
+                children: [
+                  CustomImageWidget(
+                    imagePath: icon,
+                    imageType: 'svg',
+                    height: 18,
+                  ),
+                  const SizedBox(width: 15),
+                  Expanded(
+                    child: Text(
+                      label,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.inter(
+                        color: CustomColor.black,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
+            // Trailing arrow never causes overflow
             CustomImageWidget(
-                imagePath: StaticAssets.arrowRight,
-                imageType: 'svg',
-                height: 24),
+              imagePath: StaticAssets.arrowRight,
+              imageType: 'svg',
+              height: 24,
+            ),
           ],
         ),
       ),

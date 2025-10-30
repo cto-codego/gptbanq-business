@@ -45,7 +45,7 @@ class _PlanScreenState extends State<PlanScreen> {
                 listener: (context, SignupState state) {
                   if (state.statusModel?.status == 1) {
                     Navigator.pushNamedAndRemoveUntil(
-                        context, 'setpin', (route) => false);
+                        context, 'setPinScreen', (route) => false);
                   } else if (state.statusModel?.status == 0) {
                     AwesomeDialog(
                       context: context,

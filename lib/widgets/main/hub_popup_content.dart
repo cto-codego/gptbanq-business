@@ -142,93 +142,98 @@ class _HubPopupContentState extends State<HubPopupContent>
           .animate(_sheetSlide),
       child: FadeTransition(
         opacity: _sheetSlide,
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
-          height: MediaQuery.of(context).size.height * 0.80,
-          decoration: BoxDecoration(
-            color: CustomColor.scaffoldBg,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-            boxShadow: [
-              BoxShadow(
-                  color: Colors.black.withOpacity(0.06),
-                  blurRadius: 24,
-                  offset: const Offset(0, -4))
-            ],
-          ),
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const _Grabber(),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8, top: 4),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text("Dashboard Menu",
-                            style: GoogleFonts.inter(
-                                fontSize: 22,
-                                fontWeight: FontWeight.w600,
-                                color: CustomColor.black)),
-                        const SizedBox(width: 48),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Expanded(
-                    child: GridView.builder(
-                      padding: const EdgeInsets.only(top: 8),
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        crossAxisSpacing: 12,
-                        mainAxisSpacing: 14,
-                        childAspectRatio: 0.92,
-                      ),
-                      itemCount: items.length,
-                      itemBuilder: (context, i) {
-                        final delay = i / (items.length.clamp(1, 12)) * 0.6;
-                        return _StaggerItem(
-                          controller: _gridCtl,
-                          delay: delay,
-                          child: _HubTile(
-                            title: items[i].title,
-                            imagePath: items[i].iconPath,
-                            onTap: items[i].onTap,
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              Positioned(
-                bottom: 0,
-                child: FadeTransition(
-                  opacity: _closeFade,
-                  child: InkWell(
-                    onTap: () => Navigator.pop(context),
-                    borderRadius: BorderRadius.circular(28),
-                    child: Container(
-                      alignment: Alignment.center,
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: CustomColor.primaryColor,
-                        boxShadow: [
-                          BoxShadow(
-                              color: CustomColor.primaryColor.withOpacity(0.35),
-                              blurRadius: 18)
+        child: SafeArea(
+          top: false,
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+            height: MediaQuery.of(context).size.height * 0.80,
+            decoration: BoxDecoration(
+              color: CustomColor.scaffoldBg,
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(20)),
+              boxShadow: [
+                BoxShadow(
+                    color: Colors.black.withOpacity(0.06),
+                    blurRadius: 24,
+                    offset: const Offset(0, -4))
+              ],
+            ),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const _Grabber(),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8, top: 4),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Dashboard Menu",
+                              style: GoogleFonts.inter(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w600,
+                                  color: CustomColor.black)),
+                          const SizedBox(width: 48),
                         ],
                       ),
-                      child: const _CloseIcon(),
+                    ),
+                    const SizedBox(height: 4),
+                    Expanded(
+                      child: GridView.builder(
+                        padding: const EdgeInsets.only(top: 8),
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 14,
+                          childAspectRatio: 0.92,
+                        ),
+                        itemCount: items.length,
+                        itemBuilder: (context, i) {
+                          final delay = i / (items.length.clamp(1, 12)) * 0.6;
+                          return _StaggerItem(
+                            controller: _gridCtl,
+                            delay: delay,
+                            child: _HubTile(
+                              title: items[i].title,
+                              imagePath: items[i].iconPath,
+                              onTap: items[i].onTap,
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+                Positioned(
+                  bottom: 0,
+                  child: FadeTransition(
+                    opacity: _closeFade,
+                    child: InkWell(
+                      onTap: () => Navigator.pop(context),
+                      borderRadius: BorderRadius.circular(28),
+                      child: Container(
+                        alignment: Alignment.center,
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: CustomColor.primaryColor,
+                          boxShadow: [
+                            BoxShadow(
+                                color:
+                                    CustomColor.primaryColor.withOpacity(0.35),
+                                blurRadius: 18)
+                          ],
+                        ),
+                        child: const _CloseIcon(),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -529,6 +534,7 @@ class TermsNavigator {
 
     if (needsTc) {
       showModalBottomSheet(
+        useSafeArea: true,
         context: context,
         isScrollControlled: true,
         barrierColor: Colors.black.withOpacity(0.25),

@@ -603,7 +603,7 @@ class _CoinDetailsState extends State<CoinDetails> {
                                               int index) {
                                             return InkWell(
                                               onTap: () {
-                                                showModalBottomSheet(
+                                                showModalBottomSheet(useSafeArea: true,
                                                     context: context,
                                                     isDismissible: true,
                                                     enableDrag: true,

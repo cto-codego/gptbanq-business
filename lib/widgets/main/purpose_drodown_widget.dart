@@ -119,7 +119,7 @@ class _PurposeDropdownWidgetState
   }
 
   void _showCurrencySelectionSheet(BuildContext context) {
-    showModalBottomSheet(
+    showModalBottomSheet(useSafeArea: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: CustomColor.whiteColor,

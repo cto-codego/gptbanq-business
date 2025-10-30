@@ -1,6 +1,6 @@
 class Strings {
   static String appName = 'GPTBANQ Business';
-  static const String appVersion = '1.0.4';
+  static const String appVersion = '1.0.5';
   static const String coinName = 'CDG';
 
 

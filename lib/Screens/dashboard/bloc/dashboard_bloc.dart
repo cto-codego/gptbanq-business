@@ -1683,6 +1683,53 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
         debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
+    } else if (event is DeviceInfoEvent) {
+      emit(state.update(isloading: false));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic dataModel = await _dashboardRespotary.deviceInfo();
+
+          emit(state.update(
+            isloading: false,
+            statusModel: dataModel,
+          ));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        // ignore: use_rethrow_when_possible
+        throw (e);
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is UserLocationEvent) {
+      emit(state.update(isloading: false));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic dataModel = await _dashboardRespotary.userCurrentLocation(
+              screen: event.screen);
+
+          emit(state.update(
+            isloading: false,
+            noResponseModel: dataModel,
+          ));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        // ignore: use_rethrow_when_possible
+        throw (e);
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
     }
 
     if (event is opendialog) {

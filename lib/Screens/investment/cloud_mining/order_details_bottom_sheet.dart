@@ -15,7 +15,7 @@ void showOrderDetailsBottomSheet(
   required DateTime? nextEnergyCostDate,
   Color? statusColor,
 }) {
-  showModalBottomSheet(
+  showModalBottomSheet(useSafeArea: true,
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
