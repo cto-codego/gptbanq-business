@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_face_api/flutter_face_api.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import 'package:page_transition/page_transition.dart';
 
@@ -20,6 +19,7 @@ import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/main_logo_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
 import '../Sign_up_screens/bloc/signup_bloc.dart';
+import 'update_forgot_pass_biometric_status_screen.dart';
 
 class ForgotPasswordFaceVerificationScreen extends StatefulWidget {
   final String profileImage;
@@ -162,10 +162,25 @@ class _ForgotPasswordFaceVerificationScreenState
         }
 
         if (state.faceBioModel?.status == 1) {
+          // Navigator.push(
+          //   context,
+          //   PageTransition(
+          //     child: ResetPasswordScreen(
+          //       userId: widget.userId,
+          //       message: state.faceBioModel!.message!,
+          //     ),
+          //     type: PageTransitionType.fade,
+          //     alignment: Alignment.center,
+          //     duration: const Duration(milliseconds: 300),
+          //     reverseDuration: const Duration(milliseconds: 200),
+          //   ),
+          // );
+
           Navigator.push(
             context,
             PageTransition(
-              child: ResetPasswordScreen(
+              child: UpdateForgotPasswordBiometricStatusScreen(
+                status: state.faceBioModel?.status.toString() ?? "",
                 userId: widget.userId,
                 message: state.faceBioModel!.message!,
               ),
@@ -183,7 +198,8 @@ class _ForgotPasswordFaceVerificationScreenState
               context, "Sorry!", state.faceBioModel!.message!);
           UserDataManager().clearUserSessionData();
 
-          Navigator.pushNamedAndRemoveUntil(context, 'forgotPasswordScreen', (route) => false);
+          Navigator.pushNamedAndRemoveUntil(
+              context, 'forgotPasswordScreen', (route) => false);
         }
       },
       child: Scaffold(
@@ -234,7 +250,7 @@ class _ForgotPasswordFaceVerificationScreenState
                       ),
                       PrimaryButtonWidget(
                         onPressed:
-                            _status == "Processing..." ? null : _startLiveness,
+                        _status == "Processing..." ? null : _startLiveness,
                         buttonText: 'Continue',
                       ),
                       // Padding(
