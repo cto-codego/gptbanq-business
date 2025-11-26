@@ -343,3 +343,9 @@ class RequestForSessionDataEvent extends DashboardEvent {
 
   RequestForSessionDataEvent({required this.uniqueId});
 }
+
+class UpdateNotificationEvent extends DashboardEvent {
+  String notificationId;
+
+  UpdateNotificationEvent({required this.notificationId});
+}

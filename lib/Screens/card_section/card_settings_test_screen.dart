@@ -427,7 +427,8 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                 ),
                 InkWell(
                   onTap: () {
-                    showModalBottomSheet(useSafeArea: true,
+                    showModalBottomSheet(
+                          useSafeArea: true,
                       context: context,
                       elevation: 5,
                       isScrollControlled: true,
@@ -634,7 +635,8 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
               ),
               InkWell(
                 onTap: () {
-                  showModalBottomSheet(useSafeArea: true,
+                  showModalBottomSheet(
+                          useSafeArea: true,
                     context: context,
                     elevation: 5,
                     backgroundColor: Colors.transparent,
@@ -704,7 +706,8 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                   ),
                   GestureDetector(
                     onTap: () {
-                      showModalBottomSheet(useSafeArea: true,
+                      showModalBottomSheet(
+                          useSafeArea: true,
                         context: context,
                         isScrollControlled: true,
                         backgroundColor: Colors.transparent,
@@ -778,7 +781,8 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                   ),
                   GestureDetector(
                     onTap: () {
-                      showModalBottomSheet(useSafeArea: true,
+                      showModalBottomSheet(
+                          useSafeArea: true,
                         context: context,
                         isScrollControlled: true,
                         backgroundColor: Colors.transparent,

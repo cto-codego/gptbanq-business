@@ -1,5 +1,6 @@
 part of 'investment_bloc.dart';
 
+@immutable
 class InvestmentEvent {}
 
 class NodeCheckModuleEvent extends InvestmentEvent {}

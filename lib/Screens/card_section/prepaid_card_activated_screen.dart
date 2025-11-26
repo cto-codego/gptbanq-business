@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
 import '../../constant_string/User.dart';
+import '../../cutom_weidget/custom_navigationBar.dart';
 import '../../cutom_weidget/cutom_progress_bar.dart';
 import '../dashboard/bloc/dashboard_bloc.dart';
 import '../Profile_screen/Profile_screen.dart';
@@ -143,7 +144,7 @@ class _PrepaidCardActivatedScreenState
                       ),
                     );
                   })),
-          // bottomNavigationBar: CustomBottomBar(index: 3),
+          bottomNavigationBar: CustomBottomBar(index: 3),
         ));
   }
 

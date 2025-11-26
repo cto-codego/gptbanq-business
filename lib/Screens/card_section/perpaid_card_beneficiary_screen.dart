@@ -172,7 +172,8 @@ class _PrepaidCardBeneficiaryScreenState
                                                         _filteredBeneficiaries[
                                                                 index]
                                                             .cbeneficaryId!);
-                                                showModalBottomSheet(useSafeArea: true,
+                                                showModalBottomSheet(
+                                                  useSafeArea: true,
                                                   context: context,
                                                   isDismissible: true,
                                                   enableDrag: true,
@@ -181,7 +182,7 @@ class _PrepaidCardBeneficiaryScreenState
                                                       CustomColor.whiteColor,
                                                   barrierColor: CustomColor
                                                       .black
-                                                      .withOpacity(0.2),
+                                                      .withValues(alpha: 0.2),
                                                   builder: (context) {
                                                     return const SendMoneyBottomSheet();
                                                   },
@@ -254,8 +255,9 @@ class _PrepaidCardBeneficiaryScreenState
                                                           style: GoogleFonts.inter(
                                                               color: CustomColor
                                                                   .black
-                                                                  .withOpacity(
-                                                                      0.4),
+                                                                  .withValues(
+                                                                      alpha:
+                                                                          0.4),
                                                               fontSize: 13,
                                                               fontWeight:
                                                                   FontWeight
@@ -286,7 +288,7 @@ class _PrepaidCardBeneficiaryScreenState
                                               'No Beneficiary',
                                               style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.6),
+                                                    .withValues(alpha: 0.6),
                                                 fontWeight: FontWeight.w500,
                                                 fontSize: 14,
                                               ),
@@ -302,12 +304,13 @@ class _PrepaidCardBeneficiaryScreenState
                           bottom: 0,
                           child: InkWell(
                             onTap: () {
-                              showModalBottomSheet(useSafeArea: true,
+                              showModalBottomSheet(
+                                useSafeArea: true,
                                 context: context,
                                 isScrollControlled: true,
                                 backgroundColor: CustomColor.whiteColor,
                                 barrierColor:
-                                    CustomColor.black.withOpacity(0.2),
+                                    CustomColor.black.withValues(alpha: 0.2),
                                 builder: (context) {
                                   return const AddBeneficiaryBottomSheet();
                                 },
@@ -517,13 +520,14 @@ class _SendMoneyBottomSheetState extends State<SendMoneyBottomSheet> {
         }
 
         if (state.cardToCardTransferFeeModel?.status == 1) {
-          showModalBottomSheet(useSafeArea: true,
+          showModalBottomSheet(
+            useSafeArea: true,
             context: context,
             isDismissible: true,
             enableDrag: true,
             isScrollControlled: true,
             backgroundColor: CustomColor.whiteColor,
-            barrierColor: CustomColor.black.withOpacity(0.2),
+            barrierColor: CustomColor.black.withValues(alpha: 0.2),
             builder: (context) {
               return const SendMoneyDetailsBottomSheet();
             },
@@ -744,7 +748,8 @@ class _SendMoneyDetailsBottomSheetState
                                     "$currency $fee",
                                     textAlign: TextAlign.right,
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black
+                                          .withValues(alpha: 0.7),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w400,
                                     ),

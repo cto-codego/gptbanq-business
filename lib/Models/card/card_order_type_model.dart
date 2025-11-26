@@ -15,17 +15,23 @@ class CardOrderTypeModel {
   final Cardtype? cardtype;
   final Prepaid? prepaid;
   final Debit? debit;
+  final String? tagLineForPrepaid;
+  final String? tagLineForDebit;
 
   CardOrderTypeModel({
     this.status,
     this.cardtype,
     this.prepaid,
     this.debit,
+    this.tagLineForDebit,
+    this.tagLineForPrepaid,
   });
 
   factory CardOrderTypeModel.fromJson(Map<String, dynamic> json) =>
       CardOrderTypeModel(
         status: json["status"],
+        tagLineForDebit: json["tagLineForDebit"],
+        tagLineForPrepaid: json["tagLineForPrepaid"],
         cardtype: json["cardtype"] == null
             ? null
             : Cardtype.fromJson(json["cardtype"]),
@@ -36,6 +42,8 @@ class CardOrderTypeModel {
 
   Map<String, dynamic> toJson() => {
     "status": status,
+    "tagLineForDebit": tagLineForDebit,
+    "tagLineForPrepaid": tagLineForPrepaid,
     "cardtype": cardtype?.toJson(),
     "prepaid": prepaid?.toJson(),
     "debit": debit?.toJson(),

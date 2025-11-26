@@ -468,6 +468,8 @@ class AppConfig {
   static const String deiceInfo = 'device_info';
   static const String userCurrentLocation = 'sendLocation';
 
+  //notification
+  static const String updateNotificationStatus = 'iban_updateNotificationStatus';
 
 
 }

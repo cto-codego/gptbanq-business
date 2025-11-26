@@ -2913,4 +2913,39 @@ class DashboardRespotary {
       throw (e);
     }
   }
+
+  Future updateNotificationApi({required String notificationId}) async {
+    String userId = await UserDataManager().getUserId();
+    String token = await UserDataManager().getToken();
+
+    try {
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "id": notificationId,
+      };
+      debugPrint("bodyData : ");
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.updateNotificationStatus);
+
+      debugPrint("response : $response");
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+
+      return NoResponseModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
 }

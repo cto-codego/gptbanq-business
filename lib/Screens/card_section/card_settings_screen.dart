@@ -1,3 +1,4 @@
+import 'package:gptbanqbusiness/Screens/card_section/widgets/card_limit_sheet_widget.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +20,6 @@ import '../../widgets/main_logo_widget.dart';
 import '../../widgets/toast/custom_dialog_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
 import '../dashboard/bloc/dashboard_bloc.dart';
-import 'widgets/card_limit_sheet_widget.dart';
 
 class CardSettingsScreen extends StatefulWidget {
   const CardSettingsScreen({super.key});
@@ -286,9 +286,9 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
               ),
             ),
           if (_provider == "quicko")
-            SizedBox(
-              width: 5,
-            ),
+          SizedBox(
+            width: 5,
+          ),
           Expanded(
             child: GestureDetector(
               onTap: () {
@@ -367,7 +367,8 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
               ),
               GestureDetector(
                 onTap: () {
-                  showModalBottomSheet(useSafeArea: true,
+                  showModalBottomSheet(
+                          useSafeArea: true,
                     context: context,
                     isScrollControlled: true,
                     backgroundColor: Colors.white,
@@ -448,7 +449,8 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          showModalBottomSheet(useSafeArea: true,
+                          showModalBottomSheet(
+                          useSafeArea: true,
                             context: context,
                             isScrollControlled: true,
                             backgroundColor: Colors.white,

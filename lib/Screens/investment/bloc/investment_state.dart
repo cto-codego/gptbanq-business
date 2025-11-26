@@ -90,6 +90,7 @@ class InvestmentState {
           totalDevice: 0,
           totalOffline: 0,
           totalWorking: 0,
+          convertBtn: 0,
           popupText: "",
           device: [],
           offline: [],

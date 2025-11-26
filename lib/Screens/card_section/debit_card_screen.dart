@@ -103,7 +103,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
               cardActive =
                   state.userCardDetailsModel!.userCardDetails!.isActive;
               blockCardScreenMessage = state.userCardDetailsModel!
-                  .userCardDetails!.cardSetting!.blockCardScreenMessage ??
+                      .userCardDetails!.cardSetting!.blockCardScreenMessage ??
                   "";
               topupBlock =
                   state.userCardDetailsModel!.userCardDetails!.topupBlock ?? 0;
@@ -112,7 +112,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                   state.userCardDetailsModel!.userCardDetails!.topupBlockMsg ??
                       "";
               _filteredTransactions =
-              state.userCardDetailsModel!.userCardDetails!.cardTrx!;
+                  state.userCardDetailsModel!.userCardDetails!.cardTrx!;
               debugPrint(_filteredTransactions.toString());
 
               // "cardType":"Prepaid Card"
@@ -180,31 +180,31 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                               //   virtualCardDetailsSection(context, state),
 
                               state.userCardDetailsModel!.userCardDetails!
-                                  .cardTrx!.isEmpty
+                                      .cardTrx!.isEmpty
                                   ? Container(
-                                alignment: Alignment.center,
-                                padding:
-                                EdgeInsets.symmetric(vertical: 20),
-                                child: Column(
-                                  children: [
-                                    CustomImageWidget(
-                                      imagePath:
-                                      StaticAssets.noTransaction,
-                                      imageType: 'svg',
-                                      height: 130,
-                                    ),
-                                    Text(
-                                      "No Transaction",
-                                      style: GoogleFonts.inter(
-                                        color: CustomColor.black
-                                            .withOpacity(0.6),
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 14,
+                                      alignment: Alignment.center,
+                                      padding:
+                                          EdgeInsets.symmetric(vertical: 20),
+                                      child: Column(
+                                        children: [
+                                          CustomImageWidget(
+                                            imagePath:
+                                                StaticAssets.noTransaction,
+                                            imageType: 'svg',
+                                            height: 130,
+                                          ),
+                                          Text(
+                                            "No Transaction",
+                                            style: GoogleFonts.inter(
+                                              color: CustomColor.black
+                                                  .withOpacity(0.6),
+                                              fontWeight: FontWeight.w500,
+                                              fontSize: 14,
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                    ),
-                                  ],
-                                ),
-                              )
+                                    )
                                   : transaction(context, state),
                             ],
                           ),
@@ -230,7 +230,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
               Navigator.pushNamedAndRemoveUntil(
                 context,
                 'cardScreen',
-                    (route) => false,
+                (route) => false,
               );
             }),
           ),
@@ -260,7 +260,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                       final result = await Navigator.pushNamedAndRemoveUntil(
                         context,
                         'cardVerifyGetPinScreen',
-                            (route) => true,
+                        (route) => true,
                       );
 
                       iframe = state
@@ -504,9 +504,9 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
 
                               // 5555291417775163 -> 5555 2914 1777 5163
                               final formattedCardNumber =
-                              cardNumber.replaceAllMapped(
+                                  cardNumber.replaceAllMapped(
                                 RegExp(r".{1,4}"),
-                                    (m) => "${m.group(0)} ",
+                                (m) => "${m.group(0)} ",
                               );
 
                               return Material(
@@ -515,10 +515,10 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                     top: Radius.circular(28)),
                                 child: Container(
                                   height:
-                                  MediaQuery.of(context).size.height * 0.45,
+                                      MediaQuery.of(context).size.height * 0.45,
                                   width: MediaQuery.of(context).size.width,
                                   padding:
-                                  const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                                      const EdgeInsets.fromLTRB(20, 8, 20, 24),
                                   child: SingleChildScrollView(
                                     child: Column(
                                       mainAxisSize: MainAxisSize.min,
@@ -532,7 +532,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                           decoration: BoxDecoration(
                                             color: Colors.grey.shade300,
                                             borderRadius:
-                                            BorderRadius.circular(999),
+                                                BorderRadius.circular(999),
                                           ),
                                         ),
 
@@ -540,7 +540,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                         Row(
                                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
-                                            SizedBox(width: 24,),
+                                           SizedBox(width: 24,),
                                             Text(
                                               "Card Detail",
                                               style: GoogleFonts.inter(
@@ -579,7 +579,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                           decoration: BoxDecoration(
                                             color: Colors.white,
                                             borderRadius:
-                                            BorderRadius.circular(18),
+                                                BorderRadius.circular(18),
                                             boxShadow: [
                                               BoxShadow(
                                                 color: Colors.black
@@ -593,7 +593,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                             children: [
                                               Column(
                                                 crossAxisAlignment:
-                                                CrossAxisAlignment.start,
+                                                    CrossAxisAlignment.start,
                                                 children: [
                                                   Text(
                                                     'Card Number',
@@ -602,7 +602,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                           .withOpacity(0.6),
                                                       fontSize: 12,
                                                       fontWeight:
-                                                      FontWeight.w500,
+                                                          FontWeight.w500,
                                                     ),
                                                   ),
                                                   const SizedBox(height: 6),
@@ -612,7 +612,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                       color: CustomColor.black,
                                                       fontSize: 16,
                                                       fontWeight:
-                                                      FontWeight.w600,
+                                                          FontWeight.w600,
                                                     ),
                                                   ),
                                                 ],
@@ -677,11 +677,11 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                           decoration: BoxDecoration(
                                             color: Colors.white,
                                             borderRadius:
-                                            BorderRadius.circular(18),
+                                                BorderRadius.circular(18),
                                           ),
                                           child: Row(
                                             crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Icon(
                                                 Icons.shield_outlined,
@@ -740,13 +740,13 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                     onTap: textStatus == "Requested"
                         ? () {} // disabled when Requested
                         : () {
-                      UserDataManager().cardNumberShowSave("false");
-                      Navigator.pushNamedAndRemoveUntil(
-                        context,
-                        'cardSettingsScreen',
-                            (route) => true,
-                      );
-                    },
+                            UserDataManager().cardNumberShowSave("false");
+                            Navigator.pushNamedAndRemoveUntil(
+                              context,
+                              'cardSettingsScreen',
+                              (route) => true,
+                            );
+                          },
                     child: CustomImageWidget(
                       imagePath: StaticAssets.setting,
                       imageType: 'svg',
@@ -833,7 +833,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                 height: 40,
                 alignment: Alignment.center,
                 padding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(1000),
                   color: CustomColor.whiteColor,
@@ -1136,9 +1136,9 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                     } else {
                       return const Center(
                           child: MainLogoWidget(
-                            width: 30,
-                            height: 30,
-                          ));
+                        width: 30,
+                        height: 30,
+                      ));
                     }
                   },
                   errorBuilder: (BuildContext context, Object error,
@@ -1146,10 +1146,10 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                     debugPrint('Error loading image: $error');
                     return const Center(
                         child: MainLogoWidget(
-                          width: 30,
-                          height: 30,
-                        ) // Show a loading indicator in case of an error
-                    );
+                      width: 30,
+                      height: 30,
+                    ) // Show a loading indicator in case of an error
+                        );
                   },
                 ),
               ),
@@ -1198,67 +1198,67 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
           (cardActive == 2)
               ? const SizedBox.shrink()
               : Builder(builder: (context) {
-            return Container(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: 12, vertical: 10),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(1000),
-                color: CustomColor.primaryColor,
-              ),
-              child: GestureDetector(
-                onTap: () {
-                  if (topupBlock == 0) {
-                    showModalBottomSheet(
-                      useSafeArea: true,
-                      context: context,
-                      elevation: 5,
-                      isScrollControlled: true,
-                      builder: (context) {
-                        return const PrepaidCardTopUpScreen();
-                      },
-                    );
-                  } else if (topupBlock == 1) {
-                    CustomDialogWidget.showWarningDialog(
-                      context: context,
-                      title: "Topup Warning",
-                      subTitle: topupBlockMsg!,
-                      btnOkText: "ok",
-                      btnOkOnPress: () {},
-                    );
-                  } else {
-                    showModalBottomSheet(
-                      useSafeArea: true,
-                      context: context,
-                      elevation: 5,
-                      isScrollControlled: true,
-                      builder: (context) {
-                        return const PrepaidCardTopUpScreen();
-                      },
-                    );
-                  }
-                },
-                child: Row(
-                  children: [
-                    CustomImageWidget(
-                      imagePath: StaticAssets.addCircle,
-                      imageType: 'svg',
-                      height: 20,
+                  return Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 10),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(1000),
+                      color: CustomColor.primaryColor,
                     ),
-                    const SizedBox(width: 5),
-                    Text(
-                      'Topup',
-                      textAlign: TextAlign.left,
-                      style: GoogleFonts.inter(
-                        color: CustomColor.whiteColor,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
+                    child: GestureDetector(
+                      onTap: () {
+                        if (topupBlock == 0) {
+                          showModalBottomSheet(
+                            useSafeArea: true,
+                            context: context,
+                            elevation: 5,
+                            isScrollControlled: true,
+                            builder: (context) {
+                              return const PrepaidCardTopUpScreen();
+                            },
+                          );
+                        } else if (topupBlock == 1) {
+                          CustomDialogWidget.showWarningDialog(
+                            context: context,
+                            title: "Topup Warning",
+                            subTitle: topupBlockMsg!,
+                            btnOkText: "ok",
+                            btnOkOnPress: () {},
+                          );
+                        } else {
+                          showModalBottomSheet(
+                            useSafeArea: true,
+                            context: context,
+                            elevation: 5,
+                            isScrollControlled: true,
+                            builder: (context) {
+                              return const PrepaidCardTopUpScreen();
+                            },
+                          );
+                        }
+                      },
+                      child: Row(
+                        children: [
+                          CustomImageWidget(
+                            imagePath: StaticAssets.addCircle,
+                            imageType: 'svg',
+                            height: 20,
+                          ),
+                          const SizedBox(width: 5),
+                          Text(
+                            'Topup',
+                            textAlign: TextAlign.left,
+                            style: GoogleFonts.inter(
+                              color: CustomColor.whiteColor,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
-              ),
-            );
-          }),
+                  );
+                }),
         ],
       ),
     );
@@ -1554,8 +1554,8 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                       GestureDetector(
                         onTap: () async {
                           final result =
-                          await Navigator.pushNamedAndRemoveUntil(context,
-                              'cardVerifyGetPinScreen', (route) => true);
+                              await Navigator.pushNamedAndRemoveUntil(context,
+                                  'cardVerifyGetPinScreen', (route) => true);
                           iframe = state
                               .userCardDetailsModel!.userCardDetails!.isiframe!;
                           iframeUrl = state.userCardDetailsModel!
@@ -1575,8 +1575,8 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                         top: Radius.circular(20)),
                                     child: Container(
                                       height:
-                                      MediaQuery.of(context).size.height *
-                                          0.4,
+                                          MediaQuery.of(context).size.height *
+                                              0.4,
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 16, vertical: 20),
                                       width: MediaQuery.of(context).size.width,
@@ -1586,10 +1586,10 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                           children: [
                                             Row(
                                               mainAxisAlignment:
-                                              MainAxisAlignment
-                                                  .spaceBetween,
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
                                               crossAxisAlignment:
-                                              CrossAxisAlignment.center,
+                                                  CrossAxisAlignment.center,
                                               children: [
                                                 Container(
                                                   alignment: Alignment.topLeft,
@@ -1599,7 +1599,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                       },
                                                       child: CustomImageWidget(
                                                         imagePath:
-                                                        StaticAssets.xClose,
+                                                            StaticAssets.xClose,
                                                         imageType: 'svg',
                                                         height: 24,
                                                       )),
@@ -1615,7 +1615,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                       style: GoogleFonts.inter(
                                                           fontSize: 18,
                                                           fontWeight:
-                                                          FontWeight.w500,
+                                                              FontWeight.w500,
                                                           color: CustomColor
                                                               .black),
                                                     ),
@@ -1628,13 +1628,13 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                             ),
                                             Container(
                                               margin:
-                                              const EdgeInsets.symmetric(
-                                                  horizontal: 0,
-                                                  vertical: 10),
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 0,
+                                                      vertical: 10),
                                               padding:
-                                              const EdgeInsets.symmetric(
-                                                  horizontal: 0,
-                                                  vertical: 8),
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 0,
+                                                      vertical: 8),
                                               child: Column(
                                                 children: [
                                                   Container(
@@ -1643,29 +1643,29 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                         vertical: 10.0),
                                                     child: Row(
                                                       mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
                                                       children: [
                                                         Text(
                                                           'Card Number',
                                                           textAlign:
-                                                          TextAlign.left,
+                                                              TextAlign.left,
                                                           style:
-                                                          GoogleFonts.inter(
+                                                              GoogleFonts.inter(
                                                             color: CustomColor
                                                                 .black
                                                                 .withOpacity(
-                                                                0.7),
+                                                                    0.7),
                                                             fontSize: 15,
                                                             fontWeight:
-                                                            FontWeight.w500,
+                                                                FontWeight.w500,
                                                             height: 1,
                                                           ),
                                                         ),
                                                         Row(
                                                           mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .end,
+                                                              MainAxisAlignment
+                                                                  .end,
                                                           children: [
                                                             Text(
                                                               state
@@ -1674,25 +1674,25 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                                   .fullcardnumber
                                                                   .toString(),
                                                               textAlign:
-                                                              TextAlign
-                                                                  .right,
+                                                                  TextAlign
+                                                                      .right,
                                                               style: GoogleFonts
                                                                   .inter(
                                                                 color:
-                                                                CustomColor
-                                                                    .black,
+                                                                    CustomColor
+                                                                        .black,
                                                                 fontSize: 14,
                                                                 fontWeight:
-                                                                FontWeight
-                                                                    .w500,
+                                                                    FontWeight
+                                                                        .w500,
                                                                 height: 1,
                                                               ),
                                                             ),
                                                             Padding(
                                                               padding:
-                                                              const EdgeInsets
-                                                                  .only(
-                                                                  left: 3),
+                                                                  const EdgeInsets
+                                                                      .only(
+                                                                      left: 3),
                                                               child: InkWell(
                                                                 child: const Icon(
                                                                     Icons.copy,
@@ -1700,18 +1700,18 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                                 onTap: () {
                                                                   Clipboard.setData(
                                                                       ClipboardData(
-                                                                        text: state
-                                                                            .userCardDetailsModel!
-                                                                            .userCardDetails!
-                                                                            .fullcardnumber
-                                                                            .toString(),
-                                                                      ));
+                                                                    text: state
+                                                                        .userCardDetailsModel!
+                                                                        .userCardDetails!
+                                                                        .fullcardnumber
+                                                                        .toString(),
+                                                                  ));
                                                                   ScaffoldMessenger.of(
-                                                                      context)
+                                                                          context)
                                                                       .showSnackBar(
                                                                     const SnackBar(
                                                                         content:
-                                                                        Text('Card number copied')),
+                                                                            Text('Card number copied')),
                                                                   );
                                                                 },
                                                               ),
@@ -1727,22 +1727,22 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                         vertical: 10.0),
                                                     child: Row(
                                                       mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
                                                       children: [
                                                         Text(
                                                           'Expiry',
                                                           textAlign:
-                                                          TextAlign.left,
+                                                              TextAlign.left,
                                                           style:
-                                                          GoogleFonts.inter(
+                                                              GoogleFonts.inter(
                                                             color: CustomColor
                                                                 .black
                                                                 .withOpacity(
-                                                                0.7),
+                                                                    0.7),
                                                             fontSize: 16,
                                                             fontWeight:
-                                                            FontWeight.w500,
+                                                                FontWeight.w500,
                                                             height: 1,
                                                           ),
                                                         ),
@@ -1753,12 +1753,12 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                               .expiry
                                                               .toString(),
                                                           style:
-                                                          GoogleFonts.inter(
+                                                              GoogleFonts.inter(
                                                             color: CustomColor
                                                                 .black,
                                                             fontSize: 16,
                                                             fontWeight:
-                                                            FontWeight.w500,
+                                                                FontWeight.w500,
                                                             height: 1,
                                                           ),
                                                         ),
@@ -1771,22 +1771,22 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                         vertical: 10.0),
                                                     child: Row(
                                                       mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
                                                       children: [
                                                         Text(
                                                           'CVV',
                                                           textAlign:
-                                                          TextAlign.left,
+                                                              TextAlign.left,
                                                           style:
-                                                          GoogleFonts.inter(
+                                                              GoogleFonts.inter(
                                                             color: CustomColor
                                                                 .black
                                                                 .withOpacity(
-                                                                0.7),
+                                                                    0.7),
                                                             fontSize: 16,
                                                             fontWeight:
-                                                            FontWeight.w500,
+                                                                FontWeight.w500,
                                                             height: 1,
                                                           ),
                                                         ),
@@ -1797,12 +1797,12 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                               .cvv
                                                               .toString(),
                                                           style:
-                                                          GoogleFonts.inter(
+                                                              GoogleFonts.inter(
                                                             color: CustomColor
                                                                 .black,
                                                             fontSize: 16,
                                                             fontWeight:
-                                                            FontWeight.w500,
+                                                                FontWeight.w500,
                                                             height: 1,
                                                           ),
                                                         ),
@@ -2080,7 +2080,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
               decoration: InputDecoration(
                 errorStyle: TextStyle(color: CustomColor.errorColor),
                 contentPadding:
-                const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+                    const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
                 hintText: "Search",
                 hintStyle: CustomStyle.loginInputTextHintStyle,
                 filled: true,
@@ -2208,40 +2208,40 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                   color: CustomColor.whiteColor,
                                 ),
                                 child: _filteredTransactions[index]
-                                    .image
-                                    .toString() !=
-                                    ""
+                                            .image
+                                            .toString() !=
+                                        ""
                                     ? Image.network(
-                                  _filteredTransactions[index]
-                                      .image
-                                      .toString(),
-                                  height: 45,
-                                  width: 45,
-                                  loadingBuilder: (BuildContext context,
-                                      Widget child,
-                                      ImageChunkEvent? loadingProgress) {
-                                    if (loadingProgress == null) {
-                                      return child;
-                                    } else {
-                                      return const CircularProgressIndicator();
-                                    }
-                                  },
-                                  errorBuilder: (BuildContext context,
-                                      Object error,
-                                      StackTrace? stackTrace) {
-                                    // If network image fails to load, use local image instead
-                                    return Image.asset(
-                                      'images/master_card_logo.png',
-                                      height: 45,
-                                      width: 45,
-                                    );
-                                  },
-                                )
+                                        _filteredTransactions[index]
+                                            .image
+                                            .toString(),
+                                        height: 45,
+                                        width: 45,
+                                        loadingBuilder: (BuildContext context,
+                                            Widget child,
+                                            ImageChunkEvent? loadingProgress) {
+                                          if (loadingProgress == null) {
+                                            return child;
+                                          } else {
+                                            return const CircularProgressIndicator();
+                                          }
+                                        },
+                                        errorBuilder: (BuildContext context,
+                                            Object error,
+                                            StackTrace? stackTrace) {
+                                          // If network image fails to load, use local image instead
+                                          return Image.asset(
+                                            'images/master_card_logo.png',
+                                            height: 45,
+                                            width: 45,
+                                          );
+                                        },
+                                      )
                                     : Image.asset(
-                                  'images/master_card_logo.png',
-                                  height: 45,
-                                  width: 45,
-                                ),
+                                        'images/master_card_logo.png',
+                                        height: 45,
+                                        width: 45,
+                                      ),
                               ),
                               const SizedBox(
                                 width: 15,
@@ -2293,13 +2293,13 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                 fontSize: 11,
                                                 fontWeight: FontWeight.w500,
                                                 color:
-                                                _filteredTransactions[index]
-                                                    .status!
-                                                    .toString() ==
-                                                    "completed"
-                                                    ? CustomColor.green
-                                                    : CustomColor
-                                                    .errorColor),
+                                                    _filteredTransactions[index]
+                                                                .status!
+                                                                .toString() ==
+                                                            "completed"
+                                                        ? CustomColor.green
+                                                        : CustomColor
+                                                            .errorColor),
                                           ),
                                       ],
                                     ),
@@ -2326,7 +2326,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                               style: GoogleFonts.inter(
                                   fontSize: 11,
                                   color: _filteredTransactions[index].type! ==
-                                      "debit"
+                                          "debit"
                                       ? CustomColor.errorColor
                                       : CustomColor.green),
                             )
@@ -2485,7 +2485,7 @@ class _PrepaidCardTopUpScreenState extends State<PrepaidCardTopUpScreen> {
   final TextEditingController _ibanController = TextEditingController();
 
   final SingleValueDropDownController _ibanAccountDropDownController =
-  SingleValueDropDownController();
+      SingleValueDropDownController();
 
   bool bordershoww = false;
   String selectedIban = '';
@@ -2532,7 +2532,7 @@ class _PrepaidCardTopUpScreenState extends State<PrepaidCardTopUpScreen> {
               child: Container(
                 height: MediaQuery.of(context).size.height * 0.7,
                 padding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
                 width: MediaQuery.of(context).size.width,
                 child: ProgressHUD(
                   inAsyncCall: state.isloading,
@@ -2590,18 +2590,18 @@ class _PrepaidCardTopUpScreenState extends State<PrepaidCardTopUpScreen> {
                                   title: "Select Iban",
                                   hint: "Select Iban",
                                   dropDownItemCount: state
-                                      .cardIbanGetCustomAccountsModel!
-                                      .ibaninfo!
-                                      .length ??
+                                          .cardIbanGetCustomAccountsModel!
+                                          .ibaninfo!
+                                          .length ??
                                       0,
                                   dropDownList: state
-                                      .cardIbanGetCustomAccountsModel!
-                                      .ibaninfo!
-                                      .map<DropDownValueModel>(
-                                          (Ibaninfo iban) {
+                                          .cardIbanGetCustomAccountsModel!
+                                          .ibaninfo!
+                                          .map<DropDownValueModel>(
+                                              (Ibaninfo iban) {
                                         return DropDownValueModel(
                                           name:
-                                          "${iban.label} (${iban.balance} ${iban.currency})",
+                                              "${iban.label} (${iban.balance} ${iban.currency})",
                                           value: iban,
                                         );
                                       }).toList() ??
@@ -2834,7 +2834,7 @@ class _PrepaidCardTotalCostScreenState
                               padding: const EdgeInsets.all(8.0),
                               child: Row(
                                 mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   Text(
@@ -2862,7 +2862,7 @@ class _PrepaidCardTotalCostScreenState
                               padding: const EdgeInsets.all(8.0),
                               child: Row(
                                 mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   Text(
@@ -2894,7 +2894,7 @@ class _PrepaidCardTotalCostScreenState
                               padding: const EdgeInsets.all(8.0),
                               child: Row(
                                 mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   Text(

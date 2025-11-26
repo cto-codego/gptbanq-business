@@ -84,163 +84,128 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                   itemBuilder: (context, index) {
                                     var notification = state
                                         .dashboardModel!.notifications![index];
-                                    return Dismissible(
-                                      key: Key(notification.id.toString()),
-                                      // Use a unique key for each notification
-                                      direction: DismissDirection.endToStart,
-                                      // Swipe from right to left
-                                      background: Container(
-                                        alignment: Alignment.centerRight,
-                                        margin:
-                                            const EdgeInsets.only(bottom: 12),
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 16.0,
-                                        ),
-                                        color: CustomColor.errorColor,
-                                        child: const Icon(
-                                          Icons.delete,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                      onDismissed: (direction) {
-                                        _dashboardBloc.add(
-                                            closenotificationEvent(
-                                                notifId: state.dashboardModel!
-                                                    .notifications![index].id));
 
-                                        setState(() {
-                                          state.dashboardModel!.notifications!
-                                              .removeAt(index);
-                                        });
+                                    return InkWell(
+                                      onTap: () {
+                                        final url = notification.url ?? "";
 
-                                        // Optionally, show a confirmation snackbar
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(
-                                          SnackBar(
-                                            content: Text(
-                                                'Notification has been removed'),
-                                          ),
+                                        CustomDialogWidget.showWarningDialog(
+                                          context: context,
+                                          title: notification.title!,
+                                          subTitle: notification.description!,
+                                          btnOkText:
+                                              url.isNotEmpty ? "View" : 'Ok',
+                                          btnOkOnPress: url.isNotEmpty
+                                              ? () {
+                                                  _dashboardBloc.add(
+                                                    UpdateNotificationEvent(
+                                                        notificationId:
+                                                            notification.id
+                                                                .toString()),
+                                                  );
+                                                  _dashboardBloc.add(
+                                                      DashboarddataEvent());
+                                                  Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          WebViewScreen(
+                                                              url: url),
+                                                    ),
+                                                  );
+                                                }
+                                              : () {
+                                                  _dashboardBloc.add(
+                                                    UpdateNotificationEvent(
+                                                        notificationId:
+                                                            notification.id
+                                                                .toString()),
+                                                  );
+                                                  _dashboardBloc.add(
+                                                      DashboarddataEvent());
+                                                },
                                         );
                                       },
-                                      child: InkWell(
-                                        onTap: () {
-                                          final url = state.dashboardModel!
-                                                  .notifications?[index].url ??
-                                              "";
-                                          CustomDialogWidget.showWarningDialog(
-                                              context: context,
-                                              title: state.dashboardModel!
-                                                  .notifications![index].title!,
-                                              subTitle: state
-                                                  .dashboardModel!
-                                                  .notifications![index]
-                                                  .description!,
-                                              btnOkText: url.isNotEmpty ? "View" :'Ok',
-                                          btnOkOnPress: url.isNotEmpty ? (){
-                                            Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) => WebViewScreen(url: url),
+                                      child: Container(
+                                        margin:
+                                            const EdgeInsets.only(bottom: 12),
+                                        padding: const EdgeInsets.all(16),
+                                        decoration: BoxDecoration(
+                                          color: CustomColor.whiteColor,
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color: Colors.black
+                                                  .withOpacity(0.08),
+                                              offset: const Offset(0, 1),
+                                              blurRadius: 8,
+                                              spreadRadius: -2,
+                                            ),
+                                          ],
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            Container(
+                                              padding: const EdgeInsets.all(16),
+                                              margin: const EdgeInsets.only(
+                                                  right: 10),
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: CustomColor
+                                                    .notificationBellBgColor,
                                               ),
-                                            );
-                                          } : null,
-                                          );
-
-
-                                        },
-                                        child: Container(
-                                          margin:
-                                              const EdgeInsets.only(bottom: 12),
-                                          padding: const EdgeInsets.all(16),
-                                          decoration: BoxDecoration(
-                                            color: CustomColor.whiteColor,
-                                            borderRadius:
-                                                BorderRadius.circular(8),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.08),
-                                                offset: const Offset(0, 1),
-                                                blurRadius: 8,
-                                                spreadRadius: -2,
+                                              child: CustomImageWidget(
+                                                imagePath: StaticAssets
+                                                    .notificationBell,
+                                                imageType: 'svg',
+                                                height: 24,
                                               ),
-                                            ],
-                                          ),
-                                          child: Row(
-                                            children: [
-                                              Container(
-                                                padding:
-                                                    const EdgeInsets.all(16),
-                                                margin: const EdgeInsets.only(
-                                                    right: 10),
-                                                decoration: BoxDecoration(
-                                                  shape: BoxShape.circle,
-                                                  color: CustomColor
-                                                      .notificationBellBgColor,
-                                                ),
-                                                child: CustomImageWidget(
-                                                  imagePath: StaticAssets
-                                                      .notificationBell,
-                                                  imageType: 'svg',
-                                                  height: 24,
-                                                ),
-                                              ),
-                                              Expanded(
-                                                // Use Expanded to prevent overflow
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Text(
-                                                      state
-                                                          .dashboardModel!
-                                                          .notifications![index]
-                                                          .title!,
-                                                      style: GoogleFonts.inter(
-                                                        fontSize: 14,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        color:
-                                                            CustomColor.black,
-                                                      ),
+                                            ),
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Text(
+                                                    notification.title!,
+                                                    style: GoogleFonts.inter(
+                                                      fontSize: 14,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: CustomColor.black,
                                                     ),
-                                                    Text(
-                                                      state
-                                                          .dashboardModel!
-                                                          .notifications![index]
-                                                          .description!,
-                                                      maxLines: 2,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                      style: GoogleFonts.inter(
-                                                        fontSize: 13,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        color: CustomColor
-                                                            .subtitleTextColor,
-                                                      ),
+                                                  ),
+                                                  Text(
+                                                    notification.description!,
+                                                    maxLines: 2,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    style: GoogleFonts.inter(
+                                                      fontSize: 13,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: CustomColor
+                                                          .subtitleTextColor,
                                                     ),
-                                                    Text(
-                                                      state
-                                                          .dashboardModel!
-                                                          .notifications![index]
-                                                          .date!,
-                                                      maxLines: 2,
-                                                      overflow:
-                                                          TextOverflow.ellipsis,
-                                                      style: GoogleFonts.inter(
-                                                        fontSize: 12,
-                                                        fontWeight:
-                                                            FontWeight.w400,
-                                                        color: CustomColor
-                                                            .subtitleTextColor,
-                                                      ),
+                                                  ),
+                                                  Text(
+                                                    notification.date!,
+                                                    maxLines: 2,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                    style: GoogleFonts.inter(
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                      color: CustomColor
+                                                          .subtitleTextColor,
                                                     ),
-                                                  ],
-                                                ),
+                                                  ),
+                                                ],
                                               ),
-                                            ],
-                                          ),
+                                            ),
+                                          ],
                                         ),
                                       ),
                                     );
