@@ -93,8 +93,11 @@ class _CreateIbanScreenState extends State<CreateIbanScreen> {
             UserDataManager()
                 .statusMessageSave(state.ibanKycCheckModel!.message.toString());
 
-            Navigator.pushNamedAndRemoveUntil(
-                context, 'ibanKycScreen', (route) => true);
+            // Navigator.pushNamedAndRemoveUntil(
+            //     context, 'ibanKycScreen', (route) => true);
+
+            Navigator.pushReplacementNamed(context, 'loaderScreen');
+
           }
 
           if (state.ibanCurrencyModel?.status == 1) {

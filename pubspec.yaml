@@ -5,7 +5,7 @@ description: A new Flutter project.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
 
-version: 1.0.7+8
+version: 1.0.8+9
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -21,7 +21,7 @@ dependencies:
   pin_code_fields: ^8.0.1
   carousel_slider: ^5.0.0
   page_transition: 2.2.1
-  bloc: 9.0.1
+  bloc: 9.1.0
   flutter_bloc: 9.1.1
   dio:
   http:
@@ -36,7 +36,7 @@ dependencies:
   camera_android:
   intl_phone_field: ^3.1.0
   url_launcher:
-  image_picker: 1.2.0
+  image_picker: 1.2.1
   slidable_button: ^3.0.0+1
   awesome_card: ^1.1.7
   sleek_circular_slider: 2.1.0
@@ -50,11 +50,11 @@ dependencies:
   webview_flutter: 4.13.0
   dropdown_textfield: ^1.2.0
 
-  google_fonts: 6.3.2
+  google_fonts: 6.3.3
   flutter_screenutil: ^5.9.3
-  flutter_svg: 2.2.1
-  uuid: ^4.5.1
-  file_picker: 10.3.3
+  flutter_svg: 2.2.3
+  uuid: 4.5.2
+  file_picker: 10.3.7
 
   #notifications:
   awesome_dialog: 3.3.0
@@ -77,8 +77,8 @@ dependencies:
   network_info_plus: ^6.1.4
   mobile_operator_info: ^1.0.1
   geocoding: ^4.0.0
-  image_cropper: ^9.1.0
-  logger: ^2.6.1
+  image_cropper: 11.0.0
+  logger: 2.6.2
 
 
   syncfusion_flutter_signaturepad: 30.2.7
@@ -93,10 +93,10 @@ dependencies:
   #seon_plugin:
   seon_sdk_flutter_plugin: 1.1.0
   #sumsub_plugin:
-  flutter_idensic_mobile_sdk_plugin: 1.37.1
+#  flutter_idensic_mobile_sdk_plugin: 1.37.1
 
   #app_version_update:
-  upgrader: 12.1.0
+  upgrader: 12.3.0
 
 dependency_overrides:
   location_platform_interface: ^6.0.1

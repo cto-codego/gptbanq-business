@@ -503,11 +503,11 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                   .toString();
 
                               // 5555291417775163 -> 5555 2914 1777 5163
-                              final formattedCardNumber =
-                                  cardNumber.replaceAllMapped(
-                                RegExp(r".{1,4}"),
-                                (m) => "${m.group(0)} ",
-                              );
+                              // final formattedCardNumber =
+                              //     cardNumber.replaceAllMapped(
+                              //   RegExp(r".{1,4}"),
+                              //   (m) => "${m.group(0)} ",
+                              // );
 
                               return Material(
                                 color: CustomColor.scaffoldBg,
@@ -538,9 +538,12 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
 
                                         // --- header row ---
                                         Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
                                           children: [
-                                           SizedBox(width: 24,),
+                                            SizedBox(
+                                              width: 24,
+                                            ),
                                             Text(
                                               "Card Detail",
                                               style: GoogleFonts.inter(
@@ -607,7 +610,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                   ),
                                                   const SizedBox(height: 6),
                                                   Text(
-                                                    formattedCardNumber,
+                                                    cardNumber,
                                                     style: GoogleFonts.inter(
                                                       color: CustomColor.black,
                                                       fontSize: 16,
@@ -624,13 +627,17 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                     ClipboardData(
                                                         text: cardNumber),
                                                   );
-                                                  ScaffoldMessenger.of(context)
-                                                      .showSnackBar(
-                                                    const SnackBar(
-                                                      content: Text(
-                                                          'Card number copied'),
-                                                    ),
-                                                  );
+                                                  // ScaffoldMessenger.of(context)
+                                                  //     .showSnackBar(
+                                                  //   const SnackBar(
+                                                  //     content: Text(
+                                                  //         'Card number copied'),
+                                                  //   ),
+                                                  // );
+                                                  CustomToast.showSuccess(
+                                                      context,
+                                                      "Hey!",
+                                                      'Card number copied');
                                                 },
                                                 child: const Icon(Icons.copy,
                                                     size: 18),
@@ -2960,8 +2967,7 @@ class InfoChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black
-                .withOpacity(0.09),
+            color: Colors.black.withOpacity(0.09),
             blurRadius: 8,
             offset: const Offset(0, 3),
           ),

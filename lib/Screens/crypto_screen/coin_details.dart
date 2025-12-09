@@ -16,6 +16,7 @@ import '../../utils/assets.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
+import '../../widgets/toast/custom_toast.dart';
 
 // ignore: must_be_immutable
 class CoinDetails extends StatefulWidget {
@@ -70,6 +71,11 @@ class _CoinDetailsState extends State<CoinDetails> {
                     state.coindetailsModel!.coin!.cryptoBalance!;
               });
             }
+
+            // if (state.coindetailsModel?.status == 0) {
+            //   CustomToast.showError(
+            //       context, "Sorry!", state.coindetailsModel!.message!);
+            // }
           },
           child: BlocBuilder(
               bloc: _cryptoBloc,

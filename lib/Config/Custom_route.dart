@@ -439,14 +439,14 @@ Route generatroutecustomRoute(
         duration: const Duration(milliseconds: 300),
         reverseDuration: const Duration(milliseconds: 200),
       );
-    case 'ibanKycScreen':
-      return PageTransition(
-        child: const IbanKycScreen(),
-        type: PageTransitionType.bottomToTop,
-        alignment: Alignment.center,
-        duration: const Duration(milliseconds: 300),
-        reverseDuration: const Duration(milliseconds: 200),
-      );
+    // case 'ibanKycScreen':
+    //   return PageTransition(
+    //     child: const IbanKycScreen(),
+    //     type: PageTransitionType.bottomToTop,
+    //     alignment: Alignment.center,
+    //     duration: const Duration(milliseconds: 300),
+    //     reverseDuration: const Duration(milliseconds: 200),
+    //   );
     case 'forgotPasswordScreen':
       return PageTransition(
         child: const ForgotPasswordScreen(),
