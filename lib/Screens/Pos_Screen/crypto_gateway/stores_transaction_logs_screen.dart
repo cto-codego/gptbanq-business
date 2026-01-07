@@ -5,15 +5,18 @@ import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+ 
+ 
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../Models/pos/store_transaction_log_model.dart';
+import '../../../keys/User.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/custom_floating_action_button.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/toast/custom_toast.dart';
 
 class StoresTransactionLogsScreen extends StatefulWidget {
@@ -121,7 +124,7 @@ class _StoresTransactionLogsScreenState
                                                       padding:
                                                           const EdgeInsets.only(
                                                               left: 5),
-                                                      child: Text(
+                                                      child: DynText(
                                                         "Paid Amount",
                                                         textAlign:
                                                             TextAlign.center,
@@ -138,7 +141,7 @@ class _StoresTransactionLogsScreenState
                                                     ),
                                                   ],
                                                 ),
-                                                Text(
+                                                DynText(
                                                   "${state.storeTransactionLogModel!.totalPaid}",
                                                   textAlign: TextAlign.center,
                                                   style: GoogleFonts.inter(
@@ -186,7 +189,7 @@ class _StoresTransactionLogsScreenState
                                                       padding:
                                                           const EdgeInsets.only(
                                                               left: 5),
-                                                      child: Text(
+                                                      child: DynText(
                                                         "Unpaid Amount",
                                                         textAlign:
                                                             TextAlign.center,
@@ -203,7 +206,7 @@ class _StoresTransactionLogsScreenState
                                                     ),
                                                   ],
                                                 ),
-                                                Text(
+                                                DynText(
                                                   "${state.storeTransactionLogModel!.totalUnpaid}",
                                                   textAlign: TextAlign.center,
                                                   style: GoogleFonts.inter(
@@ -232,7 +235,7 @@ class _StoresTransactionLogsScreenState
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
+                                  DynText(
                                     'Transaction Logs',
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
@@ -258,7 +261,7 @@ class _StoresTransactionLogsScreenState
                                           imageType: 'svg',
                                           height: 130,
                                         ),
-                                        Text(
+                                        DynText(
                                           "No Transaction",
                                           style: GoogleFonts.inter(
                                             color: CustomColor.black
@@ -357,7 +360,7 @@ class _StoresTransactionLogsScreenState
                                                             padding:
                                                                 const EdgeInsets
                                                                     .all(8.0),
-                                                            child: Text(
+                                                            child: DynText(
                                                               state
                                                                   .storeTransactionLogModel!
                                                                   .log![index]
@@ -384,7 +387,7 @@ class _StoresTransactionLogsScreenState
                                                                         10,
                                                                     vertical:
                                                                         8),
-                                                            child: Text(
+                                                            child: DynText(
                                                               'Trx id: ${state.storeTransactionLogModel!.log![index].transactionId!}',
                                                               maxLines: 1,
                                                               overflow:
@@ -415,7 +418,7 @@ class _StoresTransactionLogsScreenState
                                                         padding:
                                                             const EdgeInsets
                                                                 .all(8.0),
-                                                        child: Text(
+                                                        child: DynText(
                                                           '${state.storeTransactionLogModel!.log![index].date!}',
                                                           textAlign:
                                                               TextAlign.left,
@@ -433,7 +436,7 @@ class _StoresTransactionLogsScreenState
                                                         padding:
                                                             const EdgeInsets
                                                                 .all(8.0),
-                                                        child: Text(
+                                                        child: DynText(
                                                           state
                                                               .storeTransactionLogModel!
                                                               .log![index]
@@ -469,7 +472,7 @@ class _StoresTransactionLogsScreenState
                             //   alignment: Alignment.bottomCenter,
                             //   padding:
                             //       const EdgeInsets.symmetric(vertical: 5),
-                            //   child:  Text(
+                            //   child:  DynText(
                             //     '***${widget.profit} Profit in ${widget.time}\n***Daily profit payment',
                             //     textAlign: TextAlign.left,
                             //     style: const TextStyle(
@@ -502,7 +505,7 @@ class _StoresTransactionLogsScreenState
           DefaultBackButtonWidget(onTap: () {
             Navigator.pop(context);
           }),
-          Text(
+          DynText(
             'Merchant Transaction',
             style: GoogleFonts.inter(
                 color: CustomColor.black,
@@ -554,7 +557,7 @@ class _StoresTransactionLogsScreenState
         items: storeName.map<DropdownMenuItem<String>>((Storename storeName) {
           return DropdownMenuItem<String>(
             value: storeName.storeId!,
-            child: Text(
+            child: DynText(
               storeName.label!,
               style: const TextStyle(
                 fontSize: 12,
@@ -700,7 +703,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                     Text(
+                                     DynText(
                                       'Amount',
                                       textAlign: TextAlign.left,
                                       style: GoogleFonts.inter(
@@ -709,7 +712,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                           fontWeight: FontWeight.w500,
                                           height: 1),
                                     ),
-                                    Text(
+                                    DynText(
                                       widget.amount.toUpperCase(),
                                       textAlign: TextAlign.left,
                                       style: GoogleFonts.inter(
@@ -728,7 +731,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                     Text(
+                                     DynText(
                                       'Fees',
                                       textAlign: TextAlign.left,
                                       style: GoogleFonts.inter(
@@ -737,7 +740,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                           fontWeight: FontWeight.w500,
                                           height: 1),
                                     ),
-                                    Text(
+                                    DynText(
                                       widget.fees.toUpperCase(),
                                       textAlign: TextAlign.left,
                                       style: GoogleFonts.inter(
@@ -756,7 +759,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                     Text(
+                                     DynText(
                                       'Paid Amount',
                                       textAlign: TextAlign.left,
                                       style: GoogleFonts.inter(
@@ -765,7 +768,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                           fontWeight: FontWeight.w500,
                                           height: 1),
                                     ),
-                                    Text(
+                                    DynText(
                                       widget.paidAmount.toUpperCase(),
                                       textAlign: TextAlign.left,
                                       style: GoogleFonts.inter(
@@ -784,7 +787,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                     Text(
+                                     DynText(
                                       'Crypto Amount',
                                       textAlign: TextAlign.left,
                                       style: GoogleFonts.inter(
@@ -793,7 +796,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                           fontWeight: FontWeight.w500,
                                           height: 1),
                                     ),
-                                    Text(
+                                    DynText(
                                       widget.cryptoAmount.toUpperCase(),
                                       textAlign: TextAlign.left,
                                       style: GoogleFonts.inter(
@@ -812,7 +815,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                     Text(
+                                     DynText(
                                       'Coin',
                                       textAlign: TextAlign.left,
                                        style: GoogleFonts.inter(
@@ -821,7 +824,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                            fontWeight: FontWeight.w500,
                                            height: 1),
                                     ),
-                                    Text(
+                                    DynText(
                                       widget.coin.toUpperCase(),
                                       textAlign: TextAlign.left,
                                       style: GoogleFonts.inter(
@@ -840,7 +843,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                     Text(
+                                     DynText(
                                       'Transaction Id',
                                       textAlign: TextAlign.left,
                                       style: GoogleFonts.inter(
@@ -856,7 +859,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                           onTap: () async {
                                             await launchUrl(Uri.parse(widget.link));
                                           },
-                                          child: Text(
+                                          child: DynText(
                                             widget.transactionId,
                                             maxLines: 1,
                                             textAlign: TextAlign.right,
@@ -880,7 +883,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
                                   children: [
-                                     Text(
+                                     DynText(
                                       'Status',
                                       textAlign: TextAlign.left,
                                       style: GoogleFonts.inter(
@@ -889,7 +892,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                           fontWeight: FontWeight.w500,
                                           height: 1),
                                     ),
-                                    Text(
+                                    DynText(
                                       widget.status.toUpperCase(),
                                       textAlign: TextAlign.left,
                                       style: GoogleFonts.inter(

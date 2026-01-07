@@ -11,15 +11,19 @@ import 'package:flutter_face_api/flutter_face_api.dart';
 import 'package:http/http.dart' as http;
 import 'package:page_transition/page_transition.dart';
 
-import '../../../../cutom_weidget/cutom_progress_bar.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/user_data_manager.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/main_logo_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
 import '../Sign_up_screens/bloc/signup_bloc.dart';
 import 'update_forgot_pass_biometric_status_screen.dart';
+
+// 🔹 localization
+import '../../l10n/app_localizations.dart';
 
 class ForgotPasswordFaceVerificationScreen extends StatefulWidget {
   final String profileImage;
@@ -43,9 +47,9 @@ class _ForgotPasswordFaceVerificationScreenState
   final SignupBloc _signupBloc = SignupBloc();
   final faceSdk = FaceSDK.instance;
 
-  MatchFacesImage? image1; // profile
-  MatchFacesImage? image2; // live selfie
-  String _similarity = "nil";
+  MatchFacesImage? image1;
+  MatchFacesImage? image2;
+  final String _similarity = "nil";
   String _status = "";
 
   @override
@@ -111,10 +115,8 @@ class _ForgotPasswordFaceVerificationScreenState
         return;
       }
 
-      // ✅ Convert the live image to Base64 correctly
       final userImageB64 = base64Encode(result.image!);
 
-      // ✅ Trigger your backend verification API through Bloc
       _signupBloc.add(
         ForgotPassVerifyFaceBioEvent(
           userId: widget.userId,
@@ -140,11 +142,14 @@ class _ForgotPasswordFaceVerificationScreenState
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return BlocListener<SignupBloc, SignupState>(
       bloc: _signupBloc,
       listener: (context, state) {
         if (state.statusModel?.status == 0) {
-          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
+          CustomToast.showError(
+              context, t.sorryTitle, state.statusModel!.message!);
         } else if (state.statusModel?.status == 1) {
           Navigator.push(
             context,
@@ -162,20 +167,6 @@ class _ForgotPasswordFaceVerificationScreenState
         }
 
         if (state.faceBioModel?.status == 1) {
-          // Navigator.push(
-          //   context,
-          //   PageTransition(
-          //     child: ResetPasswordScreen(
-          //       userId: widget.userId,
-          //       message: state.faceBioModel!.message!,
-          //     ),
-          //     type: PageTransitionType.fade,
-          //     alignment: Alignment.center,
-          //     duration: const Duration(milliseconds: 300),
-          //     reverseDuration: const Duration(milliseconds: 200),
-          //   ),
-          // );
-
           Navigator.push(
             context,
             PageTransition(
@@ -192,10 +183,10 @@ class _ForgotPasswordFaceVerificationScreenState
           );
         } else if (state.faceBioModel?.status == 2) {
           CustomToast.showError(
-              context, "Sorry!", state.faceBioModel!.message!);
+              context, t.sorryTitle, state.faceBioModel!.message!);
         } else if (state.faceBioModel?.status == 0) {
           CustomToast.showError(
-              context, "Sorry!", state.faceBioModel!.message!);
+              context, t.sorryTitle, state.faceBioModel!.message!);
           UserDataManager().clearUserSessionData();
 
           Navigator.pushNamedAndRemoveUntil(
@@ -223,7 +214,7 @@ class _ForgotPasswordFaceVerificationScreenState
                             Navigator.pushNamedAndRemoveUntil(
                                 context, 'login', (route) => false);
                           }),
-                          Container()
+                          Container(),
                         ],
                       ),
                       Expanded(
@@ -237,13 +228,17 @@ class _ForgotPasswordFaceVerificationScreenState
                                 imageType: 'svg',
                               ),
                             ),
-                            Text("Let's Verify facial biometric",
-                                textAlign: TextAlign.center,
-                                style: CustomStyle.loginTitleStyle),
+                            DynText(
+                              t.verifyFacialBiometricTitle,
+                              textAlign: TextAlign.center,
+                              style: CustomStyle.loginTitleStyle,
+                            ),
                             const SizedBox(height: 20),
-                            Text(widget.message,
-                                textAlign: TextAlign.center,
-                                style: CustomStyle.loginSubTitleStyle),
+                            DynText(
+                              widget.message,
+                              textAlign: TextAlign.center,
+                              style: CustomStyle.loginSubTitleStyle,
+                            ),
                             const SizedBox(height: 10),
                           ],
                         ),
@@ -251,21 +246,8 @@ class _ForgotPasswordFaceVerificationScreenState
                       PrimaryButtonWidget(
                         onPressed:
                         _status == "Processing..." ? null : _startLiveness,
-                        buttonText: 'Continue',
+                        buttonText: t.continueButton,
                       ),
-                      // Padding(
-                      //   padding: const EdgeInsets.all(8.0),
-                      //   child: Text(
-                      //     _status,
-                      //     textAlign: TextAlign.center,
-                      //     style: GoogleFonts.inter(
-                      //       fontSize: 18,
-                      //       color: _status == "Processing..."
-                      //           ? CustomColor.black
-                      //           : Colors.transparent,
-                      //     ),
-                      //   ),
-                      // ),
                     ],
                   ),
                 ),

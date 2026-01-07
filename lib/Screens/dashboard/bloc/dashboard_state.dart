@@ -58,7 +58,7 @@ class DashboardState {
 
   //card section
   final CardIbanGetCustomAccountsModel? cardIbanGetCustomAccountsModel;
-  WalletTransferIbanListModel? walletTransferIbanListModel;
+  final WalletTransferIbanListModel? walletTransferIbanListModel;
 
   final NoResponseModel? noResponseModel;
 
@@ -66,7 +66,7 @@ class DashboardState {
   final CardLimitDefaultTypeModel? cardLimitDefaultTypeModel;
   final DeleteCardLimitModel? deleteCardLimitModel;
 
-  DashboardState({
+  const DashboardState({
     this.isloading,
     this.ibanlistModel,
     this.updateModel,

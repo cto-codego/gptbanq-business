@@ -8,13 +8,16 @@ import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+ 
+ 
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../../../keys/User.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../widgets/buttons/custom_floating_action_button.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/toast/custom_toast.dart';
 
 class StoreScreen extends StatefulWidget {
@@ -168,7 +171,7 @@ class _StoreScreenState extends State<StoreScreen> {
           Navigator.pushNamedAndRemoveUntil(
               context, 'merchantStoreScreen', (route) => false);
         }),
-        Text(
+        DynText(
           'Store ${widget.storeName}',
           style: GoogleFonts.inter(
               color: CustomColor.black,
@@ -251,7 +254,7 @@ class StoreWidget extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      DynText(
                         title ?? '',
                         style: GoogleFonts.inter(
                           color: CustomColor.black,
@@ -261,7 +264,7 @@ class StoreWidget extends StatelessWidget {
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 2),
-                        child: Text(
+                        child: DynText(
                           '$subTitle',
                           textAlign: TextAlign.left,
                           overflow: TextOverflow.ellipsis,

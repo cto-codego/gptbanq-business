@@ -84,7 +84,7 @@ class SignupState {
         signUpResponseModel: SignUpResponseModel(),
         incomeModel: IncomeModel(incomeSource: [], status: 222),
         setpinModel:
-        SetUserPinResponseModel(status: 222, token: '', userId: ''),
+            SetUserPinResponseModel(status: 222, token: '', userId: ''),
         plansModel: PlansModel(plan: [], status: 222),
         userGetPinModel: UserGetPinModel(),
         loginResponse: LoginResponse(status: 222, message: ''),
@@ -106,7 +106,7 @@ class SignupState {
         kycFaceVerifyModel: KycFaceVerifyModel(status: 222, message: ''),
         kycSubmitModel: KycSubmitModel(status: 222, message: ''),
         kycGetUserImageModel:
-        KycGetUserImageModel(status: 222, profileimage: ''),
+            KycGetUserImageModel(status: 222, profileimage: ''),
         kycStatusModel: KycStatusModel(
             status: 222,
             version: '',
@@ -120,11 +120,11 @@ class SignupState {
             message: ""),
         kycCreateModel: KycCreateModel(status: 222, message: ''),
         userSignupAccountModel:
-        UserSignupAccountModel(status: 222, email: "", message: ""),
+            UserSignupAccountModel(status: 222, email: "", message: ""),
         signupEmailVerifiedModel:
-        SignupEmailVerifiedModel(status: 222, sumsubtoken: "", message: ""),
+            SignupEmailVerifiedModel(status: 222, sumsubtoken: "", message: ""),
         loginEmailVerifiedModel:
-        LoginEmailVerifiedModel(status: 222, profileimage: "", message: ""),
+            LoginEmailVerifiedModel(status: 222, profileimage: "", message: ""),
         forgotPasswordModel: ForgotPasswordModel(
           status: 222,
           userId: "",
@@ -192,27 +192,27 @@ class SignupState {
       userGetPinModel: userGetPinModel,
       loginResponse: loginResponse,
       getKycUserStatusModel:
-      getKycUserStatusModel ?? this.getKycUserStatusModel,
+          getKycUserStatusModel ?? this.getKycUserStatusModel,
       kycDocumentTypeModel: kycDocumentTypeModel ?? this.kycDocumentTypeModel,
       kycIdVerifyModel: kycIdVerifyModel ?? this.kycIdVerifyModel,
       kycAddressVerifyModel:
-      kycAddressVerifyModel ?? this.kycAddressVerifyModel,
+          kycAddressVerifyModel ?? this.kycAddressVerifyModel,
       kycFaceVerifyModel: kycFaceVerifyModel ?? this.kycFaceVerifyModel,
       kycSubmitModel: kycSubmitModel ?? this.kycSubmitModel,
       kycGetUserImageModel: kycGetUserImageModel ?? this.kycGetUserImageModel,
       kycStatusModel: kycStatusModel ?? this.kycStatusModel,
       kycCreateModel: kycCreateModel ?? this.kycCreateModel,
       userSignupAccountModel:
-      userSignupAccountModel ?? this.userSignupAccountModel,
+          userSignupAccountModel ?? this.userSignupAccountModel,
       signupEmailVerifiedModel:
-      signupEmailVerifiedModel ?? this.signupEmailVerifiedModel,
+          signupEmailVerifiedModel ?? this.signupEmailVerifiedModel,
       userKycCheckStatusModel:
-      userKycCheckStatusModel ?? this.userKycCheckStatusModel,
+          userKycCheckStatusModel ?? this.userKycCheckStatusModel,
       loginEmailVerifiedModel:
-      loginEmailVerifiedModel ?? this.loginEmailVerifiedModel,
+          loginEmailVerifiedModel ?? this.loginEmailVerifiedModel,
       forgotPasswordModel: forgotPasswordModel ?? this.forgotPasswordModel,
       forgotPasswordOtpModel:
-      forgotPasswordOtpModel ?? this.forgotPasswordOtpModel,
+          forgotPasswordOtpModel ?? this.forgotPasswordOtpModel,
       // loginModel: loginModel ?? this.loginModel,
     );
   }

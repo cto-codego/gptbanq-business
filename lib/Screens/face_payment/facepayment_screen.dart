@@ -57,10 +57,10 @@
 //   showAlertDialog(BuildContext context, bool first) => showDialog(
 //       context: context,
 //       builder: (BuildContext context) =>
-//           AlertDialog(title: const Text("Select option"), actions: [
+//           AlertDialog(title: const DynText("Select option"), actions: [
 //             // ignore: deprecated_member_use
 //             TextButton(
-//                 child: const Text("Use camera"),
+//                 child: const DynText("Use camera"),
 //                 onPressed: () {
 //                   Regula.FaceSDK.presentFaceCaptureActivity().then((result) {
 //                     var response = Regula.FaceCaptureResponse.fromJson(
@@ -153,7 +153,7 @@
 //               backgroundColor: MaterialStateProperty.all<Color>(Colors.black12),
 //             ),
 //             onPressed: onPress,
-//             child: Text(text)),
+//             child: DynText(text)),
 //       );
 //
 //   Widget createImage(image, VoidCallback onPress) => Material(
@@ -180,12 +180,12 @@
 //                       child: Row(
 //                         mainAxisAlignment: MainAxisAlignment.center,
 //                         children: [
-//                           Text("Similarity: $_similarity",
-//                               style: const TextStyle(fontSize: 18)),
+//                           DynText("Similarity: $_similarity",
+//                               style: GoogleFonts.inter(fontSize: 18)),
 //                           Container(
 //                               margin: const EdgeInsets.fromLTRB(20, 0, 0, 0)),
-//                           Text("Liveness: $_liveness",
-//                               style: const TextStyle(fontSize: 18))
+//                           DynText("Liveness: $_liveness",
+//                               style: GoogleFonts.inter(fontSize: 18))
 //                         ],
 //                       ))
 //                 ])),

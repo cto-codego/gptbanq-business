@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../../../utils/assets.dart';
 import '../../../widgets/custom_image_widget.dart';
 import '../../../widgets/main_logo_widget.dart';
@@ -13,6 +14,8 @@ class DashboardAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // ✅ add localization reference
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [

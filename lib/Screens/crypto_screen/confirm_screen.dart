@@ -1,14 +1,18 @@
 import 'package:gptbanqbusiness/Models/convert_preview_model.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:slidable_button/slidable_button.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/toast/custom_toast.dart';
+
+// 🔹 localization
+import '../../l10n/app_localizations.dart';
 
 // ignore: must_be_immutable
 class ConfirmScreen extends StatefulWidget {
@@ -18,10 +22,10 @@ class ConfirmScreen extends StatefulWidget {
 
   ConfirmScreen(
       {super.key,
-      required this.symbol,
-      required this.image,
-      required this.isBuy,
-      required this.convertModel});
+        required this.symbol,
+        required this.image,
+        required this.isBuy,
+        required this.convertModel});
 
   @override
   State<ConfirmScreen> createState() => _ConfirmScreenState();
@@ -34,12 +38,13 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.whiteColor,
       body: BlocListener(
@@ -47,7 +52,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
           listener: (context, CryptoState state) async {
             if (state.statusModel?.status == 0) {
               CustomToast.showError(
-                  context, "Sorry!", state.statusModel!.message!);
+                  context, t.commonSorryTitle, state.statusModel!.message!);
             }
           },
           child: BlocBuilder(
@@ -60,9 +65,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        const SizedBox(
-                          height: 10,
-                        ),
+                        const SizedBox(height: 10),
                         Container(
                           margin: const EdgeInsets.symmetric(
                               horizontal: 16, vertical: 10),
@@ -74,23 +77,19 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                 DefaultBackButtonWidget(onTap: () {
                                   Navigator.pop(context);
                                 }),
-                                Text(
-                                  widget.isBuy ? 'Buy' : 'Sell',
+                                DynText(
+                                  widget.isBuy ? t.commonBuy : t.commonSell,
                                   style: GoogleFonts.inter(
                                       color: CustomColor.black,
                                       fontSize: 18,
                                       fontWeight: FontWeight.w500),
                                 ),
-                                Container(
-                                  width: 20,
-                                )
+                                Container(width: 20)
                               ],
                             ),
                           ),
                         ),
-                        const SizedBox(
-                          height: 20,
-                        ),
+                        const SizedBox(height: 20),
                         Expanded(
                           child: Column(
                             children: [
@@ -100,7 +99,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                 width: 120,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: CustomColor.black.withOpacity(0.1),
+                                  color: CustomColor.black.withValues(alpha:0.1),
                                 ),
                                 child: Container(
                                   height: 96,
@@ -113,7 +112,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                 ),
                               ),
                               Container(
-                                margin: EdgeInsets.symmetric(
+                                margin: const EdgeInsets.symmetric(
                                     vertical: 20, horizontal: 16),
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 16, vertical: 16),
@@ -121,14 +120,14 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                   color: CustomColor.whiteColor,
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: CustomColor.black.withOpacity(0.1),
+                                    color: CustomColor.black.withValues(alpha:0.1),
                                   ),
                                 ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      'Detail Transaction',
+                                    DynText(
+                                      t.confirmDetailTransaction,
                                       style: GoogleFonts.inter(
                                           color: CustomColor.black,
                                           fontSize: 16,
@@ -139,20 +138,21 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                           vertical: 8),
                                       child: Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                        MainAxisAlignment.spaceBetween,
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.center,
+                                        CrossAxisAlignment.center,
                                         children: [
-                                          Text(
-                                            '${widget.symbol.toUpperCase()} price',
+                                          DynText(
+                                            t.confirmSymbolPrice(widget.symbol
+                                                .toUpperCase()),
                                             style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.5),
+                                                    .withValues(alpha:0.5),
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500),
                                           ),
                                           Expanded(
-                                            child: Text(
+                                            child: DynText(
                                               widget.convertModel.price!,
                                               textAlign: TextAlign.end,
                                               style: GoogleFonts.inter(
@@ -169,20 +169,20 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                           vertical: 8),
                                       child: Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                        MainAxisAlignment.spaceBetween,
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.center,
+                                        CrossAxisAlignment.center,
                                         children: [
-                                          Text(
-                                            'Amount',
+                                          DynText(
+                                            t.commonAmount,
                                             style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.5),
+                                                    .withValues(alpha:0.5),
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500),
                                           ),
                                           Expanded(
-                                            child: Text(
+                                            child: DynText(
                                               widget.convertModel.payAmount!,
                                               textAlign: TextAlign.end,
                                               style: GoogleFonts.inter(
@@ -199,20 +199,20 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                           vertical: 8),
                                       child: Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                        MainAxisAlignment.spaceBetween,
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.center,
+                                        CrossAxisAlignment.center,
                                         children: [
-                                          Text(
-                                            'Fees',
+                                          DynText(
+                                            t.commonFees,
                                             style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.5),
+                                                    .withValues(alpha:0.5),
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500),
                                           ),
                                           Expanded(
-                                            child: Text(
+                                            child: DynText(
                                               widget.convertModel.fee!,
                                               textAlign: TextAlign.end,
                                               style: GoogleFonts.inter(
@@ -229,21 +229,23 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                           vertical: 8),
                                       child: Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                        MainAxisAlignment.spaceBetween,
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.center,
+                                        CrossAxisAlignment.center,
                                         children: [
-                                          Text(
-                                            'Order type',
+                                          DynText(
+                                            t.confirmOrderType,
                                             style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.5),
+                                                    .withValues(alpha:0.5),
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500),
                                           ),
                                           Expanded(
-                                            child: Text(
-                                              widget.isBuy ? 'Buy' : "Sell",
+                                            child: DynText(
+                                              widget.isBuy
+                                                  ? t.commonBuy
+                                                  : t.commonSell,
                                               textAlign: TextAlign.end,
                                               style: GoogleFonts.inter(
                                                   color: CustomColor.black,
@@ -255,27 +257,27 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                       ),
                                     ),
                                     Divider(
-                                      color: CustomColor.black.withOpacity(0.5),
+                                      color: CustomColor.black.withValues(alpha:0.5),
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 8),
                                       child: Row(
                                         mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
+                                        MainAxisAlignment.spaceBetween,
                                         crossAxisAlignment:
-                                            CrossAxisAlignment.center,
+                                        CrossAxisAlignment.center,
                                         children: [
-                                          Text(
-                                            'Total',
+                                          DynText(
+                                            t.commonTotal,
                                             style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.3),
+                                                    .withValues(alpha:0.3),
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500),
                                           ),
                                           Expanded(
-                                            child: Text(
+                                            child: DynText(
                                               widget.convertModel.getAmount!,
                                               textAlign: TextAlign.end,
                                               style: GoogleFonts.inter(
@@ -293,9 +295,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                             ],
                           ),
                         ),
-                        const SizedBox(
-                          height: 20,
-                        ),
+                        const SizedBox(height: 20),
                         Container(
                           alignment: Alignment.bottomCenter,
                           margin: const EdgeInsets.symmetric(
@@ -313,20 +313,18 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                         });
                                       }),
                                   Expanded(
-                                    child: Text(
-                                      "Select this choice to perform the conversion",
+                                    child: DynText(
+                                      t.confirmSelectChoiceToConvert,
                                       textAlign: TextAlign.left,
                                       style: GoogleFonts.inter(
-                                          color: Color(0xff7A7A7A),
+                                          color: const Color(0xff7A7A7A),
                                           fontSize: 12,
                                           fontWeight: FontWeight.w500),
                                     ),
                                   ),
                                 ],
                               ),
-                              const SizedBox(
-                                height: 10,
-                              ),
+                              const SizedBox(height: 10),
                               SizedBox(
                                 width: double.infinity,
                                 child: HorizontalSlidableButton(
@@ -337,7 +335,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                   color: value == true
                                       ? CustomColor.primaryColor
                                       : CustomColor.primaryColor
-                                          .withOpacity(0.1),
+                                      .withValues(alpha:0.1),
                                   borderRadius: BorderRadius.circular(100),
                                   buttonColor: CustomColor.whiteColor,
                                   initialPosition: SlidableButtonPosition.start,
@@ -347,48 +345,44 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                       width: 56.0,
                                       height: 56.0,
                                       decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          // border: Border.all(
-                                          //   color:
-                                          // ),
-                                          color: value == true
-                                              ? CustomColor.whiteColor
-                                              : CustomColor.whiteColor),
-                                      child:  Icon(
+                                        shape: BoxShape.circle,
+                                        color: CustomColor.whiteColor,
+                                      ),
+                                      child: Icon(
                                         Icons.keyboard_double_arrow_right,
                                         color: CustomColor.primaryColor,
                                       )),
                                   onChanged: value == true
                                       ? (position) {
-                                          setState(() {
-                                            if (position ==
-                                                SlidableButtonPosition.end) {
-                                              _cryptoBloc.add(
-                                                  ConfirmConvertevent(
-                                                      amount: widget
-                                                          .convertModel.amount,
-                                                      base_coin_symbol:
-                                                          widget.symbol,
-                                                      from_coin: widget
-                                                          .convertModel
-                                                          .fromSymbol,
-                                                      to_coin: widget
-                                                          .convertModel
-                                                          .toSymbol,
-                                                      type: widget
-                                                          .convertModel.type));
-                                            } else {}
-                                          });
-                                        }
+                                    setState(() {
+                                      if (position ==
+                                          SlidableButtonPosition.end) {
+                                        _cryptoBloc.add(
+                                            ConfirmConvertevent(
+                                                amount: widget
+                                                    .convertModel.amount,
+                                                base_coin_symbol:
+                                                widget.symbol,
+                                                from_coin: widget
+                                                    .convertModel
+                                                    .fromSymbol,
+                                                to_coin: widget
+                                                    .convertModel
+                                                    .toSymbol,
+                                                type: widget
+                                                    .convertModel.type));
+                                      }
+                                    });
+                                  }
                                       : null,
                                   child: Padding(
                                     padding: const EdgeInsets.all(8.0),
                                     child: Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.center,
+                                      MainAxisAlignment.center,
                                       children: [
-                                        Text(
-                                          'Swipe to confirm',
+                                        DynText(
+                                          t.confirmSwipeToConfirm,
                                           style: GoogleFonts.inter(
                                               color: value == true
                                                   ? CustomColor.whiteColor

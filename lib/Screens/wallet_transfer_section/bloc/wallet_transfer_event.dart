@@ -4,13 +4,13 @@ part of 'wallet_transfer_bloc.dart';
 class WalletTransferEvent {}
 
 class WalletTransferIbanListEvent extends WalletTransferEvent {
-  String ibanId;
+  final String ibanId;
 
   WalletTransferIbanListEvent({required this.ibanId});
 }
 
 class WalletTransferMoveEvent extends WalletTransferEvent {
-  String senderIbanId, receiverIbanId, amount;
+  final String senderIbanId, receiverIbanId, amount;
 
   WalletTransferMoveEvent(
       {required this.senderIbanId,

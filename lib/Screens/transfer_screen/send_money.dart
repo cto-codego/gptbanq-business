@@ -1,5 +1,5 @@
 import 'package:gptbanqbusiness/Screens/transfer_screen/transfer_confirmation_screen.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
+import 'package:gptbanqbusiness/keys/User.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,7 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:gptbanqbusiness/Screens/transfer_screen/bloc/transfer_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanqbusiness/widgets/custom_loading/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/validator.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
@@ -15,6 +15,10 @@ import 'package:page_transition/page_transition.dart';
 import 'package:dropdown_textfield/dropdown_textfield.dart';
 import 'package:seon_sdk_flutter_plugin/seon_sdk_flutter_plugin.dart';
 
+import '../../Config/locale_cubit.dart';
+import '../../l10n/app_localizations.dart';
+import '../../translation/dyn_text.dart';
+import '../../translation/dynamic_translator.dart';
 import '../../utils/custom_style.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
@@ -64,6 +68,11 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
   bool isToggled = false;
   bool showSepaOption = false;
 
+  String _selectAccountHintTr = '';
+  String? _lastLocaleTag;
+  bool _loadingHint = false;
+
+
   Uint8List? bytes;
 
   Future<void> getimage() async {
@@ -88,9 +97,47 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
       _seonSdkFlutterPlugin.setGeolocationTimeout(500);
       getFingerprint();
     } catch (e) {
-      debugPrint('$e');
+      print('$e');
     }
   }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final localeTag = context.watch<LocaleCubit>().state.toLanguageTag();
+    if (_lastLocaleTag != localeTag) {
+      _lastLocaleTag = localeTag;
+      _loadSelectAccountHint(localeTag);
+    }
+  }
+
+  Future<void> _loadSelectAccountHint(String localeTag) async {
+    if (_loadingHint) return;
+    _loadingHint = true;
+
+    try {
+      final translator = context.read<DynamicTranslator>();
+      await translator.predownloadTargetModel(localeTag);
+
+      final out = await translator.translateTo(
+        'Select Account',
+        localeTag,
+        detectSource: false,
+        sourceBcp47: 'en',
+      );
+
+      if (!mounted) return;
+      setState(() => _selectAccountHintTr = out);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _selectAccountHintTr = 'Select Account');
+    } finally {
+      _loadingHint = false;
+    }
+  }
+
+
 
   @override
   void dispose() {
@@ -109,10 +156,6 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
 
   // Method to get fingerprint
   Future<void> getFingerprint() async {
-    // setState(() {
-    //   _isLoading = true;
-    // });
-
     String fingerprint;
     try {
       fingerprint = await _seonSdkFlutterPlugin
@@ -126,18 +169,21 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
 
     setState(() {
       _seonSession = fingerprint;
-      // _isLoading = false;
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    context.watch<LocaleCubit>(); // ✅ force rebuild on locale change
+
+    final t = AppLocalizations.of(context)!;
+
     return BlocListener(
       bloc: _transferBloc,
       listener: (context, TransferState state) {
         if (state.sendmoneyModel?.status == 0) {
           CustomToast.showError(
-              context, "Sorry!", state.sendmoneyModel!.message!);
+              context, t.commonSorryBang, state.sendmoneyModel!.message!);
         } else if (state.sendmoneyModel?.status == 1) {
           Navigator.push(
               context,
@@ -167,7 +213,7 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
                   exchangeFee: '',
                   exchangeRate: '',
                   trxFee: '',
-                  trxLabel: 'Transaction Fees',
+                  trxLabel: t.transactionFeesLabel, // localized label
                   exchangeAmount: '',
                   totalPay: '',
                   conversionAmount: '',
@@ -182,7 +228,7 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
 
         if (state.swiftPaymentModel?.status == 0) {
           CustomToast.showError(
-              context, "Sorry!", state.swiftPaymentModel!.message!);
+              context, t.commonSorryBang, state.swiftPaymentModel!.message!);
         } else if (state.swiftPaymentModel?.status == 1) {
           Navigator.push(
               context,
@@ -234,6 +280,10 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
       child: BlocBuilder(
         bloc: _transferBloc,
         builder: (context, TransferState state) {
+          final selectAccountText =
+          _selectAccountHintTr.isNotEmpty ? _selectAccountHintTr : 'Select Account';
+
+
           return ProgressHUD(
             inAsyncCall: state.isloading,
             child: Scaffold(
@@ -266,7 +316,7 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
                                             'beneficiaryListScreen',
                                                 (route) => false);
                                       }),
-                                      Text(
+                                      DynText(
                                         '',
                                         style: GoogleFonts.inter(
                                             color: CustomColor.black,
@@ -292,8 +342,7 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
                                     children: [
                                       AmountInputField(
                                           controller: _amount,
-                                          label: "Transfer Amount",
-                                          // Custom label
+                                          label: t.sendAmountLabel, // (was "Transfer Amount")
                                           currencySymbol: widget.symbol!,
                                           autofocus: true,
                                           minAmount: 0,
@@ -305,8 +354,8 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
                                       ),
                                       DefaultInputFieldWithTitleWidget(
                                           controller: _refrence,
-                                          title: 'Reference',
-                                          hint: 'Reference',
+                                          title: t.referenceTitle, // (was 'Reference')
+                                          hint: t.referenceHint,   // (was 'Reference')
                                           isEmail: false,
                                           keyboardType: TextInputType.name,
                                           isPassword: false,
@@ -323,8 +372,8 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
                                           children: [
                                             PurposeDropdownWidget(
                                               controller: _purposeController,
-                                              label: "Purpose of Payment",
-                                              hint: 'Select your purpose',
+                                              label: t.purposePaymentLabel, // (was "Purpose of Payment")
+                                              hint: t.purposePaymentHint,   // (was "Select your purpose")
                                               dataLList: state
                                                   .swiftSendMoneyUserModel!.pc!,
                                               onChanged: (value) {
@@ -341,8 +390,8 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
                                             Padding(
                                               padding: const EdgeInsets.only(
                                                   top: 10, bottom: 5),
-                                              child: Text(
-                                                "Select Account",
+                                              child: DynText(
+                                                t.selectAccountLabel, // (was "Select Account")
                                                 style: GoogleFonts.inter(
                                                   color: CustomColor
                                                       .inputFieldTitleTextColor,
@@ -356,7 +405,7 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
                                               clearOption: false,
                                               validator: (value) {
                                                 return Validator.validateValues(
-                                                    value: value);
+                                                    value: value, context: context,);
                                               },
                                               readOnly: true,
                                               dropDownIconProperty: IconProperty(
@@ -372,7 +421,7 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
                                                 contentPadding:
                                                 const EdgeInsets.symmetric(
                                                     horizontal: 20),
-                                                hintText: 'Select Account',
+                                                hintText: selectAccountText, // (was 'Select Account')
                                                 hintStyle: CustomStyle
                                                     .loginInputTextHintStyle,
                                                 enabledBorder: OutlineInputBorder(
@@ -446,30 +495,24 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
                                                 );
                                               }).toList(),
                                               onChanged: (val) {
-                                                debugPrint(val.value);
+                                                print(val.value);
                                                 _updateButtonState();
 
                                                 setState(() {
                                                   ibanid = val.value.toString();
 
-                                                  // Find the selected IBAN info based on the selected value
                                                   var selectedIbanInfo = state
                                                       .ibanlistModel!.ibaninfo!
                                                       .firstWhere(
                                                         (iban) => iban.ibanId == ibanid,
                                                   );
 
-                                                  String provider = selectedIbanInfo
-                                                      .provider!; // Update the provider string
-
-                                                  // Check the provider of the selected IBAN
+                                                  String provider = selectedIbanInfo.provider!;
                                                   if (provider == 'pvnt') {
                                                     showSepaOption = true;
                                                   } else {
                                                     showSepaOption = false;
                                                   }
-
-                                                  // Update border visibility based on selection
                                                   bordershoww = val != null;
                                                                                                 });
                                               },
@@ -523,8 +566,8 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
                                 if (widget.accountType == "swift")
                                   Padding(
                                     padding: const EdgeInsets.only(bottom: 10),
-                                    child: Text(
-                                      "Shared cost",
+                                    child: DynText(
+                                      t.sharedCostLabel, // (was "Shared cost")
                                       style: GoogleFonts.inter(
                                         color: CustomColor.black,
                                         fontWeight: FontWeight.w500,
@@ -538,7 +581,7 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
                                     child: Row(
                                       children: [
                                         SelectableButton(
-                                          title: "Yes",
+                                          title: t.yesLabel, // (was "Yes")
                                           isSelected: sharedCost,
                                           onTap: () {
                                             _updateButtonState();
@@ -551,7 +594,7 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
                                           width: 5,
                                         ),
                                         SelectableButton(
-                                          title: "No",
+                                          title: t.noLabel, // (was "No")
                                           isSelected: !sharedCost,
                                           onTap: () {
                                             _updateButtonState();
@@ -587,7 +630,7 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
                                     swiftShared: sharedCost ? 1 : 0,
                                     sendNotification: "",
                                     seOnSession: _seonSession,
-                                    paymentCode: paymentCode ?? " "));
+                                    paymentCode: paymentCode ?? ""));
                               } else {
                                 if (showSepaOption == true) {
                                   _transferBloc.add(SendmoneyEvent(
@@ -610,12 +653,11 @@ class _SendMoneyScreenState extends State<SendMoneyScreen> {
                             }
                           }
                               : null,
-                          buttonText: 'Next',
+                          buttonText: t.nextButton, // (was 'Next')
                         ),
                       ],
                     ),
                   )),
-              // bottomNavigationBar: CustomBottomBar(index: 0),
             ),
           );
         },
@@ -642,7 +684,6 @@ class SelectableButton extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Container(
-          // height: 41,
           padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           alignment: Alignment.center,
           decoration: BoxDecoration(
@@ -654,8 +695,7 @@ class SelectableButton extends StatelessWidget {
               color: isSelected
                   ? Color(0xff007AFF)
                   : CustomColor.transactionFromContainerColor,
-              // Change border color based on selection
-              width: 2, // Adjust the border width if needed
+              width: 2,
             ),
           ),
           child: Text(
@@ -664,7 +704,6 @@ class SelectableButton extends StatelessWidget {
               color: isSelected
                   ? CustomColor.whiteColor
                   : CustomColor.inputFieldTitleTextColor,
-              // Change text color based on selection
               fontSize: 12,
               fontWeight: FontWeight.w400,
             ),

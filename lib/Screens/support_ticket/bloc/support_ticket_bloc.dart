@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:bloc/bloc.dart';
 import 'package:gptbanqbusiness/Screens/support_ticket/bloc/support_ticket_repo.dart';
 import 'package:flutter/material.dart';
-import 'package:meta/meta.dart';
 
 import '../../../Models/status_model.dart';
 import '../../../utils/api_exception.dart';

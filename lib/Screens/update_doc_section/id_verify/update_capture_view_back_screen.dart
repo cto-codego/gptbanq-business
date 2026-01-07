@@ -4,6 +4,8 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../l10n/app_localizations.dart';
+import '../../../translation/dyn_text.dart';
 import '../../Sign_up_screens/kyc/captuer/capture_controller.dart';
 import '../image_preview/update_back_preview_screen.dart';
 
@@ -16,36 +18,32 @@ class UpdateCaptureViewBackScreen extends StatefulWidget {
     this.hideIdWidget,
   });
 
-  /// Callback function that receives the captured and cropped image as a [File].
   final Function(File imagePath) fileCallback;
-
-  /// The title displayed at the top of the capture screen.
   final String title;
-
-  /// Additional information or instructions displayed on the capture screen.
   final String? info;
-
   final bool? hideIdWidget;
 
   @override
-  State<UpdateCaptureViewBackScreen> createState() => _UpdateCaptureViewBackScreenState();
+  State<UpdateCaptureViewBackScreen> createState() =>
+      _UpdateCaptureViewBackScreenState();
 }
 
-class _UpdateCaptureViewBackScreenState extends State<UpdateCaptureViewBackScreen> {
+class _UpdateCaptureViewBackScreenState
+    extends State<UpdateCaptureViewBackScreen> {
   late CameraController controller;
   late List<CameraDescription> cameras;
 
   @override
   void initState() {
     super.initState();
-    initializeCameras().then((value) {
+    initializeCameras().then((_) {
       if (cameras.isEmpty) {
         controller = CameraController(
           getDefaultCameraDescription(),
           ResolutionPreset.ultraHigh,
           imageFormatGroup: Platform.isIOS
               ? ImageFormatGroup.yuv420
-              : ImageFormatGroup.bgra8888, // Specify the format group
+              : ImageFormatGroup.bgra8888,
         );
       } else {
         controller = CameraController(
@@ -53,7 +51,7 @@ class _UpdateCaptureViewBackScreenState extends State<UpdateCaptureViewBackScree
           ResolutionPreset.ultraHigh,
           imageFormatGroup: Platform.isIOS
               ? ImageFormatGroup.yuv420
-              : ImageFormatGroup.bgra8888, // Specify the format group
+              : ImageFormatGroup.bgra8888,
         );
       }
 
@@ -83,38 +81,44 @@ class _UpdateCaptureViewBackScreenState extends State<UpdateCaptureViewBackScree
     super.dispose();
   }
 
+  bool get _isCameraReady {
+    try {
+      return controller.value.isInitialized;
+    } catch (_) {
+      return false;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: SafeArea(
         child: Stack(
           alignment: Alignment.bottomCenter,
           fit: StackFit.expand,
           children: [
-            CameraPreview(controller),
+            _isCameraReady
+                ? CameraPreview(controller)
+                : const ColoredBox(color: Colors.black),
             Align(
               alignment: Alignment.topLeft,
               child: Container(
                 margin: const EdgeInsets.only(top: 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
                   children: [
                     IconButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      icon: const Icon(
-                        Icons.arrow_back,
-                        color: Colors.white,
-                      ),
+                      onPressed: () => Navigator.pop(context),
+                      icon: const Icon(Icons.arrow_back, color: Colors.white),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 10),
-                      child: Text(
+                      child: DynText(
                         widget.title,
-                        style: const TextStyle(
+                        style:  GoogleFonts.inter(
                           color: Colors.white,
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
@@ -124,9 +128,9 @@ class _UpdateCaptureViewBackScreenState extends State<UpdateCaptureViewBackScree
                     if (widget.info != null)
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20),
-                        child: Text(
+                        child: DynText(
                           widget.info!,
-                          style: const TextStyle(color: Colors.white),
+                          style:  GoogleFonts.inter(color: Colors.white),
                         ),
                       ),
                   ],
@@ -141,19 +145,19 @@ class _UpdateCaptureViewBackScreenState extends State<UpdateCaptureViewBackScree
                     height: 70,
                     alignment: Alignment.center,
                     width: MediaQuery.of(context).size.width * 0.95,
-                    margin:
-                    const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-                    padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                    margin: const EdgeInsets.symmetric(
+                        horizontal: 15, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10, vertical: 10),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Text(
-                      "Take a photo of the back page of your\nID card/driving license & & Please ensure that all four corners of your ID document are clearly visible in the photo.",
+                    child: DynText(
+                      t.captureIdBackBannerText,
                       textAlign: TextAlign.center,
                       style: GoogleFonts.inter(
-                        color: Color.fromRGBO(0, 0, 0, 1),
+                        color: const Color.fromRGBO(0, 0, 0, 1),
                         fontSize: 12,
                         fontWeight: FontWeight.normal,
                         height: 1,
@@ -170,19 +174,21 @@ class _UpdateCaptureViewBackScreenState extends State<UpdateCaptureViewBackScree
                       enableFeedback: true,
                       color: Colors.white,
                       onPressed: () async {
-                        XFile file = await controller.takePicture();
+                        if (!_isCameraReady) return;
 
-                        File? savedImage =
-                        await CaptureController.saveImage(File(file.path));
+                        final XFile shot = await controller.takePicture();
+                        final File? savedImage =
+                            await CaptureController.saveImage(File(shot.path));
+                        if (savedImage == null) return;
 
-                        widget.fileCallback(savedImage!);
+                        widget.fileCallback(savedImage);
 
                         Navigator.push(
                           context,
                           MaterialPageRoute(
                             builder: (context) => UpdateBackPreviewScreen(
                               idCapture: savedImage,
-                              title: "Back page of your\nID card/driving license",
+                              title: t.backIdTitle,
                             ),
                           ),
                         );

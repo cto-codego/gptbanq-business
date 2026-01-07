@@ -1,8 +1,11 @@
 import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../utils/user_data_manager.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../translation/dyn_text.dart';
 import '../../Sign_up_screens/kyc/captuer/capture_controller.dart';
 import '../image_preview/update_front_preview_screen.dart';
 
@@ -75,14 +78,16 @@ class _UpdatePassportViewScreenState extends State<UpdatePassportViewScreen> {
     });
 
     try {
-      XFile file = await controller.takePicture();
+      final XFile file = await controller.takePicture();
 
-      // Save the image path to secure storage
       UserDataManager().passportImageSave(file.path);
 
-      File? savedImage = await CaptureController.saveImage(File(file.path));
+      final File? savedImage =
+          await CaptureController.saveImage(File(file.path));
 
       widget.fileCallback(savedImage!);
+
+      final t = AppLocalizations.of(context)!;
 
       Navigator.pushReplacement(
         context,
@@ -90,7 +95,7 @@ class _UpdatePassportViewScreenState extends State<UpdatePassportViewScreen> {
           builder: (context) => UpdateFrontPreviewScreen(
             idCapture: savedImage,
             isPassport: true,
-            title: "Front page of your Passport",
+            title: t.passportFrontTitle,
           ),
         ),
       );
@@ -111,6 +116,8 @@ class _UpdatePassportViewScreenState extends State<UpdatePassportViewScreen> {
       );
     }
 
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: SafeArea(
         child: Stack(
@@ -119,7 +126,7 @@ class _UpdatePassportViewScreenState extends State<UpdatePassportViewScreen> {
           children: [
             CameraPreview(controller),
             _buildTopUI(),
-            _buildCaptureButton(),
+            _buildCaptureButton(t),
           ],
         ),
       ),
@@ -141,19 +148,22 @@ class _UpdatePassportViewScreenState extends State<UpdatePassportViewScreen> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              child: Text(
+              child: DynText(
                 widget.title,
-                style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700),
+                style: GoogleFonts.inter(
+                  color: Colors.white,
+                  fontSize: 24,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
             if (widget.info != null)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(widget.info!,
-                    style: const TextStyle(color: Colors.white)),
+                child: DynText(
+                  widget.info!,
+                  style: GoogleFonts.inter(color: Colors.white),
+                ),
               ),
           ],
         ),
@@ -161,7 +171,7 @@ class _UpdatePassportViewScreenState extends State<UpdatePassportViewScreen> {
     );
   }
 
-  Widget _buildCaptureButton() {
+  Widget _buildCaptureButton(AppLocalizations t) {
     return Positioned(
       bottom: 0,
       child: Column(
@@ -173,13 +183,15 @@ class _UpdatePassportViewScreenState extends State<UpdatePassportViewScreen> {
             margin: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
             decoration: BoxDecoration(
-                color: Colors.white, borderRadius: BorderRadius.circular(20)),
-            child: const Text(
-              "Take a photo of the front page of your Passport",
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: DynText(
+              t.takePassportFrontInstruction,
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: GoogleFonts.inter(
                 color: Color.fromRGBO(0, 0, 0, 1),
-                fontFamily: 'Poppins',
+                  
                 fontSize: 15,
                 letterSpacing: 0,
                 fontWeight: FontWeight.normal,

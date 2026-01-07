@@ -1,14 +1,15 @@
-
 import 'package:gptbanqbusiness/Screens/investment/bloc/investment_bloc.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanqbusiness/widgets/custom_loading/cutom_progress_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../../../l10n/app_localizations.dart'; // <-- added
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
 import '../../../widgets/toast/custom_toast.dart';
@@ -40,7 +41,15 @@ class _CloudMiningDeviceListScreenState
   }
 
   @override
+  void dispose() {
+    _investmentBloc.close();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // <-- added
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       body: BlocListener(
@@ -50,8 +59,8 @@ class _CloudMiningDeviceListScreenState
           if (status == 0) {
             CustomToast.showError(
               context,
-              "Sorry!",
-              state.cloudMiningDeviceListModel?.message ?? 'Unknown error',
+              t.toastSorry, // <-- localized
+              state.cloudMiningDeviceListModel?.message ?? t.errorUnknown, // <-- localized fallback
             );
           }
         },
@@ -60,6 +69,9 @@ class _CloudMiningDeviceListScreenState
           builder: (context, InvestmentState state) {
             final data = state.cloudMiningDeviceListModel?.data;
             final devices = data?.machines ?? const [];
+            final orderBtnText = (data?.btnName?.trim().isNotEmpty ?? false)
+                ? data!.btnName!.trim()
+                : t.buttonOrderNow; // <-- localized fallback
 
             return SafeArea(
               child: ProgressHUD(
@@ -67,40 +79,44 @@ class _CloudMiningDeviceListScreenState
                 child: RefreshIndicator(
                   onRefresh: _onRefresh,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                    padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _appBarSection(context),
+                        _appBarSection(context, t), // <-- pass t
                         const SizedBox(height: 16),
                         Expanded(
                           child: devices.isEmpty
                               ? ListView(
-                                  physics:
-                                      const AlwaysScrollableScrollPhysics(),
-                                  children: [
-                                    const SizedBox(height: 180),
-                                    Center(
-                                      child: Text(
-                                        'No devices found',
-                                        style: GoogleFonts.inter(
-                                          color:
-                                              CustomColor.primaryTextHintColor,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                )
-                              : ListView.builder(
-                                  itemCount: devices.length,
-                                  itemBuilder: (context, index) {
-                                    final machine = devices[index];
-                                    return _machineCard(
-                                        machine, data?.btnName ?? "Order Now");
-                                  },
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            children: [
+                              const SizedBox(height: 180),
+                              Center(
+                                child: DynText(
+                                  t.emptyNoDevices, // <-- localized
+                                  style: GoogleFonts.inter(
+                                    color:
+                                    CustomColor.primaryTextHintColor,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                  ),
                                 ),
+                              ),
+                            ],
+                          )
+                              : ListView.builder(
+                            itemCount: devices.length,
+                            itemBuilder: (context, index) {
+                              final machine = devices[index];
+                              return _machineCard(
+                                context,
+                                machine,
+                                orderBtnText,
+                                t, // <-- pass t
+                              );
+                            },
+                          ),
                         ),
                       ],
                     ),
@@ -115,7 +131,7 @@ class _CloudMiningDeviceListScreenState
   }
 
   // ---------- App bar ----------
-  Widget _appBarSection(BuildContext context) {
+  Widget _appBarSection(BuildContext context, AppLocalizations t) {
     return Padding(
       padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
       child: Row(
@@ -129,8 +145,8 @@ class _CloudMiningDeviceListScreenState
             ),
           ),
           const Spacer(),
-          Text(
-            'Device List',
+          DynText(
+            t.appbarDeviceList, // <-- localized
             style: GoogleFonts.inter(
               color: CustomColor.black,
               fontSize: 18,
@@ -145,7 +161,12 @@ class _CloudMiningDeviceListScreenState
   }
 
   // ---------- Card ----------
-  Widget _machineCard(Machine machine, String buttonName) {
+  Widget _machineCard(
+      BuildContext context,
+      Machine machine,
+      String buttonName,
+      AppLocalizations t,
+      ) {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 10),
       decoration: BoxDecoration(
@@ -188,8 +209,10 @@ class _CloudMiningDeviceListScreenState
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        machine.model ?? 'Unknown model',
+                      DynText(
+                        (machine.model?.trim().isNotEmpty ?? false)
+                            ? machine.model!.trim()
+                            : t.labelUnknownModel, // <-- localized
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.inter(
@@ -199,15 +222,15 @@ class _CloudMiningDeviceListScreenState
                         ),
                       ),
                       const SizedBox(height: 4),
-                      Text(
-                        'Total Cost',
+                      DynText(
+                        t.labelTotalCost, // <-- localized
                         style: GoogleFonts.inter(
                           color: CustomColor.primaryTextHintColor,
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      Text(
+                      DynText(
                         _usd6(machine.totalCostUsd),
                         style: GoogleFonts.inter(
                           color: CustomColor.black,
@@ -215,7 +238,7 @@ class _CloudMiningDeviceListScreenState
                           fontWeight: FontWeight.w800,
                         ),
                       ),
-                      Text(
+                      DynText(
                         machine.tc ?? '',
                         style: GoogleFonts.inter(
                           color: CustomColor.primaryTextHintColor,
@@ -233,22 +256,22 @@ class _CloudMiningDeviceListScreenState
             const SizedBox(height: 16),
 
             // Specs in required order:
-            _specRow(Icons.bolt, 'Power (KW)', _num6(machine.powerKw)),
+            _specRow(Icons.bolt, t.specPowerKw, _num6(machine.powerKw)), // <-- localized
             const SizedBox(height: 12),
-            _specRow(Icons.electric_bolt, 'Electricity (per kWh)',
-                _usd6(machine.electricityCostPerKwh)),
+            _specRow(Icons.electric_bolt, t.specElectricityPerKwh,
+                _usd6(machine.electricityCostPerKwh)), // <-- localized
             const SizedBox(height: 12),
-            _specRow(Icons.energy_savings_leaf, 'Daily energy cost',
-                _usd6(machine.dailyEnergyCostUsd)),
+            _specRow(Icons.energy_savings_leaf, t.specDailyEnergyCost,
+                _usd6(machine.dailyEnergyCostUsd)), // <-- localized
             const SizedBox(height: 12),
-            _specRow(
-                Icons.speed, 'Hashrate (TH/s)', _num6(machine.hashrateThS)),
+            _specRow(Icons.speed, t.specHashrateThs,
+                _num6(machine.hashrateThS)), // <-- localized
             const SizedBox(height: 12),
-            _specRow(Icons.attach_money, 'Daily revenue (USD)',
-                _usd6(machine.dailyRevenueUsd)),
+            _specRow(Icons.attach_money, t.specDailyRevenueUsd,
+                _usd6(machine.dailyRevenueUsd)), // <-- localized
             const SizedBox(height: 12),
-            _specRow(Icons.trending_up, 'Daily net profit',
-                _usd6(machine.dailyNetProfitUsd)),
+            _specRow(Icons.trending_up, t.specDailyNetProfit,
+                _usd6(machine.dailyNetProfitUsd)), // <-- localized
             const SizedBox(height: 16),
 
             PrimaryButtonWidget(
@@ -267,7 +290,7 @@ class _CloudMiningDeviceListScreenState
                   ),
                 );
               },
-              buttonText: buttonName ?? "Order Now",
+              buttonText: buttonName, // <-- use resolved string directly
             ),
           ],
         ),
@@ -281,7 +304,7 @@ class _CloudMiningDeviceListScreenState
         Icon(icon, size: 20, color: CustomColor.primaryColor),
         const SizedBox(width: 8),
         Expanded(
-          child: Text(
+          child: DynText(
             label,
             style: GoogleFonts.inter(
               color: CustomColor.primaryTextHintColor,
@@ -290,7 +313,7 @@ class _CloudMiningDeviceListScreenState
             ),
           ),
         ),
-        Text(
+        DynText(
           value,
           style: GoogleFonts.inter(
             color: CustomColor.black,
@@ -316,7 +339,6 @@ class _CloudMiningDeviceListScreenState
   }
 
   String _fmt6(double n) {
-    // keep up to 6 decimals, remove trailing zeros
     String s = n.toStringAsFixed(6);
     s = s.replaceAll(RegExp(r'0+$'), '');
     if (s.endsWith('.')) s = s.substring(0, s.length - 1);

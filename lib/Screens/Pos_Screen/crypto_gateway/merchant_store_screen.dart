@@ -1,20 +1,21 @@
 import 'package:gptbanqbusiness/Models/pos/crypto_gateway_currency_list_model.dart';
 import 'package:gptbanqbusiness/Screens/Pos_Screen/bloc/pos_bloc.dart';
 import 'package:gptbanqbusiness/Screens/Pos_Screen/crypto_gateway/store_screen.dart';
+import 'package:gptbanqbusiness/translation/dyn_text.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../../../keys/User.dart';
 import '../../../utils/custom_style.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/input_fields/defult_input_field_with_title_widget.dart';
 import '../../../widgets/pos/crypto_gateway_currency_selector_widget.dart';
 import '../../../widgets/toast/custom_toast.dart';
@@ -181,7 +182,7 @@ class _MerchantStoreScreenState extends State<MerchantStoreScreen> {
                                                           CrossAxisAlignment
                                                               .start,
                                                       children: [
-                                                        Text(
+                                                        DynText(
                                                           "Store Name: ${state.cryptoPosListModel!.cryptopos![index].label!}",
                                                           textAlign:
                                                               TextAlign.left,
@@ -199,7 +200,7 @@ class _MerchantStoreScreenState extends State<MerchantStoreScreen> {
                                                               const EdgeInsets
                                                                   .symmetric(
                                                                   vertical: 5),
-                                                          child: Text(
+                                                          child: DynText(
                                                             "Store Pin: ${state.cryptoPosListModel!.cryptopos![index].pin!}",
                                                             textAlign:
                                                                 TextAlign.left,
@@ -258,7 +259,7 @@ class _MerchantStoreScreenState extends State<MerchantStoreScreen> {
                                           color: CustomColor.whiteColor,
                                         ),
                                       ),
-                                      Text(
+                                      DynText(
                                         "Create new store",
                                         style: GoogleFonts.inter(
                                             fontWeight: FontWeight.w500,
@@ -290,9 +291,8 @@ class _MerchantStoreScreenState extends State<MerchantStoreScreen> {
             onTap: () {
               Navigator.pushNamedAndRemoveUntil(
                   context, 'posDashboardScreen', (route) => false);
-            },
-          ),
-          Text(
+            },),
+          DynText(
             'Merchant Store',
             style: GoogleFonts.inter(
                 color: CustomColor.black,
@@ -395,9 +395,8 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                   height: 24,
                                 ))),
                         const SizedBox(
-                          height: 10,
-                        ),
-                        Text(
+                          height: 10,),
+                        DynText(
                           "Create Merchant Store",
                           style: CustomStyle.loginTitleStyle,
                         ),

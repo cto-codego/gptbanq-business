@@ -9,11 +9,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+
+
 import 'package:page_transition/page_transition.dart';
 
+import '../../../keys/User.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../widgets/buttons/custom_floating_action_button.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 
 class RemoteMakePaymentScreen extends StatefulWidget {
   RemoteMakePaymentScreen({super.key, required this.uniqueId});
@@ -157,7 +160,7 @@ class _RemoteMakePaymentScreenState extends State<RemoteMakePaymentScreen> {
                                     }
                                   },
                                   errorBuilder: (context, error, stackTrace) {
-                                    return const Text(
+                                    return DynText(
                                         'Failed to load image'); // Optional: Handle image loading error.
                                   },
                                 ),
@@ -191,12 +194,12 @@ class _RemoteMakePaymentScreenState extends State<RemoteMakePaymentScreen> {
                                     }
                                   },
                                   errorBuilder: (context, error, stackTrace) {
-                                    return const Text(
+                                    return const DynText(
                                         'Failed to load image'); // Optional: Handle image loading error.
                                   },
                                 ),
                               ),
-                              Text(
+                              DynText(
                                 "Payment accept only in ${state.getCryptoTransactionInfoModel!.order!.currencyName!}  ${state.getCryptoTransactionInfoModel!.order!.network!}",
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
@@ -206,7 +209,7 @@ class _RemoteMakePaymentScreenState extends State<RemoteMakePaymentScreen> {
                               ),
                               Padding(
                                 padding: const EdgeInsets.all(8.0),
-                                child: Text(
+                                child: DynText(
                                   "Scan the QR code or copy the ${state.getCryptoTransactionInfoModel!.order!.symbol!.toUpperCase()} address to make payment",
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
@@ -219,7 +222,7 @@ class _RemoteMakePaymentScreenState extends State<RemoteMakePaymentScreen> {
                                 children: [
                                   Padding(
                                     padding: const EdgeInsets.all(8.0),
-                                    child: Text(
+                                    child: DynText(
                                       "payment address: ",
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
@@ -239,7 +242,7 @@ class _RemoteMakePaymentScreenState extends State<RemoteMakePaymentScreen> {
                                         child: DottedBorder(
                                           color: Colors.grey,
                                           strokeWidth: 1,
-                                          child: Text(
+                                          child: DynText(
                                             state.getCryptoTransactionInfoModel!
                                                 .order!.address!,
                                             textAlign: TextAlign.center,
@@ -268,7 +271,7 @@ class _RemoteMakePaymentScreenState extends State<RemoteMakePaymentScreen> {
                               Padding(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 8, vertical: 30),
-                                child: Text(
+                                child: DynText(
                                   "send ${state.getCryptoTransactionInfoModel!.order!.cryptoAmount} (In ONE payment) don't include transaction fee in this amount",
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
@@ -277,7 +280,7 @@ class _RemoteMakePaymentScreenState extends State<RemoteMakePaymentScreen> {
                                       fontWeight: FontWeight.w500),
                                 ),
                               ),
-                              Text(
+                              DynText(
                                 "1 ${state.getCryptoTransactionInfoModel!.order!.symbol!.toUpperCase()} = ${state.getCryptoTransactionInfoModel!.order!.price}",
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
@@ -287,7 +290,7 @@ class _RemoteMakePaymentScreenState extends State<RemoteMakePaymentScreen> {
                               ),
                               Padding(
                                 padding: const EdgeInsets.all(8.0),
-                                child: Text(
+                                child: DynText(
                                   "Expire in: ${state.getCryptoTransactionInfoModel!.order!.time!}",
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
@@ -299,7 +302,7 @@ class _RemoteMakePaymentScreenState extends State<RemoteMakePaymentScreen> {
                               ),
                               Padding(
                                 padding: const EdgeInsets.all(8.0),
-                                child: Text(
+                                child: DynText(
                                   "if you send any other ${state.getCryptoTransactionInfoModel!.order!.currencyName!} amount, payment system will not accept",
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
@@ -329,7 +332,7 @@ class _RemoteMakePaymentScreenState extends State<RemoteMakePaymentScreen> {
                                         shape: RoundedRectangleBorder(
                                             borderRadius:
                                                 BorderRadius.circular(11))),
-                                    child: const Text(
+                                    child: const DynText(
                                       'Cancel',
                                       style: TextStyle(
                                           color: Colors.white,
@@ -356,7 +359,7 @@ class _RemoteMakePaymentScreenState extends State<RemoteMakePaymentScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
+          DynText(
             'Make Payment',
             style: TextStyle(
                 color: Color(0xff000000),
@@ -377,7 +380,7 @@ class _RemoteMakePaymentScreenState extends State<RemoteMakePaymentScreen> {
     Clipboard.setData(ClipboardData(text: text));
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Copied to clipboard'),
+        content: DynText('Copied to clipboard'),
         duration: Duration(seconds: 2),
       ),
     );

@@ -7,7 +7,6 @@ import 'package:gptbanqbusiness/Screens/investment/investment_screen.dart';
 
 import '../Screens/dashboard/dashboard_screen.dart';
 import '../Screens/dashboard/create_iban_screen.dart';
-import '../Screens/dashboard/iban_kyc_screen.dart';
 import '../Screens/dashboard/transaction_screen.dart';
 import '../Screens/Pos_Screen/crypto_gateway/merchant_store_screen.dart';
 import '../Screens/Pos_Screen/crypto_gateway/pos_dashboard_screen.dart';
@@ -16,13 +15,10 @@ import 'package:gptbanqbusiness/Screens/Sign_up_screens/Setpin_screen.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/kyc/kyc_screen.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/plan_screen.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/receive_Address.dart';
-import 'package:gptbanqbusiness/Screens/Sign_up_screens/step_one.dart';
-import 'package:gptbanqbusiness/Screens/Sign_up_screens/verify_email.dart';
 import 'package:gptbanqbusiness/Screens/Splash_screen/splash_screen.dart';
 import 'package:gptbanqbusiness/Screens/Splash_screen/welcome_screen.dart';
 import 'package:gptbanqbusiness/Screens/gift_card/buy_gift_card_details_screen.dart';
 import 'package:gptbanqbusiness/Screens/gift_card/buy_gift_card_screen.dart';
-import 'package:gptbanqbusiness/Screens/login_screen/Getpin_screen.dart';
 import 'package:gptbanqbusiness/Screens/login_screen/login_screen.dart';
 import 'package:gptbanqbusiness/Screens/transfer_screen/done_screen.dart';
 import 'package:flutter/material.dart';
@@ -55,6 +51,7 @@ import '../Screens/investment/cloud_mining/cloud_mining_device_list_screen.dart'
 import '../Screens/investment/master_node_dashboard_screen.dart';
 import '../Screens/investment_menu/investment_menu_screen.dart';
 import '../Screens/login_screen/forgot_password_screen.dart';
+import '../Screens/login_screen/get_pin_screen.dart';
 import '../Screens/maintenance/under_maintenance_screen.dart';
 import '../Screens/no_network_connection/updateapp_screen.dart';
 import '../Screens/splash_screen/loader_screen.dart';
@@ -108,14 +105,14 @@ Route generatroutecustomRoute(
         reverseDuration: const Duration(milliseconds: 200),
       );
 
-    case 'signup':
-      return PageTransition(
-        child: const SteponeScreen(),
-        type: PageTransitionType.bottomToTop,
-        alignment: Alignment.center,
-        duration: const Duration(milliseconds: 300),
-        reverseDuration: const Duration(milliseconds: 200),
-      );
+    // case 'signup':
+    //   return PageTransition(
+    //     child: const SteponeScreen(),
+    //     type: PageTransitionType.bottomToTop,
+    //     alignment: Alignment.center,
+    //     duration: const Duration(milliseconds: 300),
+    //     reverseDuration: const Duration(milliseconds: 200),
+    //   );
 
     // case 'Step2':
     //   return PageTransition(
@@ -135,7 +132,7 @@ Route generatroutecustomRoute(
     //     reverseDuration: const Duration(milliseconds: 200),
     //   );
 
-    case 'Step4':
+    case 'sourceOfWealthScreen':
       return PageTransition(
         child: const SourceOfWealthScreen(),
         type: PageTransitionType.rightToLeftWithFade,
@@ -144,7 +141,7 @@ Route generatroutecustomRoute(
         reverseDuration: const Duration(milliseconds: 200),
       );
 
-    case 'Shippingaddress':
+    case 'shippingAddressScreen':
       return PageTransition(
         child: const ShippingAddressScreen(),
         type: PageTransitionType.bottomToTop,
@@ -153,14 +150,14 @@ Route generatroutecustomRoute(
         reverseDuration: const Duration(milliseconds: 200),
       );
 
-    case 'verifyotp':
-      return PageTransition(
-        child: const VerifyemailScreen(),
-        type: PageTransitionType.bottomToTop,
-        alignment: Alignment.center,
-        duration: const Duration(milliseconds: 300),
-        reverseDuration: const Duration(milliseconds: 200),
-      );
+    // case 'verifyotp':
+    //   return PageTransition(
+    //     child: const VerifyemailScreen(),
+    //     type: PageTransitionType.bottomToTop,
+    //     alignment: Alignment.center,
+    //     duration: const Duration(milliseconds: 300),
+    //     reverseDuration: const Duration(milliseconds: 200),
+    //   );
 
     // case 'firstkyc':
     //   return PageTransition(
@@ -182,14 +179,14 @@ Route generatroutecustomRoute(
 
     case 'setPinScreen':
       return PageTransition(
-        child: const SetpinScreen(),
+        child: const SetPinScreen(),
         type: PageTransitionType.bottomToTop,
         alignment: Alignment.center,
         duration: const Duration(milliseconds: 300),
         reverseDuration: const Duration(milliseconds: 200),
       );
 
-    case 'planscreen':
+    case 'planScreen':
       return PageTransition(
         child: const PlanScreen(),
         type: PageTransitionType.bottomToTop,
@@ -200,7 +197,7 @@ Route generatroutecustomRoute(
 
     case 'getPinScreen':
       return PageTransition(
-        child: const GetpinScreen(),
+        child: const GetPinScreen(),
         type: PageTransitionType.bottomToTop,
         alignment: Alignment.center,
         duration: const Duration(milliseconds: 300),
@@ -216,7 +213,7 @@ Route generatroutecustomRoute(
         reverseDuration: const Duration(milliseconds: 200),
       );
 
-    case 'donescreen':
+    case 'doneScreen':
       return PageTransition(
         child: const DoneScreen(),
         type: PageTransitionType.bottomToTop,
@@ -439,6 +436,7 @@ Route generatroutecustomRoute(
         duration: const Duration(milliseconds: 300),
         reverseDuration: const Duration(milliseconds: 200),
       );
+
     // case 'ibanKycScreen':
     //   return PageTransition(
     //     child: const IbanKycScreen(),

@@ -7,17 +7,20 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:syncfusion_flutter_signaturepad/signaturepad.dart';
-
-import '../../cutom_weidget/cutom_progress_bar.dart';
-import '../../cutom_weidget/selectsourcefund.dart';
-import '../../cutom_weidget/text_uploadimages.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/input_fields/defult_input_field_with_title_widget.dart';
+import '../../widgets/selectsourcefund.dart';
+import '../../widgets/text_uploadimages.dart';
 import '../../widgets/toast/custom_toast.dart';
 import '../Sign_up_screens/bloc/signup_bloc.dart';
+
+// ✅ localization only
+import '../../l10n/app_localizations.dart';
 
 class SourceOfWealthScreen extends StatefulWidget {
   const SourceOfWealthScreen({super.key});
@@ -38,7 +41,7 @@ class _SourceOfWealthScreenState extends State<SourceOfWealthScreen> {
   final SignupBloc _signupBloc = SignupBloc();
 
   String _signatureB64 = '';
-  String _signLabel = 'Tap to add signature';
+  String _signLabel = '';
   XFile? _image;
   bool _submitting = false;
 
@@ -51,7 +54,6 @@ class _SourceOfWealthScreenState extends State<SourceOfWealthScreen> {
 
   Future<void> _requestPermission() async {
     final photos = await Permission.photos.request();
-    // On Android, photos may be denied. Try storage as fallback.
     if (!photos.isGranted) {
       await Permission.storage.request();
     }
@@ -59,19 +61,19 @@ class _SourceOfWealthScreenState extends State<SourceOfWealthScreen> {
 
   bool get _canSubmit =>
       !_submitting &&
-      _occupation.text.trim().isNotEmpty &&
-      _fund.text.trim().isNotEmpty &&
-      _image != null &&
-      _signatureB64.isNotEmpty;
+          _occupation.text.trim().isNotEmpty &&
+          _fund.text.trim().isNotEmpty &&
+          _image != null &&
+          _signatureB64.isNotEmpty;
 
-  void _recheck() => setState(() {}); // recompute enabled state
+  void _recheck() => setState(() {});
 
-  Future<void> _openSignatureDialog() async {
+  Future<void> _openSignatureDialog(AppLocalizations t) async {
     await showDialog(
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          title: const Text('Sign Here', textAlign: TextAlign.center),
+          title: DynText(t.signHere, textAlign: TextAlign.center),
           content: SizedBox(
             width: 300,
             child: Column(
@@ -100,20 +102,20 @@ class _SourceOfWealthScreenState extends State<SourceOfWealthScreen> {
               onPressed: () {
                 _signatureKey.currentState?.clear();
               },
-              child: const Text('Reset'),
+              child: DynText(t.resetButton),
             ),
             ElevatedButton(
               onPressed: () async {
                 final img =
-                    await _signatureKey.currentState?.toImage(pixelRatio: 3.0);
+                await _signatureKey.currentState?.toImage(pixelRatio: 3.0);
                 if (img == null) return;
                 final bytes =
-                    await img.toByteData(format: ui.ImageByteFormat.png);
+                await img.toByteData(format: ui.ImageByteFormat.png);
                 if (bytes == null) return;
                 _signatureB64 = base64Encode(bytes.buffer.asUint8List());
                 Navigator.pop(ctx);
               },
-              child: const Text('Submit'),
+              child: DynText(t.submitButton),
             ),
           ],
         );
@@ -122,7 +124,7 @@ class _SourceOfWealthScreenState extends State<SourceOfWealthScreen> {
 
     if (_signatureB64.isNotEmpty) {
       setState(() {
-        _signLabel = 'Thanks for adding your signature';
+        _signLabel = t.signatureAdded;
       });
       _recheck();
     }
@@ -167,6 +169,10 @@ class _SourceOfWealthScreenState extends State<SourceOfWealthScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
+    _signLabel = _signLabel.isEmpty ? t.tapToAddSignature : _signLabel;
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       resizeToAvoidBottomInset: true,
@@ -176,12 +182,12 @@ class _SourceOfWealthScreenState extends State<SourceOfWealthScreen> {
           listener: (context, state) {
             if (state.statusModel?.status == 1) {
               CustomToast.showSuccess(
-                  context, "Thank You!", state.statusModel!.message!);
+                  context, t.thankYouTitle, state.statusModel!.message!);
               Navigator.pushNamedAndRemoveUntil(
                   context, 'profileScreen', (route) => false);
             } else if (state.statusModel?.status == 0) {
               CustomToast.showError(
-                  context, "Sorry!", state.statusModel!.message!);
+                  context, t.sorryTitle, state.statusModel!.message!);
               _submitting = false;
               _recheck();
             }
@@ -189,78 +195,59 @@ class _SourceOfWealthScreenState extends State<SourceOfWealthScreen> {
           child: BlocBuilder<SignupBloc, SignupState>(
             bloc: _signupBloc,
             builder: (context, state) {
-              final funds = state.sourceFund?.soruceFund ?? const <String>[];
-
               return Container(
-                width: double.infinity,
-                height: double.infinity,
                 padding: const EdgeInsets.only(left: 16, right: 16, top: 40),
                 child: ProgressHUD(
                   inAsyncCall: state.isloading,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Padding(
-                        padding: const EdgeInsets.only(top: 10),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            DefaultBackButtonWidget(
-                                onTap: () => Navigator.pop(context)),
-                            const SizedBox(width: 20),
-                          ],
-                        ),
-                      ),
+                      DefaultBackButtonWidget(
+                          onTap: () => Navigator.pop(context)),
                       const SizedBox(height: 15),
-                      Text("Source Of Wealth Declaration",
+                      DynText(t.sourceOfWealthTitle,
                           style: CustomStyle.loginTitleStyle),
                       const SizedBox(height: 22),
-
-                      // Form inside Expanded. ListView provides scrolling. No overflow.
                       Expanded(
                         child: Form(
                           key: _formKey,
                           child: ListView(
-                            padding: EdgeInsets.zero,
                             children: [
                               DefaultInputFieldWithTitleWidget(
                                 controller: _occupation,
-                                title: 'Your occupations ?',
-                                hint: 'Write your occupations',
-                                isEmail: false,
+                                title: t.occupationTitle,
+                                hint: t.occupationHint,
                                 keyboardType: TextInputType.name,
-                                autofocus: true,
+                                isEmail: false,
                                 isPassword: false,
                                 onChanged: (_) => _recheck(),
                               ),
                               inputselectsource(
                                 controller: _fund,
-                                hint: 'Source of funds',
-                                label: 'Source of funds',
-                                listItems: state.sourceFund!.soruceFund!,
-                                selectString: 'Source of funds',
-                                // if your widget exposes onChanged, wire it to _recheck
+                                hint: t.sourceOfFunds,
+                                label: t.sourceOfFunds,
+                                listItems:
+                                state.sourceFund!.soruceFund!,
+                                selectString: t.sourceOfFunds,
                               ),
                               Inputuploadimage(
                                 controller: _imageCtrl,
-                                hint: 'Upload image',
+                                hint: t.uploadImage,
+                                label: t.proofOfIncome,
                                 isEmail: false,
                                 ispassword: false,
-                                label: 'Proof of income',
                                 ontap: _pickImage,
                               ),
                               const SizedBox(height: 8),
                               InkWell(
-                                onTap: _openSignatureDialog,
+                                onTap: () => _openSignatureDialog(t),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      "Tap to add Signature",
+                                    DynText(
+                                      t.tapToAddSignature,
                                       style: GoogleFonts.inter(
                                         fontSize: 14,
-                                        color: CustomColor
-                                            .inputFieldTitleTextColor,
                                         fontWeight: FontWeight.w500,
                                       ),
                                     ),
@@ -272,28 +259,9 @@ class _SourceOfWealthScreenState extends State<SourceOfWealthScreen> {
                                         borderRadius: BorderRadius.circular(10),
                                         color: Colors.white,
                                       ),
-                                      padding: const EdgeInsets.all(8),
-                                      child: Container(
-                                        width: double.infinity,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10),
-                                          color: CustomColor.black
-                                              .withOpacity(0.1),
-                                        ),
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 12, vertical: 8),
-                                        child: Text(
-                                          _signLabel,
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                          textAlign: TextAlign.center,
-                                          style: GoogleFonts.inter(
-                                            color: CustomColor.black,
-                                            fontSize: 14,
-                                          ),
-                                        ),
+                                      child: DynText(
+                                        _signLabel,
+                                        textAlign: TextAlign.center,
                                       ),
                                     ),
                                   ],
@@ -302,10 +270,10 @@ class _SourceOfWealthScreenState extends State<SourceOfWealthScreen> {
                               const SizedBox(height: 20),
                               PrimaryButtonWidget(
                                 onPressed: _canSubmit ? _submit : null,
-                                buttonText:
-                                    _submitting ? 'Submitting...' : 'Continue',
+                                buttonText: _submitting
+                                    ? t.submitting
+                                    : t.continueButton,
                               ),
-                              const SizedBox(height: 16),
                             ],
                           ),
                         ),

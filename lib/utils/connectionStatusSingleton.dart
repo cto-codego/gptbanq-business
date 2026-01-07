@@ -7,7 +7,7 @@ import 'package:flutter/cupertino.dart';
 class ConnectionStatusSingleton {
   //This creates the single instance by calling the `_internal` constructor specified below
   static final ConnectionStatusSingleton _singleton =
-      ConnectionStatusSingleton._internal();
+  ConnectionStatusSingleton._internal();
 
   ConnectionStatusSingleton._internal();
 
@@ -90,29 +90,29 @@ class ConnectionStatusSingleton {
       hasConnection = false;
       connectionChangeController.add(false);
     }
-    // debugPrint(hasConnection);
+    // print(hasConnection);
     return hasConnection;
   }
 
   Future<bool> _ifConnectionHaveEnoughSpeed(bool isFromSync) async {
     try {
       final result =
-          await InternetAddress.lookup('www.google.com').timeout(const Duration(
+      await InternetAddress.lookup('www.google.com').timeout(const Duration(
         milliseconds: 100,
       ));
       if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
-        // debugPrint('Has Connection');
+        // print('Has Connection');
         hasConnection = true;
       } else {
-        //  debugPrint('No Connection');
+        //  print('No Connection');
         hasConnection = false;
       }
     } on SocketException catch (_) {
-      // debugPrint('No Connection');
+      // print('No Connection');
       if (!isFromSync) {} //Get.dialog(internetNotAvailableDialoge());
       return false;
     } on TimeoutException catch (_) {
-      // debugPrint('No Connection');
+      // print('No Connection');
       if (!isFromSync) {} // Get.dialog(internetNotAvailableDialoge());
       return false;
     }

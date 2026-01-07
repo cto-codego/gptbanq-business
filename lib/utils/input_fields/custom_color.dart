@@ -106,5 +106,5 @@ class CustomColor {
 
   static const Color rgbColor = Color.fromRGBO(251, 102, 58, 0.5);
   static Color unselectedItemColor =
-      const Color.fromRGBO(255, 255, 255, 1).withOpacity(0.1);
+      const Color.fromRGBO(255, 255, 255, 1).withValues(alpha:0.1);
 }

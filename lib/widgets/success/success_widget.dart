@@ -4,7 +4,8 @@ import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../constant_string/User.dart';
+import '../../keys/User.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/custom_style.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../buttons/primary_button_widget.dart';
@@ -88,15 +89,15 @@ class _SuccessWidgetState extends State<SuccessWidget> {
               ),
               Padding(
                 padding: const EdgeInsets.only(top: 10),
-                child: Text(
+                child: DynText(
                   widget.title,
                   textAlign: TextAlign.center,
                   style: CustomStyle.loginTitleStyle,
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(bottom: 10, top: 7),
-                child: Text(
+                padding: const EdgeInsets.only(bottom: 10, top: 10),
+                child: DynText(
                   widget.subTitle,
                   textAlign: TextAlign.center,
                   style: CustomStyle.loginSubTitleStyle,
@@ -128,7 +129,7 @@ class _SuccessWidgetState extends State<SuccessWidget> {
             Navigator.pushNamedAndRemoveUntil(
                 context, 'dashboard', (route) => false);
           }),
-          Text(
+          DynText(
             '',
             style: GoogleFonts.inter(
                 color: CustomColor.black,

@@ -4,6 +4,7 @@ class AppConfig {
   static String subBaseUrl = "https://api7645348654.codegotech.com/biban";
   static String subBaseUrl2 = "https://api7645348654.codegotech.com/faceapi/";
 
+
   // For cardapi
 
   static String baseUrl2 = "https://api7645348654.codegotech.com/new_cardapi/";
@@ -470,6 +471,10 @@ class AppConfig {
 
   //notification
   static const String updateNotificationStatus = 'iban_updateNotificationStatus';
+
+
+  // language section
+  static const String languageApi = 'iban_updateLang';
 
 
 }

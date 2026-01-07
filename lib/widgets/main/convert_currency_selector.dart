@@ -2,9 +2,13 @@
 
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../Config/locale_cubit.dart';
+import '../../translation/dynamic_translator.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../buttons/custom_icon_button_widget.dart';
@@ -13,7 +17,10 @@ import '../custom_image_widget.dart';
 class ConvertCurrencySelector extends StatefulWidget {
   final TextEditingController controller;
   final String label;
+
+  /// Base (English) hint
   final String hint;
+
   final List currencies;
   final Function(String?)? onChanged;
 
@@ -31,27 +38,85 @@ class ConvertCurrencySelector extends StatefulWidget {
 }
 
 class _ConvertCurrencySelectorState extends State<ConvertCurrencySelector> {
-  FocusNode myFocusNode = FocusNode();
+  final FocusNode myFocusNode = FocusNode();
+
   bool isBorderHighlighted = false;
   String searchQuery = '';
+
+  // ---- translated strings (for hintText) ----
+  String _hintTr = '';
+  String _searchHintTr = '';
+  String? _lastLocaleTag;
+  bool _loading = false;
 
   @override
   void initState() {
     super.initState();
-    myFocusNode.addListener(() {
-      setState(() {});
-    });
+    myFocusNode.addListener(() => setState(() {}));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final localeTag = context.watch<LocaleCubit>().state.toLanguageTag();
+    if (_lastLocaleTag != localeTag) {
+      _lastLocaleTag = localeTag;
+      _loadHints(localeTag);
+    }
+  }
+
+  Future<void> _loadHints(String localeTag) async {
+    if (_loading) return;
+    _loading = true;
+
+    try {
+      final translator = context.read<DynamicTranslator>();
+
+      // optional: reduce first-time lag
+      await translator.predownloadTargetModel(localeTag);
+
+      final hintOut = await translator.translateTo(
+        widget.hint,
+        localeTag,
+        detectSource: false,
+        sourceBcp47: 'en',
+      );
+
+      final searchOut = await translator.translateTo(
+        'Search Currency',
+        localeTag,
+        detectSource: false,
+        sourceBcp47: 'en',
+      );
+
+      if (!mounted) return;
+      setState(() {
+        _hintTr = hintOut;
+        _searchHintTr = searchOut;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _hintTr = widget.hint;
+        _searchHintTr = 'Search Currency';
+      });
+    } finally {
+      _loading = false;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final hint = _hintTr.isNotEmpty ? _hintTr : widget.hint;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Label for the input field
         Padding(
           padding: const EdgeInsets.only(top: 10, bottom: 5),
-          child: Text(
+          child: DynText(
             widget.label,
             style: GoogleFonts.inter(
               color: myFocusNode.hasFocus
@@ -62,6 +127,7 @@ class _ConvertCurrencySelectorState extends State<ConvertCurrencySelector> {
             ),
           ),
         ),
+
         // Main TextFormField that triggers the bottom sheet
         TextFormField(
           controller: widget.controller,
@@ -73,7 +139,7 @@ class _ConvertCurrencySelectorState extends State<ConvertCurrencySelector> {
           style: CustomStyle.loginInputTextStyle,
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.all(16),
-            hintText: widget.hint,
+            hintText: hint, // ✅ dynamic
             hintStyle: CustomStyle.loginInputTextHintStyle,
             filled: true,
             fillColor: myFocusNode.hasFocus
@@ -99,7 +165,7 @@ class _ConvertCurrencySelectorState extends State<ConvertCurrencySelector> {
               padding: const EdgeInsets.all(15.0),
               child: SvgPicture.asset(
                 StaticAssets.chevronDown,
-                colorFilter: ColorFilter.mode(
+                colorFilter: const ColorFilter.mode(
                   CustomColor.black,
                   BlendMode.srcIn,
                 ),
@@ -113,11 +179,14 @@ class _ConvertCurrencySelectorState extends State<ConvertCurrencySelector> {
   }
 
   void _showCurrencySelectionSheet(BuildContext context) {
-    showModalBottomSheet(useSafeArea: true,
+    final searchHint = _searchHintTr.isNotEmpty ? _searchHintTr : 'Search Currency';
+
+    showModalBottomSheet(
+      useSafeArea: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: CustomColor.whiteColor,
-      barrierColor: Colors.black.withOpacity(0.2),
+      barrierColor: Colors.black.withValues(alpha:0.2),
       builder: (context) {
         return StatefulBuilder(
           builder: (buildContext, setState) {
@@ -138,12 +207,13 @@ class _ConvertCurrencySelectorState extends State<ConvertCurrencySelector> {
               ),
               child: Column(
                 children: [
-                  // Header with close button and title
                   _buildSheetHeader(context),
                   const SizedBox(height: 20),
+
                   // Search bar
-                  _buildSearchField(setState),
+                  _buildSearchField(setState, searchHint),
                   const SizedBox(height: 10),
+
                   // Currency list view
                   Expanded(
                     child: ListView.builder(
@@ -162,7 +232,7 @@ class _ConvertCurrencySelectorState extends State<ConvertCurrencySelector> {
     );
   }
 
-  // Builds the header for the bottom sheet
+  // Header
   Row _buildSheetHeader(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -171,7 +241,7 @@ class _ConvertCurrencySelectorState extends State<ConvertCurrencySelector> {
           onTap: () => Navigator.pop(context),
           svgAssetPath: StaticAssets.closeBlack,
         ),
-        Text(
+        DynText(
           'Select Currency',
           style: GoogleFonts.inter(
             color: CustomColor.primaryColor,
@@ -184,28 +254,26 @@ class _ConvertCurrencySelectorState extends State<ConvertCurrencySelector> {
     );
   }
 
-  // Builds the search field within the bottom sheet
-  TextField _buildSearchField(StateSetter setState) {
+  // Search field
+  TextField _buildSearchField(StateSetter setState, String hint) {
     return TextField(
       onChanged: (value) {
-        setState(() {
-          searchQuery = value;
-        });
+        setState(() => searchQuery = value);
       },
       decoration: InputDecoration(
-        hintText: "Search Currency",
+        hintText: hint, // ✅ dynamic
         hintStyle: CustomStyle.loginInputTextHintStyle,
         filled: true,
         fillColor: CustomColor.primaryInputHintColor,
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
+          borderSide: const BorderSide(
             color: CustomColor.primaryInputHintBorderColor,
             width: 1,
           ),
           borderRadius: BorderRadius.circular(12),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
+          borderSide: const BorderSide(
             color: CustomColor.primaryInputHintBorderColor,
             width: 1,
           ),
@@ -223,16 +291,15 @@ class _ConvertCurrencySelectorState extends State<ConvertCurrencySelector> {
     );
   }
 
-  // Builds individual currency list items
+  // Currency item
   Widget _buildCurrencyItem(currency) {
     return InkWell(
       onTap: () {
         Navigator.pop(context);
         widget.controller.text = currency.convertCurrencyList;
-        setState(() {
-          isBorderHighlighted = true;
-        });
-        // Trigger the onChanged callback
+
+        setState(() => isBorderHighlighted = true);
+
         if (widget.onChanged != null) {
           widget.onChanged!(currency.convertCurrencyList);
         }
@@ -251,7 +318,7 @@ class _ConvertCurrencySelectorState extends State<ConvertCurrencySelector> {
           children: [
             Image.network(currency.flag ?? '', width: 24, height: 24),
             const SizedBox(width: 10),
-            Text(
+            DynText(
               currency.convertCurrencyList,
               style: GoogleFonts.inter(
                 color: CustomColor.black,

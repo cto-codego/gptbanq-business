@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanqbusiness/widgets/custom_loading/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,6 +8,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../Config/bloc/app_bloc.dart';
 import '../../../../Config/bloc/app_respotary.dart';
+import '../../../../l10n/app_localizations.dart'; // <-- NEW (localization)
+import '../../../../translation/dyn_text.dart';
 import '../../../../utils/input_fields/custom_color.dart';
 import '../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../widgets/buttons/primary_button_widget.dart';
@@ -17,11 +19,12 @@ import '../../bloc/signup_bloc.dart';
 import '../id_verify/capture_view_back_screen.dart';
 
 class FrontPreviewScreen extends StatefulWidget {
-  const FrontPreviewScreen(
-      {super.key,
-      this.idCapture,
-      required this.isPassport,
-      required this.title});
+  const FrontPreviewScreen({
+    super.key,
+    this.idCapture,
+    required this.isPassport,
+    required this.title,
+  });
 
   final File? idCapture;
   final bool isPassport;
@@ -33,7 +36,7 @@ class FrontPreviewScreen extends StatefulWidget {
 
 class _FrontPreviewScreenState extends State<FrontPreviewScreen> {
   final SignupBloc _kycIdVerifyBloc = SignupBloc();
-  AppRespo appRespo = AppRespo();
+  final AppRespo appRespo = AppRespo();
   final AppBloc _appBloc = AppBloc();
 
   @override
@@ -45,6 +48,8 @@ class _FrontPreviewScreenState extends State<FrontPreviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return BlocListener(
       bloc: _kycIdVerifyBloc,
       listener: (context, SignupState state) async {
@@ -53,7 +58,7 @@ class _FrontPreviewScreenState extends State<FrontPreviewScreen> {
               context, 'kycStartScreen', (route) => false);
         } else if (state.kycIdVerifyModel?.status == 0) {
           CustomToast.showError(
-              context, "Sorry!", state.kycIdVerifyModel!.message!);
+              context, t.sorryTitle, state.kycIdVerifyModel!.message!);
         }
       },
       child: Scaffold(
@@ -67,7 +72,7 @@ class _FrontPreviewScreenState extends State<FrontPreviewScreen> {
                 child: Container(
                   width: double.maxFinite,
                   height: double.maxFinite,
-                  margin: EdgeInsets.only(left: 16, right: 16, top: 40),
+                  margin: const EdgeInsets.only(left: 16, right: 16, top: 40),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -77,58 +82,56 @@ class _FrontPreviewScreenState extends State<FrontPreviewScreen> {
                           DefaultBackButtonWidget(onTap: () {
                             Navigator.pop(context);
                           }),
-                          Container()
+                          Container(),
                         ],
                       ),
                       Column(
                         children: [
                           Container(
                             margin: const EdgeInsets.all(5),
-                            child: Text(widget.title,
-                                textAlign: TextAlign.center,
-                                style: GoogleFonts.inter(
-                                  color: Colors.black,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                )),
+                            child: DynText(
+                              widget.title,
+                              textAlign: TextAlign.center,
+                              style: GoogleFonts.inter(
+                                color: Colors.black,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
                           ),
                           Container(
                             height: MediaQuery.of(context).size.height * 0.55,
                             margin: const EdgeInsets.all(15),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(
-                                    width: 3,
-                                    color: CustomColor.primaryColor
-                                        .withOpacity(0.4)),
-                                image: DecorationImage(
-                                  fit: BoxFit.contain,
-                                  image: FileImage(widget.idCapture!),
-                                )),
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                width: 3,
+                                color:
+                                    CustomColor.primaryColor.withValues(alpha:0.4),
+                              ),
+                              image: DecorationImage(
+                                fit: BoxFit.contain,
+                                image: FileImage(widget.idCapture!),
+                              ),
+                            ),
                           ),
                         ],
                       ),
                       Column(
                         children: [
                           SecondaryButtonWidget(
-                            onPressed: () {
-                              Navigator.pop(context);
-                            },
-                            buttonText: 'Retake',
+                            onPressed: () => Navigator.pop(context),
+                            buttonText: t.cameraRetake,
                             apiBackgroundColor: CustomColor.whiteColor,
                           ),
-                          widget.isPassport == true
+                          widget.isPassport
                               ? PrimaryButtonWidget(
-                                  onPressed: () async {
-                                    // String imagePath = widget.idCapture!.path;
-
-                                    // Save the image bytes to your data manager
+                                  onPressed: () {
                                     UserDataManager().passportImageSave(
                                         widget.idCapture!.path);
-
                                     _kycIdVerifyBloc.add(KycIdVerifyEvent());
                                   },
-                                  buttonText: "Submit",
+                                  buttonText: t.commonSubmit, // <-- localized
                                 )
                               : PrimaryButtonWidget(
                                   onPressed: () async {
@@ -153,7 +156,7 @@ class _FrontPreviewScreenState extends State<FrontPreviewScreen> {
                                       ),
                                     );
                                   },
-                                  buttonText: "Continue",
+                                  buttonText: t.continueButton,
                                 ),
                         ],
                       ),

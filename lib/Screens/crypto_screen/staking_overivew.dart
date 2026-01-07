@@ -5,7 +5,6 @@ import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/new_stake_scrreen.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/profit_log_screen.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/stake_screen.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
@@ -13,17 +12,25 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/toast/custom_toast.dart';
 
+// 🔹 localization
+import '../../l10n/app_localizations.dart';
+
 class StakingOverviewScreen extends StatefulWidget {
-  StakingOverviewScreen(
-      {super.key, required this.symbol, this.isBackToInvestmentMenu = false});
+  const StakingOverviewScreen({
+    super.key,
+    required this.symbol,
+    this.isBackToInvestmentMenu = false,
+  });
 
   final String symbol;
-  bool isBackToInvestmentMenu;
+  final bool isBackToInvestmentMenu;
 
   @override
   State<StakingOverviewScreen> createState() => _StakingOverviewScreenState();
@@ -53,6 +60,8 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       body: BlocListener(
@@ -60,13 +69,13 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
           listener: (context, CryptoState state) async {
             if (state.statusModel != null && state.statusModel?.status == 0) {
               CustomToast.showError(
-                  context, "Sorry!", state.statusModel!.message!);
+                  context, t.commonSorryTitle, state.statusModel!.message!);
             }
 
             if (state.stakeStopModel != null &&
                 state.stakeStopModel!.status == 1) {
               CustomToast.showSuccess(
-                  context, "Hey!!", state.statusModel!.message!);
+                  context, t.heyTitle, state.statusModel!.message!);
             }
           },
           child: BlocBuilder(
@@ -93,15 +102,18 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                 children: [
                                   DefaultBackButtonWidget(onTap: () {
                                     if (widget.isBackToInvestmentMenu == true) {
-                                      Navigator.pushNamedAndRemoveUntil(
-                                          context, 'investmentMenuScreen', (r) => false);
+                                      Navigator.pushNamedAndRemoveUntil(context,
+                                          'investmentMenuScreen', (r) => false);
                                     } else {
                                       Navigator.pushNamedAndRemoveUntil(context,
                                           'investmentScreen', (route) => false);
                                     }
                                   }),
-                                  Text(
-                                    "${state.stakeOverviewModel!.overview!.symbol!} Staking Overview",
+                                  DynText(
+                                    t.stakingOverviewTitle(
+                                      state.stakeOverviewModel!.overview!
+                                          .symbol!,
+                                    ),
                                     style: GoogleFonts.inter(
                                         color: CustomColor.black,
                                         fontSize: 18,
@@ -124,15 +136,15 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                           height: 80,
                                           margin: const EdgeInsets.symmetric(
                                               horizontal: 5, vertical: 5),
-                                          padding: EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                               horizontal: 16, vertical: 8),
                                           decoration: BoxDecoration(
                                             borderRadius:
                                                 const BorderRadius.all(
                                               Radius.circular(10),
                                             ),
-                                            color: CustomColor
-                                                .hubContainerBgColor, // Using hex color with opacity
+                                            color:
+                                                CustomColor.hubContainerBgColor,
                                           ),
                                           child: Column(
                                             mainAxisAlignment:
@@ -151,8 +163,8 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                       height: 18,
                                                     ),
                                                   ),
-                                                  Text(
-                                                    "Total Amount",
+                                                  DynText(
+                                                    t.stakingTotalAmount,
                                                     textAlign: TextAlign.center,
                                                     style: GoogleFonts.inter(
                                                         color: CustomColor
@@ -168,7 +180,7 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                   .overview!
                                                   .totalAmount!
                                                   .isNotEmpty)
-                                                Text(
+                                                DynText(
                                                   "${state.stakeOverviewModel!.overview!.totalAmount!.toString()}  ${state.stakeOverviewModel!.overview!.symbol!.toString()} ",
                                                   textAlign: TextAlign.center,
                                                   style: GoogleFonts.inter(
@@ -186,15 +198,15 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                           height: 80,
                                           margin: const EdgeInsets.symmetric(
                                               horizontal: 5, vertical: 5),
-                                          padding: EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                               horizontal: 16, vertical: 8),
                                           decoration: BoxDecoration(
                                             borderRadius:
                                                 const BorderRadius.all(
                                               Radius.circular(10),
                                             ),
-                                            color: CustomColor
-                                                .hubContainerBgColor, // Using hex color with opacity
+                                            color:
+                                                CustomColor.hubContainerBgColor,
                                           ),
                                           child: Column(
                                             mainAxisAlignment:
@@ -213,8 +225,8 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                       height: 18,
                                                     ),
                                                   ),
-                                                  Text(
-                                                    "Total Profit",
+                                                  DynText(
+                                                    t.stakingTotalProfit,
                                                     textAlign: TextAlign.center,
                                                     style: GoogleFonts.inter(
                                                         color: CustomColor
@@ -225,7 +237,7 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                   ),
                                                 ],
                                               ),
-                                              Text(
+                                              DynText(
                                                 "${state.stakeOverviewModel!.overview!.totalProfit!}  ${state.stakeOverviewModel!.overview!.symbol!} ",
                                                 textAlign: TextAlign.center,
                                                 style: GoogleFonts.inter(
@@ -247,15 +259,15 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                           height: 80,
                                           margin: const EdgeInsets.symmetric(
                                               horizontal: 5, vertical: 5),
-                                          padding: EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                               horizontal: 16, vertical: 8),
                                           decoration: BoxDecoration(
                                             borderRadius:
                                                 const BorderRadius.all(
                                               Radius.circular(10),
                                             ),
-                                            color: CustomColor
-                                                .hubContainerBgColor, // Using hex color with opacity
+                                            color:
+                                                CustomColor.hubContainerBgColor,
                                           ),
                                           child: Column(
                                             mainAxisAlignment:
@@ -275,8 +287,8 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                     ),
                                                   ),
                                                   Expanded(
-                                                    child: Text(
-                                                      "This Month's Profit",
+                                                    child: DynText(
+                                                      t.stakingThisMonthProfit,
                                                       textAlign:
                                                           TextAlign.center,
                                                       style: GoogleFonts.inter(
@@ -291,7 +303,7 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                               ),
                                               if (state.stakeOverviewModel!
                                                   .thismonthprofit!.isNotEmpty)
-                                                Text(
+                                                DynText(
                                                   "${state.stakeOverviewModel!.thismonthprofit}  ${state.stakeOverviewModel!.overview!.symbol!.toString()} ",
                                                   textAlign: TextAlign.center,
                                                   style: GoogleFonts.inter(
@@ -309,15 +321,15 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                           height: 80,
                                           margin: const EdgeInsets.symmetric(
                                               horizontal: 5, vertical: 5),
-                                          padding: EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                               horizontal: 16, vertical: 8),
                                           decoration: BoxDecoration(
                                             borderRadius:
                                                 const BorderRadius.all(
                                               Radius.circular(10),
                                             ),
-                                            color: CustomColor
-                                                .hubContainerBgColor, // Using hex color with opacity
+                                            color:
+                                                CustomColor.hubContainerBgColor,
                                           ),
                                           child: Column(
                                             mainAxisAlignment:
@@ -336,8 +348,8 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                       height: 18,
                                                     ),
                                                   ),
-                                                  Text(
-                                                    "Daily Profit",
+                                                  DynText(
+                                                    t.stakingDailyProfit,
                                                     textAlign: TextAlign.center,
                                                     style: GoogleFonts.inter(
                                                         color: CustomColor
@@ -348,7 +360,7 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                   ),
                                                 ],
                                               ),
-                                              Text(
+                                              DynText(
                                                 "${state.stakeOverviewModel!.dailyprofit!}  ${state.stakeOverviewModel!.overview!.symbol!} ",
                                                 textAlign: TextAlign.center,
                                                 style: GoogleFonts.inter(
@@ -455,8 +467,8 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                             BoxDecoration(
                                                           color: const Color(
                                                                   0xFF263159)
-                                                              .withOpacity(
-                                                                  0.05),
+                                                              .withValues(
+                                                                  alpha: 0.05),
                                                           shape:
                                                               BoxShape.circle,
                                                         ),
@@ -471,22 +483,23 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                         .stakeOverviewModel!
                                                         .stakingProfit!
                                                         .isNotEmpty)
-                                                      Text(
+                                                      DynText(
                                                         state
                                                             .stakeOverviewModel!
                                                             .stakingProfit!,
-                                                        style: const TextStyle(
-                                                            color: Colors.white,
-                                                            fontSize: 14,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                            fontFamily: 'pop'),
+                                                        style:
+                                                            GoogleFonts.inter(
+                                                          color: Colors.white,
+                                                          fontSize: 14,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                        ),
                                                       ),
                                                   ],
                                                 ))
                                             : Container(),
-                            Text(
-                              "Stake Logs",
+                            DynText(
+                              t.stakingLogsTitle,
                               style: GoogleFonts.inter(
                                   color: CustomColor.black,
                                   fontSize: 16,
@@ -538,8 +551,11 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                               CrossAxisAlignment
                                                                   .start,
                                                           children: [
-                                                            Text(
-                                                              "Invest: ${log.amount}  ${log.coin}",
+                                                            DynText(
+                                                              t.logInvest(
+                                                                "${log.amount}",
+                                                                "${log.coin}",
+                                                              ),
                                                               style: GoogleFonts.inter(
                                                                   color:
                                                                       CustomColor
@@ -549,8 +565,11 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                                       FontWeight
                                                                           .w500),
                                                             ),
-                                                            Text(
-                                                              "Profit:  ${log.totalProfit}  ${log.coin}",
+                                                            DynText(
+                                                              t.logProfit(
+                                                                "${log.totalProfit}",
+                                                                "${log.coin}",
+                                                              ),
                                                               style: GoogleFonts.inter(
                                                                   color:
                                                                       CustomColor
@@ -560,8 +579,10 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                                       FontWeight
                                                                           .w500),
                                                             ),
-                                                            Text(
-                                                              "Period: ${log.period}",
+                                                            DynText(
+                                                              t.logPeriod(
+                                                                "${log.period}",
+                                                              ),
                                                               style: GoogleFonts.inter(
                                                                   color: CustomColor
                                                                       .primaryTextHintColor,
@@ -570,8 +591,10 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                                       FontWeight
                                                                           .w500),
                                                             ),
-                                                            Text(
-                                                              "Status: ${log.status}",
+                                                            DynText(
+                                                              t.logStatus(
+                                                                "${log.status}",
+                                                              ),
                                                               style: GoogleFonts.inter(
                                                                   color: CustomColor
                                                                       .primaryTextHintColor,
@@ -600,10 +623,10 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                                           .noHeader,
                                                                   animType: AnimType
                                                                       .bottomSlide,
-                                                                  title:
-                                                                      "Do you want to stop?",
-                                                                  desc:
-                                                                      "You will lose profit.",
+                                                                  title: t
+                                                                      .stakingStopDialogTitle,
+                                                                  desc: t
+                                                                      .stakingStopDialogDesc,
                                                                   titleTextStyle: GoogleFonts.inter(
                                                                       fontSize:
                                                                           20,
@@ -620,12 +643,12 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                                               .w500,
                                                                       color: CustomColor
                                                                           .black
-                                                                          .withOpacity(
-                                                                              0.7)),
+                                                                          .withValues(
+                                                                              alpha: 0.7)),
                                                                   btnCancelText:
-                                                                      'cancel',
-                                                                  btnOkText:
-                                                                      "Confirm",
+                                                                      t.commonCancel,
+                                                                  btnOkText: t
+                                                                      .commonConfirm,
                                                                   btnOkColor:
                                                                       CustomColor
                                                                           .primaryColor,
@@ -657,8 +680,9 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                                           40),
                                                               splashColor: Colors
                                                                   .grey
-                                                                  .withOpacity(
-                                                                      0.2),
+                                                                  .withValues(
+                                                                      alpha:
+                                                                          0.2),
                                                               child: Container(
                                                                 width: 110,
                                                                 margin:
@@ -680,12 +704,12 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                                 alignment:
                                                                     Alignment
                                                                         .center,
-                                                                child: Text(
-                                                                  'Stop',
+                                                                child: DynText(
+                                                                  t.stakingStopButton,
                                                                   style:
                                                                       GoogleFonts
                                                                           .inter(
-                                                                    color: Color(
+                                                                    color: const Color(
                                                                         0xff26273C),
                                                                     fontSize:
                                                                         11,
@@ -735,8 +759,8 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                             BorderRadius
                                                                 .circular(40),
                                                         splashColor: Colors.grey
-                                                            .withOpacity(0.2),
-                                                        // Optional: Customize splash color
+                                                            .withValues(
+                                                                alpha: 0.2),
                                                         child: Container(
                                                           width: 110,
                                                           margin:
@@ -755,11 +779,11 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                           ),
                                                           alignment:
                                                               Alignment.center,
-                                                          child: Text(
-                                                            'Profit Log',
+                                                          child: DynText(
+                                                            t.stakingProfitLogButton,
                                                             style: GoogleFonts
                                                                 .inter(
-                                                              color: Color(
+                                                              color: const Color(
                                                                   0xff26273C),
                                                               fontSize: 11,
                                                               fontWeight:
@@ -779,8 +803,8 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                       )
                                     : Container(
                                         alignment: Alignment.center,
-                                        padding:
-                                            EdgeInsets.symmetric(vertical: 20),
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 20),
                                         child: ListView(
                                           children: [
                                             Center(
@@ -791,12 +815,12 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                 height: 130,
                                               ),
                                             ),
-                                            Text(
-                                              "No Transaction",
+                                            DynText(
+                                              t.stakingNoTransaction,
                                               textAlign: TextAlign.center,
                                               style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.6),
+                                                    .withValues(alpha: 0.6),
                                                 fontWeight: FontWeight.w500,
                                                 fontSize: 14,
                                               ),

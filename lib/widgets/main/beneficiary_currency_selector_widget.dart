@@ -3,9 +3,13 @@
 import 'package:gptbanqbusiness/Models/beneficiary/swift_add_beneficiary_model.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../Config/locale_cubit.dart';
+import '../../translation/dynamic_translator.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../buttons/custom_icon_button_widget.dart';
@@ -25,37 +29,109 @@ class BeneficiaryCurrencySelectorWidget extends StatefulWidget {
     required this.hint,
     required this.currencies,
     required this.onCurrencySelected,
-
   });
 
   @override
-  State<BeneficiaryCurrencySelectorWidget> createState() => _BeneficiaryCurrencySelectorWidgetState();
+  State<BeneficiaryCurrencySelectorWidget> createState() =>
+      _BeneficiaryCurrencySelectorWidgetState();
 }
 
-class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencySelectorWidget> {
-  FocusNode myFocusNode = FocusNode();
+class _BeneficiaryCurrencySelectorWidgetState
+    extends State<BeneficiaryCurrencySelectorWidget> {
+  final FocusNode myFocusNode = FocusNode();
   bool isBorderHighlighted = false;
   String searchQuery = '';
-  String? selectedFlag; // New variable to store selected flag URL
+  String? selectedFlag;
 
+  // ---- dynamic translations (ML Kit) ----
+  String _hintTr = '';
+  String _sheetTitleTr = '';
+  String _searchHintTr = '';
+  String? _lastLocaleTag;
+  bool _loading = false;
 
   @override
   void initState() {
     super.initState();
-    myFocusNode.addListener(() {
-      setState(() {});
-    });
+    myFocusNode.addListener(() => setState(() {}));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final localeTag = context.watch<LocaleCubit>().state.toLanguageTag();
+    if (_lastLocaleTag != localeTag) {
+      _lastLocaleTag = localeTag;
+      _loadStrings(localeTag);
+    }
+  }
+
+  Future<void> _loadStrings(String localeTag) async {
+    if (_loading) return;
+    _loading = true;
+
+    // ✅ if English -> no need to translate
+    if (localeTag.toLowerCase().startsWith('en')) {
+      if (!mounted) return;
+      setState(() {
+        _hintTr = widget.hint;
+        _sheetTitleTr = 'Select Currency';
+        _searchHintTr = 'Search Currency';
+      });
+      _loading = false;
+      return;
+    }
+
+    try {
+      final translator = context.read<DynamicTranslator>();
+      await translator.predownloadTargetModel(localeTag);
+
+      final results = await translator.translateListTo(
+        [
+          widget.hint,
+          'Select Currency',
+          'Search Currency',
+        ],
+        localeTag,
+        detectSource: false,
+        sourceBcp47: 'en',
+      );
+
+      if (!mounted) return;
+      setState(() {
+        _hintTr = results[0];
+        _sheetTitleTr = results[1];
+        _searchHintTr = results[2];
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _hintTr = widget.hint;
+        _sheetTitleTr = 'Select Currency';
+        _searchHintTr = 'Search Currency';
+      });
+    } finally {
+      _loading = false;
+    }
+  }
+
+  @override
+  void dispose() {
+    myFocusNode.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final hint = _hintTr.isNotEmpty ? _hintTr : widget.hint;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Label for the input field
         Padding(
           padding: const EdgeInsets.only(top: 10, bottom: 5),
-          child: Text(
+          child: DynText(
             widget.label,
             style: GoogleFonts.inter(
               color: myFocusNode.hasFocus
@@ -66,7 +142,6 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
             ),
           ),
         ),
-        // Main TextFormField that triggers the bottom sheet
         TextFormField(
           controller: widget.controller,
           focusNode: myFocusNode,
@@ -77,7 +152,7 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
           style: CustomStyle.loginInputTextStyle,
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.all(16),
-            hintText: widget.hint,
+            hintText: hint,
             hintStyle: CustomStyle.loginInputTextHintStyle,
             filled: true,
             fillColor: myFocusNode.hasFocus
@@ -99,7 +174,6 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
               ),
               borderRadius: BorderRadius.circular(11),
             ),
-            // Display the selected flag in the prefixIcon
             prefixIcon: selectedFlag != null
                 ? Padding(
               padding: const EdgeInsets.all(8.0),
@@ -107,8 +181,8 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
                 selectedFlag!,
                 width: 24,
                 height: 24,
-                errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
-                  return Icon(Icons.flag); // Replace with any fallback icon
+                errorBuilder: (context, exception, stackTrace) {
+                  return const Icon(Icons.flag);
                 },
               ),
             )
@@ -117,7 +191,7 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
               padding: const EdgeInsets.all(15.0),
               child: SvgPicture.asset(
                 StaticAssets.chevronDown,
-                colorFilter: ColorFilter.mode(
+                colorFilter: const ColorFilter.mode(
                   CustomColor.black,
                   BlendMode.srcIn,
                 ),
@@ -131,18 +205,17 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
   }
 
   void _showCurrencySelectionSheet(BuildContext context) {
-
-    showModalBottomSheet(useSafeArea: true,
+    showModalBottomSheet(
+      useSafeArea: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: CustomColor.whiteColor,
-      barrierColor: Colors.black.withOpacity(0.2),
+      barrierColor: Colors.black.withValues(alpha:0.2),
       builder: (context) {
         return StatefulBuilder(
           builder: (buildContext, setState) {
-            // Filtered currency list based on search query
             final filteredCurrencies = widget.currencies
-                .where((currency) => currency.code!
+                .where((currency) => (currency.code ?? '')
                 .toLowerCase()
                 .contains(searchQuery.toLowerCase()))
                 .toList();
@@ -157,13 +230,10 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
               ),
               child: Column(
                 children: [
-                  // Header with close button and title
                   _buildSheetHeader(context),
                   const SizedBox(height: 20),
-                  // Search bar
                   _buildSearchField(setState),
                   const SizedBox(height: 10),
-                  // Currency list view
                   Expanded(
                     child: ListView.builder(
                       itemCount: filteredCurrencies.length,
@@ -181,8 +251,9 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
     );
   }
 
-  // Builds the header for the bottom sheet
   Row _buildSheetHeader(BuildContext context) {
+    final title = _sheetTitleTr.isNotEmpty ? _sheetTitleTr : 'Select Currency';
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -190,8 +261,8 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
           onTap: () => Navigator.pop(context),
           svgAssetPath: StaticAssets.closeBlack,
         ),
-        Text(
-          'Select Currency',
+        DynText(
+          title,
           style: GoogleFonts.inter(
             color: CustomColor.primaryColor,
             fontSize: 17,
@@ -203,28 +274,27 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
     );
   }
 
-  // Builds the search field within the bottom sheet
   TextField _buildSearchField(StateSetter setState) {
+    final hint = _searchHintTr.isNotEmpty ? _searchHintTr : 'Search Currency';
+
     return TextField(
       onChanged: (value) {
-        setState(() {
-          searchQuery = value;
-        });
+        setState(() => searchQuery = value);
       },
       decoration: InputDecoration(
-        hintText: "Search Currency",
+        hintText: hint,
         hintStyle: CustomStyle.loginInputTextHintStyle,
         filled: true,
         fillColor: CustomColor.primaryInputHintColor,
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
+          borderSide: const BorderSide(
             color: CustomColor.primaryInputHintBorderColor,
             width: 1,
           ),
           borderRadius: BorderRadius.circular(12),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
+          borderSide: const BorderSide(
             color: CustomColor.primaryInputHintBorderColor,
             width: 1,
           ),
@@ -242,20 +312,19 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
     );
   }
 
-  // Builds individual currency list items
-  Widget _buildCurrencyItem(currency) {
+  Widget _buildCurrencyItem(Curreny currency) {
     return InkWell(
       onTap: () {
         Navigator.pop(context);
-        widget.controller.text = currency.code;
+        widget.controller.text = currency.code ?? '';
         selectedFlag = currency.name;
 
         debugPrint(currency.code);
+
         setState(() {
           isBorderHighlighted = true;
         });
 
-        // Trigger the callback if it’s provided
         if (widget.onCurrencySelected != null) {
           widget.onCurrencySelected!(currency.code);
         }
@@ -276,13 +345,13 @@ class _BeneficiaryCurrencySelectorWidgetState extends State<BeneficiaryCurrencyS
               currency.name ?? '',
               width: 24,
               height: 24,
-              errorBuilder: (BuildContext context, Object exception, StackTrace? stackTrace) {
-                return Icon(Icons.info, size: 24); // Replace with any icon you want
+              errorBuilder: (context, exception, stackTrace) {
+                return const Icon(Icons.info, size: 24);
               },
             ),
             const SizedBox(width: 10),
-            Text(
-              currency.code,
+            DynText(
+              currency.code ?? '',
               style: GoogleFonts.inter(
                 color: CustomColor.black,
                 fontSize: 14,

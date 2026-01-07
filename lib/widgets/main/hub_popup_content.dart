@@ -1,3 +1,6 @@
+import 'package:gptbanqbusiness/Screens/crypto_screen/Crypto_screen.dart';
+import 'package:gptbanqbusiness/utils/assets.dart';
+import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -5,11 +8,10 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
-import '../../Screens/crypto_screen/Crypto_screen.dart';
-import '../../constant_string/User.dart';
-import '../../utils/assets.dart';
-import '../../utils/input_fields/custom_color.dart';
+import '../../keys/User.dart';
+import '../../translation/dyn_text.dart';
 import '../buttons/primary_button_widget.dart';
+
 
 class HubPopupContent extends StatefulWidget {
   const HubPopupContent({super.key});
@@ -51,7 +53,7 @@ class _HubPopupContentState extends State<HubPopupContent>
   Widget build(BuildContext context) {
     final items = <_MenuItem>[
       _MenuItem(
-        title: "Home",
+        title: "Dashboard",
         iconPath: StaticAssets.home,
         onTap: () => Navigator.pushNamedAndRemoveUntil(
             context, 'dashboard', (r) => false),
@@ -69,10 +71,10 @@ class _HubPopupContentState extends State<HubPopupContent>
             pdf: User.termsPdf,
             setAcceptedFlag: () => User.tcCrypto = 1,
             navigate: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (_) => CryptoScreen(isCryptoCall: true)),
-                ),
+              context,
+              MaterialPageRoute(
+                  builder: (_) => CryptoScreen(isCryptoCall: true)),
+            ),
             directNavigate: () {
               Navigator.pushNamedAndRemoveUntil(
                   context, 'cryptoScreen', (route) => false);
@@ -150,10 +152,10 @@ class _HubPopupContentState extends State<HubPopupContent>
             decoration: BoxDecoration(
               color: CustomColor.scaffoldBg,
               borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(20)),
+              const BorderRadius.vertical(top: Radius.circular(20)),
               boxShadow: [
                 BoxShadow(
-                    color: Colors.black.withOpacity(0.06),
+                    color: Colors.black.withValues(alpha:0.06),
                     blurRadius: 24,
                     offset: const Offset(0, -4))
               ],
@@ -170,11 +172,14 @@ class _HubPopupContentState extends State<HubPopupContent>
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text("Dashboard Menu",
-                              style: GoogleFonts.inter(
-                                  fontSize: 22,
-                                  fontWeight: FontWeight.w600,
-                                  color: CustomColor.black)),
+                          SizedBox(
+                            width: MediaQuery.of(context).size.width * 0.7,
+                            child: DynText("Dashboard Menu",
+                                style: GoogleFonts.inter(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.w600,
+                                    color: CustomColor.black)),
+                          ),
                           const SizedBox(width: 48),
                         ],
                       ),
@@ -184,7 +189,7 @@ class _HubPopupContentState extends State<HubPopupContent>
                       child: GridView.builder(
                         padding: const EdgeInsets.only(top: 8),
                         gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 3,
                           crossAxisSpacing: 12,
                           mainAxisSpacing: 14,
@@ -223,7 +228,7 @@ class _HubPopupContentState extends State<HubPopupContent>
                           boxShadow: [
                             BoxShadow(
                                 color:
-                                    CustomColor.primaryColor.withOpacity(0.35),
+                                CustomColor.primaryColor.withValues(alpha:0.35),
                                 blurRadius: 18)
                           ],
                         ),
@@ -308,13 +313,13 @@ class _HubTileState extends State<_HubTile>
                       imageType: 'svg',
                       height: 24),
                   const SizedBox(height: 10),
-                  Text(
+                  DynText(
                     widget.title,
                     textAlign: TextAlign.center,
                     style: GoogleFonts.inter(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w600,
-                        color: CustomColor.black.withOpacity(0.85),
+                        color: CustomColor.black.withValues(alpha:0.85),
                         height: 1.2),
                     maxLines: 2,
                   ),
@@ -368,7 +373,7 @@ class _Grabber extends StatelessWidget {
         height: 5,
         margin: const EdgeInsets.only(bottom: 8),
         decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.12),
+            color: Colors.black.withValues(alpha:0.12),
             borderRadius: BorderRadius.circular(100)),
       ),
     );
@@ -383,9 +388,9 @@ class _MenuItem {
 
   _MenuItem(
       {required this.title,
-      required this.iconPath,
-      required this.onTap,
-      this.visible = true});
+        required this.iconPath,
+        required this.onTap,
+        this.visible = true});
 }
 
 /* ---------- Frosted wrapper for modals ---------- */
@@ -439,7 +444,7 @@ class _DraggableTermsState extends State<_DraggableTerms> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             child: Row(
               children: [
-                Text("Terms and Conditions",
+                DynText("Terms and Conditions",
                     style: GoogleFonts.inter(
                       fontSize: 18,
                       fontWeight: FontWeight.w700,
@@ -478,7 +483,7 @@ class _DraggableTermsState extends State<_DraggableTerms> {
                           ? CustomColor.primaryColor
                           : Colors.transparent,
                       border:
-                          Border.all(color: CustomColor.primaryColor, width: 2),
+                      Border.all(color: CustomColor.primaryColor, width: 2),
                       borderRadius: BorderRadius.circular(4),
                     ),
                     alignment: Alignment.center,
@@ -488,7 +493,7 @@ class _DraggableTermsState extends State<_DraggableTerms> {
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(
+                    child: DynText(
                       "I accept the Terms & Conditions",
                       style: GoogleFonts.inter(
                         fontSize: 14,
@@ -533,11 +538,10 @@ class TermsNavigator {
     final needsTc = flagValue == 0;
 
     if (needsTc) {
-      showModalBottomSheet(
-        useSafeArea: true,
+      showModalBottomSheet(useSafeArea: true,
         context: context,
         isScrollControlled: true,
-        barrierColor: Colors.black.withOpacity(0.25),
+        barrierColor: Colors.black.withValues(alpha:0.25),
         backgroundColor: Colors.transparent,
         builder: (_) {
           final screenHeight = MediaQuery.of(context).size.height;

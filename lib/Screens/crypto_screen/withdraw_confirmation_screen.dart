@@ -1,15 +1,16 @@
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../constant_string/User.dart';
+import '../../keys/User.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/assets.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/buttons/secondary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/success/success_widget.dart';
 
 // ignore: must_be_immutable
@@ -98,7 +99,7 @@ class _WithdrawConfirmationScreenState
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
+                          DynText(
                             widget.title,
                             style: GoogleFonts.inter(
                               fontSize: 18,
@@ -132,7 +133,7 @@ class _WithdrawConfirmationScreenState
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     const SizedBox(height: 20),
-                                    Text(
+                                    DynText(
                                       widget.body,
                                       textAlign: TextAlign.center,
                                       style: GoogleFonts.inter(

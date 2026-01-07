@@ -3,12 +3,13 @@ import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/toast/custom_toast.dart';
 
 class CdgMasternodeOrderScreen extends StatefulWidget {
@@ -84,7 +85,7 @@ class _CdgMasternodeOrderScreenState extends State<CdgMasternodeOrderScreen> {
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceBetween,
                                           children: [
-                                            Text(
+                                            DynText(
                                               'Cost',
                                               textAlign: TextAlign.left,
                                               style: GoogleFonts.inter(
@@ -93,7 +94,7 @@ class _CdgMasternodeOrderScreenState extends State<CdgMasternodeOrderScreen> {
                                                   fontWeight: FontWeight.w500,
                                                   height: 1),
                                             ),
-                                            Text(
+                                            DynText(
                                               "500.00 USDC",
                                               textAlign: TextAlign.left,
                                               style: GoogleFonts.inter(
@@ -112,7 +113,7 @@ class _CdgMasternodeOrderScreenState extends State<CdgMasternodeOrderScreen> {
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceBetween,
                                           children: [
-                                            Text(
+                                            DynText(
                                               'Price',
                                               textAlign: TextAlign.left,
                                               style: GoogleFonts.inter(
@@ -121,7 +122,7 @@ class _CdgMasternodeOrderScreenState extends State<CdgMasternodeOrderScreen> {
                                                   fontWeight: FontWeight.w500,
                                                   height: 1),
                                             ),
-                                            Text(
+                                            DynText(
                                               "0.90 EUR",
                                               textAlign: TextAlign.left,
                                               style: GoogleFonts.inter(
@@ -136,7 +137,9 @@ class _CdgMasternodeOrderScreenState extends State<CdgMasternodeOrderScreen> {
                                     ],
                                   ),
                                 ),
-                                SizedBox(height: 20,),
+                                SizedBox(
+                                  height: 20,
+                                ),
                                 PrimaryButtonWidget(
                                   onPressed: () {
                                     // Navigator.push(
@@ -175,7 +178,7 @@ class _CdgMasternodeOrderScreenState extends State<CdgMasternodeOrderScreen> {
           DefaultBackButtonWidget(onTap: () {
             Navigator.pop(context);
           }),
-          Text(
+          DynText(
             'CDG Masternode',
             style: GoogleFonts.inter(
                 color: CustomColor.black,

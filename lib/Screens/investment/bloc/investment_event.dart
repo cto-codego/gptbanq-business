@@ -8,7 +8,7 @@ class NodeCheckModuleEvent extends InvestmentEvent {}
 class NodeLogsEvent extends InvestmentEvent {}
 
 class NodeProfitLogsEvent extends InvestmentEvent {
-  String orderId;
+  final String orderId;
 
   NodeProfitLogsEvent({required this.orderId});
 }
@@ -16,8 +16,8 @@ class NodeProfitLogsEvent extends InvestmentEvent {
 class BuyMasterNodeInfoEvent extends InvestmentEvent {}
 
 class NodeOrderEvent extends InvestmentEvent {
-  int numberOfNode;
-  String ibanId;
+  final int numberOfNode;
+  final String ibanId;
 
   NodeOrderEvent({required this.numberOfNode, required this.ibanId});
 }
@@ -130,13 +130,13 @@ class CloudMiningDashboardEvent extends InvestmentEvent {}
 class CloudMiningDeviceListEvent extends InvestmentEvent {}
 
 class CloudMiningDevicePreviewEvent extends InvestmentEvent {
-  String deviceId;
+  final String deviceId;
 
   CloudMiningDevicePreviewEvent({required this.deviceId});
 }
 
 class CloudMiningOrderDeviceEvent extends InvestmentEvent {
-  String deviceId, ibanId, quantity;
+  final String deviceId, ibanId, quantity;
 
   CloudMiningOrderDeviceEvent(
       {required this.deviceId, required this.ibanId, required this.quantity});

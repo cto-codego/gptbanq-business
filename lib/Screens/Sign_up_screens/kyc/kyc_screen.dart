@@ -1,12 +1,11 @@
 // ignore_for_file: unused_field
 
-import 'dart:ui';
 
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:camera/camera.dart'; // Import camera package
+import 'package:camera/camera.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'dart:io';
@@ -14,8 +13,9 @@ import 'dart:io';
 import '../../../Config/bloc/app_bloc.dart';
 import '../../../Config/bloc/app_respotary.dart';
 import '../../../Models/kyc/kyc_document_type_model.dart';
-import '../../../cutom_weidget/cutom_progress_bar.dart';
-import '../../../utils/strings.dart';
+import '../../../translation/dyn_text.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../utils/user_data_manager.dart';
 import '../../../widgets/toast/custom_toast.dart';
 import '../bloc/signup_bloc.dart';
@@ -45,14 +45,13 @@ class _KycScreenState extends State<KycScreen> {
   String? _backImagePath;
   String? _passportImagePath;
   String? _selfiePhoto;
-  File? idCapture; // Variable to store the captured ID image file
+  File? idCapture;
 
   @override
   void initState() {
     super.initState();
     appRespo.getUserStatus();
     _appBloc.add(UserstatusEvent());
-    _selectedCard ??= 'Identity Type';
     _kycScreenBloc.add(KycDocumentTypeEvent());
     _initializeCamera();
   }
@@ -64,6 +63,8 @@ class _KycScreenState extends State<KycScreen> {
     _controller = CameraController(
       firstCamera,
       ResolutionPreset.medium,
+      imageFormatGroup:
+      Platform.isIOS ? ImageFormatGroup.yuv420 : ImageFormatGroup.bgra8888,
     );
 
     _initializeControllerFuture = _controller.initialize();
@@ -75,23 +76,17 @@ class _KycScreenState extends State<KycScreen> {
     super.dispose();
   }
 
-  void _takePicture(String side) async {
+  void takePicture(String side) async {
     try {
       await _initializeControllerFuture;
       final XFile image = await _controller.takePicture();
 
       if (side == 'front') {
-        setState(() {
-          _frontImagePath = image.path;
-        });
+        setState(() => _frontImagePath = image.path);
       } else if (side == 'back') {
-        setState(() {
-          _backImagePath = image.path;
-        });
+        setState(() => _backImagePath = image.path);
       } else if (side == 'passport') {
-        setState(() {
-          _passportImagePath = image.path;
-        });
+        setState(() => _passportImagePath = image.path);
       }
     } catch (e) {
       debugPrint('Error taking picture: $e');
@@ -100,6 +95,8 @@ class _KycScreenState extends State<KycScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return BlocListener(
       bloc: _kycScreenBloc,
       listener: (context, SignupState state) {
@@ -107,27 +104,17 @@ class _KycScreenState extends State<KycScreen> {
           CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
         } else if (state.kycDocumentTypeModel?.status == 1) {
           setState(() {
-            // Populate _cardTypes with the document types received from the API response
             _cardTypes = state.kycDocumentTypeModel?.doc
-                    ?.map((doc) => doc.type ?? '')
-                    .toList() ??
+                ?.map((doc) => doc.type ?? '')
+                .toList() ??
                 [];
-            _selectedCard = _cardTypes.isNotEmpty
-                ? _cardTypes[0]
-                : "select type"; // Set the selected value to the first item in _cardTypes
-            // _selectCardController.text = _selectedCard.toString();
-            _selectCardController.text =
-                state.kycDocumentTypeModel!.doc![0].type!.toString();
-
-            debugPrint("checking again");
-            debugPrint(state.kycDocumentTypeModel!.doc![0].type!);
-            debugPrint("checking again");
+            _selectedCard =
+            _cardTypes.isNotEmpty ? _cardTypes[0] : t.selectTypeHint;
+            _selectCardController.text = _cardTypes.isNotEmpty
+                ? state.kycDocumentTypeModel!.doc![0].type!.toString()
+                : '';
           });
         }
-
-        // _selectCardController.text = _selectedCard.toString();
-        // debugPrint("$_selectedCard");
-        // debugPrint(_selectCardController.text);
       },
       child: Scaffold(
         backgroundColor: CustomColor.scaffoldBg,
@@ -143,120 +130,116 @@ class _KycScreenState extends State<KycScreen> {
                   height: double.maxFinite,
                   padding: const EdgeInsets.only(left: 16, right: 16, top: 40),
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(
-                        height: 15,
-                      ),
-                      Text(
-                        Strings.idDocTitle,
+                      const SizedBox(height: 15),
+                      DynText(
+                        t.idDocTitle,
                         style: GoogleFonts.inter(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w600,
-                            color: CustomColor.black),
+                          fontSize: 28,
+                          fontWeight: FontWeight.w600,
+                          color: CustomColor.black,
+                        ),
                       ),
-                      Text(
-                        Strings.idDocSubTitle,
+                      DynText(
+                        t.idDocSubTitle,
                         style: GoogleFonts.inter(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                            color: CustomColor.subtitleTextColor),
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                          color: CustomColor.subtitleTextColor,
+                        ),
                       ),
-                      const SizedBox(
-                        height: 30,
-                      ),
+                      const SizedBox(height: 30),
                       Expanded(
                         child: ListView(
                           shrinkWrap: true,
                           children: [
                             _selectTypeWidget(
-                                context,
-                                state.kycDocumentTypeModel?.doc,
-                                _selectCardController),
-                            const SizedBox(
-                              height: 40,
+                              context,
+                              state.kycDocumentTypeModel?.doc,
+                              _selectCardController,
+                              t,
                             ),
+                            const SizedBox(height: 40),
                             InkWell(
                               onTap: () {
-                                _selectCardController.text == "passport"
+                                // If API returns literal "passport", open passport flow, else ID front flow.
+                                _selectCardController.text.toLowerCase() ==
+                                    "passport"
                                     ? showDialog<File?>(
-                                        context: context,
-                                        builder: (context) =>
-                                            PassportViewScreen(
-                                          fileCallback: (imagePath) {},
-                                          title: "",
-                                          info: "",
-                                          hideIdWidget: false,
-                                        ),
-                                      )
+                                  context: context,
+                                  builder: (context) => PassportViewScreen(
+                                    fileCallback: (imagePath) {},
+                                    title: t.passportCaptureTitle,
+                                    info: t.passportCaptureInfo,
+                                    hideIdWidget: false,
+                                  ),
+                                )
                                     : showDialog<File?>(
-                                        context: context,
-                                        builder: (context) =>
-                                            CaptureViewFrontScreen(
-                                          fileCallback: (imagePath) {},
-                                          title: "",
-                                          info: "",
-                                          hideIdWidget: false,
-                                        ),
-                                      );
+                                  context: context,
+                                  builder: (context) =>
+                                      CaptureViewFrontScreen(
+                                        fileCallback: (imagePath) {},
+                                        title: t.idFrontCaptureTitle,
+                                        info: t.idFrontCaptureInfo,
+                                        hideIdWidget: false,
+                                      ),
+                                );
                                 setState(() {});
                               },
                               child: Center(
-                                  child: Container(
-                                      padding: const EdgeInsets.all(20.0),
-                                      decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10.0),
-                                          border: Border.all(
-                                            color: CustomColor.black
-                                                .withOpacity(0.4),
-                                          )),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceAround,
+                                child: Container(
+                                  padding: const EdgeInsets.all(20.0),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10.0),
+                                    border: Border.all(
+                                      color: CustomColor.black.withValues(alpha:0.4),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
+                                    children: [
+                                      Column(
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.center,
                                         children: [
-                                          Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            children: [
-                                              CustomImageWidget(
-                                                imagePath: StaticAssets.icDoc,
-                                                imageType: "svg",
-                                                height: 24,
-                                              ),
-                                              Text(
-                                                Strings.identityDocuments,
-                                                style: GoogleFonts.inter(
-                                                  fontSize: 16,
-                                                  color: CustomColor.black,
-                                                  fontWeight: FontWeight.w500,
-                                                ),
-                                              ),
-                                              Text(
-                                                Strings
-                                                    .identityDocumentsSubTitle,
-                                                maxLines: 2,
-                                                overflow: TextOverflow.ellipsis,
-                                                textAlign: TextAlign.center,
-                                                style: GoogleFonts.inter(
-                                                  fontSize: 13,
-                                                  color: CustomColor
-                                                      .subtitleTextColor,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ),
-                                            ],
+                                          CustomImageWidget(
+                                            imagePath: StaticAssets.icDoc,
+                                            imageType: "svg",
+                                            height: 24,
+                                          ),
+                                          DynText(
+                                            t.identityDocuments,
+                                            style: GoogleFonts.inter(
+                                              fontSize: 16,
+                                              color: CustomColor.black,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                          DynText(
+                                            t.identityDocumentsSubTitle,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            textAlign: TextAlign.center,
+                                            style: GoogleFonts.inter(
+                                              fontSize: 13,
+                                              color: CustomColor
+                                                  .subtitleTextColor,
+                                              fontWeight: FontWeight.w400,
+                                            ),
                                           ),
                                         ],
-                                      ))),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ),
-                            const SizedBox(
-                              height: 30,
-                            ),
+                            const SizedBox(height: 30),
                           ],
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),
@@ -268,33 +251,33 @@ class _KycScreenState extends State<KycScreen> {
     );
   }
 
-  Widget _selectTypeWidget(BuildContext context, List<Doc>? cardTypes,
-      TextEditingController controller) {
+  Widget _selectTypeWidget(
+      BuildContext context,
+      List<Doc>? cardTypes,
+      TextEditingController controller,
+      AppLocalizations t,
+      ) {
     if (cardTypes == null || cardTypes.isEmpty) {
-      // If document types are not available, display a loading indicator or placeholder
-      return Container(); // Placeholder loading indicator
+      // No items: show nothing (matches your current behavior). If you prefer a text:
+      // return DynText(t.kycNoDocTypes, style: GoogleFonts.inter(...));
+      return const SizedBox.shrink();
     } else {
-      // Document types are available, render the dropdown
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            Strings.chooseYourIdentityType,
+          DynText(
+            t.chooseYourIdentityType,
             style: GoogleFonts.inter(
               fontSize: 18,
               color: CustomColor.black,
               fontWeight: FontWeight.w500,
             ),
           ),
-          const SizedBox(
-            height: 5,
-          ),
+          const SizedBox(height: 5),
           DocumentTypeSelector(
             cardTypes: cardTypes,
             onSelected: (selectedType) {
-              debugPrint("Selected: $selectedType");
               controller.text = selectedType;
-              debugPrint("controller: $selectedType");
               UserDataManager().kycDocTypeSave(selectedType);
             },
           ),
@@ -312,7 +295,6 @@ class DottedBorderPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
 
-    // Dotted border pattern
     const double dashWidth = 5;
     const double dashSpace = 5;
 
@@ -324,14 +306,11 @@ class DottedBorderPainter extends CustomPainter {
         ),
       );
 
-    PathMetrics pathMetrics = path.computeMetrics();
-    for (PathMetric pathMetric in pathMetrics) {
+    final metrics = path.computeMetrics();
+    for (final metric in metrics) {
       double distance = 0.0;
-      while (distance < pathMetric.length) {
-        Path dashPath = pathMetric.extractPath(
-          distance,
-          distance + dashWidth,
-        );
+      while (distance < metric.length) {
+        final dashPath = metric.extractPath(distance, distance + dashWidth);
         canvas.drawPath(dashPath, paint);
         distance += dashWidth + dashSpace;
       }
@@ -344,7 +323,6 @@ class DottedBorderPainter extends CustomPainter {
 
 class DottedBorder extends StatelessWidget {
   final Widget child;
-
   const DottedBorder({super.key, required this.child});
 
   @override
@@ -360,11 +338,14 @@ class DocumentTypeSelector extends StatefulWidget {
   final List<Doc> cardTypes;
   final Function(String) onSelected;
 
-  const DocumentTypeSelector(
-      {required this.cardTypes, required this.onSelected, super.key});
+  const DocumentTypeSelector({
+    required this.cardTypes,
+    required this.onSelected,
+    super.key,
+  });
 
   @override
-  _DocumentTypeSelectorState createState() => _DocumentTypeSelectorState();
+  State<DocumentTypeSelector> createState() => _DocumentTypeSelectorState();
 }
 
 class _DocumentTypeSelectorState extends State<DocumentTypeSelector> {
@@ -383,7 +364,7 @@ class _DocumentTypeSelectorState extends State<DocumentTypeSelector> {
           },
           child: Container(
             padding:
-                const EdgeInsets.symmetric(vertical: 10.0, horizontal: 15.0),
+            const EdgeInsets.symmetric(vertical: 10.0, horizontal: 15.0),
             margin: const EdgeInsets.symmetric(vertical: 5.0),
             decoration: BoxDecoration(
               color: Colors.white,
@@ -402,7 +383,7 @@ class _DocumentTypeSelectorState extends State<DocumentTypeSelector> {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(
+                  child: DynText(
                     type.type!,
                     style: GoogleFonts.inter(
                       fontSize: 16,
@@ -425,7 +406,6 @@ class _DocumentTypeSelectorState extends State<DocumentTypeSelector> {
 
 class CustomRadioButton extends StatelessWidget {
   final bool isSelected;
-
   const CustomRadioButton({required this.isSelected, super.key});
 
   @override
@@ -442,13 +422,15 @@ class CustomRadioButton extends StatelessWidget {
       ),
       child: isSelected
           ? Center(
-              child: Container(
-                height: 14,
-                width: 14,
-                decoration: BoxDecoration(
-                    shape: BoxShape.circle, color: CustomColor.black),
-              ),
-            )
+        child: Container(
+          height: 14,
+          width: 14,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: CustomColor.black,
+          ),
+        ),
+      )
           : null,
     );
   }

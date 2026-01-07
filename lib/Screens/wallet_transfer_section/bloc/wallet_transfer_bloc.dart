@@ -37,12 +37,12 @@ class WalletTransferBloc extends Bloc<WalletTransferEvent, WalletTransferState> 
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is WalletTransferMoveEvent) {
@@ -59,12 +59,12 @@ class WalletTransferBloc extends Bloc<WalletTransferEvent, WalletTransferState> 
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     }

@@ -3,12 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:gptbanqbusiness/utils/assets.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/widgets/toast/custom_toast.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../bloc/investment_bloc.dart';
+
+// 🔹 localization
+import '../../../l10n/app_localizations.dart';
 
 class CdgStakeDetailsScreen extends StatefulWidget {
   final List<String> cdgStakeSelectedCdgId;
@@ -25,8 +29,8 @@ class CdgStakeDetailsScreen extends StatefulWidget {
 class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
   final InvestmentBloc _investmentBloc = InvestmentBloc();
 
-  int? _boostPctSel; // selected percentage (e.g., 6 for 6%)
-  bool _isBoostMenuActive = false; // NEW: track dropdown active state
+  int? _boostPctSel;
+  bool _isBoostMenuActive = false;
 
   @override
   void initState() {
@@ -40,8 +44,7 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
 
   double _toDouble(String? s) {
     if (s == null) return 0.0;
-    final cleaned =
-        s.replaceAll(RegExp(r'[^\d\.\-]'), ''); // keep digits, dot, minus
+    final cleaned = s.replaceAll(RegExp(r'[^\d\.\-]'), '');
     return double.tryParse(cleaned) ?? 0.0;
   }
 
@@ -49,6 +52,7 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
     final selectedCount = widget.cdgStakeSelectedCdgId.length;
 
     return Scaffold(
@@ -60,8 +64,8 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
             if (state.cdgStakeOverviewModel?.status == 0) {
               CustomToast.showError(
                 context,
-                "Sorry!",
-                state.cdgStakeOverviewModel?.message ?? "Failed",
+                t.sorryTitle,
+                state.cdgStakeOverviewModel?.message ?? t.failed,
               );
               Navigator.pop(context);
             }
@@ -69,16 +73,19 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
             if (state.statusModel?.status == 1) {
               CustomToast.showSuccess(
                 context,
-                "Hey!",
-                state.statusModel?.message ?? "Success",
+                t.successTitle,
+                state.statusModel?.message ?? t.success,
               );
               Navigator.pushNamedAndRemoveUntil(
-                  context, 'cdgMasternodeDashboardScreen', (route) => false);
+                context,
+                'cdgMasternodeDashboardScreen',
+                (route) => false,
+              );
             } else if (state.statusModel?.status == 0) {
               CustomToast.showError(
                 context,
-                "Sorry!",
-                state.statusModel?.message ?? "Failed",
+                t.sorryTitle,
+                state.statusModel?.message ?? t.failed,
               );
               Navigator.pop(context);
             }
@@ -89,43 +96,33 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
               final m = state.cdgStakeOverviewModel;
               final list = m?.list;
 
-              // base from API
               final defaultBaseAmount =
                   _toDouble(state.cdgStakeOverviewModel?.defaultPay);
               final bootBase =
                   _toDouble(state.cdgStakeOverviewModel?.pay1PercentageBoot);
               final boostOptions = list?.boostPercentage ?? const <int>[];
 
-              // ensure default selection
-              if (_boostPctSel == null) {
-                if (boostOptions.isNotEmpty) {
-                  _boostPctSel = boostOptions.first;
-                } else {
-                  _boostPctSel = 0;
-                }
-              }
-              final boostPct = (_boostPctSel ?? 0);
-              final boostPay = bootBase * boostPct;
+              _boostPctSel ??= boostOptions.isNotEmpty ? boostOptions.first : 0;
 
+              final boostPct = _boostPctSel ?? 0;
+              final boostPay = bootBase * boostPct;
               final total = defaultBaseAmount + boostPay;
 
-              // NEW: balance guard
               final cdgBal = _toDouble(state.cdgStakeOverviewModel?.cdgBalance);
               final hasEnoughBalance = cdgBal >= total;
 
-              // button title with ##AMT## replacement
-              final rawBtnTitle = m?.btnTitle ?? 'Submit';
+              final rawBtnTitle = m?.btnTitle ?? t.submit;
               final btnTitle = rawBtnTitle.contains('##AMT##')
-                  ? rawBtnTitle.replaceAll('##AMT##',
-                      "${_fmt(total)} ${state.cdgStakeOverviewModel?.coin ?? ""}")
+                  ? rawBtnTitle.replaceAll(
+                      '##AMT##',
+                      "${_fmt(total)} ${state.cdgStakeOverviewModel?.coin ?? ""}",
+                    )
                   : rawBtnTitle;
 
-              // NEW: gate the button
-              // Fix: don’t gate on dropdown focus
               final canSubmit = selectedCount > 0 &&
                   m?.status == 1 &&
                   _boostPctSel != null &&
-                  hasEnoughBalance; // removed !_isBoostMenuActive
+                  hasEnoughBalance;
 
               return ProgressHUD(
                 inAsyncCall: state.isloading,
@@ -149,7 +146,6 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Column(
                         children: [
-                          // header
                           Padding(
                             padding: const EdgeInsets.only(bottom: 10, top: 10),
                             child: Row(
@@ -158,8 +154,8 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
                                 DefaultBackButtonWidget(
                                   onTap: () => Navigator.pop(context),
                                 ),
-                                Text(
-                                  'Stake Overview',
+                                DynText(
+                                  t.stakeOverview,
                                   style: GoogleFonts.inter(
                                     color: CustomColor.black,
                                     fontSize: 18,
@@ -172,7 +168,7 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
                           ),
                           const Divider(),
 
-                          // selected count card
+                          /// Selected device card
                           Container(
                             width: double.infinity,
                             margin: const EdgeInsets.only(top: 12, bottom: 14),
@@ -183,8 +179,8 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
                             ),
                             child: Row(
                               children: [
-                                Text(
-                                  list?.deviceSelectedText ?? "Selected Device",
+                                DynText(
+                                  list?.deviceSelectedText ?? t.selectedDevice,
                                   style: GoogleFonts.inter(
                                     color: CustomColor.black,
                                     fontSize: 16,
@@ -194,15 +190,13 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
                                 const Spacer(),
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 4,
-                                  ),
+                                      horizontal: 10, vertical: 4),
                                   decoration: BoxDecoration(
                                     color:
                                         CustomColor.dashboardProfileBorderColor,
                                     borderRadius: BorderRadius.circular(999),
                                   ),
-                                  child: Text(
+                                  child: DynText(
                                     (list?.deviceSelectedValue?.isNotEmpty ??
                                             false)
                                         ? list!.deviceSelectedValue!
@@ -218,7 +212,7 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
                             ),
                           ),
 
-                          // summary with boost% dropdown
+                          /// Summary
                           Container(
                             padding: const EdgeInsets.all(14),
                             decoration: BoxDecoration(
@@ -228,16 +222,16 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
                             child: Column(
                               children: [
                                 _SummaryRow(
-                                  label: list?.basePrice ?? "Base",
+                                  label: list?.basePrice ?? t.base,
                                   value: list?.baseValue ?? "0.00",
                                 ),
                                 const SizedBox(height: 8),
 
-                                // Boost % selector
+                                /// Boost selector
                                 Row(
                                   children: [
                                     Expanded(
-                                      child: Text(
+                                      child: DynText(
                                         '${list?.boostPayout}',
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black,
@@ -246,7 +240,6 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
                                         ),
                                       ),
                                     ),
-                                    // NEW: Focus wrapper to toggle _isBoostMenuActive
                                     Focus(
                                       onFocusChange: (hasFocus) {
                                         setState(() {
@@ -255,8 +248,7 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
                                       },
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(
-                                          horizontal: 10,
-                                        ),
+                                            horizontal: 10),
                                         decoration: BoxDecoration(
                                           color: CustomColor
                                               .dashboardProfileBorderColor,
@@ -266,20 +258,18 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
                                         child: DropdownButton<int>(
                                           value: _boostPctSel,
                                           underline: const SizedBox.shrink(),
-                                          onTap: () => setState(
-                                              () => _isBoostMenuActive = true),
                                           items: boostOptions.isNotEmpty
                                               ? [
                                                   for (final p in boostOptions)
                                                     DropdownMenuItem<int>(
                                                       value: p,
-                                                      child: Text('$p%'),
+                                                      child: DynText('$p%'),
                                                     ),
                                                 ]
-                                              : [
-                                                  const DropdownMenuItem<int>(
+                                              : const [
+                                                  DropdownMenuItem<int>(
                                                     value: 0,
-                                                    child: Text('0%'),
+                                                    child: DynText('0%'),
                                                   ),
                                                 ],
                                           onChanged: (v) {
@@ -296,13 +286,13 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
 
                                 const SizedBox(height: 8),
                                 _SummaryRow(
-                                  label: 'Boost pay (${_boostPctSel ?? 0}%)',
+                                  label: t.boostPay(boostPct.toString()),
                                   value:
                                       "${_fmt(boostPay)} ${state.cdgStakeOverviewModel?.coin ?? ""}",
                                 ),
                                 const Divider(height: 24),
                                 _SummaryRow(
-                                  label: 'Total Amount',
+                                  label: t.totalAmount,
                                   value:
                                       "${_fmt(total)} ${state.cdgStakeOverviewModel?.coin ?? ""}",
                                   isBold: true,
@@ -313,12 +303,12 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
 
                           if ((m?.boostNote?.isNotEmpty ?? false)) ...[
                             const SizedBox(height: 10),
-                            Text(
+                            DynText(
                               m!.boostNote!,
                               textAlign: TextAlign.center,
                               style: GoogleFonts.inter(
                                 fontSize: 12,
-                                color: CustomColor.black.withOpacity(0.7),
+                                color: CustomColor.black.withValues(alpha: 0.7),
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -328,23 +318,26 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
                           PrimaryButtonWidget(
                             onPressed: canSubmit
                                 ? () {
-                                    _investmentBloc.add(CdgStakePayNowEvent(
-                                      cdgStakeSelectedCdgId:
-                                          widget.cdgStakeSelectedCdgId,
-                                      boostPercentage: _boostPctSel!,
-                                    ));
+                                    _investmentBloc.add(
+                                      CdgStakePayNowEvent(
+                                        cdgStakeSelectedCdgId:
+                                            widget.cdgStakeSelectedCdgId,
+                                        boostPercentage: _boostPctSel!,
+                                      ),
+                                    );
                                   }
                                 : null,
                             buttonText: btnTitle,
                           ),
+
                           RichText(
                             text: TextSpan(
                               style: DefaultTextStyle.of(context).style,
-                              children: <TextSpan>[
+                              children: [
                                 TextSpan(
                                   text:
                                       '${state.cdgStakeOverviewModel?.cdgTitle} ',
-                                  style: TextStyle(
+                                  style: GoogleFonts.inter(
                                     fontWeight: FontWeight.bold,
                                     color: Colors.grey[600],
                                   ),
@@ -385,18 +378,19 @@ class _SummaryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final txtStyle = GoogleFonts.inter(
-      color: CustomColor.black.withOpacity(isBold ? 1 : 0.88),
+      color: CustomColor.black.withValues(alpha: isBold ? 1 : 0.88),
       fontSize: isBold ? 16 : 14,
       fontWeight: isBold ? FontWeight.w700 : FontWeight.w600,
     );
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(child: Text(label, style: txtStyle)),
+          Expanded(child: DynText(label, style: txtStyle)),
           const SizedBox(width: 10),
-          Text(value, style: txtStyle),
+          DynText(value, style: txtStyle),
         ],
       ),
     );

@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import '../../translation/dyn_text.dart';
 
 class PasswordInputFieldWidget extends StatefulWidget {
   final TextEditingController controller;
@@ -41,11 +44,11 @@ class _PasswordInputFieldWidgetState extends State<PasswordInputFieldWidget> {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
+        DynText(
           widget.label,
-          style: TextStyle(
+          style: GoogleFonts.inter(
             fontSize: 12,
-            fontFamily: 'pop',
+             
             color: myFocusNode.hasFocus || bordershoww
                 ? const Color(0xff10245C)
                 : const Color(0xffC4C4C4),
@@ -68,8 +71,8 @@ class _PasswordInputFieldWidgetState extends State<PasswordInputFieldWidget> {
             widget.onChange();
           },
           readOnly: widget.readOnly,
-          style: const TextStyle(
-            fontFamily: 'pop',
+          style: GoogleFonts.inter(
+             
             fontSize: 12,
             height: 2,
             fontWeight: FontWeight.w500,
@@ -78,8 +81,8 @@ class _PasswordInputFieldWidgetState extends State<PasswordInputFieldWidget> {
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.all(20),
             hintText: widget.hint,
-            hintStyle: const TextStyle(
-              fontFamily: 'pop',
+            hintStyle:  GoogleFonts.inter(
+               
               fontSize: 12,
               height: 2,
               fontWeight: FontWeight.w500,
@@ -120,8 +123,8 @@ class _PasswordInputFieldWidgetState extends State<PasswordInputFieldWidget> {
               ),
               borderRadius: BorderRadius.circular(11),
             ),
-            errorStyle: const TextStyle(
-              fontFamily: 'pop',
+            errorStyle: GoogleFonts.inter(
+               
               fontSize: 10,
               color: Colors.red,
             ),

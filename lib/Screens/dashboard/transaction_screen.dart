@@ -1,8 +1,6 @@
 import 'dart:async';
 
 import 'package:gptbanqbusiness/Screens/dashboard/bloc/dashboard_bloc.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:flutter/material.dart';
@@ -10,10 +8,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 
+import '../../keys/User.dart';
+import '../../l10n/app_localizations.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/assets.dart';
 import '../../utils/custom_date_picker.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/main/swift_transaction_details_widget.dart';
 import '../../widgets/main/transaction_card_widget.dart';
 import '../../widgets/main/transaction_details_widget.dart';
@@ -94,6 +96,8 @@ class _TransactionScreenState extends State<TransactionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.whiteColor,
       body: BlocListener(
@@ -101,11 +105,11 @@ class _TransactionScreenState extends State<TransactionScreen> {
           listener: (context, DashboardState state) async {
             if (state.transactionListModel?.status == 0) {
               CustomToast.showError(
-                  context, "Sorry!", state.transactionListModel!.message!);
+                  context, t.toastSorry, state.transactionListModel!.message!);
             } else if (state.transactionListModel?.status == 1 &&
                 !_successToastShown) {
               CustomToast.showSuccess(
-                  context, "Thank You!", state.transactionListModel!.message!);
+                  context, t.toastThankYou, state.transactionListModel!.message!);
               _successToastShown = true;
             }
 
@@ -119,7 +123,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
                     enableDrag: true,
                     isScrollControlled: true,
                     backgroundColor: Colors.transparent,
-                    barrierColor: Colors.black.withOpacity(0.7),
+                    barrierColor: Colors.black.withValues(alpha:0.7),
                     useRootNavigator: true,
                     builder: (context) {
                       var data = state.transactiondetailsmodel!.trxdata!;
@@ -158,7 +162,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
                     enableDrag: true,
                     isScrollControlled: true,
                     backgroundColor: Colors.transparent,
-                    barrierColor: Colors.black.withOpacity(0.7),
+                    barrierColor: Colors.black.withValues(alpha:0.7),
                     useRootNavigator: true,
                     builder: (context) {
                       var data = state.transactiondetailsmodel!.trxdata!;
@@ -223,15 +227,15 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                 children: [
                                   Row(
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceAround,
+                                    MainAxisAlignment.spaceAround,
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                    CrossAxisAlignment.center,
                                     children: [
                                       Expanded(
                                         child: CustomDatePicker(
                                           controller: _fromDateController,
-                                          label: 'From',
-                                          hint: 'YYYY-MM-DD',
+                                          label: t.from, // <-- localized
+                                          hint: t.dateHint, // <-- localized
                                           onDateSelected: (date) {
                                             setState(() {
                                               _fromDate = date;
@@ -246,8 +250,8 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                       Expanded(
                                         child: CustomDatePicker(
                                           controller: _toDateController,
-                                          label: 'To',
-                                          hint: 'YYYY-MM-DD',
+                                          label: t.to, // <-- localized
+                                          hint: t.dateHint, // <-- localized
                                           onDateSelected: (date) {
                                             setState(() {
                                               _toDate = date;
@@ -268,8 +272,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                       Expanded(
                                         child: Container(
                                           height: 48,
-                                          margin:
-                                              const EdgeInsets.only(top: 20),
+                                          margin: const EdgeInsets.only(top: 20),
                                           child: ElevatedButton(
                                             onPressed: () {
                                               if (_formkey.currentState!
@@ -277,31 +280,30 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                                 if (_fromDate != null &&
                                                     _toDate != null) {
                                                   final String fromDate =
-                                                      _dateFormat
-                                                          .format(_fromDate!);
+                                                  _dateFormat
+                                                      .format(_fromDate!);
                                                   final String toDate =
-                                                      _dateFormat
-                                                          .format(_toDate!);
+                                                  _dateFormat
+                                                      .format(_toDate!);
 
                                                   UserDataManager()
                                                       .setFromDateSave(
-                                                          fromDate);
+                                                      fromDate);
                                                   UserDataManager()
                                                       .setToDateSave(toDate);
 
                                                   _dashboardBloc.add(
                                                       DownloadTransactionStatementEvent());
 
-                                                  // Add your search logic here
                                                   debugPrint(
                                                       'Searching from $fromDate to $toDate');
                                                 } else {
-                                                  // Handle empty fields
                                                   ScaffoldMessenger.of(context)
                                                       .showSnackBar(
-                                                    const SnackBar(
-                                                      content: Text(
-                                                          'Please select both dates.'),
+                                                    SnackBar(
+                                                      content: DynText(
+                                                        t.selectBothDates, // <-- localized
+                                                      ),
                                                     ),
                                                   );
                                                 }
@@ -309,17 +311,17 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                             },
                                             style: ElevatedButton.styleFrom(
                                               foregroundColor:
-                                                  CustomColor.primaryColor,
+                                              CustomColor.primaryColor,
                                               backgroundColor:
-                                                  CustomColor.primaryColor,
+                                              CustomColor.primaryColor,
                                               elevation: 0,
                                               shape: RoundedRectangleBorder(
                                                 borderRadius:
-                                                    BorderRadius.circular(48),
+                                                BorderRadius.circular(48),
                                               ),
                                             ),
-                                            child: Text(
-                                              'Send Statement To Email',
+                                            child: DynText(
+                                              t.sendStatementToEmail, // <-- localized
                                               style: GoogleFonts.inter(
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500,
@@ -337,8 +339,8 @@ class _TransactionScreenState extends State<TransactionScreen> {
                           ),
                           Padding(
                             padding: const EdgeInsets.only(top: 20, bottom: 10),
-                            child: Text(
-                              "Transactions",
+                            child: DynText(
+                              t.transactions, // <-- localized
                               style: GoogleFonts.inter(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
@@ -347,7 +349,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
                             ),
                           ),
                           if (state.transactionListModel!.transaction!.past!
-                                  .isEmpty &&
+                              .isEmpty &&
                               state.transactionListModel!.transaction!
                                   .yesterday!.isEmpty &&
                               state.transactionListModel!.transaction!.today!
@@ -362,10 +364,10 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                     imageType: 'svg',
                                     height: 130,
                                   ),
-                                  Text(
-                                    "No Transaction",
+                                  DynText(
+                                    t.noTransaction, // <-- localized
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.6),
+                                      color: CustomColor.black.withValues(alpha:0.6),
                                       fontWeight: FontWeight.w500,
                                       fontSize: 14,
                                     ),
@@ -374,121 +376,9 @@ class _TransactionScreenState extends State<TransactionScreen> {
                               ),
                             )
                           else
-                            // Expanded(
-                            //   child: Column(
-                            //     // shrinkWrap: true,
-                            //     // physics:
-                            //     //     NeverScrollableScrollPhysics(),
-                            //     // padding:
-                            //     //     const EdgeInsets.all(0),
-                            //     children: [
-                            //       //today list
-                            //       if (state.transactionListModel!.transaction!
-                            //           .today!.isNotEmpty)
-                            //         ListView.builder(
-                            //           itemCount: state.transactionListModel!
-                            //               .transaction!.today!.length,
-                            //           shrinkWrap: true,
-                            //           physics: NeverScrollableScrollPhysics(),
-                            //           itemBuilder:
-                            //               (BuildContext context, int index) {
-                            //             var today = state.transactionListModel!
-                            //                 .transaction!.today![index];
-                            //             return TransactionCardWidget(
-                            //               uniqueId: today.uniqueId!,
-                            //               image: today.image,
-                            //               beneficiaryName: today.beneficiaryName!,
-                            //               reasonPayment: today.reasonPayment!,
-                            //               created: today.created!,
-                            //               amount: today.amount!,
-                            //               status: today.status!,
-                            //               type: today.type!,
-                            //               onTap: () {
-                            //                 trx_uniquid = today.uniqueId!;
-                            //                 _dashboardBloc.add(
-                            //                     transactiondetailsEvent(
-                            //                         uniqueId: trx_uniquid));
-                            //               },
-                            //             );
-                            //           },
-                            //         )
-                            //       else
-                            //         Container(),
-                            //
-                            //       //yesterday list
-                            //       if (state.transactionListModel!.transaction!
-                            //           .yesterday!.isNotEmpty)
-                            //         ListView.builder(
-                            //           itemCount: state.transactionListModel!
-                            //               .transaction!.yesterday!.length,
-                            //           shrinkWrap: true,
-                            //           physics:
-                            //               const NeverScrollableScrollPhysics(),
-                            //           itemBuilder:
-                            //               (BuildContext context, int index) {
-                            //             var yesterdayList = state
-                            //                 .transactionListModel!
-                            //                 .transaction!
-                            //                 .yesterday![index];
-                            //             return TransactionCardWidget(
-                            //               uniqueId: yesterdayList.uniqueId!,
-                            //               image: yesterdayList.image,
-                            //               beneficiaryName:
-                            //                   yesterdayList.beneficiaryName!,
-                            //               reasonPayment:
-                            //                   yesterdayList.reasonPayment!,
-                            //               created: yesterdayList.created!,
-                            //               amount: yesterdayList.amount!,
-                            //               status: yesterdayList.status!,
-                            //               type: yesterdayList.type!,
-                            //               onTap: () {
-                            //                 trx_uniquid = yesterdayList.uniqueId!;
-                            //                 _dashboardBloc.add(
-                            //                     transactiondetailsEvent(
-                            //                         uniqueId: trx_uniquid));
-                            //               },
-                            //             );
-                            //           },
-                            //         )
-                            //       else
-                            //         Container(),
-                            //       Expanded(
-                            //         child: ListView.builder(
-                            //           itemCount: state.transactionListModel!
-                            //               .transaction!.past!.length,
-                            //           shrinkWrap: true,
-                            //           physics: const NeverScrollableScrollPhysics(),
-                            //           itemBuilder:
-                            //               (BuildContext context, int index) {
-                            //             var pastList = state.transactionListModel!
-                            //                 .transaction!.past![index];
-                            //             return TransactionCardWidget(
-                            //               uniqueId: pastList.uniqueId!,
-                            //               image: pastList.image,
-                            //               beneficiaryName:
-                            //                   pastList.beneficiaryName!,
-                            //               reasonPayment: pastList.reasonPayment!,
-                            //               created: pastList.created!,
-                            //               amount: pastList.amount!,
-                            //               status: pastList.status!,
-                            //               type: pastList.type!,
-                            //               onTap: () {
-                            //                 trx_uniquid = pastList.uniqueId!;
-                            //                 _dashboardBloc.add(
-                            //                     transactiondetailsEvent(
-                            //                         uniqueId: trx_uniquid));
-                            //               },
-                            //             );
-                            //           },
-                            //         ),
-                            //       ),
-                            //     ],
-                            //   ),
-                            // ),
                             Expanded(
                               child: ListView(
                                 children: [
-                                  // Today's List
                                   if (state.transactionListModel!.transaction!
                                       .today!.isNotEmpty)
                                     ...state.transactionListModel!.transaction!
@@ -501,7 +391,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                         reasonPayment: today.reasonPayment!,
                                         created: today.created!,
                                         amount:
-                                            "${today.amount!} ${today.currency!.toUpperCase()}",
+                                        "${today.amount!} ${today.currency!.toUpperCase()}",
                                         status: today.status!,
                                         type: today.type!,
                                         onTap: () {
@@ -512,8 +402,6 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                         },
                                       );
                                     }),
-
-                                  // Yesterday's List
                                   if (state.transactionListModel!.transaction!
                                       .yesterday!.isNotEmpty)
                                     ...state.transactionListModel!.transaction!
@@ -523,11 +411,11 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                         uniqueId: yesterday.uniqueId!,
                                         image: yesterday.image,
                                         beneficiaryName:
-                                            yesterday.beneficiaryName!,
+                                        yesterday.beneficiaryName!,
                                         reasonPayment: yesterday.reasonPayment!,
                                         created: yesterday.created!,
                                         amount:
-                                            "${yesterday.amount!} ${yesterday.currency!.toUpperCase()}",
+                                        "${yesterday.amount!} ${yesterday.currency!.toUpperCase()}",
                                         status: yesterday.status!,
                                         type: yesterday.type!,
                                         onTap: () {
@@ -538,8 +426,6 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                         },
                                       );
                                     }),
-
-                                  // Past List
                                   ...state
                                       .transactionListModel!.transaction!.past!
                                       .map((past) {
@@ -550,7 +436,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                       reasonPayment: past.reasonPayment!,
                                       created: past.created!,
                                       amount:
-                                          "${past.amount!} ${past.currency!.toUpperCase()}",
+                                      "${past.amount!} ${past.currency!.toUpperCase()}",
                                       status: past.status!,
                                       type: past.type!,
                                       onTap: () {
@@ -563,18 +449,20 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                   }),
                                 ],
                               ),
-                            )
+                            ),
                         ],
                       ),
                     ),
                   ),
                 );
               })),
-      // bottomNavigationBar: CustomBottomBar(index: 0),
     );
   }
 
+
   Container appBarSection(BuildContext context, state) {
+    final t = AppLocalizations.of(context)!; // Get localized strings
+
     return Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 20),
@@ -586,8 +474,8 @@ class _TransactionScreenState extends State<TransactionScreen> {
               Navigator.pop(context);
             },
           ),
-          Text(
-            'Export PDF',
+          DynText(
+            t.exportPdf,  // Use localized string
             style: GoogleFonts.inter(
                 color: CustomColor.black,
                 fontSize: 18,
@@ -600,4 +488,5 @@ class _TransactionScreenState extends State<TransactionScreen> {
       ),
     );
   }
+
 }

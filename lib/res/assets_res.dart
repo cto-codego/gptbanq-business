@@ -7,13 +7,6 @@ class AssetsRes {
   AssetsRes._();
 
   static const String PROJECT_NAME = 'gptbanqbusiness';
-  static const String PROJECT_VERSION = '1.0.8+9';
+  static const String PROJECT_VERSION = '1.0.9+10';
   static const String PAYMENT = 'assets/profile/payment.png';
-  static const String CLOUD_MINING = 'assets/svg/cloud-mining.svg';
-  static const String COIN = 'assets/svg/coin.svg';
-  static const String MAIN_INVESTMENT = 'assets/svg/main-investment.svg';
-  static const String MASTERNODE = 'assets/svg/masternode.svg';
-  static const String STAKING = 'assets/svg/staking.svg';
-  static const String SUPPORT_TICKET = 'assets/svg/support_ticket.svg';
-  static const String WALLET_TRANSFER = 'assets/svg/wallet-transfer.svg';
 }

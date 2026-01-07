@@ -4,6 +4,7 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../translation/dyn_text.dart';
 import '../../../../utils/input_fields/custom_color.dart';
 import '../captuer/capture_controller.dart';
 import '../image_preview/back_preview_screen.dart';
@@ -113,9 +114,9 @@ class _CaptureViewBackScreenState extends State<CaptureViewBackScreen> {
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 10),
-                      child: Text(
+                      child: DynText(
                         widget.title,
-                        style: const TextStyle(
+                        style: GoogleFonts.inter(
                           color: Colors.white,
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
@@ -125,9 +126,9 @@ class _CaptureViewBackScreenState extends State<CaptureViewBackScreen> {
                     if (widget.info != null)
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20),
-                        child: Text(
+                        child: DynText(
                           widget.info!,
-                          style: const TextStyle(color: Colors.white),
+                          style: GoogleFonts.inter(color: Colors.white),
                         ),
                       ),
                   ],
@@ -150,7 +151,7 @@ class _CaptureViewBackScreenState extends State<CaptureViewBackScreen> {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Text(
+                    child: DynText(
                         "Take a photo of the back page of your\nID card/driving license",
                         textAlign: TextAlign.center,
                         style: GoogleFonts.inter(
@@ -172,7 +173,7 @@ class _CaptureViewBackScreenState extends State<CaptureViewBackScreen> {
                         XFile file = await controller.takePicture();
 
                         File? savedImage =
-                        await CaptureController.saveImage(File(file.path));
+                            await CaptureController.saveImage(File(file.path));
 
                         widget.fileCallback(savedImage!);
 
@@ -182,7 +183,7 @@ class _CaptureViewBackScreenState extends State<CaptureViewBackScreen> {
                             builder: (context) => BackPreviewScreen(
                               idCapture: savedImage,
                               title:
-                              "Back page of your\nID card/driving license",
+                                  "Back page of your\nID card/driving license",
                             ),
                           ),
                         );

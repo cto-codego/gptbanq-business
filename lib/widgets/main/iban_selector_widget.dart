@@ -1,10 +1,14 @@
 // ignore_for_file: camel_case_types, must_be_immutable
 
-import 'package:gptbanqbusiness/Models/dashboard/create_iban_list_model.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../Config/locale_cubit.dart';
+import '../../Models/dashboard/create_iban_list_model.dart';
+import '../../translation/dynamic_translator.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/assets.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/input_fields/custom_color.dart';
@@ -14,7 +18,10 @@ import '../custom_image_widget.dart';
 class IbanSelector extends StatefulWidget {
   final TextEditingController ibanController;
   final String label;
+
+  /// Base (English) hint text
   final String hint;
+
   final List<IbanListData> ibans;
 
   const IbanSelector({
@@ -34,21 +41,64 @@ class _IbanSelectorState extends State<IbanSelector> {
   bool _showBorder = false;
   String? flag;
 
+  // ---- translated strings for String-only widgets ----
+  String _hintTr = '';
+  String? _lastLocaleTag;
+  bool _loadingTr = false;
+
   @override
   void initState() {
     super.initState();
-    _focusNode.addListener(() {
-      setState(() {});
-    });
+    _focusNode.addListener(() => setState(() {}));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final localeTag = context.watch<LocaleCubit>().state.toLanguageTag();
+    if (_lastLocaleTag != localeTag) {
+      _lastLocaleTag = localeTag;
+      _loadHint(localeTag);
+    }
+  }
+
+  Future<void> _loadHint(String localeTag) async {
+    if (_loadingTr) return;
+    _loadingTr = true;
+
+    try {
+      final translator = context.read<DynamicTranslator>();
+
+      // optional: reduce first-time lag
+      await translator.predownloadTargetModel(localeTag);
+
+      final out = await translator.translateTo(
+        widget.hint,
+        localeTag,
+        detectSource: false,
+        sourceBcp47: 'en',
+      );
+
+      if (!mounted) return;
+      setState(() => _hintTr = out);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _hintTr = widget.hint);
+    } finally {
+      _loadingTr = false;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final hint = _hintTr.isNotEmpty ? _hintTr : widget.hint;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _buildLabel(),
-        _buildTextFormField(context),
+        _buildTextFormField(context, hint),
         const SizedBox(height: 10),
       ],
     );
@@ -57,7 +107,7 @@ class _IbanSelectorState extends State<IbanSelector> {
   Widget _buildLabel() {
     return Padding(
       padding: const EdgeInsets.only(top: 10, bottom: 5),
-      child: Text(
+      child: DynText(
         widget.label,
         style: GoogleFonts.inter(
           color: _focusNode.hasFocus
@@ -70,7 +120,7 @@ class _IbanSelectorState extends State<IbanSelector> {
     );
   }
 
-  Widget _buildTextFormField(BuildContext context) {
+  Widget _buildTextFormField(BuildContext context, String hint) {
     return TextFormField(
       controller: widget.ibanController,
       focusNode: _focusNode,
@@ -81,26 +131,29 @@ class _IbanSelectorState extends State<IbanSelector> {
       style: CustomStyle.loginInputTextStyle,
       decoration: InputDecoration(
         contentPadding: const EdgeInsets.all(16),
-        hintText: widget.hint,
+        hintText: hint,
         hintStyle: CustomStyle.loginInputTextHintStyle,
         filled: true,
         fillColor: _focusNode.hasFocus
             ? CustomColor.whiteColor
             : CustomColor.primaryInputHintColor,
-        enabledBorder: _buildBorder(_showBorder
-            ? CustomColor.primaryColor
-            : CustomColor.primaryInputHintBorderColor),
+        enabledBorder: _buildBorder(
+          _showBorder
+              ? CustomColor.primaryColor
+              : CustomColor.primaryInputHintBorderColor,
+        ),
         focusedBorder: _buildBorder(CustomColor.primaryColor),
         prefixIcon: flag != null
             ? Padding(
-                padding: const EdgeInsets.all(12.0), // Adjust padding as needed
-                child: Image.network(
-                  flag!, // Use the flag of the selected currency
-                  width: 24,
-                  height: 24,
-                  fit: BoxFit.contain,
-                ),
-              )
+          padding: const EdgeInsets.all(12.0),
+          child: Image.network(
+            flag!,
+            width: 24,
+            height: 24,
+            fit: BoxFit.contain,
+            errorBuilder: (_, __, ___) => const Icon(Icons.flag),
+          ),
+        )
             : null,
         suffixIcon: _buildSuffixIcon(),
       ),
@@ -119,19 +172,20 @@ class _IbanSelectorState extends State<IbanSelector> {
       padding: const EdgeInsets.all(15.0),
       child: SvgPicture.asset(
         StaticAssets.chevronDown,
-        colorFilter: ColorFilter.mode(CustomColor.black, BlendMode.srcIn),
+        colorFilter: const ColorFilter.mode(CustomColor.black, BlendMode.srcIn),
       ),
     );
   }
 
   void _showIbanSelection(BuildContext context) {
-    showModalBottomSheet(useSafeArea: true,
+    showModalBottomSheet(
+      useSafeArea: true,
       context: context,
       isDismissible: true,
       enableDrag: true,
       isScrollControlled: true,
       backgroundColor: CustomColor.whiteColor,
-      barrierColor: Colors.black.withOpacity(0.2),
+      barrierColor: Colors.black.withValues(alpha:0.2),
       useRootNavigator: true,
       builder: (context) {
         return _IbanSelectionModal(
@@ -167,11 +221,63 @@ class _IbanSelectionModalState extends State<_IbanSelectionModal> {
   late List<IbanListData> filteredIbans;
   final TextEditingController searchController = TextEditingController();
 
+  // ---- translations for String-only widgets ----
+  String _titleTr = 'Select IBAN';
+  String _searchHintTr = 'Search IBAN';
+  String? _lastLocaleTag;
+  bool _loadingTr = false;
+
   @override
   void initState() {
     super.initState();
-    filteredIbans = widget.ibans; // Initially show all IBANs
+    filteredIbans = widget.ibans;
     searchController.addListener(_filterIbans);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final localeTag = context.watch<LocaleCubit>().state.toLanguageTag();
+    if (_lastLocaleTag != localeTag) {
+      _lastLocaleTag = localeTag;
+      _loadStaticTranslations(localeTag);
+    }
+  }
+
+  Future<void> _loadStaticTranslations(String localeTag) async {
+    if (_loadingTr) return;
+    _loadingTr = true;
+
+    try {
+      final translator = context.read<DynamicTranslator>();
+      await translator.predownloadTargetModel(localeTag);
+
+      final results = await Future.wait<String>([
+        translator.translateTo(
+          'Select IBAN',
+          localeTag,
+          detectSource: false,
+          sourceBcp47: 'en',
+        ),
+        translator.translateTo(
+          'Search IBAN',
+          localeTag,
+          detectSource: false,
+          sourceBcp47: 'en',
+        ),
+      ]);
+
+      if (!mounted) return;
+      setState(() {
+        _titleTr = results[0];
+        _searchHintTr = results[1];
+      });
+    } catch (_) {
+      // keep English fallback
+    } finally {
+      _loadingTr = false;
+    }
   }
 
   @override
@@ -208,47 +314,50 @@ class _IbanSelectionModalState extends State<_IbanSelectionModal> {
           _buildSearchField(),
           const SizedBox(height: 20),
           Expanded(
-              child: ListView.builder(
-            itemCount: filteredIbans.length,
-            itemBuilder: (context, index) {
-              final iban = filteredIbans[index];
-              return InkWell(
-                onTap: () {
-                  widget.onSelectIban(iban);
-                },
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-                  decoration: const BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(
-                        color: CustomColor.primaryInputHintBorderColor,
-                        width: 1,
-                      ),
+            child: ListView.builder(
+              itemCount: filteredIbans.length,
+              itemBuilder: (context, index) {
+                final iban = filteredIbans[index];
+                return InkWell(
+                  onTap: () => widget.onSelectIban(iban),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 20,
                     ),
-                  ),
-                  child: Row(
-                    children: [
-                      Image.network(
-                        iban.flag ?? '',
-                        height: 24,
-                        width: 24,
-                      ),
-                      const SizedBox(width: 10),
-                      Text(
-                        iban.name ?? '',
-                        style: GoogleFonts.inter(
-                          color: CustomColor.black,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: CustomColor.primaryInputHintBorderColor,
+                          width: 1,
                         ),
                       ),
-                    ],
+                    ),
+                    child: Row(
+                      children: [
+                        Image.network(
+                          iban.flag ?? '',
+                          height: 24,
+                          width: 24,
+                          errorBuilder: (_, __, ___) =>
+                          const Icon(Icons.flag, size: 24),
+                        ),
+                        const SizedBox(width: 10),
+                        Text(
+                          iban.name ?? '',
+                          style: GoogleFonts.inter(
+                            color: CustomColor.black,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              );
-            },
-          )),
+                );
+              },
+            ),
+          ),
         ],
       ),
     );
@@ -262,8 +371,8 @@ class _IbanSelectionModalState extends State<_IbanSelectionModal> {
           onTap: () => Navigator.pop(context),
           svgAssetPath: StaticAssets.closeBlack,
         ),
-        Text(
-          'Select IBAN',
+        DynText(
+          _titleTr,
           style: GoogleFonts.inter(
             color: CustomColor.primaryColor,
             fontSize: 17,
@@ -279,19 +388,19 @@ class _IbanSelectionModalState extends State<_IbanSelectionModal> {
     return TextField(
       controller: searchController,
       decoration: InputDecoration(
-        hintText: "Search IBAN",
+        hintText: _searchHintTr,
         hintStyle: CustomStyle.loginInputTextHintStyle,
         filled: true,
         fillColor: CustomColor.primaryInputHintColor,
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
+          borderSide: const BorderSide(
             color: CustomColor.primaryInputHintBorderColor,
             width: 1,
           ),
           borderRadius: BorderRadius.circular(12),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
+          borderSide: const BorderSide(
             color: CustomColor.primaryInputHintBorderColor,
             width: 1,
           ),

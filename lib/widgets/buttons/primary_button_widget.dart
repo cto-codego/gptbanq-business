@@ -2,6 +2,8 @@ import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../translation/dyn_text.dart';
+
 class PrimaryButtonWidget extends StatelessWidget {
   final VoidCallback? onPressed; // Make onPressed nullable
   final String buttonText;
@@ -59,12 +61,14 @@ class PrimaryButtonWidget extends StatelessWidget {
             borderRadius: borderRadius,
           ),
         ),
-        child: Text(
+        child: DynText(
           buttonText,
+          textAlign: TextAlign.center,
           style: textStyle?.copyWith(
                   color: textStyle?.color ?? defaultTextColor) ??
               GoogleFonts.inter(
                 color: defaultTextColor,
+
                 // Use defaultTextColor if no textStyle is provided
                 fontSize: 15,
                 fontWeight: FontWeight.w500,

@@ -4,13 +4,13 @@ part of 'transfer_bloc.dart';
 class TransferEvent {}
 
 class binficarylistEvent extends TransferEvent {
-  String ibanId;
+  final String ibanId;
 
   binficarylistEvent({required this.ibanId});
 }
 
 class AddExternalbenficaryEvent extends TransferEvent {
-  String? firstname, lastname, bic, image, email, iban, companyname, type;
+  final String? firstname, lastname, bic, image, email, iban, companyname, type;
 
   AddExternalbenficaryEvent(
       {this.email,
@@ -24,7 +24,7 @@ class AddExternalbenficaryEvent extends TransferEvent {
 }
 
 class SendmoneyEvent extends TransferEvent {
-  String? refrence, uniquid, amount, paymentoption, iban;
+  final String? refrence, uniquid, amount, paymentoption, iban;
 
   SendmoneyEvent(
       {this.amount,
@@ -35,19 +35,19 @@ class SendmoneyEvent extends TransferEvent {
 }
 
 class SwipconfirmEvent extends TransferEvent {
-  String? uniqueId;
+  final String? uniqueId;
 
   SwipconfirmEvent({this.uniqueId});
 }
 
 class DeleteBeneficiaryEvent extends TransferEvent {
-  String? uniqueId;
+  final String? uniqueId;
 
   DeleteBeneficiaryEvent({this.uniqueId});
 }
 
 class ApproveibanTransactionEvent extends TransferEvent {
-  String completed, lat, long, uniqueId;
+  final String completed, lat, long, uniqueId;
 
   ApproveibanTransactionEvent(
       {required this.completed,
@@ -57,7 +57,7 @@ class ApproveibanTransactionEvent extends TransferEvent {
 }
 
 class ApproveibanSwiftTransactionEvent extends TransferEvent {
-  String completed, lat, long, uniqueId;
+  final String completed, lat, long, uniqueId;
 
   ApproveibanSwiftTransactionEvent(
       {required this.completed,
@@ -69,13 +69,13 @@ class ApproveibanSwiftTransactionEvent extends TransferEvent {
 class SepatypesEvent extends TransferEvent {}
 
 class RegulaupdateBiometric extends TransferEvent {
-  String? facematch, kycid, userimage;
+  final String? facematch, kycid, userimage;
 
   RegulaupdateBiometric({this.facematch, this.kycid, this.userimage});
 }
 
 class getibanlistEvent extends TransferEvent {
-  String beneficiaryId;
+  final String beneficiaryId;
 
   getibanlistEvent({required this.beneficiaryId});
 }
@@ -83,7 +83,7 @@ class getibanlistEvent extends TransferEvent {
 class GetSwiftCountryListEvent extends TransferEvent {}
 
 class GetDynamicBeneficiaryFieldListEvent extends TransferEvent {
-  String country, currency, accountType;
+  final String country, currency, accountType;
 
   GetDynamicBeneficiaryFieldListEvent(
       {required this.country,
@@ -92,14 +92,14 @@ class GetDynamicBeneficiaryFieldListEvent extends TransferEvent {
 }
 
 class AddDynamicBeneficiaryEvent extends TransferEvent {
-  String? country,
+  final String? country,
       currency,
       accountType,
       recipientCountry,
       image,
       beneficiaryIdentificationType,
       beneficiaryIdentificationValue;
-  Map<String, dynamic> dynamicFrom;
+  final Map<String, dynamic> dynamicFrom;
 
   AddDynamicBeneficiaryEvent({
     required this.country,
@@ -114,7 +114,7 @@ class AddDynamicBeneficiaryEvent extends TransferEvent {
 }
 
 class SwiftSendmoneyEvent extends TransferEvent {
-  String? refrence,
+  final String? refrence,
       uniquid,
       amount,
       paymentoption,
@@ -122,7 +122,7 @@ class SwiftSendmoneyEvent extends TransferEvent {
       sendNotification,
       seOnSession,
       paymentCode;
-  int? swiftShared;
+  final int? swiftShared;
 
   SwiftSendmoneyEvent({
     this.amount,
@@ -138,7 +138,7 @@ class SwiftSendmoneyEvent extends TransferEvent {
 }
 
 class GetSwiftPaymentCodeEvent extends TransferEvent {
-  String id;
+  final String id;
 
   GetSwiftPaymentCodeEvent({
     required this.id,

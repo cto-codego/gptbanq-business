@@ -10,11 +10,15 @@ import 'package:flutter_face_api/flutter_face_api.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 
-import '../../../../cutom_weidget/cutom_progress_bar.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../utils/user_data_manager.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/toast/custom_toast.dart';
+
+// 🔹 localization
+import '../../l10n/app_localizations.dart';
 
 class LoginFaceVerificationScreen extends StatefulWidget {
   final String profileImage;
@@ -22,12 +26,13 @@ class LoginFaceVerificationScreen extends StatefulWidget {
   final String userId;
   final String message;
 
-  const LoginFaceVerificationScreen(
-      {super.key,
-      required this.profileImage,
-      required this.token,
-      required this.userId,
-      required this.message});
+  const LoginFaceVerificationScreen({
+    super.key,
+    required this.profileImage,
+    required this.token,
+    required this.userId,
+    required this.message,
+  });
 
   @override
   State<LoginFaceVerificationScreen> createState() =>
@@ -41,7 +46,7 @@ class _LoginFaceVerificationScreenState
 
   MatchFacesImage? image1; // profile
   MatchFacesImage? image2; // live selfie
-  String _similarity = "nil";
+  final String _similarity = "nil";
   String _status = "";
 
   @override
@@ -96,21 +101,19 @@ class _LoginFaceVerificationScreenState
 
   Future<void> _startLiveness() async {
     try {
-      setState(() => _status = "Processing...");
+      setState(() => _status = "processing");
       final result = await faceSdk.startLiveness(
         config: LivenessConfig(skipStep: [LivenessSkipStep.ONBOARDING_STEP]),
         notificationCompletion: (n) => debugPrint(n.status.toString()),
       );
 
       if (result.image == null) {
-        if (mounted) setState(() => _status = "nil");
+        if (mounted) setState(() => _status = "");
         return;
       }
 
-      // ✅ Convert the live image to Base64 correctly
       final userImageB64 = base64Encode(result.image!);
 
-      // ✅ Trigger your backend verification API through Bloc
       _signupBloc.add(
         LoginRequestVerifyFaceBioEvent(
           userImage: userImageB64.isNotEmpty
@@ -120,9 +123,9 @@ class _LoginFaceVerificationScreenState
         ),
       );
 
-      if (mounted) setState(() => _status = "nil");
+      if (mounted) setState(() => _status = "");
     } catch (e) {
-      if (mounted) setState(() => _status = "nil");
+      if (mounted) setState(() => _status = "");
       debugPrint("Liveness error: $e");
     }
   }
@@ -135,26 +138,20 @@ class _LoginFaceVerificationScreenState
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return BlocListener<SignupBloc, SignupState>(
       bloc: _signupBloc,
       listener: (context, state) {
-        // if (state.logoutModel?.status == 1) {
-        //   Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
-        // }
-        //
-        // if (state.logoutModel?.status == 1) {
-        //   Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
-        // }
-
         if (state.faceBioModel?.status == 1) {
           Navigator.pushNamedAndRemoveUntil(
               context, 'setPinScreen', (route) => false);
         } else if (state.faceBioModel?.status == 2) {
           CustomToast.showError(
-              context, "Sorry!", state.faceBioModel!.message!);
+              context, t.sorryTitle, state.faceBioModel!.message!);
         } else if (state.faceBioModel?.status == 0) {
           CustomToast.showError(
-              context, "Sorry!", state.faceBioModel!.message!);
+              context, t.sorryTitle, state.faceBioModel!.message!);
           UserDataManager().clearUserSessionData();
 
           Navigator.pushNamedAndRemoveUntil(context, 'login', (route) => false);
@@ -176,8 +173,8 @@ class _LoginFaceVerificationScreenState
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const SizedBox(height: 15),
-                      Text(
-                        "Let's Verify Your Biometric",
+                      DynText(
+                        t.loginBiometricTitle,
                         style: GoogleFonts.inter(
                           fontSize: 25,
                           fontWeight: FontWeight.w500,
@@ -185,8 +182,9 @@ class _LoginFaceVerificationScreenState
                         ),
                       ),
                       const SizedBox(height: 20),
-                      Text(
+                      DynText(
                         widget.message,
+                        textAlign: TextAlign.center,
                         style: GoogleFonts.inter(
                           fontSize: 15,
                           fontWeight: FontWeight.w500,
@@ -205,8 +203,8 @@ class _LoginFaceVerificationScreenState
                       ),
                       PrimaryButtonWidget(
                         onPressed:
-                            _status == "Processing..." ? null : _startLiveness,
-                        buttonText: 'Continue',
+                        _status == "processing" ? null : _startLiveness,
+                        buttonText: t.continueButton,
                       ),
                     ],
                   ),
@@ -220,6 +218,8 @@ class _LoginFaceVerificationScreenState
   }
 
   Widget _uploadProofIdentity() {
+    final t = AppLocalizations.of(context)!;
+
     return Center(
       child: Container(
         padding: const EdgeInsets.all(20.0),
@@ -232,13 +232,11 @@ class _LoginFaceVerificationScreenState
               imageType: 'svg',
               height: 300,
             ),
-            Text(
-              _similarity,
-              style: TextStyle(
+            DynText(
+              _status == "processing" ? t.faceProcessing : '',
+              style: GoogleFonts.inter(
                 fontSize: 18,
-                color: _similarity == "Processing..."
-                    ? Colors.black
-                    : Colors.transparent,
+                color: Colors.black,
               ),
             ),
           ],

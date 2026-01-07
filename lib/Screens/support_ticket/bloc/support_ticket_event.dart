@@ -6,20 +6,20 @@ class SupportTicketEvent {}
 class SupportTicketListEvent extends SupportTicketEvent {}
 
 class SupportTicketChatEvent extends SupportTicketEvent {
-  String tId;
+  final String tId;
 
   SupportTicketChatEvent({required this.tId});
 }
 
 class SupportTicketChatDetailsEvent extends SupportTicketEvent {
-  String tId;
+  final  String tId;
 
   SupportTicketChatDetailsEvent({required this.tId});
 }
 
 class SupportTicketUserSendMessageEvent extends SupportTicketEvent {
-  String tId;
-  String message;
+  final String tId;
+  final String message;
 
   SupportTicketUserSendMessageEvent({
     required this.tId,
@@ -28,8 +28,8 @@ class SupportTicketUserSendMessageEvent extends SupportTicketEvent {
 }
 
 class SupportTicketUserSendFileEvent extends SupportTicketEvent {
-  String tId;
-  File file;
+  final String tId;
+  final File file;
 
   SupportTicketUserSendFileEvent({
     required this.tId,

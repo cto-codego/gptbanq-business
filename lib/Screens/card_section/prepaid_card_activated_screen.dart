@@ -4,10 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
-import '../../constant_string/User.dart';
-import '../../cutom_weidget/cutom_progress_bar.dart';
+import '../../keys/User.dart';
+import '../../translation/dyn_text.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../dashboard/bloc/dashboard_bloc.dart';
 import '../Profile_screen/Profile_screen.dart';
+
+// ✅ localization
+import '../../l10n/app_localizations.dart';
 
 class PrepaidCardActivatedScreen extends StatefulWidget {
   const PrepaidCardActivatedScreen({super.key});
@@ -17,19 +21,17 @@ class PrepaidCardActivatedScreen extends StatefulWidget {
       _PrepaidCardActivatedScreenState();
 }
 
-class _PrepaidCardActivatedScreenState
-    extends State<PrepaidCardActivatedScreen> {
+class _PrepaidCardActivatedScreenState extends State<PrepaidCardActivatedScreen> {
   bool active = false;
   bool showNumber = false;
   final TextEditingController _searchController = TextEditingController();
-  List<Map<String, dynamic>> _transactions = []; // Initially empty
+  List<Map<String, dynamic>> _transactions = [];
   List<Map<String, dynamic>> _filteredTransactions = [];
 
   final DashboardBloc _dashboardBloc = DashboardBloc();
 
   Future<void> _onRefresh() async {
     debugPrint('_onRefresh');
-
     _dashboardBloc.add(DashboarddataEvent());
   }
 
@@ -39,13 +41,12 @@ class _PrepaidCardActivatedScreenState
     User.Screen = 'prepaidCardActivatedScreen';
 
     _dashboardBloc.add(DashboarddataEvent());
-    // Simulating loading data from API
     _loadDataFromApi();
     _searchController.addListener(_onSearchChanged);
   }
 
   void _loadDataFromApi() {
-    // Simulated API data
+    // Simulated API data (these are sample values; typically not localized)
     List<Map<String, dynamic>> apiData = [
       {
         'name': 'Martin Jason',
@@ -59,7 +60,6 @@ class _PrepaidCardActivatedScreenState
         'amount': '-200,00 €',
         'status': 'Pending',
       },
-      // Add more transactions as needed
     ];
     setState(() {
       _transactions = apiData;
@@ -81,18 +81,10 @@ class _PrepaidCardActivatedScreenState
       } else {
         _filteredTransactions = _transactions
             .where((transaction) =>
-        transaction['name']
-            .toLowerCase()
-            .contains(query.toLowerCase()) ||
-            transaction['paymentMethod']
-                .toLowerCase()
-                .contains(query.toLowerCase()) ||
-            transaction['amount']
-                .toLowerCase()
-                .contains(query.toLowerCase()) ||
-            transaction['status']
-                .toLowerCase()
-                .contains(query.toLowerCase()))
+        transaction['name'].toLowerCase().contains(query.toLowerCase()) ||
+            transaction['paymentMethod'].toLowerCase().contains(query.toLowerCase()) ||
+            transaction['amount'].toLowerCase().contains(query.toLowerCase()) ||
+            transaction['status'].toLowerCase().contains(query.toLowerCase()))
             .toList();
       }
     });
@@ -100,70 +92,74 @@ class _PrepaidCardActivatedScreenState
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
-        value: const SystemUiOverlayStyle(
-            statusBarIconBrightness: Brightness.dark,
-            statusBarBrightness: Brightness.light,
-            statusBarColor: Color(0xffFAFAFA),
-            systemNavigationBarIconBrightness: Brightness.dark,
-            systemNavigationBarColor: Color(0xffFAFAFA)),
-        child: Scaffold(
-          backgroundColor: const Color(0xffFAFAFA),
-          body: BlocListener(
-              bloc: _dashboardBloc,
-              listener: (context, DashboardState state) {},
-              child: BlocBuilder(
-                  bloc: _dashboardBloc,
-                  builder: (context, DashboardState state) {
-                    return SafeArea(
-                      child: ProgressHUD(
-                        inAsyncCall: state.isloading,
-                        child: RefreshIndicator(
-                          onRefresh: _onRefresh,
-                          child: SingleChildScrollView(
-                            physics: const BouncingScrollPhysics(),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const SizedBox(
-                                  height: 10,
-                                ),
-                                appBarSection(context, state),
-                                cardSection(context),
-                                // waitingToBeAssigned(context),
-                                const SizedBox(height: 20),
-                                topUpWidget(context),
-                                cardDetailsSection(context),
-                                transaction(context),
-                              ],
-                            ),
-                          ),
-                        ),
+      value: const SystemUiOverlayStyle(
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
+        statusBarColor: Color(0xffFAFAFA),
+        systemNavigationBarIconBrightness: Brightness.dark,
+        systemNavigationBarColor: Color(0xffFAFAFA),
+      ),
+      child: Scaffold(
+        backgroundColor: const Color(0xffFAFAFA),
+        body: BlocListener(
+          bloc: _dashboardBloc,
+          listener: (context, DashboardState state) {},
+          child: BlocBuilder(
+            bloc: _dashboardBloc,
+            builder: (context, DashboardState state) {
+              return SafeArea(
+                child: ProgressHUD(
+                  inAsyncCall: state.isloading,
+                  child: RefreshIndicator(
+                    onRefresh: _onRefresh,
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: 10),
+                          appBarSection(context, state, t),
+                          cardSection(context),
+                          // waitingToBeAssigned(context, t),
+                          const SizedBox(height: 20),
+                          topUpWidget(context, t),
+                          cardDetailsSection(context, t),
+                          transaction(context, t),
+                        ],
                       ),
-                    );
-                  })),
-        ));
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
   }
 
-  Container appBarSection(BuildContext context, state) {
+  Container appBarSection(BuildContext context, state, AppLocalizations t) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const Column(
+          Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(
-                'DASHBOARD CARDS',
-                style: TextStyle(
-                    color: Color(0xffC4C4C4),
-                     
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold),
+              DynText(
+                t.prepaidCardsDashboardTitle,
+                style: GoogleFonts.inter(
+                  color: Color(0xffC4C4C4),
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ],
           ),
@@ -193,7 +189,7 @@ class _PrepaidCardActivatedScreenState
                     alignment: Alignment.centerRight,
                     child: CircleAvatar(
                       backgroundImage:
-                          NetworkImage(state.dashboardModel!.profileimage!),
+                      NetworkImage(state.dashboardModel!.profileimage!),
                       radius: 35,
                     ),
                   ),
@@ -202,10 +198,10 @@ class _PrepaidCardActivatedScreenState
                   width: 80,
                   alignment: Alignment.topLeft,
                   child: Image.asset('images/message-question.png'),
-                )
+                ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );
@@ -230,10 +226,11 @@ class _PrepaidCardActivatedScreenState
             ),
           ),
           Center(
-              child: Image.asset(
-            "images/card/prepaid_card.png",
-            width: MediaQuery.of(context).size.width * 0.65,
-          )),
+            child: Image.asset(
+              "images/card/prepaid_card.png",
+              width: MediaQuery.of(context).size.width * 0.65,
+            ),
+          ),
           GestureDetector(
             onTap: () {
               Navigator.pushNamedAndRemoveUntil(
@@ -251,7 +248,7 @@ class _PrepaidCardActivatedScreenState
     );
   }
 
-  Container waitingToBeAssigned(BuildContext context) {
+  Container waitingToBeAssigned(BuildContext context, AppLocalizations t) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
@@ -266,19 +263,18 @@ class _PrepaidCardActivatedScreenState
           Container(
             margin: const EdgeInsets.symmetric(vertical: 10),
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: const Text(
-              'Your card has been ordered and waiting to be assigned, you will see your card details here once assigned',
+            child: DynText(
+              t.prepaidWaitingDescription,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                  color: Color(0xFF686868),
-                    
-                  fontSize: 12,
-                  fontWeight: FontWeight.normal,
-                  height: 1),
+              style: GoogleFonts.inter(
+                color: Color(0xFF686868),
+                fontSize: 12,
+                fontWeight: FontWeight.normal,
+                height: 1,
+              ),
             ),
           ),
           Container(
-            // width: 263,
             height: 37,
             alignment: Alignment.center,
             margin: const EdgeInsets.symmetric(vertical: 10),
@@ -290,23 +286,23 @@ class _PrepaidCardActivatedScreenState
                 width: 1,
               ),
             ),
-            child: const Text(
-              'waiting to be assigned',
+            child: DynText(
+              t.prepaidWaitingStatus,
               textAlign: TextAlign.left,
-              style: TextStyle(
-                  color: Colors.white,
-                    
-                  fontSize: 15,
-                  fontWeight: FontWeight.normal,
-                  height: 1),
+              style: GoogleFonts.inter(
+                color: Colors.white,
+                fontSize: 15,
+                fontWeight: FontWeight.normal,
+                height: 1,
+              ),
             ),
-          )
+          ),
         ],
       ),
     );
   }
 
-  Container topUpWidget(BuildContext context) {
+  Container topUpWidget(BuildContext context, AppLocalizations t) {
     return Container(
       height: 55,
       margin: const EdgeInsets.symmetric(horizontal: 30),
@@ -335,67 +331,63 @@ class _PrepaidCardActivatedScreenState
                   ),
                 ),
               ),
-              const Text(
-                'Topup',
+              DynText(
+                t.prepaidTopup,
                 textAlign: TextAlign.left,
-                style: TextStyle(
+                style: GoogleFonts.inter(
                   color: Colors.black,
-                    
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),
-              )
+              ),
             ],
           ),
-          const Padding(
-            padding: EdgeInsets.only(top: 3),
+          Padding(
+            padding: const EdgeInsets.only(top: 3),
             child: Column(
-              // mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(
-                  'Balance',
+                DynText(
+                  t.prepaidBalance,
                   textAlign: TextAlign.right,
-                  style: TextStyle(
-                      color: Colors.black,
-                        
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700),
+                  style: GoogleFonts.inter(
+                    color: Colors.black,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-                Row(
+                // Amount is data; keep as data (not localized string)
+                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    DynText(
                       '€',
-                      // textAlign: TextAlign.left,
-                      style: TextStyle(
+                      style: GoogleFonts.inter(
                         color: Colors.black,
-                          
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    Text(
+                    DynText(
                       '2.10040',
-                      style: TextStyle(
+                      style: GoogleFonts.inter(
                         color: Colors.black,
-                          
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
-                    )
+                    ),
                   ],
-                )
+                ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );
   }
 
-  Center cardDetailsSection(BuildContext context) {
+  Center cardDetailsSection(BuildContext context, AppLocalizations t) {
     return Center(
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 30, vertical: 10),
@@ -409,41 +401,39 @@ class _PrepaidCardActivatedScreenState
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text(
-                  'Number',
+                DynText(
+                  t.prepaidNumberLabel,
                   textAlign: TextAlign.left,
-                  style: TextStyle(
-                      color: Colors.black,
-                        
-                      fontSize: 12,
-                      fontWeight: FontWeight.normal,
-                      height: 1),
+                  style: GoogleFonts.inter(
+                    color: Colors.black,
+                    fontSize: 12,
+                    fontWeight: FontWeight.normal,
+                    height: 1,
+                  ),
                 ),
                 Row(
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(right: 5),
                       child: showNumber
-                          ? const Text(
-                              '1234 5678 9012 3456', // Your full number here
-                              style: TextStyle(
-                                color: Colors.black,
-                                  
-                                fontSize: 10,
-                                fontWeight: FontWeight.normal,
-                                height: 1,
-                              ),
-                            )
-                          : const Text(
-                              '*******3456', // Masked number
-                              style: TextStyle(
-                                color: Colors.black,
-                                  
-                                fontSize: 10,
-                                fontWeight: FontWeight.normal,
-                                height: 1,
-                              ),
-                            ),
+                          ? DynText(
+                        t.prepaidCardFullNumberExample,
+                        style: GoogleFonts.inter(
+                          color: Colors.black,
+                          fontSize: 10,
+                          fontWeight: FontWeight.normal,
+                          height: 1,
+                        ),
+                      )
+                          : DynText(
+                        t.prepaidCardMaskedNumberExample,
+                        style: GoogleFonts.inter(
+                          color: Colors.black,
+                          fontSize: 10,
+                          fontWeight: FontWeight.normal,
+                          height: 1,
+                        ),
+                      ),
                     ),
                     GestureDetector(
                       onTap: () {
@@ -463,96 +453,81 @@ class _PrepaidCardActivatedScreenState
                             width: 1,
                           ),
                         ),
-                        child: const Text(
-                          'Show',
+                        child: DynText(
+                          showNumber ? t.commonHide : t.commonShow,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: Colors.white,
-                                
-                              fontSize: 12,
-                              fontWeight: FontWeight.normal,
-                              height: 1),
+                          style: GoogleFonts.inter(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.normal,
+                            height: 1,
+                          ),
                         ),
                       ),
-                    )
+                    ),
                   ],
-                )
+                ),
               ],
             ),
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 3, vertical: 10),
-              child: const Divider(
-                color: Color(0xffB6B6B6),
-                height: 1,
-              ),
+              child: const Divider(color: Color(0xffB6B6B6), height: 1),
             ),
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  'Expiry',
+                DynText(
+                  t.prepaidExpiryLabel,
                   textAlign: TextAlign.left,
-                  style: TextStyle(
-                      color: Colors.black,
-                        
-                      fontSize: 12,
-                      fontWeight: FontWeight.normal,
-                      height: 1),
+                  style: GoogleFonts.inter(
+                    color: Colors.black,
+                    fontSize: 12,
+                    fontWeight: FontWeight.normal,
+                    height: 1,
+                  ),
                 ),
-                Padding(
-                  padding: EdgeInsets.only(right: 10),
-                  child: Text(
-                    '10/27',
-                    style: TextStyle(
-                        color: Colors.black,
-                          
-                        fontSize: 10,
-                        fontWeight: FontWeight.normal,
-                        height: 1),
+                DynText(
+                  t.prepaidExpiryExample,
+                  style: GoogleFonts.inter(
+                    color: Colors.black,
+                    fontSize: 10,
+                    fontWeight: FontWeight.normal,
+                    height: 1,
                   ),
                 ),
               ],
             ),
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 3, vertical: 10),
-              child: const Divider(
-                color: Color(0xffB6B6B6),
-                height: 1,
-              ),
+              child: const Divider(color: Color(0xffB6B6B6), height: 1),
             ),
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  'CVV',
+                DynText(
+                  t.prepaidCvvLabel,
                   textAlign: TextAlign.left,
-                  style: TextStyle(
-                      color: Colors.black,
-                        
-                      fontSize: 12,
-                      fontWeight: FontWeight.normal,
-                      height: 1),
+                  style: GoogleFonts.inter(
+                    color: Colors.black,
+                    fontSize: 12,
+                    fontWeight: FontWeight.normal,
+                    height: 1,
+                  ),
                 ),
-                Padding(
-                  padding: EdgeInsets.only(right: 10),
-                  child: Text(
-                    '222',
-                    style: TextStyle(
-                        color: Colors.black,
-                          
-                        fontSize: 10,
-                        fontWeight: FontWeight.normal,
-                        height: 1),
+                DynText(
+                  t.prepaidCvvExample,
+                  style: GoogleFonts.inter(
+                    color: Colors.black,
+                    fontSize: 10,
+                    fontWeight: FontWeight.normal,
+                    height: 1,
                   ),
                 ),
               ],
             ),
             Container(
               margin: const EdgeInsets.symmetric(horizontal: 3, vertical: 10),
-              child: const Divider(
-                color: Color(0xffB6B6B6),
-                height: 1,
-              ),
+              child: const Divider(color: Color(0xffB6B6B6), height: 1),
             ),
           ],
         ),
@@ -560,24 +535,22 @@ class _PrepaidCardActivatedScreenState
     );
   }
 
-  Column transaction(BuildContext context) {
+  Column transaction(BuildContext context, AppLocalizations t) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(
-          height: 20,
-        ),
+        const SizedBox(height: 20),
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 30),
-          child: const Text(
-            'Transactions',
+          child: DynText(
+            t.prepaidTransactionsTitle,
             textAlign: TextAlign.left,
-            style: TextStyle(
-                color: Colors.black,
-                  
-                fontSize: 12,
-                fontWeight: FontWeight.normal,
-                height: 1),
+            style: GoogleFonts.inter(
+              color: Colors.black,
+              fontSize: 12,
+              fontWeight: FontWeight.normal,
+              height: 1,
+            ),
           ),
         ),
         Container(
@@ -592,45 +565,38 @@ class _PrepaidCardActivatedScreenState
             cursorColor: const Color(0xff888888),
             decoration: InputDecoration(
               contentPadding: const EdgeInsets.all(10),
-              hintText: 'search transaction...',
+              hintText: t.prepaidSearchTransactionHint,
               hintStyle: GoogleFonts.inter(
-                color: Color(0xffB2B1B1),
+                color: const Color(0xffB2B1B1),
                 fontSize: 15,
-
                 fontWeight: FontWeight.w500,
               ),
               border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(11),
-                  borderSide: const BorderSide(
-                    width: 1,
-                    color: Color(0xff888888),
-                  )),
+                borderRadius: BorderRadius.circular(11),
+                borderSide: const BorderSide(width: 1, color: Color(0xff888888)),
+              ),
               enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(11),
-                  borderSide: const BorderSide(
-                    width: 1.2,
-                    color: Color(0xff888888),
-                  )),
+                borderRadius: BorderRadius.circular(11),
+                borderSide: const BorderSide(width: 1.2, color: Color(0xff888888)),
+              ),
               focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(11),
-                  borderSide: const BorderSide(
-                    width: 1.2,
-                    color: Color(0xff888888),
-                  )),
+                borderRadius: BorderRadius.circular(11),
+                borderSide: const BorderSide(width: 1.2, color: Color(0xff888888)),
+              ),
             ),
           ),
         ),
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 30, vertical: 5),
-          child: const Text(
-            'Today',
+          child: DynText(
+            t.commonToday,
             textAlign: TextAlign.left,
-            style: TextStyle(
-                color: Colors.black,
-                  
-                fontSize: 12,
-                fontWeight: FontWeight.normal,
-                height: 1),
+            style: GoogleFonts.inter(
+              color: Colors.black,
+              fontSize: 12,
+              fontWeight: FontWeight.normal,
+              height: 1,
+            ),
           ),
         ),
         SizedBox(
@@ -640,97 +606,92 @@ class _PrepaidCardActivatedScreenState
             shrinkWrap: true,
             physics: const ScrollPhysics(),
             itemBuilder: (BuildContext context, int index) {
+              final tx = _filteredTransactions[index];
+              final status = (tx['status'] ?? '').toString();
+              final isComplete = status.toLowerCase() == 'complete';
+
               return InkWell(
-                  onTap: () {},
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 25),
-                    margin: const EdgeInsets.symmetric(vertical: 12),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Container(
-                                  height: 65,
-                                  width: 65,
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(11),
-                                    border: Border.all(
-                                      width: 1,
-                                      color: const Color(0xffE3E3E3),
-                                      // color: Colors.black,
+                onTap: () {},
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 25),
+                  margin: const EdgeInsets.symmetric(vertical: 12),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Container(
+                              height: 65,
+                              width: 65,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(11),
+                                border: Border.all(
+                                  width: 1,
+                                  color: const Color(0xffE3E3E3),
+                                ),
+                              ),
+                              child: const CircleAvatar(
+                                child: Icon(
+                                  Icons.swap_horiz_rounded,
+                                  color: Color(0xff10245C),
+                                  size: 30,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 15),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  DynText(
+                                    (tx['name'] ?? '').toString(),
+                                    style: GoogleFonts.inter(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.black,
                                     ),
                                   ),
-                                  child: const CircleAvatar(
-                                    child: Icon(
-                                      Icons.swap_horiz_rounded,
-                                      color: Color(0xff10245C),
-                                      size: 30,
+                                  DynText(
+                                    (tx['paymentMethod'] ?? '').toString(),
+                                    style: GoogleFonts.inter(
+                                      fontSize: 10,
+                                      color: Colors.black,
                                     ),
-                                  )),
-                              const SizedBox(
-                                width: 15,
+                                  ),
+                                ],
                               ),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      _filteredTransactions[index]['name'],
-                                      style: TextStyle(
-                                          fontSize: 15,
-                                           
-                                          fontWeight: FontWeight.w500,
-                                          color: Colors.black),
-                                    ),
-                                    Text(
-                                      _filteredTransactions[index]
-                                      ['paymentMethod'],
-                                      style: TextStyle(
-                                          fontSize: 10,
-                                           
-                                          color: Colors.black),
-                                    )
-                                  ],
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              _filteredTransactions[index]['amount'],
-                              style: TextStyle(
-                                  fontSize: 15,
-                                   
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.red),
-                            ),
-                            Text(
-                              _filteredTransactions[index]['status'],
-                              style: TextStyle(
-                                  fontSize: 10,
-                                   
-                                  color: _filteredTransactions[index]
-                                  ['status'] ==
-                                      "Complete"
-                                      ? Colors.green
-                                      : Colors.red),
                             )
                           ],
-                        )
-                      ],
-                    ),
-                  ));
+                        ),
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          DynText(
+                            (tx['amount'] ?? '').toString(),
+                            style: GoogleFonts.inter(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.red,
+                            ),
+                          ),
+                          DynText(
+                            status,
+                            style: GoogleFonts.inter(
+                              fontSize: 10,
+                              color: isComplete ? Colors.green : Colors.red,
+                            ),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+              );
             },
           ),
         )

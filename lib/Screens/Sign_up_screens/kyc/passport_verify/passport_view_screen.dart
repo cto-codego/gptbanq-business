@@ -1,7 +1,9 @@
 import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
+import '../../../../translation/dyn_text.dart';
 import '../../../../utils/user_data_manager.dart';
 import '../captuer/capture_controller.dart';
 import '../image_preview/front_preview_screen.dart';
@@ -140,9 +142,9 @@ class _PassportViewScreenState extends State<PassportViewScreen> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              child: Text(
+              child: DynText(
                 widget.title,
-                style: const TextStyle(
+                style: GoogleFonts.inter(
                     color: Colors.white,
                     fontSize: 24,
                     fontWeight: FontWeight.w700),
@@ -151,8 +153,8 @@ class _PassportViewScreenState extends State<PassportViewScreen> {
             if (widget.info != null)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(widget.info!,
-                    style: const TextStyle(color: Colors.white)),
+                child: DynText(widget.info!,
+                    style: GoogleFonts.inter(color: Colors.white)),
               ),
           ],
         ),
@@ -173,12 +175,11 @@ class _PassportViewScreenState extends State<PassportViewScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
             decoration: BoxDecoration(
                 color: Colors.white, borderRadius: BorderRadius.circular(20)),
-            child: const Text(
+            child: DynText(
               "Take a photo of the front page of your Passport",
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: GoogleFonts.inter(
                 color: Color.fromRGBO(0, 0, 0, 1),
-                fontFamily: 'Poppins',
                 fontSize: 15,
                 letterSpacing: 0,
                 fontWeight: FontWeight.normal,

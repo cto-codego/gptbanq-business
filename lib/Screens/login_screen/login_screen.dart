@@ -2,8 +2,7 @@ import 'dart:io';
 
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/bloc/signup_bloc.dart';
 import 'package:gptbanqbusiness/Screens/login_screen/login_verify.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanqbusiness/keys/User.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:gptbanqbusiness/widgets/buttons/default_back_button_widget.dart';
@@ -14,13 +13,17 @@ import 'package:page_transition/page_transition.dart';
 import 'package:seon_sdk_flutter_plugin/seon_sdk_flutter_plugin.dart';
 import 'package:uuid/uuid.dart' show Uuid;
 
+import '../../translation/dyn_text.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/permissions/permission_manager.dart';
-import '../../utils/strings.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/input_fields/default_input_field_widget.dart';
 import '../../widgets/input_fields/default_password_input_field_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
+
+// 🔹 localization
+import '../../l10n/app_localizations.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -51,7 +54,6 @@ class _LoginScreenState extends State<LoginScreen> {
   FocusNode myFocusNode = FocusNode();
   FocusNode passwordFocusNode = FocusNode();
 
-  // New state variable to track if the button should be enabled
   bool isButtonEnabled = false;
 
   @override
@@ -69,7 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
       PermissionManager.checkAndRequestPermissions(
         context,
         onDataCollected: (jsonData) {
-          debugPrint('Collected JSON data in AnotherScreen: $jsonData');
+          debugPrint('Collected JSON data: $jsonData');
           UserDataManager().userDeviceInfoSave(jsonData.toString());
         },
       );
@@ -78,31 +80,22 @@ class _LoginScreenState extends State<LoginScreen> {
     _loginFormKey.currentState?.validate();
     super.initState();
 
-    myFocusNode.addListener(() {
-      setState(() {});
-    });
+    myFocusNode.addListener(() => setState(() {}));
+    passwordFocusNode.addListener(() => setState(() {}));
 
     User.Screen = 'Login';
 
-    passwordFocusNode.addListener(() {
-      setState(() {});
-    });
-
-    // Add listeners to email and password fields to enable/disable the button
     _email.addListener(_checkFormValidity);
     _password.addListener(_checkFormValidity);
   }
 
-  // Method to get fingerprint
   Future<void> getFingerprint() async {
-    setState(() {
-      _isLoading = true;
-    });
+    setState(() => _isLoading = true);
 
     String fingerprint;
     try {
       fingerprint = await _seonSdkFlutterPlugin
-              .getFingerprint("${Strings.appName}-$seonSessionId") ??
+              .getFingerprint("CodeGoPay-$seonSessionId") ??
           'Error getting fingerprint';
     } catch (e) {
       fingerprint = 'Failed to get fingerprint $e';
@@ -112,14 +105,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
     setState(() {
       _seonSession = fingerprint;
-      debugPrint(
-          "Seon session ID ---------- ${Strings.appName}-$seonSessionId");
-      debugPrint("Seon fingerprint ---------- $_seonSession");
       _isLoading = false;
     });
   }
 
-  // New method to check if both email and password are filled
   void _checkFormValidity() {
     setState(() {
       isButtonEnabled = _email.text.isNotEmpty && _password.text.isNotEmpty;
@@ -128,6 +117,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: CustomColor.scaffoldBg,
@@ -141,9 +132,10 @@ class _LoginScreenState extends State<LoginScreen> {
               context,
               PageTransition(
                 child: LoginVerifyScreen(
-                    loginCode: state.loginResponse!.loginCode!,
-                    token: state.loginResponse!.token,
-                    userId: state.loginResponse!.userId),
+                  loginCode: state.loginResponse!.loginCode!,
+                  token: state.loginResponse!.token,
+                  userId: state.loginResponse!.userId,
+                ),
                 type: PageTransitionType.fade,
                 alignment: Alignment.center,
                 duration: const Duration(milliseconds: 300),
@@ -152,18 +144,18 @@ class _LoginScreenState extends State<LoginScreen> {
             );
           } else if (state.loginResponse?.status == 0) {
             CustomToast.showError(
-                context, "Sorry!", state.loginResponse!.message!);
+              context,
+              t.sorryTitle,
+              state.loginResponse!.message!,
+            );
           } else if (state.loginResponse?.status == 2) {
-            //go to onboard profile
             UserDataManager()
                 .statusMessageSave(state.loginResponse!.message.toString());
             Navigator.pushNamedAndRemoveUntil(
                 context, 'signUpUserInfoPage1Screen', (route) => false);
           } else if (state.loginResponse?.status == 3) {
-            //go to kyc screen
             UserDataManager()
                 .statusMessageSave(state.loginResponse!.message.toString());
-
             Navigator.pushNamedAndRemoveUntil(
                 context, 'kycWelcomeScreen', (route) => false);
           }
@@ -174,128 +166,115 @@ class _LoginScreenState extends State<LoginScreen> {
             return ProgressHUD(
               inAsyncCall: state.isloading! || _isLoading,
               child: SafeArea(
-                child: Stack(
-                  children: [
-                    Container(
-                      width: double.maxFinite,
-                      height: double.maxFinite,
-                      padding:
-                          const EdgeInsets.only(left: 16, right: 16, top: 40),
-                      child: Column(
+                child: Container(
+                  width: double.maxFinite,
+                  height: double.maxFinite,
+                  padding: const EdgeInsets.only(left: 16, right: 16, top: 40),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              DefaultBackButtonWidget(onTap: () {
-                                Navigator.pushNamedAndRemoveUntil(
-                                    context, 'welcomeScreen', (route) => false);
-                              }),
-                              Container()
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 15,
-                          ),
-                          Align(
-                            alignment: Alignment.topLeft,
-                            child: Text(Strings.loginTitle,
-                                style: CustomStyle.loginTitleStyle),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(right: 10),
-                            child: Text(Strings.loginSubTitle,
-                                style: CustomStyle.loginSubTitleStyle),
-                          ),
-                          const SizedBox(
-                            height: 22,
-                          ),
-                          Expanded(
-                            child: Form(
-                              key: _loginFormKey,
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  DefaultInputFieldWidget(
-                                    controller: _email,
-                                    hint: 'Email',
-                                    isEmail: true,
-                                    keyboardType: TextInputType.emailAddress,
-                                    autofocus: true,
-                                    isPassword: false,
-                                    borderRadius: BorderRadius.only(
-                                      topLeft: Radius.circular(11),
-                                      topRight: Radius.circular(11),
-                                      bottomLeft: Radius.zero,
-                                      bottomRight: Radius.zero,
-                                    ),
-                                    onChanged: _checkFormValidity,
-                                  ),
-                                  DefaultPasswordInputFieldWidget(
-                                    controller: _password,
-                                    hint: 'Password',
-                                    onChange: _checkFormValidity,
-                                    borderRadius: BorderRadius.only(
-                                      topLeft: Radius.zero,
-                                      topRight: Radius.zero,
-                                      bottomLeft: Radius.circular(11),
-                                      bottomRight: Radius.circular(11),
-                                    ),
-                                  ),
-                                  Container(
-                                    alignment: Alignment.topLeft,
-                                    padding: EdgeInsets.symmetric(vertical: 7),
-                                    child: InkWell(
-                                      onTap: () {
-                                        Navigator.pushNamedAndRemoveUntil(
-                                            context,
-                                            'forgotPasswordScreen',
-                                            (route) => true);
-                                      },
-                                      child: Text(Strings.forgotPassword,
-                                          style: CustomStyle
-                                              .loginForgotPassTextStyle),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 30,
-                          ),
-                          PrimaryButtonWidget(
-                            onPressed: isButtonEnabled
-                                ? () {
-                                    if (_loginFormKey.currentState!
-                                        .validate()) {
-                                      UserDataManager()
-                                          .setUserEmailSave(_email.text);
-                                      _signupBloc.add(siginInEvent(
-                                        email: _email.text,
-                                        password: _password.text,
-                                        devictype: Platform.isAndroid
-                                            ? 'android'
-                                            : 'ios',
-                                        seonSession: _seonSession,
-                                      ));
-                                    }
-                                  }
-                                : null,
-                            buttonText: 'Log In',
-                          ),
-                          const SizedBox(
-                            height: 30,
-                          ),
+                          DefaultBackButtonWidget(onTap: () {
+                            Navigator.pushNamedAndRemoveUntil(
+                                context, 'welcomeScreen', (route) => false);
+                          }),
+                          const SizedBox.shrink(),
                         ],
                       ),
-                    ),
-                    // if (_isLoading)
-                    //   Center(
-                    //     child: SpinKitDualRing(
-                    //       color: CustomColor.primaryColor,
-                    //     ),
-                    //   ),
-                  ],
+                      const SizedBox(height: 15),
+                      Align(
+                        alignment: Alignment.topLeft,
+                        child: DynText(
+                          t.loginTitle,
+                          style: CustomStyle.loginTitleStyle,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(right: 10),
+                        child: DynText(
+                          t.loginSubTitle,
+                          style: CustomStyle.loginSubTitleStyle,
+                        ),
+                      ),
+                      const SizedBox(height: 22),
+                      Expanded(
+                        child: Form(
+                          key: _loginFormKey,
+                          child: Column(
+                            children: [
+                              DefaultInputFieldWidget(
+                                controller: _email,
+                                hint: t.emailHint,
+                                isEmail: true,
+                                keyboardType: TextInputType.emailAddress,
+                                autofocus: true,
+                                isPassword: false,
+                                onChanged: _checkFormValidity,
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(11),
+                                  topRight: Radius.circular(11),
+                                  bottomLeft: Radius.zero,
+                                  bottomRight: Radius.zero,
+                                ),
+                              ),
+                              DefaultPasswordInputFieldWidget(
+                                controller: _password,
+                                hint: t.passwordHint,
+                                onChange: _checkFormValidity,
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.zero,
+                                  topRight: Radius.zero,
+                                  bottomLeft: Radius.circular(11),
+                                  bottomRight: Radius.circular(11),
+                                ),
+                              ),
+                              Container(
+                                alignment: Alignment.topLeft,
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 7),
+                                child: InkWell(
+                                  onTap: () {
+                                    Navigator.pushNamedAndRemoveUntil(
+                                        context,
+                                        'forgotPasswordScreen',
+                                        (route) => true);
+                                  },
+                                  child: DynText(
+                                    t.forgotPassword,
+                                    style: CustomStyle.loginForgotPassTextStyle,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 30),
+                      PrimaryButtonWidget(
+                        onPressed: isButtonEnabled
+                            ? () {
+                                if (_loginFormKey.currentState!.validate()) {
+                                  UserDataManager()
+                                      .setUserEmailSave(_email.text);
+                                  _signupBloc.add(
+                                    siginInEvent(
+                                      email: _email.text,
+                                      password: _password.text,
+                                      devictype: Platform.isAndroid
+                                          ? 'android'
+                                          : 'ios',
+                                      seonSession: _seonSession,
+                                    ),
+                                  );
+                                }
+                              }
+                            : null,
+                        buttonText: t.loginButton,
+                      ),
+                      const SizedBox(height: 30),
+                    ],
+                  ),
                 ),
               ),
             );

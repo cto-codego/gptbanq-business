@@ -2,11 +2,12 @@ import 'package:gptbanqbusiness/Screens/investment/bloc/investment_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/toast/custom_toast.dart';
 
 class CdgMasternodeLogDetailsScreen extends StatefulWidget {
@@ -78,7 +79,7 @@ class _CdgMasternodeLogDetailsScreenState
                                                 horizontal: 10, vertical: 10),
                                             decoration: BoxDecoration(
                                               borderRadius:
-                                                  const BorderRadius.all(
+                                              const BorderRadius.all(
                                                 Radius.circular(10),
                                               ),
                                               border: Border.all(
@@ -89,49 +90,49 @@ class _CdgMasternodeLogDetailsScreenState
                                             ),
                                             child: Row(
                                               mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
+                                              MainAxisAlignment
+                                                  .spaceBetween,
                                               crossAxisAlignment:
-                                                  CrossAxisAlignment.center,
+                                              CrossAxisAlignment.center,
                                               children: [
                                                 Column(
                                                   mainAxisAlignment:
-                                                      MainAxisAlignment.center,
+                                                  MainAxisAlignment.center,
                                                   crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
+                                                  CrossAxisAlignment.start,
                                                   children: [
-                                                    Text(
+                                                    DynText(
                                                       "Serial Number",
                                                       style: GoogleFonts.inter(
                                                           color:
-                                                              CustomColor.black,
+                                                          CustomColor.black,
                                                           fontSize: 10,
                                                           fontWeight:
-                                                              FontWeight.w500),
+                                                          FontWeight.w500),
                                                     ),
                                                     SizedBox(
                                                       width: 80,
-                                                      child: Text(
+                                                      child: DynText(
                                                         state
-                                                                .cdgProfitLogModel!
-                                                                .serialNumber!
-                                                                .isNotEmpty
+                                                            .cdgProfitLogModel!
+                                                            .serialNumber!
+                                                            .isNotEmpty
                                                             ? state
-                                                                .cdgProfitLogModel!
-                                                                .serialNumber!
+                                                            .cdgProfitLogModel!
+                                                            .serialNumber!
                                                             : "Pending",
                                                         maxLines: 2,
                                                         overflow: TextOverflow
                                                             .ellipsis,
                                                         style:
-                                                            GoogleFonts.inter(
-                                                                color:
-                                                                    CustomColor
-                                                                        .black,
-                                                                fontSize: 10,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500),
+                                                        GoogleFonts.inter(
+                                                            color:
+                                                            CustomColor
+                                                                .black,
+                                                            fontSize: 10,
+                                                            fontWeight:
+                                                            FontWeight
+                                                                .w500),
                                                       ),
                                                     ),
                                                   ],
@@ -146,23 +147,23 @@ class _CdgMasternodeLogDetailsScreenState
                                                     decoration: BoxDecoration(
                                                         color: Colors.indigo,
                                                         borderRadius:
-                                                            BorderRadius
-                                                                .circular(16),
+                                                        BorderRadius
+                                                            .circular(16),
                                                         border: Border.all(
                                                           color:
-                                                              Color(0xff37E01A),
+                                                          Color(0xff37E01A),
                                                         )),
-                                                    child: Text(
+                                                    child: DynText(
                                                       state.cdgProfitLogModel!
                                                           .deviceStatus!,
                                                       textAlign:
-                                                          TextAlign.center,
+                                                      TextAlign.center,
                                                       style: GoogleFonts.inter(
                                                         color: CustomColor
                                                             .whiteColor,
                                                         fontSize: 8,
                                                         fontWeight:
-                                                            FontWeight.w500,
+                                                        FontWeight.w500,
                                                       ),
                                                     ),
                                                   )
@@ -180,7 +181,7 @@ class _CdgMasternodeLogDetailsScreenState
                                                 horizontal: 10, vertical: 10),
                                             decoration: BoxDecoration(
                                               borderRadius:
-                                                  const BorderRadius.all(
+                                              const BorderRadius.all(
                                                 Radius.circular(10),
                                               ),
                                               border: Border.all(
@@ -191,31 +192,31 @@ class _CdgMasternodeLogDetailsScreenState
                                             ),
                                             child: Column(
                                               mainAxisAlignment:
-                                                  MainAxisAlignment.center,
+                                              MainAxisAlignment.center,
                                               crossAxisAlignment:
-                                                  CrossAxisAlignment.center,
+                                              CrossAxisAlignment.center,
                                               children: [
-                                                Text(
+                                                DynText(
                                                   "Total Paid",
                                                   style: GoogleFonts.inter(
                                                       color: CustomColor.black,
                                                       fontSize: 12,
                                                       fontWeight:
-                                                          FontWeight.w500),
+                                                      FontWeight.w500),
                                                 ),
                                                 if (state
                                                     .cdgProfitLogModel!
                                                     .totalEnduserProfit!
                                                     .isNotEmpty)
-                                                  Text(
+                                                  DynText(
                                                     state.cdgProfitLogModel!
                                                         .totalEnduserProfit!,
                                                     style: GoogleFonts.inter(
                                                         color:
-                                                            CustomColor.black,
+                                                        CustomColor.black,
                                                         fontSize: 14,
                                                         fontWeight:
-                                                            FontWeight.w500),
+                                                        FontWeight.w500),
                                                   ),
                                               ],
                                             ),
@@ -251,33 +252,33 @@ class _CdgMasternodeLogDetailsScreenState
                                         alignment: Alignment.center,
                                         decoration: BoxDecoration(
                                           borderRadius:
-                                              BorderRadius.circular(24),
+                                          BorderRadius.circular(24),
                                           color: isDailyRewards
                                               ? Colors.indigo
                                               : CustomColor
-                                                  .currencyCustomSelectorColor,
+                                              .currencyCustomSelectorColor,
                                           boxShadow: isDailyRewards
                                               ? [
-                                                  BoxShadow(
-                                                    color: Color(0x0D000000),
-                                                    // Shadow color
-                                                    offset: Offset(0, 2),
-                                                    // Offset of the shadow
-                                                    blurRadius: 4,
-                                                    // Blur radius
-                                                    spreadRadius:
-                                                        0, // Spread radius (0px)
-                                                  ),
-                                                ]
+                                            BoxShadow(
+                                              color: Color(0x0D000000),
+                                              // Shadow color
+                                              offset: Offset(0, 2),
+                                              // Offset of the shadow
+                                              blurRadius: 4,
+                                              // Blur radius
+                                              spreadRadius:
+                                              0, // Spread radius (0px)
+                                            ),
+                                          ]
                                               : [],
                                         ),
-                                        child: Text(
+                                        child: DynText(
                                           'Daily Rewards',
                                           style: GoogleFonts.inter(
                                               color: isDailyRewards
                                                   ? CustomColor.whiteColor
                                                   : Colors.grey
-                                                      .withOpacity(0.6),
+                                                  .withOpacity(0.6),
                                               fontSize: 13,
                                               fontWeight: FontWeight.w400),
                                         ),
@@ -296,27 +297,27 @@ class _CdgMasternodeLogDetailsScreenState
                                         alignment: Alignment.center,
                                         decoration: BoxDecoration(
                                           borderRadius:
-                                              BorderRadius.circular(24),
+                                          BorderRadius.circular(24),
                                           color: isDailyRewards
                                               ? CustomColor
-                                                  .currencyCustomSelectorColor
+                                              .currencyCustomSelectorColor
                                               : Colors.indigo,
                                           boxShadow: isDailyRewards
                                               ? []
                                               : [
-                                                  BoxShadow(
-                                                    color: Color(0x0D000000),
-                                                    // Shadow color
-                                                    offset: Offset(0, 2),
-                                                    // Offset of the shadow
-                                                    blurRadius: 4,
-                                                    // Blur radius
-                                                    spreadRadius:
-                                                        0, // Spread radius (0px)
-                                                  ),
-                                                ],
+                                            BoxShadow(
+                                              color: Color(0x0D000000),
+                                              // Shadow color
+                                              offset: Offset(0, 2),
+                                              // Offset of the shadow
+                                              blurRadius: 4,
+                                              // Blur radius
+                                              spreadRadius:
+                                              0, // Spread radius (0px)
+                                            ),
+                                          ],
                                         ),
-                                        child: Text(
+                                        child: DynText(
                                           'Online Hours',
                                           style: GoogleFonts.inter(
                                               color: isDailyRewards
@@ -339,7 +340,7 @@ class _CdgMasternodeLogDetailsScreenState
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    Text(
+                                    DynText(
                                       '• 0:00-24:00 (CET +0), 24 Hours',
                                       style: GoogleFonts.inter(
                                           color: Colors.grey,
@@ -351,188 +352,188 @@ class _CdgMasternodeLogDetailsScreenState
                               ),
                             isDailyRewards
                                 ? Expanded(
-                                    child: ListView.builder(
-                                      itemCount: state
-                                          .cdgProfitLogModel!.rewards!.length,
-                                      itemBuilder: (context, index) {
-                                        String year =
-                                            state.cdgProfitLogModel!.year!;
+                              child: ListView.builder(
+                                itemCount: state
+                                    .cdgProfitLogModel!.rewards!.length,
+                                itemBuilder: (context, index) {
+                                  String year =
+                                  state.cdgProfitLogModel!.year!;
 
-                                        return Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                  return Column(
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.start,
+                                    children: [
+                                      if (index == 0)
+                                        Container(
+                                          margin: EdgeInsets.symmetric(
+                                              horizontal: 16,
+                                              vertical: 0),
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 12,
+                                              vertical: 0),
+                                          child: DynText(
+                                            year,
+                                            style: GoogleFonts.inter(
+                                              color: Colors.grey,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ),
+                                      Container(
+                                        margin: EdgeInsets.symmetric(
+                                            horizontal: 16, vertical: 2),
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 12, vertical: 5),
+                                        decoration: const BoxDecoration(
+                                          borderRadius: BorderRadius.all(
+                                            Radius.circular(16),
+                                          ),
+                                          color: CustomColor.whiteColor,
+                                        ),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                          MainAxisAlignment
+                                              .spaceBetween,
                                           children: [
-                                            if (index == 0)
-                                              Container(
-                                                margin: EdgeInsets.symmetric(
-                                                    horizontal: 16,
-                                                    vertical: 0),
-                                                padding: EdgeInsets.symmetric(
-                                                    horizontal: 12,
-                                                    vertical: 0),
-                                                child: Text(
-                                                  year,
-                                                  style: GoogleFonts.inter(
-                                                    color: Colors.grey,
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                ),
-                                              ),
-                                            Container(
-                                              margin: EdgeInsets.symmetric(
-                                                  horizontal: 16, vertical: 2),
-                                              padding: EdgeInsets.symmetric(
-                                                  horizontal: 12, vertical: 5),
-                                              decoration: const BoxDecoration(
-                                                borderRadius: BorderRadius.all(
-                                                  Radius.circular(16),
-                                                ),
-                                                color: CustomColor.whiteColor,
-                                              ),
-                                              child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Row(
-                                                    children: [
-                                                      Column(
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .start,
-                                                        children: [
-                                                          Text(
-                                                            state
-                                                                .cdgProfitLogModel!
-                                                                .rewards![index]
-                                                                .date!,
-                                                            style: GoogleFonts
-                                                                .inter(
-                                                              color: CustomColor
-                                                                  .black,
-                                                              fontSize: 14,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
-                                                            ),
-                                                          ),
-                                                        ],
+                                            Row(
+                                              children: [
+                                                Column(
+                                                  crossAxisAlignment:
+                                                  CrossAxisAlignment
+                                                      .start,
+                                                  children: [
+                                                    DynText(
+                                                      state
+                                                          .cdgProfitLogModel!
+                                                          .rewards![index]
+                                                          .date!,
+                                                      style: GoogleFonts
+                                                          .inter(
+                                                        color: CustomColor
+                                                            .black,
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                        FontWeight
+                                                            .w500,
                                                       ),
-                                                    ],
-                                                  ),
-                                                  Text(
-                                                    state
-                                                        .cdgProfitLogModel!
-                                                        .rewards![index]
-                                                        .profit!,
-                                                    style: GoogleFonts.inter(
-                                                      color: CustomColor.black,
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.w500,
                                                     ),
-                                                  ),
-                                                ],
-                                              ),
-                                            )
-                                          ],
-                                        );
-                                      },
-                                    ),
-                                  )
-                                : Expanded(
-                                    child: ListView.builder(
-                                      itemCount: state.cdgProfitLogModel!
-                                          .onlinehour!.length,
-                                      itemBuilder: (context, index) {
-                                        String year =
-                                            state.cdgProfitLogModel!.year!;
-
-                                        return Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            if (index == 0)
-                                              Container(
-                                                margin: EdgeInsets.symmetric(
-                                                    horizontal: 16,
-                                                    vertical: 0),
-                                                padding: EdgeInsets.symmetric(
-                                                    horizontal: 12,
-                                                    vertical: 0),
-                                                child: Text(
-                                                  year,
-                                                  style: GoogleFonts.inter(
-                                                    color: Colors.grey,
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
+                                                  ],
                                                 ),
-                                              ),
-                                            Container(
-                                              margin: EdgeInsets.symmetric(
-                                                  horizontal: 16, vertical: 2),
-                                              padding: EdgeInsets.symmetric(
-                                                  horizontal: 12, vertical: 5),
-                                              decoration: const BoxDecoration(
-                                                borderRadius: BorderRadius.all(
-                                                  Radius.circular(16),
-                                                ),
-                                                color: CustomColor.whiteColor,
-                                              ),
-                                              child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Row(
-                                                    children: [
-                                                      Column(
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .start,
-                                                        children: [
-                                                          Text(
-                                                            state
-                                                                .cdgProfitLogModel!
-                                                                .onlinehour![
-                                                                    index]
-                                                                .date!,
-                                                            style: GoogleFonts
-                                                                .inter(
-                                                              color: CustomColor
-                                                                  .black,
-                                                              fontSize: 14,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  Text(
-                                                    state
-                                                        .cdgProfitLogModel!
-                                                        .onlinehour![index]
-                                                        .hours!,
-                                                    style: GoogleFonts.inter(
-                                                      color: CustomColor.black,
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
-                                                  ),
-                                                ],
+                                              ],
+                                            ),
+                                            DynText(
+                                              state
+                                                  .cdgProfitLogModel!
+                                                  .rewards![index]
+                                                  .profit!,
+                                              style: GoogleFonts.inter(
+                                                color: CustomColor.black,
+                                                fontSize: 14,
+                                                fontWeight:
+                                                FontWeight.w500,
                                               ),
                                             ),
                                           ],
-                                        );
-                                      },
-                                    ),
-                                  ),
+                                        ),
+                                      )
+                                    ],
+                                  );
+                                },
+                              ),
+                            )
+                                : Expanded(
+                              child: ListView.builder(
+                                itemCount: state.cdgProfitLogModel!
+                                    .onlinehour!.length,
+                                itemBuilder: (context, index) {
+                                  String year =
+                                  state.cdgProfitLogModel!.year!;
+
+                                  return Column(
+                                    crossAxisAlignment:
+                                    CrossAxisAlignment.start,
+                                    children: [
+                                      if (index == 0)
+                                        Container(
+                                          margin: EdgeInsets.symmetric(
+                                              horizontal: 16,
+                                              vertical: 0),
+                                          padding: EdgeInsets.symmetric(
+                                              horizontal: 12,
+                                              vertical: 0),
+                                          child: DynText(
+                                            year,
+                                            style: GoogleFonts.inter(
+                                              color: Colors.grey,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ),
+                                      Container(
+                                        margin: EdgeInsets.symmetric(
+                                            horizontal: 16, vertical: 2),
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 12, vertical: 5),
+                                        decoration: const BoxDecoration(
+                                          borderRadius: BorderRadius.all(
+                                            Radius.circular(16),
+                                          ),
+                                          color: CustomColor.whiteColor,
+                                        ),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                          MainAxisAlignment
+                                              .spaceBetween,
+                                          children: [
+                                            Row(
+                                              children: [
+                                                Column(
+                                                  crossAxisAlignment:
+                                                  CrossAxisAlignment
+                                                      .start,
+                                                  children: [
+                                                    DynText(
+                                                      state
+                                                          .cdgProfitLogModel!
+                                                          .onlinehour![
+                                                      index]
+                                                          .date!,
+                                                      style: GoogleFonts
+                                                          .inter(
+                                                        color: CustomColor
+                                                            .black,
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                        FontWeight
+                                                            .w500,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                            DynText(
+                                              state
+                                                  .cdgProfitLogModel!
+                                                  .onlinehour![index]
+                                                  .hours!,
+                                              style: GoogleFonts.inter(
+                                                color: CustomColor.black,
+                                                fontSize: 14,
+                                                fontWeight:
+                                                FontWeight.w500,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                },
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -553,7 +554,7 @@ class _CdgMasternodeLogDetailsScreenState
           DefaultBackButtonWidget(onTap: () {
             Navigator.pop(context);
           }),
-          Text(
+          DynText(
             'Details',
             style: GoogleFonts.inter(
                 color: CustomColor.black,

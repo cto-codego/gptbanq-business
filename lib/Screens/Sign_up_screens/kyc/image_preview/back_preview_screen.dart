@@ -1,9 +1,12 @@
 import 'dart:io';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanqbusiness/widgets/custom_loading/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+
+import '../../../../l10n/app_localizations.dart'; // <-- localization
+import '../../../../translation/dyn_text.dart';
 import '../../../../utils/user_data_manager.dart';
 import '../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../widgets/buttons/primary_button_widget.dart';
@@ -25,12 +28,9 @@ class _BackPreviewScreenState extends State<BackPreviewScreen> {
   final SignupBloc _kycIdVerifyBloc = SignupBloc();
 
   @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return BlocListener<SignupBloc, SignupState>(
       bloc: _kycIdVerifyBloc,
       listener: (context, state) async {
@@ -39,7 +39,7 @@ class _BackPreviewScreenState extends State<BackPreviewScreen> {
               context, 'kycStartScreen', (route) => false);
         } else if (state.kycIdVerifyModel?.status == 0) {
           CustomToast.showError(
-              context, "Sorry!", state.kycIdVerifyModel!.message!);
+              context, t.sorryTitle, state.kycIdVerifyModel!.message!);
         }
       },
       child: Scaffold(
@@ -53,7 +53,7 @@ class _BackPreviewScreenState extends State<BackPreviewScreen> {
                 child: Container(
                   width: double.maxFinite,
                   height: double.maxFinite,
-                  margin: EdgeInsets.only(left: 16, right: 16, top: 40),
+                  margin: const EdgeInsets.only(left: 16, right: 16, top: 40),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -63,11 +63,11 @@ class _BackPreviewScreenState extends State<BackPreviewScreen> {
                           DefaultBackButtonWidget(onTap: () {
                             Navigator.pop(context);
                           }),
-                          Container()
+                          Container(),
                         ],
                       ),
                       _buildImagePreview(widget.title, widget.idCapture),
-                      _buildActionButtons(context, widget.idCapture),
+                      _buildActionButtons(context, widget.idCapture, t),
                     ],
                   ),
                 ),
@@ -84,7 +84,7 @@ class _BackPreviewScreenState extends State<BackPreviewScreen> {
       children: [
         Container(
           margin: const EdgeInsets.all(10),
-          child: Text(
+          child: DynText(
             title,
             textAlign: TextAlign.center,
             style: GoogleFonts.inter(
@@ -102,13 +102,13 @@ class _BackPreviewScreenState extends State<BackPreviewScreen> {
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
               width: 3,
-              color: CustomColor.primaryColor.withOpacity(0.4),
+              color: CustomColor.primaryColor.withValues(alpha:0.4),
             ),
             image: imageFile != null
                 ? DecorationImage(
-                    fit: BoxFit.contain,
-                    image: FileImage(imageFile),
-                  )
+              fit: BoxFit.contain,
+              image: FileImage(imageFile),
+            )
                 : null,
           ),
         ),
@@ -116,27 +116,22 @@ class _BackPreviewScreenState extends State<BackPreviewScreen> {
     );
   }
 
-  Widget _buildActionButtons(BuildContext context, File? imageFile) {
+  Widget _buildActionButtons(BuildContext context, File? imageFile, AppLocalizations t) {
     return Column(
       children: [
         SecondaryButtonWidget(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          buttonText: "Retake",
+          onPressed: () => Navigator.pop(context),
+          buttonText: t.retakeButton, // localized
           apiBackgroundColor: CustomColor.whiteColor,
         ),
         PrimaryButtonWidget(
           onPressed: () async {
             if (imageFile != null) {
-              // List<int> imageBytes = await imageFile.readAsBytes();
-
               UserDataManager().idCardBackImageSave(imageFile.path);
-
               _kycIdVerifyBloc.add(KycIdVerifyEvent());
             }
           },
-          buttonText: "Submit",
+          buttonText: t.commonSubmit, // localized
         ),
       ],
     );

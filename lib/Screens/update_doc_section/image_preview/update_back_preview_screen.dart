@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:gptbanqbusiness/Screens/update_doc_section/bloc/update_doc_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanqbusiness/widgets/custom_loading/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,13 +10,16 @@ import '../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../widgets/buttons/primary_button_widget.dart';
 import '../../../../widgets/buttons/secondary_button_widget.dart';
 import '../../../../widgets/toast/custom_toast.dart';
-import '../../../constant_string/User.dart';
+import '../../../keys/User.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../translation/dyn_text.dart';
 
 class UpdateBackPreviewScreen extends StatefulWidget {
   final File? idCapture;
   final String title;
 
-  const UpdateBackPreviewScreen({super.key, this.idCapture, required this.title});
+  const UpdateBackPreviewScreen(
+      {super.key, this.idCapture, required this.title});
 
   @override
   State<UpdateBackPreviewScreen> createState() =>
@@ -33,6 +36,8 @@ class _UpdateBackPreviewScreenState extends State<UpdateBackPreviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return BlocListener(
       bloc: _updateDocBloc,
       listener: (context, UpdateDocState state) async {
@@ -55,7 +60,7 @@ class _UpdateBackPreviewScreenState extends State<UpdateBackPreviewScreen> {
                 child: Container(
                   width: double.maxFinite,
                   height: double.maxFinite,
-                  margin: EdgeInsets.only(left: 16, right: 16, top: 40),
+                  margin: const EdgeInsets.only(left: 16, right: 16, top: 40),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -69,7 +74,7 @@ class _UpdateBackPreviewScreenState extends State<UpdateBackPreviewScreen> {
                         ],
                       ),
                       _buildImagePreview(widget.title, widget.idCapture),
-                      _buildActionButtons(context, widget.idCapture),
+                      _buildActionButtons(context, widget.idCapture, t),
                     ],
                   ),
                 ),
@@ -86,7 +91,7 @@ class _UpdateBackPreviewScreenState extends State<UpdateBackPreviewScreen> {
       children: [
         Container(
           margin: const EdgeInsets.all(10),
-          child: Text(
+          child: DynText(
             title,
             textAlign: TextAlign.center,
             style: GoogleFonts.inter(
@@ -104,7 +109,7 @@ class _UpdateBackPreviewScreenState extends State<UpdateBackPreviewScreen> {
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
               width: 3,
-              color: CustomColor.primaryColor.withOpacity(0.4),
+              color: CustomColor.primaryColor.withValues(alpha:0.4),
             ),
             image: imageFile != null
                 ? DecorationImage(
@@ -118,21 +123,21 @@ class _UpdateBackPreviewScreenState extends State<UpdateBackPreviewScreen> {
     );
   }
 
-  Widget _buildActionButtons(BuildContext context, File? imageFile) {
+  Widget _buildActionButtons(
+      BuildContext context, File? imageFile, AppLocalizations t) {
     return Column(
       children: [
         SecondaryButtonWidget(
           onPressed: () {
             Navigator.pop(context);
           },
-          buttonText: "Retake",
+          // was: "Retake"
+          buttonText: t.retakeButton,
           apiBackgroundColor: CustomColor.whiteColor,
         ),
         PrimaryButtonWidget(
           onPressed: () async {
             if (imageFile != null) {
-              // List<int> imageBytes = await imageFile.readAsBytes();
-
               UserDataManager().idCardBackImageSave(imageFile.path);
 
               _updateDocBloc.add(KycIdVerifyEvent(
@@ -141,7 +146,8 @@ class _UpdateBackPreviewScreenState extends State<UpdateBackPreviewScreen> {
               ));
             }
           },
-          buttonText: "Submit",
+          // was: "Submit"
+          buttonText: t.submitButton,
         ),
       ],
     );

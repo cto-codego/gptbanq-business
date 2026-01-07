@@ -1,12 +1,15 @@
 import 'package:gptbanqbusiness/Screens/investment/bloc/investment_bloc.dart';
 import 'package:gptbanqbusiness/utils/webview_screen.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanqbusiness/widgets/custom_loading/cutom_progress_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../l10n/app_localizations.dart'; // <-- added
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/custom_floating_action_button.dart';
 import '../../../widgets/toast/custom_toast.dart';
@@ -40,6 +43,8 @@ class _CloudMiningDashboardScreenState
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // <-- added
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
@@ -47,8 +52,11 @@ class _CloudMiningDashboardScreenState
         bloc: _investmentBloc,
         listener: (context, InvestmentState state) {
           if (state.cloudMiningDashboardModel?.status == 0) {
-            CustomToast.showError(context, "Sorry!",
-                state.cloudMiningDashboardModel?.message ?? "Failed");
+            CustomToast.showError(
+              context,
+              t.toastSorry, // <-- localized
+              state.cloudMiningDashboardModel?.message ?? "Failed",
+            );
           }
         },
         child: BlocBuilder(
@@ -113,14 +121,14 @@ class _CloudMiningDashboardScreenState
                                       MainAxisAlignment.spaceBetween,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
-                                    Text(
-                                      "Available Balance",
+                                    DynText(
+                                      t.labelAvailableBalance, // <-- localized
                                       style: GoogleFonts.inter(
                                           color: Colors.grey,
                                           fontSize: 18,
                                           fontWeight: FontWeight.w400),
                                     ),
-                                    Text(
+                                    DynText(
                                       balanceText,
                                       textAlign: TextAlign.center,
                                       style: GoogleFonts.inter(
@@ -130,9 +138,7 @@ class _CloudMiningDashboardScreenState
                                     ),
                                   ],
                                 ),
-                                SizedBox(
-                                  width: 10,
-                                )
+                                const SizedBox(width: 10)
                               ],
                             ),
                           ),
@@ -147,16 +153,16 @@ class _CloudMiningDashboardScreenState
                             Expanded(
                               child: _MetricTile(
                                 icon: Icons.speed,
-                                label: "Total Hashrate (TH/s)",
-                                value: totalHashrate, // e.g. "320 TH/s"
+                                label: t.totalHashrateLabel, // <-- localized
+                                value: totalHashrate,
                               ),
                             ),
                             const SizedBox(width: 8),
                             Expanded(
                               child: _MetricTile(
                                 icon: Icons.bolt,
-                                label: "Total Power (kW)",
-                                value: totalPowerKw, // e.g. "12.4 kW"
+                                label: t.totalPowerLabel, // <-- localized
+                                value: totalPowerKw,
                               ),
                             ),
                           ],
@@ -177,7 +183,7 @@ class _CloudMiningDashboardScreenState
                             children: [
                               Expanded(
                                 child: Text(
-                                  "Btc Address: $btcAddress",
+                                  "${t.btcAddressLabel} $btcAddress",
                                   textAlign: TextAlign.start,
                                   style: GoogleFonts.inter(
                                     color: CustomColor.primaryTextHintColor,
@@ -192,9 +198,10 @@ class _CloudMiningDashboardScreenState
                                 onPressed: () {
                                   Clipboard.setData(
                                       ClipboardData(text: btcAddress));
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    const SnackBar(
-                                        content: Text("Address copied")),
+                                  CustomToast.showSuccess(
+                                    context,
+                                    t.toastHey,
+                                    t.addressCopied ?? "Failed",
                                   );
                                 },
                               ),
@@ -223,8 +230,8 @@ class _CloudMiningDashboardScreenState
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 20, vertical: 12),
                                   ),
-                                  child: Text(
-                                    "Order Now",
+                                  child: DynText(
+                                    t.orderNow, // <-- localized
                                     textAlign: TextAlign.center,
                                     style: GoogleFonts.inter(
                                       color: CustomColor.whiteColor,
@@ -235,35 +242,45 @@ class _CloudMiningDashboardScreenState
                                 ),
                               ),
                               const SizedBox(width: 5),
-                              Expanded(
-                                child: ElevatedButton(
-                                  onPressed: () {
-                                    Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (context) =>
-                                            WebViewScreen(url: poolMiningUrl),
+                              if (poolMiningUrl.isNotEmpty || kDebugMode)
+                                Expanded(
+                                  child: ElevatedButton(
+                                    onPressed: () {
+                                      if (poolMiningUrl.isNotEmpty) {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) => WebViewScreen(
+                                                url: poolMiningUrl),
+                                          ),
+                                        );
+                                      } else {
+                                        CustomToast.showError(
+                                          context,
+                                          t.toastSorry, // <-- localized
+                                          "Not available right now",
+                                        );
+                                      }
+                                    },
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: CustomColor.primaryColor,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(100),
                                       ),
-                                    );
-                                  },
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: CustomColor.primaryColor,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(100),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 20, vertical: 12),
                                     ),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 20, vertical: 12),
-                                  ),
-                                  child: Text(
-                                    "Pool Mining",
-                                    style: GoogleFonts.inter(
-                                      color: CustomColor.whiteColor,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.w500,
+                                    child: DynText(
+                                      t.poolMining, // <-- localized
+                                      style: GoogleFonts.inter(
+                                        color: CustomColor.whiteColor,
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
                             ],
                           ),
                         ],
@@ -292,14 +309,13 @@ class _CloudMiningDashboardScreenState
                                       color: CustomColor
                                           .dashboardProfileBorderColor,
                                       borderRadius: BorderRadius.circular(100),
-                                      // border: Border.all(
-                                      //     color: const Color(0xff37E01A)),
                                     ),
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 8, vertical: 4),
                                     margin: const EdgeInsets.only(bottom: 10),
-                                    child: Text(
-                                      "Active : $totalActive",
+                                    child: DynText(
+                                      "${t.tabActive} $totalActive",
+                                      // <-- localized
                                       style: GoogleFonts.inter(
                                         color: CustomColor.black,
                                         fontSize: 13,
@@ -315,13 +331,13 @@ class _CloudMiningDashboardScreenState
                                       color: CustomColor
                                           .dashboardProfileBorderColor,
                                       borderRadius: BorderRadius.circular(100),
-                                      // border: Border.all(color: Colors.grey),
                                     ),
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 8, vertical: 4),
                                     margin: const EdgeInsets.only(bottom: 10),
-                                    child: Text(
-                                      "In process : $totalInProcess",
+                                    child: DynText(
+                                      "${t.tabInProcess} $totalInProcess",
+                                      // <-- localized
                                       style: GoogleFonts.inter(
                                         color: CustomColor.black,
                                         fontSize: 13,
@@ -333,14 +349,13 @@ class _CloudMiningDashboardScreenState
                               ],
                             ),
                             const SizedBox(height: 10),
-                            // Fix a sensible height that fits on most screens;
-                            // since the parent is a ListView, this area can be tall safely.
                             SizedBox(
                               height: MediaQuery.of(context).size.height * 0.5,
                               child: TabBarView(
                                 children: [
                                   ListView.builder(
-                                    physics: NeverScrollableScrollPhysics(),
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
                                     itemCount: activeOrderList.length,
                                     itemBuilder: (context, index) {
                                       final item = activeOrderList[index];
@@ -374,7 +389,8 @@ class _CloudMiningDashboardScreenState
                                     },
                                   ),
                                   ListView.builder(
-                                    physics: NeverScrollableScrollPhysics(),
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
                                     itemCount: inProcessOrderList.length,
                                     itemBuilder: (context, index) {
                                       final item = inProcessOrderList[index];
@@ -426,11 +442,12 @@ class _CloudMiningDashboardScreenState
   }
 
   Container appBarSection(BuildContext context, state) {
+    final t = AppLocalizations.of(context)!; // <-- added
     return Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.only(bottom: 10, top: 10),
-      child: Text(
-        'Cloud Mining',
+      child: DynText(
+        t.cloudMiningTitle, // <-- localized
         style: GoogleFonts.inter(
             color: CustomColor.black,
             fontSize: 18,
@@ -462,6 +479,7 @@ class CdgDeviceListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // <-- added
     return GestureDetector(
       onTap: onTap,
       child: Card(
@@ -483,8 +501,8 @@ class CdgDeviceListItem extends StatelessWidget {
                       children: [
                         const Icon(Icons.memory, size: 16, color: Colors.grey),
                         const SizedBox(width: 6),
-                        Text(
-                          "Model:",
+                        DynText(
+                          t.modelLabel, // <-- localized
                           style: GoogleFonts.inter(
                             color: Colors.grey[700],
                             fontSize: 13,
@@ -492,7 +510,7 @@ class CdgDeviceListItem extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        Text(
+                        DynText(
                           model,
                           style: GoogleFonts.inter(
                             color: CustomColor.black,
@@ -507,8 +525,8 @@ class CdgDeviceListItem extends StatelessWidget {
                       children: [
                         const Icon(Icons.devices, size: 16, color: Colors.grey),
                         const SizedBox(width: 6),
-                        Text(
-                          "Total Machine:",
+                        DynText(
+                          t.totalMachineLabel, // <-- localized
                           style: GoogleFonts.inter(
                             color: Colors.grey[700],
                             fontSize: 13,
@@ -516,7 +534,7 @@ class CdgDeviceListItem extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        Text(
+                        DynText(
                           totalMachine,
                           style: GoogleFonts.inter(
                             color: CustomColor.black,
@@ -530,8 +548,8 @@ class CdgDeviceListItem extends StatelessWidget {
                       children: [
                         const Icon(Icons.speed, size: 16, color: Colors.grey),
                         const SizedBox(width: 6),
-                        Text(
-                          "Total Hashrate TH:",
+                        DynText(
+                          t.totalHashrateThLabel, // <-- localized
                           style: GoogleFonts.inter(
                             color: Colors.grey[700],
                             fontSize: 13,
@@ -539,7 +557,7 @@ class CdgDeviceListItem extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        Text(
+                        DynText(
                           totalHashrateThS,
                           style: GoogleFonts.inter(
                             color: CustomColor.black,
@@ -554,8 +572,8 @@ class CdgDeviceListItem extends StatelessWidget {
                         const Icon(Icons.electric_bolt,
                             size: 16, color: Colors.grey),
                         const SizedBox(width: 6),
-                        Text(
-                          "Total Electricity Cost:",
+                        DynText(
+                          t.totalElectricityCostLabel, // <-- localized
                           style: GoogleFonts.inter(
                             color: Colors.grey[700],
                             fontSize: 13,
@@ -563,7 +581,7 @@ class CdgDeviceListItem extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        Text(
+                        DynText(
                           totalElectricityCost,
                           style: GoogleFonts.inter(
                             color: CustomColor.black,
@@ -586,8 +604,9 @@ class CdgDeviceListItem extends StatelessWidget {
                     color: deviceColor,
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: Text(
+                  child: DynText(
                     status,
+                    // (server-provided); localize only if you map values separately
                     style: GoogleFonts.inter(
                       color: CustomColor.whiteColor,
                       fontSize: 10,
@@ -632,14 +651,14 @@ class _MetricTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(label,
+                DynText(label,
                     style: GoogleFonts.inter(
                       color: Colors.grey[700],
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                     )),
                 const SizedBox(height: 2),
-                Text(
+                DynText(
                   value,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -656,4 +675,17 @@ class _MetricTile extends StatelessWidget {
       ),
     );
   }
+}
+
+Container appBarSection(BuildContext context, state) {
+  final t = AppLocalizations.of(context)!; // <-- added
+  return Container(
+    alignment: Alignment.center,
+    padding: const EdgeInsets.only(bottom: 10, top: 10),
+    child: DynText(
+      t.cloudMiningTitle, // <-- localized
+      style: GoogleFonts.inter(
+          color: CustomColor.black, fontSize: 18, fontWeight: FontWeight.w500),
+    ),
+  );
 }

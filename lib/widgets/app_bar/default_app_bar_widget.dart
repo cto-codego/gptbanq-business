@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../buttons/default_back_button_widget.dart';
 
@@ -35,7 +36,7 @@ class DefaultAppBarWidget extends StatelessWidget
             DefaultBackButtonWidget(
               onTap: onBack ?? () => Navigator.pop(context),
             ),
-            Text(
+            DynText(
               title,
               style: GoogleFonts.inter(
                 color: CustomColor.black,

@@ -19,7 +19,7 @@ class CustomCircleButtonWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 9),
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(color: CustomColor.whiteColor, width: 1),

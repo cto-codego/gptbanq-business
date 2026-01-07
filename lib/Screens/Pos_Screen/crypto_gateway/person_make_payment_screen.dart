@@ -8,13 +8,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+ 
+ 
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../../../keys/User.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/toast/custom_toast.dart';
 
 class PersonMakePaymentScreen extends StatefulWidget {
@@ -164,7 +167,7 @@ class _PersonMakePaymentScreenState extends State<PersonMakePaymentScreen> {
                                     //     },
                                     //     errorBuilder:
                                     //         (context, error, stackTrace) {
-                                    //       return const Text(
+                                    //       return const DynText(
                                     //           'Failed to load image'); // Optional: Handle image loading error.
                                     //     },
                                     //   ),
@@ -199,14 +202,14 @@ class _PersonMakePaymentScreenState extends State<PersonMakePaymentScreen> {
                                         },
                                         errorBuilder:
                                             (context, error, stackTrace) {
-                                          return const Text(
+                                          return const DynText(
                                               'Failed to load image'); // Optional: Handle image loading error.
                                         },
                                       ),
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
-                                      child: Text(
+                                      child: DynText(
                                         "Payment accept only in ${state.getCryptoTransactionInfoModel!.order!.currencyName!}  ${state.getCryptoTransactionInfoModel!.order!.network!}",
                                         textAlign: TextAlign.center,
                                         style: GoogleFonts.inter(
@@ -218,7 +221,7 @@ class _PersonMakePaymentScreenState extends State<PersonMakePaymentScreen> {
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
-                                      child: Text(
+                                      child: DynText(
                                         "Scan the QR code or copy the ${state.getCryptoTransactionInfoModel!.order!.symbol!.toUpperCase()} address to make payment",
                                         textAlign: TextAlign.center,
                                         style: GoogleFonts.inter(
@@ -232,7 +235,7 @@ class _PersonMakePaymentScreenState extends State<PersonMakePaymentScreen> {
                                       children: [
                                         Padding(
                                           padding: const EdgeInsets.all(8.0),
-                                          child: Text(
+                                          child: DynText(
                                             "payment address: ",
                                             textAlign: TextAlign.center,
                                             style: GoogleFonts.inter(
@@ -259,7 +262,7 @@ class _PersonMakePaymentScreenState extends State<PersonMakePaymentScreen> {
                                                 MainAxisAlignment.center,
                                             children: [
                                               Expanded(
-                                                child: Text(
+                                                child: DynText(
                                                   state
                                                       .getCryptoTransactionInfoModel!
                                                       .order!
@@ -325,7 +328,7 @@ class _PersonMakePaymentScreenState extends State<PersonMakePaymentScreen> {
                                                   ));
                                                   // Optional: Show a snackbar message
                                                   ScaffoldMessenger.of(context).showSnackBar(
-                                                    SnackBar(content: Text('Copied to clipboard')),
+                                                    SnackBar(content: DynText('Copied to clipboard')),
                                                   );
                                                 },
                                                 child: Padding(
@@ -348,7 +351,7 @@ class _PersonMakePaymentScreenState extends State<PersonMakePaymentScreen> {
                                       ),
 
                                     ),
-                                    Text(
+                                    DynText(
                                       "1 ${state.getCryptoTransactionInfoModel!.order!.symbol!.toUpperCase()} = ${state.getCryptoTransactionInfoModel!.order!.price}",
                                       textAlign: TextAlign.center,
                                       style: GoogleFonts.inter(
@@ -359,7 +362,7 @@ class _PersonMakePaymentScreenState extends State<PersonMakePaymentScreen> {
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
-                                      child: Text(
+                                      child: DynText(
                                         "Expire in: ${state.getCryptoTransactionInfoModel!.order!.time!}",
                                         textAlign: TextAlign.center,
                                         style: GoogleFonts.inter(
@@ -372,7 +375,7 @@ class _PersonMakePaymentScreenState extends State<PersonMakePaymentScreen> {
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.all(8.0),
-                                      child: Text(
+                                      child: DynText(
                                         "if you send any other ${state.getCryptoTransactionInfoModel!.order!.currencyName!} amount, payment system will not accept",
                                         textAlign: TextAlign.center,
                                         style: GoogleFonts.inter(
@@ -413,7 +416,7 @@ class _PersonMakePaymentScreenState extends State<PersonMakePaymentScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
+          DynText(
             'Make Payment',
             style: GoogleFonts.inter(
                 color: CustomColor.black,
@@ -433,7 +436,7 @@ class _PersonMakePaymentScreenState extends State<PersonMakePaymentScreen> {
     Clipboard.setData(ClipboardData(text: text));
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Copied to clipboard'),
+        content: DynText('Copied to clipboard'),
         duration: Duration(seconds: 2),
       ),
     );

@@ -9,13 +9,13 @@
 //   Future getuserstatus() async {
 //     final state = await FirebaseFirestore.instance.collection('App').get();
 //
-//     print(await state);
+//     debugPrint(await state);
 //     for (var item in state.docs) {
 //       user = item.data()['status'];
 //       message = item.data()['message'];
 //     }
 //
-//     print("object $user");
-//     print("object $message");
+//     debugPrint("object $user");
+//     debugPrint("object $message");
 //   }
 // }

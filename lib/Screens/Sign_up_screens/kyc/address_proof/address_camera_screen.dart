@@ -1,10 +1,14 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../../../l10n/app_localizations.dart';
+import '../../../../translation/dyn_text.dart';
 import '../image_preview/address_preview_screen.dart';
+
 
 class CameraScreen extends StatefulWidget {
   const CameraScreen({super.key});
@@ -16,29 +20,29 @@ class CameraScreen extends StatefulWidget {
 class _CameraScreenState extends State<CameraScreen> {
   final ImagePicker _picker = ImagePicker();
 
-  // bool _isFlashOn = false;
-
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: Stack(
         children: [
-          _buildOverlayWidgets(),
+          _buildOverlayWidgets(t),
         ],
       ),
     );
   }
 
-  Widget _buildOverlayWidgets() {
+  Widget _buildOverlayWidgets(AppLocalizations t) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Expanded(child: Container()),
-        const Padding(
-          padding: EdgeInsets.all(16.0),
-          child: Text(
-            'Take a photo of your address proof',
-            style: TextStyle(
+        Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: DynText(
+            t.cameraAddressInstruction, // localized
+            style: GoogleFonts.inter(
               color: Colors.white,
               fontSize: 18.0,
               fontWeight: FontWeight.bold,
@@ -81,13 +85,11 @@ class _CameraScreenState extends State<CameraScreen> {
       final savedImage = File('${appDir.path}/$fileName');
       await savedImage.writeAsBytes(await image.readAsBytes());
 
-      // Perform navigation only after all async operations are done.
       if (!mounted) return;
       _navigateToPreviewScreen(savedImage);
     }
   }
 
-  // Separate the navigation logic into its own function.
   void _navigateToPreviewScreen(File imageFile) {
     Navigator.of(context).push(
       MaterialPageRoute(

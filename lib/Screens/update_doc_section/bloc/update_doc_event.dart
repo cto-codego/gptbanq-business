@@ -14,19 +14,19 @@ class KycCreateEvent extends UpdateDocEvent {}
 class KycDocumentTypeEvent extends UpdateDocEvent {}
 
 class KycIdVerifyEvent extends UpdateDocEvent {
-  String uniqueId, docTypeStatus;
+  final String uniqueId, docTypeStatus;
 
   KycIdVerifyEvent({required this.uniqueId, required this.docTypeStatus});
 }
 
 class KycAddressVerifyEvent extends UpdateDocEvent {
-  String uniqueId, docTypeStatus;
+  final String uniqueId, docTypeStatus;
 
   KycAddressVerifyEvent({required this.uniqueId, required this.docTypeStatus});
 }
 
 class KycGetUserImageEvent extends UpdateDocEvent {
-  String uniqueId;
+  final String uniqueId;
 
   KycGetUserImageEvent({required this.uniqueId});
 }

@@ -1,7 +1,5 @@
 import 'package:gptbanqbusiness/Models/beneficiary/swift_add_beneficiary_model.dart';
 import 'package:gptbanqbusiness/Screens/transfer_screen/bloc/transfer_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
-import 'package:gptbanqbusiness/cutom_weidget/text_uploadimages.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
@@ -13,12 +11,16 @@ import 'package:image_picker/image_picker.dart';
 import '../../Models/beneficiary/dynamic_beneficiary_field_model.dart'
     as dynamic_beneficiary;
 
+import '../../l10n/app_localizations.dart';
+import '../../translation/dyn_text.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/input_fields/dynamic_input_field_with_title_widget.dart';
 import '../../widgets/main/beneficiary_Identification_type_widget.dart';
 import '../../widgets/main/beneficiary_counntry_selector.dart';
 import '../../widgets/main/beneficiary_currency_selector_widget.dart';
+import '../../widgets/text_uploadimages.dart';
 import '../../widgets/toast/custom_toast.dart';
 
 class DynamicAddBeneficiaryScreen extends StatefulWidget {
@@ -65,9 +67,8 @@ class _DynamicAddBeneficiaryScreenState
   List<Curreny> currencies = [];
   List<Iban> iBans = [];
   List<String> beneficiaryIdentificationTypeList = [];
-  String? selectedFlag; // Variable to store the selected flag
+  String? selectedFlag;
 
-  // List of dynamic options
   List<dynamic_beneficiary.RecipientBankOption> options = [];
 
   bool recipientDetailsOptions = false;
@@ -97,6 +98,8 @@ class _DynamicAddBeneficiaryScreenState
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return BlocListener(
       bloc: _transferBloc,
       listener: (context, TransferState state) {
@@ -104,7 +107,8 @@ class _DynamicAddBeneficiaryScreenState
           Navigator.pushNamedAndRemoveUntil(
               context, 'beneficiaryListScreen', (route) => false);
         } else if (state.statusModel?.status == 0) {
-          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
+          CustomToast.showError(
+              context, t.commonSorryBang, state.statusModel!.message!);
         }
 
         if (state.swiftAddBeneficiaryModel?.status == 1) {
@@ -116,7 +120,6 @@ class _DynamicAddBeneficiaryScreenState
           if (state
               .dynamicBeneficiaryFieldModel!.recipientBankOptions!.isNotEmpty) {
             recipientDetailsOptions = true;
-            debugPrint(recipientDetailsOptions.toString());
             options = state.dynamicBeneficiaryFieldModel!.recipientBankOptions!;
             selectedOption = options[0].type!;
           } else {
@@ -130,17 +133,17 @@ class _DynamicAddBeneficiaryScreenState
         }
         if (state.dynamicBeneficiaryFieldModel?.status == 0) {
           isClearInput = false;
-          CustomToast.showError(
-              context, "Sorry!", state.dynamicBeneficiaryFieldModel!.message!);
+          CustomToast.showError(context, t.commonSorryBang,
+              state.dynamicBeneficiaryFieldModel!.message!);
         }
 
         if (state.dynamicAddBeneficiaryModel?.status == 0) {
-          CustomToast.showError(
-              context, "Sorry!", state.dynamicAddBeneficiaryModel!.message!);
+          CustomToast.showError(context, t.commonSorryBang,
+              state.dynamicAddBeneficiaryModel!.message!);
         }
         if (state.dynamicAddBeneficiaryModel?.status == 1) {
-          CustomToast.showSuccess(
-              context, "Hey!", state.dynamicAddBeneficiaryModel!.message!);
+          CustomToast.showSuccess(context, t.commonHeyBang,
+              state.dynamicAddBeneficiaryModel!.message!);
           Navigator.pushNamedAndRemoveUntil(
               context, 'beneficiaryListScreen', (route) => false);
         }
@@ -169,16 +172,14 @@ class _DynamicAddBeneficiaryScreenState
                               Navigator.pushNamedAndRemoveUntil(context,
                                   'beneficiaryListScreen', (route) => false);
                             }),
-                            Text(
-                              'Add Beneficiary',
+                            DynText(
+                              t.addBeneficiaryTitle,
                               style: GoogleFonts.inter(
                                   color: CustomColor.black,
                                   fontSize: 18,
                                   fontWeight: FontWeight.w500),
                             ),
-                            Container(
-                              width: 20,
-                            )
+                            Container(width: 20)
                           ],
                         ),
                       ),
@@ -197,7 +198,7 @@ class _DynamicAddBeneficiaryScreenState
                                   setState(() {
                                     indvidual = true;
                                   });
-                                  if (userCountryCode!.isNotEmpty &&
+                                  if (userCountryCode?.isNotEmpty == true &&
                                       _currencyController.text.isNotEmpty) {
                                     isClearInput = true;
                                     _transferBloc.add(
@@ -218,13 +219,13 @@ class _DynamicAddBeneficiaryScreenState
                                         ? CustomColor.whiteColor
                                         : CustomColor.selectContainerColor,
                                   ),
-                                  child: Text(
-                                    'Individual',
+                                  child: DynText(
+                                    t.beneficiaryTypeIndividual,
                                     style: GoogleFonts.inter(
                                         color: indvidual
                                             ? CustomColor.black
                                             : CustomColor.black
-                                                .withOpacity(0.6),
+                                                .withValues(alpha:0.6),
                                         fontSize: 13,
                                         fontWeight: FontWeight.w400),
                                   ),
@@ -237,7 +238,7 @@ class _DynamicAddBeneficiaryScreenState
                                   setState(() {
                                     indvidual = false;
                                   });
-                                  if (userCountryCode!.isNotEmpty &&
+                                  if (userCountryCode?.isNotEmpty == true &&
                                       _currencyController.text.isNotEmpty) {
                                     isClearInput = true;
                                     _transferBloc.add(
@@ -258,11 +259,11 @@ class _DynamicAddBeneficiaryScreenState
                                         ? CustomColor.selectContainerColor
                                         : CustomColor.whiteColor,
                                   ),
-                                  child: Text(
-                                    'Business',
+                                  child: DynText(
+                                    t.beneficiaryTypeBusiness,
                                     style: GoogleFonts.inter(
                                         color: indvidual
-                                            ? CustomColor.black.withOpacity(0.6)
+                                            ? CustomColor.black.withValues(alpha:0.6)
                                             : CustomColor.black,
                                         fontSize: 13,
                                         fontWeight: FontWeight.w400),
@@ -273,335 +274,280 @@ class _DynamicAddBeneficiaryScreenState
                           ],
                         ),
                       ),
-                      const SizedBox(
-                        height: 20,
-                      ),
+                      const SizedBox(height: 20),
                       Expanded(
-                          child: Form(
-                              key: _formkey,
-                              child: ListView(
-                                shrinkWrap: true,
-                                children: [
-                                  BeneficiaryCountrySelector(
-                                      controller: _countryController,
-                                      label:
-                                          'Country / region of recipient\'s account',
-                                      hint: 'Select Country',
-                                      countries: _countryList,
-                                      onCurrencySelected: (value) {
-                                        setState(() {
-                                          userCountryCode = value;
-                                          _currencyController
-                                              .clear(); // Clear the currency controller
-                                          isClearInput = true;
-                                        });
-                                      }),
-                                  BeneficiaryCurrencySelectorWidget(
-                                      controller: _currencyController,
-                                      label: 'Currency',
-                                      hint: 'Select Currency',
-                                      currencies: currencies,
-                                      onCurrencySelected: (value) {
-                                        setState(() {
-                                          isClearInput = true;
-                                          recipientDetailsOptions = false;
-                                        });
+                        child: Form(
+                          key: _formkey,
+                          child: ListView(
+                            shrinkWrap: true,
+                            children: [
+                              BeneficiaryCountrySelector(
+                                controller: _countryController,
+                                label: t.recipientAccountCountryLabel,
+                                hint: t.selectCountryHint,
+                                countries: _countryList,
+                                onCurrencySelected: (value) {
+                                  setState(() {
+                                    userCountryCode = value;
+                                    _currencyController.clear();
+                                    isClearInput = true;
+                                  });
+                                },
+                              ),
+                              BeneficiaryCurrencySelectorWidget(
+                                controller: _currencyController,
+                                label: t.currencyLabel,
+                                hint: t.selectCurrencyHint,
+                                currencies: currencies,
+                                onCurrencySelected: (value) {
+                                  setState(() {
+                                    isClearInput = true;
+                                    recipientDetailsOptions = false;
+                                  });
 
-                                        _transferBloc.add(
-                                            GetDynamicBeneficiaryFieldListEvent(
-                                          country: userCountryCode!,
-                                          currency: _currencyController.text,
-                                          accountType: indvidual
-                                              ? "Personal"
-                                              : "Business",
-                                        ));
-                                      }),
-                                  if (isClearInput == false)
-                                    if (state.dynamicBeneficiaryFieldModel!
-                                            .field!.isNotEmpty ||
-                                        state.dynamicBeneficiaryFieldModel!
-                                            .recipientBankOptions!.isNotEmpty)
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 10),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Text(
-                                              "Recipient Details",
-                                              style: GoogleFonts.inter(
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w500,
-                                                  color: CustomColor.black),
+                                  _transferBloc
+                                      .add(GetDynamicBeneficiaryFieldListEvent(
+                                    country: userCountryCode!,
+                                    currency: _currencyController.text,
+                                    accountType:
+                                        indvidual ? "Personal" : "Business",
+                                  ));
+                                },
+                              ),
+                              if (isClearInput == false)
+                                if (state.dynamicBeneficiaryFieldModel!.field!
+                                        .isNotEmpty ||
+                                    state.dynamicBeneficiaryFieldModel!
+                                        .recipientBankOptions!.isNotEmpty)
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 10),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        SizedBox(
+                                          width: recipientDetailsOptions == true
+                                              ? MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.4
+                                              : MediaQuery.of(context)
+                                                  .size
+                                                  .width * 0.8,
+                                          child: DynText(
+                                            t.recipientDetailsTitle,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: GoogleFonts.inter(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w500,
+                                              color: CustomColor.black,
                                             ),
-                                            if (recipientDetailsOptions == true)
-                                              Expanded(
-                                                child: InkWell(
-                                                  onTap: () {
-                                                    showModalBottomSheet(useSafeArea: true,
-                                                      context: context,
-                                                      isScrollControlled: true,
-                                                      backgroundColor:
-                                                          CustomColor
-                                                              .whiteColor,
-                                                      barrierColor: Colors.black
-                                                          .withOpacity(0.2),
-                                                      builder: (BuildContext
-                                                          context) {
-                                                        return Container(
-                                                          height: MediaQuery.of(
-                                                                      context)
+                                          ),
+                                        ),
+                                        if (recipientDetailsOptions == true)
+                                          Expanded(
+                                            child: InkWell(
+                                              onTap: () {
+                                                showModalBottomSheet(useSafeArea: true,
+                                                  context: context,
+                                                  isScrollControlled: true,
+                                                  backgroundColor:
+                                                      CustomColor.whiteColor,
+                                                  barrierColor: Colors.black
+                                                      .withValues(alpha:0.2),
+                                                  builder:
+                                                      (BuildContext context) {
+                                                    return Container(
+                                                      height:
+                                                          MediaQuery.of(context)
                                                                   .size
                                                                   .height *
                                                               0.5,
-                                                          padding:
-                                                              EdgeInsets.only(
-                                                            top: 20,
-                                                            right: 16,
-                                                            left: 16,
-                                                            bottom:
-                                                                MediaQuery.of(
-                                                                        context)
-                                                                    .viewInsets
-                                                                    .bottom,
-                                                          ),
-                                                          child: Column(
-                                                            mainAxisSize:
-                                                                MainAxisSize
-                                                                    .min,
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .center,
+                                                      padding: EdgeInsets.only(
+                                                        top: 20,
+                                                        right: 16,
+                                                        left: 16,
+                                                        bottom: MediaQuery.of(
+                                                                context)
+                                                            .viewInsets
+                                                            .bottom,
+                                                      ),
+                                                      child: Column(
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .center,
+                                                        children: [
+                                                          Row(
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .spaceBetween,
                                                             children: [
-                                                              Row(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .spaceBetween,
-                                                                children: [
-                                                                  InkWell(
-                                                                    onTap: () {
-                                                                      Navigator.pop(
-                                                                          context);
-                                                                    },
-                                                                    child:
-                                                                        CustomImageWidget(
-                                                                      imagePath:
-                                                                          StaticAssets
-                                                                              .xClose,
-                                                                      imageType:
-                                                                          'svg',
-                                                                      height:
-                                                                          24,
-                                                                    ),
-                                                                  ),
-                                                                  Expanded(
-                                                                    // Wrap the Text with Expanded
-                                                                    child: Text(
-                                                                      "Choose which bank details to use",
-                                                                      textAlign:
-                                                                          TextAlign
-                                                                              .center,
-                                                                      // Center align the text
-                                                                      style: GoogleFonts
-                                                                          .inter(
-                                                                        fontSize:
-                                                                            14,
-                                                                        fontWeight:
-                                                                            FontWeight.w600,
-                                                                      ),
-                                                                    ),
-                                                                  ),
-                                                                  SizedBox(
-                                                                    width: 24,
-                                                                  )
-                                                                ],
-                                                              ),
-                                                              SizedBox(
-                                                                  height: 20),
-                                                              Expanded(
-                                                                child: ListView(
-                                                                  children:
-                                                                      options.map(
-                                                                          (option) {
-                                                                    bool
-                                                                        isSelected =
-                                                                        selectedOption ==
-                                                                            option.type; // Check if the option is selected
-
-                                                                    return GestureDetector(
-                                                                      onTap:
-                                                                          () {
-                                                                        setState(
-                                                                            () {
-                                                                          selectedOption =
-                                                                              option.type;
-                                                                        });
-                                                                        Navigator.pop(
-                                                                            context); // Close the modal sheet after selection
-                                                                      },
-                                                                      child:
-                                                                          Container(
-                                                                        margin: EdgeInsets.only(
-                                                                            bottom:
-                                                                                10),
-                                                                        padding: EdgeInsets.symmetric(
-                                                                            vertical:
-                                                                                16,
-                                                                            horizontal:
-                                                                                16),
-                                                                        decoration:
-                                                                            BoxDecoration(
-                                                                          color:
-                                                                              CustomColor.hubContainerBgColor,
-                                                                          // Highlight selected option
-                                                                          borderRadius:
-                                                                              BorderRadius.circular(8),
-                                                                        ),
-                                                                        child:
-                                                                            Row(
-                                                                          children: [
-                                                                            Icon(
-                                                                              Icons.check_circle,
-                                                                              color: isSelected ? CustomColor.primaryColor : CustomColor.primaryColor.withOpacity(0.4), // Show check icon for selected
-                                                                            ),
-                                                                            SizedBox(width: 8),
-                                                                            Text(
-                                                                              option.type!,
-                                                                              style: TextStyle(
-                                                                                color: CustomColor.primaryColor,
-                                                                                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal, // Make text bold when selected
-                                                                              ),
-                                                                            ),
-                                                                          ],
-                                                                        ),
-                                                                      ),
-                                                                    );
-                                                                  }).toList(),
+                                                              InkWell(
+                                                                onTap: () {
+                                                                  Navigator.pop(
+                                                                      context);
+                                                                },
+                                                                child:
+                                                                    CustomImageWidget(
+                                                                  imagePath:
+                                                                      StaticAssets
+                                                                          .xClose,
+                                                                  imageType:
+                                                                      'svg',
+                                                                  height: 24,
                                                                 ),
                                                               ),
+                                                              Expanded(
+                                                                child: DynText(
+                                                                  t.chooseBankDetailsSheetTitle,
+                                                                  textAlign:
+                                                                      TextAlign
+                                                                          .center,
+                                                                  style:
+                                                                      GoogleFonts
+                                                                          .inter(
+                                                                    fontSize:
+                                                                        14,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                              const SizedBox(
+                                                                  width: 24),
                                                             ],
                                                           ),
-                                                        );
-                                                      },
+                                                          const SizedBox(
+                                                              height: 20),
+                                                          Expanded(
+                                                            child: ListView(
+                                                              children: options
+                                                                  .map(
+                                                                      (option) {
+                                                                final isSelected =
+                                                                    selectedOption ==
+                                                                        option
+                                                                            .type;
+
+                                                                return GestureDetector(
+                                                                  onTap: () {
+                                                                    setState(
+                                                                        () {
+                                                                      selectedOption =
+                                                                          option
+                                                                              .type;
+                                                                    });
+                                                                    Navigator.pop(
+                                                                        context);
+                                                                  },
+                                                                  child:
+                                                                      Container(
+                                                                    margin: const EdgeInsets
+                                                                        .only(
+                                                                        bottom:
+                                                                            10),
+                                                                    padding: const EdgeInsets
+                                                                        .symmetric(
+                                                                        vertical:
+                                                                            16,
+                                                                        horizontal:
+                                                                            16),
+                                                                    decoration:
+                                                                        BoxDecoration(
+                                                                      color: CustomColor
+                                                                          .hubContainerBgColor,
+                                                                      borderRadius:
+                                                                          BorderRadius.circular(
+                                                                              8),
+                                                                    ),
+                                                                    child: Row(
+                                                                      children: [
+                                                                        Icon(
+                                                                          Icons
+                                                                              .check_circle,
+                                                                          color: isSelected
+                                                                              ? CustomColor.primaryColor
+                                                                              : CustomColor.primaryColor.withValues(alpha:0.4),
+                                                                        ),
+                                                                        const SizedBox(
+                                                                            width:
+                                                                                8),
+                                                                        DynText(
+                                                                          option
+                                                                              .type!,
+                                                                          style:
+                                                                              GoogleFonts.inter(
+                                                                            color:
+                                                                                CustomColor.primaryColor,
+                                                                            fontWeight: isSelected
+                                                                                ? FontWeight.bold
+                                                                                : FontWeight.normal,
+                                                                          ),
+                                                                        ),
+                                                                      ],
+                                                                    ),
+                                                                  ),
+                                                                );
+                                                              }).toList(),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
                                                     );
                                                   },
-                                                  child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment.end,
-                                                    children: [
-                                                      Text(
-                                                        selectedOption!,
-                                                        style:
-                                                            GoogleFonts.inter(
-                                                                fontSize: 16,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                                color:
-                                                                    CustomColor
-                                                                        .black),
-                                                      ),
-                                                      Icon(
-                                                        Icons
-                                                            .keyboard_arrow_down_rounded,
-                                                        color:
-                                                            CustomColor.black,
-                                                      ),
-                                                    ],
+                                                );
+                                              },
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.end,
+                                                children: [
+                                                  DynText(
+                                                    selectedOption!,
+                                                    style: GoogleFonts.inter(
+                                                      fontSize: 16,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: CustomColor.black,
+                                                    ),
                                                   ),
-                                                ),
+                                                  Icon(
+                                                    Icons
+                                                        .keyboard_arrow_down_rounded,
+                                                    color: CustomColor.black,
+                                                  ),
+                                                ],
                                               ),
-                                          ],
-                                        ),
-                                      ),
-                                  if (isClearInput == false)
-                                    if (recipientDetailsOptions == true)
-                                      if (options.isNotEmpty)
-                                        Column(
-                                          children: List.generate(
-                                              options
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                              if (isClearInput == false)
+                                if (recipientDetailsOptions == true)
+                                  if (options.isNotEmpty)
+                                    Column(
+                                      children: List.generate(
+                                        options
+                                            .firstWhere((option) =>
+                                                option.type == selectedOption)
+                                            .field!
+                                            .length,
+                                        (index) {
+                                          final dynamic_beneficiary.Field
+                                              field = options
                                                   .firstWhere((option) =>
                                                       option.type ==
                                                       selectedOption)
-                                                  .field!
-                                                  .length, (index) {
-                                            dynamic_beneficiary.Field field =
-                                                options
-                                                    .firstWhere((option) =>
-                                                        option.type ==
-                                                        selectedOption)
-                                                    .field![index];
-
-                                            // Create a controller
-                                            TextEditingController? controller =
-                                                controllers[field.name];
-                                            // Initialize the controller with a default value if applicable
-                                            if (controller == null) {
-                                              // Initialize the controller with a default value if applicable
-                                              controller =
-                                                  TextEditingController(
-                                                text: field.value ?? "",
-                                              );
-                                              controllers[field.name!] =
-                                                  controller; // Save it in the map
-                                            }
-
-                                            if (field.type == 'dropdown' &&
-                                                field.name ==
-                                                    'beneficiary_country') {
-                                              return BeneficiaryCountrySelector(
-                                                  controller:
-                                                      _recipientCountryController,
-                                                  label: 'Beneficiary Country',
-                                                  hint: 'Select Country',
-                                                  countries: _countryList,
-                                                  onCurrencySelected: (value) {
-                                                    recipientCountryCode =
-                                                        value;
-                                                    debugPrint(
-                                                        "recipient Country code:$recipientCountryCode");
-                                                  });
-                                            } else {
-                                              return Row(
-                                                children: [
-                                                  Expanded(
-                                                    child:
-                                                        DynamicInputFieldWithTitleWidget(
-                                                      controller: controller,
-                                                      title: field.label!,
-                                                      hint: field.placeholder!,
-                                                      isRequired:
-                                                          field.validate ==
-                                                                  "required"
-                                                              ? true
-                                                              : false,
-                                                      keyboardType:
-                                                          TextInputType.text,
-                                                      pattern: field.partner,
-                                                    ),
-                                                  ),
-                                                ],
-                                              );
-                                            }
-                                          }),
-                                        ),
-                                  if (isClearInput == false)
-                                    if (state.dynamicBeneficiaryFieldModel!
-                                        .field!.isNotEmpty)
-                                      Column(
-                                        children: List.generate(
-                                            state.dynamicBeneficiaryFieldModel!
-                                                .field!.length, (index) {
-                                          dynamic_beneficiary.Field field =
-                                              state
-                                                  .dynamicBeneficiaryFieldModel!
                                                   .field![index];
 
                                           TextEditingController? controller =
                                               controllers[field.name];
                                           if (controller == null) {
-                                            // Initialize the controller with a default value if applicable
                                             controller = TextEditingController(
                                               text: field.value ?? "",
                                             );
@@ -613,17 +559,17 @@ class _DynamicAddBeneficiaryScreenState
                                               field.name ==
                                                   'beneficiary_country') {
                                             return BeneficiaryCountrySelector(
-                                                controller:
-                                                    _recipientCountryController,
-                                                label: 'Beneficiary Country',
-                                                hint: 'Select Country',
-                                                countries: _countryList,
-                                                onCurrencySelected: (value) {
-                                                  recipientCountryCode = value;
-                                                  // value == User.countryCode;
-                                                  debugPrint(
-                                                      "recipient Country code:$recipientCountryCode");
-                                                });
+                                              controller:
+                                                  _recipientCountryController,
+                                              label: t.beneficiaryCountryLabel,
+                                              hint: t.selectCountryHint,
+                                              countries: _countryList,
+                                              onCurrencySelected: (value) {
+                                                recipientCountryCode = value;
+                                                debugPrint(
+                                                    "recipient Country code:$recipientCountryCode");
+                                              },
+                                            );
                                           } else {
                                             return Row(
                                               children: [
@@ -646,113 +592,164 @@ class _DynamicAddBeneficiaryScreenState
                                               ],
                                             );
                                           }
-                                        }),
-                                      ),
-                                  if (isClearInput == false)
-                                    if (state.dynamicBeneficiaryFieldModel!
-                                            .isBeneficiaryIdentificationType ==
-                                        1)
-                                      BeneficiaryIdentificationTypeWidget(
-                                        controller:
-                                            beneficiaryIdentificationTypeController,
-                                        label:
-                                            'Beneficiary Identification Type',
-                                        hint: 'Select Type',
-                                        identificationTypes:
-                                            beneficiaryIdentificationTypeList,
-                                        onTypeSelected: (value) {},
-                                      ),
-                                  if (isClearInput == false)
-                                    if (state.dynamicBeneficiaryFieldModel!
-                                            .isBeneficiaryIdentificationType ==
-                                        1)
-                                      DynamicInputFieldWithTitleWidget(
-                                        controller:
-                                            beneficiaryIdentificationTypeValueController,
-                                        title:
-                                            'Beneficiary Identification value',
-                                        hint:
-                                            'Beneficiary Identification value',
-                                        isRequired: true,
-                                        keyboardType: TextInputType.text,
-                                        // pattern: field.partner,
-                                      ),
-                                  if (isClearInput == false)
-                                    if (state.dynamicBeneficiaryFieldModel!
-                                            .field!.isNotEmpty ||
-                                        state.dynamicBeneficiaryFieldModel!
-                                            .recipientBankOptions!.isNotEmpty)
-                                      Inputuploadimage(
-                                        controller: _image,
-                                        hint: 'Upload image',
-                                        isEmail: false,
-                                        ispassword: false,
-                                        label: 'Beneficiary image',
-                                        ontap: () async {
-                                          image = await picker.pickImage(
-                                              source: ImageSource.gallery);
-
-                                          setState(() {
-                                            _image.text = image!.name;
-                                          });
                                         },
                                       ),
-                                  if (isClearInput == false)
-                                    if (state.dynamicBeneficiaryFieldModel!
-                                            .field!.isNotEmpty ||
-                                        state.dynamicBeneficiaryFieldModel!
-                                            .recipientBankOptions!.isNotEmpty)
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 10),
-                                        child: PrimaryButtonWidget(
-                                          onPressed: () {
-                                            // Collect data from controllers to send in the event
-                                            Map<String, String>
-                                                dynamicFormData = {};
+                                    ),
+                              if (isClearInput == false)
+                                if (state.dynamicBeneficiaryFieldModel!.field!
+                                    .isNotEmpty)
+                                  Column(
+                                    children: List.generate(
+                                      state.dynamicBeneficiaryFieldModel!.field!
+                                          .length,
+                                      (index) {
+                                        final dynamic_beneficiary.Field field =
+                                            state.dynamicBeneficiaryFieldModel!
+                                                .field![index];
 
-                                            controllers
-                                                .forEach((key, controller) {
-                                              dynamicFormData[key] = controller
-                                                  .text; // Collect the values from controllers
-                                            });
-                                            debugPrint(dynamicFormData.toString());
+                                        TextEditingController? controller =
+                                            controllers[field.name];
+                                        if (controller == null) {
+                                          controller = TextEditingController(
+                                            text: field.value ?? "",
+                                          );
+                                          controllers[field.name!] = controller;
+                                        }
 
-                                            if (_formkey.currentState!
-                                                .validate()) {
-                                              _transferBloc.add(
-                                                  AddDynamicBeneficiaryEvent(
-                                                country: userCountryCode!,
-                                                currency:
-                                                    _currencyController.text,
-                                                recipientCountry:
-                                                    recipientCountryCode ?? "",
-                                                accountType: indvidual
-                                                    ? 'Personal'
-                                                    : 'Business',
-                                                dynamicFrom: dynamicFormData,
-                                                beneficiaryIdentificationType:
-                                                    beneficiaryIdentificationTypeController
-                                                            .text ??
-                                                        "",
-                                                beneficiaryIdentificationValue:
-                                                    beneficiaryIdentificationTypeValueController
-                                                            .text ??
-                                                        "",
-                                                image: image?.path == null
-                                                    ? ''
-                                                    : image!.path,
-                                              ));
-                                            }
-                                          },
-                                          buttonText: 'Continue',
-                                        ),
-                                      ),
-                                  const SizedBox(
-                                    height: 10,
-                                  )
-                                ],
-                              ))),
+                                        if (field.type == 'dropdown' &&
+                                            field.name ==
+                                                'beneficiary_country') {
+                                          return BeneficiaryCountrySelector(
+                                            controller:
+                                                _recipientCountryController,
+                                            label: t.beneficiaryCountryLabel,
+                                            hint: t.selectCountryHint,
+                                            countries: _countryList,
+                                            onCurrencySelected: (value) {
+                                              recipientCountryCode = value;
+                                              print(
+                                                  "recipient Country code:$recipientCountryCode");
+                                            },
+                                          );
+                                        } else {
+                                          return Row(
+                                            children: [
+                                              Expanded(
+                                                child:
+                                                    DynamicInputFieldWithTitleWidget(
+                                                  controller: controller,
+                                                  title: field.label!,
+                                                  hint: field.placeholder!,
+                                                  isRequired: field.validate ==
+                                                          "required"
+                                                      ? true
+                                                      : false,
+                                                  keyboardType:
+                                                      TextInputType.text,
+                                                  pattern: field.partner,
+                                                ),
+                                              ),
+                                            ],
+                                          );
+                                        }
+                                      },
+                                    ),
+                                  ),
+                              if (isClearInput == false)
+                                if (state.dynamicBeneficiaryFieldModel!
+                                        .isBeneficiaryIdentificationType ==
+                                    1)
+                                  BeneficiaryIdentificationTypeWidget(
+                                    controller:
+                                        beneficiaryIdentificationTypeController,
+                                    label: t.beneficiaryIdTypeLabel,
+                                    hint: t.selectTypeHint,
+                                    identificationTypes:
+                                        beneficiaryIdentificationTypeList,
+                                    onTypeSelected: (value) {},
+                                  ),
+                              if (isClearInput == false)
+                                if (state.dynamicBeneficiaryFieldModel!
+                                        .isBeneficiaryIdentificationType ==
+                                    1)
+                                  DynamicInputFieldWithTitleWidget(
+                                    controller:
+                                        beneficiaryIdentificationTypeValueController,
+                                    title: t.beneficiaryIdValueLabel,
+                                    hint: t.beneficiaryIdValueLabel,
+                                    isRequired: true,
+                                    keyboardType: TextInputType.text,
+                                  ),
+                              if (isClearInput == false)
+                                if (state.dynamicBeneficiaryFieldModel!.field!
+                                        .isNotEmpty ||
+                                    state.dynamicBeneficiaryFieldModel!
+                                        .recipientBankOptions!.isNotEmpty)
+                                  Inputuploadimage(
+                                    controller: _image,
+                                    hint: t.uploadImageHint,
+                                    isEmail: false,
+                                    ispassword: false,
+                                    label: t.beneficiaryImageLabel,
+                                    ontap: () async {
+                                      image = await picker.pickImage(
+                                          source: ImageSource.gallery);
+
+                                      setState(() {
+                                        _image.text = image!.name;
+                                      });
+                                    },
+                                  ),
+                              if (isClearInput == false)
+                                if (state.dynamicBeneficiaryFieldModel!.field!
+                                        .isNotEmpty ||
+                                    state.dynamicBeneficiaryFieldModel!
+                                        .recipientBankOptions!.isNotEmpty)
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 10),
+                                    child: PrimaryButtonWidget(
+                                      onPressed: () {
+                                        final Map<String, String>
+                                            dynamicFormData = {};
+                                        controllers.forEach((key, controller) {
+                                          dynamicFormData[key] =
+                                              controller.text;
+                                        });
+
+                                        if (_formkey.currentState!.validate()) {
+                                          _transferBloc
+                                              .add(AddDynamicBeneficiaryEvent(
+                                            country: userCountryCode!,
+                                            currency: _currencyController.text,
+                                            recipientCountry:
+                                                recipientCountryCode ?? "",
+                                            accountType: indvidual
+                                                ? 'Personal'
+                                                : 'Business',
+                                            dynamicFrom: dynamicFormData,
+                                            beneficiaryIdentificationType:
+                                                beneficiaryIdentificationTypeController
+                                                        .text ??
+                                                    "",
+                                            beneficiaryIdentificationValue:
+                                                beneficiaryIdentificationTypeValueController
+                                                        .text ??
+                                                    "",
+                                            image: image?.path == null
+                                                ? ''
+                                                : image!.path,
+                                          ));
+                                        }
+                                      },
+                                      buttonText: t.continueButton,
+                                    ),
+                                  ),
+                              const SizedBox(height: 10),
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),

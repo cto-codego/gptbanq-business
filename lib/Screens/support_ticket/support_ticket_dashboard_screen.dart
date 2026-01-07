@@ -3,7 +3,10 @@ import 'package:gptbanqbusiness/Screens/support_ticket/support_ticket_chat_scree
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../../cutom_weidget/cutom_progress_bar.dart';
+
+import '../../translation/dyn_text.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
+import '../../l10n/app_localizations.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/app_bar/default_app_bar_widget.dart';
 import '../../widgets/input_fields/search_input_widget.dart';
@@ -37,19 +40,21 @@ class _SupportTicketDashboardScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
-      appBar: const DefaultAppBarWidget(
+      appBar: DefaultAppBarWidget(
         backgroundColor: CustomColor.scaffoldBg,
-        title: 'Support Ticket',
+        title: l10n.supportTicketTitle,
       ),
       body: SafeArea(
         child: BlocListener<SupportTicketBloc, SupportTicketState>(
           bloc: _supportTicketBloc,
           listener: (context, state) {
             if (state.supportTicketListModel?.status == 0) {
-              CustomToast.showError(
-                  context, "Sorry!", state.supportTicketListModel!.message!);
+              CustomToast.showError(context, l10n.sorryTitle,
+                  state.supportTicketListModel!.message!);
             }
           },
           child: BlocBuilder<SupportTicketBloc, SupportTicketState>(
@@ -60,15 +65,15 @@ class _SupportTicketDashboardScreenState
               final filtered = query.isEmpty
                   ? all
                   : all.where((t) {
-                final code = (t.ticketId ?? t.tid ?? '').toLowerCase();
-                final title = (t.title ?? '').toLowerCase();
-                final type = (t.type ?? '').toLowerCase();
-                final status = (t.status ?? '').toLowerCase();
-                return code.contains(query) ||
-                    title.contains(query) ||
-                    type.contains(query) ||
-                    status.contains(query);
-              }).toList();
+                      final code = (t.ticketId ?? t.tid ?? '').toLowerCase();
+                      final title = (t.title ?? '').toLowerCase();
+                      final type = (t.type ?? '').toLowerCase();
+                      final status = (t.status ?? '').toLowerCase();
+                      return code.contains(query) ||
+                          title.contains(query) ||
+                          type.contains(query) ||
+                          status.contains(query);
+                    }).toList();
 
               return ProgressHUD(
                 inAsyncCall: state.isLoading,
@@ -79,41 +84,42 @@ class _SupportTicketDashboardScreenState
                     children: [
                       SearchInputWidget(
                         controller: _searchCtrl,
-                        hintText: 'Search tickets',
+                        hintText: l10n.searchTicketsHint,
                         onSearchChanged: (_) => setState(() {}),
                       ),
                       const SizedBox(height: 12),
                       Expanded(
-                          child: (state.supportTicketListModel!.tikets!.isEmpty
-                              ? _Empty(text: 'No tickets available right now')
-                              : ListView.separated(
-                            itemCount: filtered.length,
-                            separatorBuilder: (_, __) =>
-                            const SizedBox(height: 12),
-                            itemBuilder: (context, i) {
-                              final tickets = filtered[i];
-                              return _TicketCard(
-                                id: tickets.ticketId ?? 'UNKNOWN',
-                                title: tickets.type ?? 'Untitled',
-                                subtitle: tickets.title ?? '',
-                                statusText: tickets.status ?? 'pending',
-                                timeAgo: tickets.timeAgo ?? '',
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) =>
-                                          SupportTicketChatScreen(
-                                            ticketTitle:
-                                            tickets.ticketId ?? "",
+                        child: (state.supportTicketListModel?.tikets?.isEmpty ??
+                                true)
+                            ? _Empty(text: l10n.noTicketsText)
+                            : ListView.separated(
+                                itemCount: filtered.length,
+                                separatorBuilder: (_, __) =>
+                                    const SizedBox(height: 12),
+                                itemBuilder: (context, i) {
+                                  final tickets = filtered[i];
+                                  return _TicketCard(
+                                    id: tickets.ticketId ?? 'UNKNOWN',
+                                    title: tickets.type ?? 'Untitled',
+                                    subtitle: tickets.title ?? '',
+                                    statusText: tickets.status ?? 'pending',
+                                    timeAgo: tickets.timeAgo ?? '',
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) =>
+                                              SupportTicketChatScreen(
+                                            ticketTitle: tickets.ticketId ?? "",
                                             ticketCode: tickets.tid ?? '',
                                           ),
-                                    ),
+                                        ),
+                                      );
+                                    },
                                   );
                                 },
-                              );
-                            },
-                          )))
+                              ),
+                      ),
                     ],
                   ),
                 ),
@@ -134,7 +140,7 @@ class _Empty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Text(
+      child: DynText(
         text,
         style: GoogleFonts.inter(
           color: CustomColor.black.withValues(alpha: 0.5),
@@ -165,7 +171,9 @@ class _TicketCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final badge = _statusBadge(statusText);
+    final l10n = AppLocalizations.of(context)!;
+    final badge = _statusBadge(context, statusText);
+
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
@@ -191,8 +199,8 @@ class _TicketCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    "Ticket - $id",
+                  DynText(
+                    "${l10n.ticketPrefix} $id",
                     style: GoogleFonts.inter(
                       color: CustomColor.black.withValues(alpha: 0.5),
                       fontSize: 12,
@@ -201,7 +209,7 @@ class _TicketCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  Text(
+                  DynText(
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -212,7 +220,7 @@ class _TicketCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  Text(
+                  DynText(
                     subtitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -232,7 +240,7 @@ class _TicketCard extends StatelessWidget {
               children: [
                 badge,
                 const SizedBox(height: 16),
-                Text(
+                DynText(
                   timeAgo,
                   style: GoogleFonts.inter(
                     color: CustomColor.black.withValues(alpha: 0.6),
@@ -248,27 +256,31 @@ class _TicketCard extends StatelessWidget {
     );
   }
 
-  Widget _statusBadge(String statusText) {
+  Widget _statusBadge(BuildContext context, String statusText) {
+    final l10n = AppLocalizations.of(context)!;
     final s = statusText.toLowerCase();
+
     Color bg;
     String label;
+
     if (s == 'urgent' || s == 'high') {
       bg = const Color(0xFFE74C3C);
-      label = 'Urgent';
+      label = l10n.statusUrgent;
     } else if (s == 'open' || s == 'new') {
       bg = const Color(0xFFF39C12);
-      label = 'Open';
+      label = l10n.statusOpen;
     } else {
       bg = const Color(0xFFF1C40F);
-      label = 'Pending';
+      label = l10n.statusPending;
     }
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Text(
+      child: DynText(
         label,
         style: GoogleFonts.inter(
           color: Colors.white,

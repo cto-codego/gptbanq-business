@@ -6,7 +6,7 @@ import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:camera/camera.dart'; // Import camera package
+import 'package:camera/camera.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'dart:io';
@@ -14,10 +14,11 @@ import 'dart:io';
 import '../../../../Config/bloc/app_bloc.dart';
 import '../../../../Config/bloc/app_respotary.dart';
 import '../../../../Models/kyc/kyc_document_type_model.dart';
-import '../../../../cutom_weidget/cutom_progress_bar.dart';
-import '../../../../utils/strings.dart';
+import '../../../translation/dyn_text.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../../utils/user_data_manager.dart';
 import '../../../../widgets/toast/custom_toast.dart';
+import '../../../l10n/app_localizations.dart';
 import '../bloc/update_doc_bloc.dart';
 import 'update_capture_view_front_screen.dart';
 import '../passport_verify/update_passport_view_screen.dart';
@@ -46,7 +47,7 @@ class _UpdateIdProofScreenState extends State<UpdateIdProofScreen> {
   String? _backImagePath;
   String? _passportImagePath;
   String? _selfiePhoto;
-  File? idCapture; // Variable to store the captured ID image file
+  File? idCapture;
 
   @override
   void initState() {
@@ -95,40 +96,32 @@ class _UpdateIdProofScreenState extends State<UpdateIdProofScreen> {
         });
       }
     } catch (e) {
-      debugPrint('Error taking picture: $e');
+      print('Error taking picture: $e');
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return BlocListener(
       bloc: _updateDocBloc,
       listener: (context, UpdateDocState state) {
         if (state.kycDocumentTypeModel?.status == 0) {
-          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
+          CustomToast.showError(
+              context, t.sorryTitle, state.statusModel!.message!);
         } else if (state.kycDocumentTypeModel?.status == 1) {
           setState(() {
-            // Populate _cardTypes with the document types received from the API response
             _cardTypes = state.kycDocumentTypeModel?.doc
                     ?.map((doc) => doc.type ?? '')
                     .toList() ??
                 [];
-            _selectedCard = _cardTypes.isNotEmpty
-                ? _cardTypes[0]
-                : "select type"; // Set the selected value to the first item in _cardTypes
-            // _selectCardController.text = _selectedCard.toString();
+            _selectedCard =
+                _cardTypes.isNotEmpty ? _cardTypes[0] : "select type";
             _selectCardController.text =
                 state.kycDocumentTypeModel!.doc![0].type!.toString();
-
-            debugPrint("checking again");
-            debugPrint(state.kycDocumentTypeModel!.doc![0].type!);
-            debugPrint("checking again");
           });
         }
-
-        // _selectCardController.text = _selectedCard.toString();
-        // debugPrint("$_selectedCard");
-        // debugPrint(_selectCardController.text);
       },
       child: Scaffold(
         backgroundColor: CustomColor.scaffoldBg,
@@ -147,40 +140,39 @@ class _UpdateIdProofScreenState extends State<UpdateIdProofScreen> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(
-                        height: 15,
-                      ),
-                      Text(
-                        Strings.idDocTitle,
+                      const SizedBox(height: 15),
+                      DynText(
+                        t.idDocTitle,
                         style: GoogleFonts.inter(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w600,
-                            color: CustomColor.black),
+                          fontSize: 28,
+                          fontWeight: FontWeight.w600,
+                          color: CustomColor.black,
+                        ),
                       ),
-                      Text(
-                        Strings.idDocSubTitle,
+                      DynText(
+                        t.idDocSubTitle,
                         style: GoogleFonts.inter(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                            color: CustomColor.subtitleTextColor),
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                          color: CustomColor.subtitleTextColor,
+                        ),
                       ),
-                      const SizedBox(
-                        height: 10,
-                      ),
+                      const SizedBox(height: 10),
                       Expanded(
                         child: ListView(
                           shrinkWrap: true,
                           children: [
                             _selectTypeWidget(
-                                context,
-                                state.kycDocumentTypeModel?.doc,
-                                _selectCardController),
-                            const SizedBox(
-                              height: 40,
+                              context,
+                              state.kycDocumentTypeModel?.doc,
+                              _selectCardController,
+                              t, // pass localizations down
                             ),
+                            const SizedBox(height: 40),
                             InkWell(
                               onTap: () {
-                                _selectCardController.text == "passport"
+                                _selectCardController.text.toLowerCase() ==
+                                        "passport"
                                     ? showDialog<File?>(
                                         context: context,
                                         builder: (context) =>
@@ -204,57 +196,55 @@ class _UpdateIdProofScreenState extends State<UpdateIdProofScreen> {
                                 setState(() {});
                               },
                               child: Center(
-                                  child: Container(
-                                      padding: const EdgeInsets.all(20.0),
-                                      decoration: BoxDecoration(
-                                          borderRadius:
-                                              BorderRadius.circular(10.0),
-                                          border: Border.all(
-                                            color: CustomColor.black
-                                                .withOpacity(0.4),
-                                          )),
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceAround,
+                                child: Container(
+                                  padding: const EdgeInsets.all(20.0),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10.0),
+                                    border: Border.all(
+                                      color: CustomColor.black.withValues(alpha:0.4),
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceAround,
+                                    children: [
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
                                         children: [
-                                          Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            children: [
-                                              CustomImageWidget(
-                                                imagePath: StaticAssets.icDoc,
-                                                imageType: "svg",
-                                                height: 24,
-                                              ),
-                                              Text(
-                                                Strings.identityDocuments,
-                                                style: GoogleFonts.inter(
-                                                  fontSize: 16,
-                                                  color: CustomColor.black,
-                                                  fontWeight: FontWeight.w500,
-                                                ),
-                                              ),
-                                              Text(
-                                                Strings
-                                                    .identityDocumentsSubTitle,
-                                                maxLines: 2,
-                                                overflow: TextOverflow.ellipsis,
-                                                textAlign: TextAlign.center,
-                                                style: GoogleFonts.inter(
-                                                  fontSize: 13,
-                                                  color: CustomColor
-                                                      .subtitleTextColor,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ),
-                                            ],
+                                          CustomImageWidget(
+                                            imagePath: StaticAssets.icDoc,
+                                            imageType: "svg",
+                                            height: 24,
+                                          ),
+                                          DynText(
+                                            t.identityDocuments,
+                                            style: GoogleFonts.inter(
+                                              fontSize: 16,
+                                              color: CustomColor.black,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                          DynText(
+                                            t.identityDocumentsSubTitle,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            textAlign: TextAlign.center,
+                                            style: GoogleFonts.inter(
+                                              fontSize: 13,
+                                              color:
+                                                  CustomColor.subtitleTextColor,
+                                              fontWeight: FontWeight.w400,
+                                            ),
                                           ),
                                         ],
-                                      ))),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
                             ),
-                            const SizedBox(
-                              height: 30,
-                            ),
+                            const SizedBox(height: 30),
                           ],
                         ),
                       )
@@ -269,27 +259,27 @@ class _UpdateIdProofScreenState extends State<UpdateIdProofScreen> {
     );
   }
 
-  Widget _selectTypeWidget(BuildContext context, List<Doc>? cardTypes,
-      TextEditingController controller) {
+  Widget _selectTypeWidget(
+    BuildContext context,
+    List<Doc>? cardTypes,
+    TextEditingController controller,
+    AppLocalizations t,
+  ) {
     if (cardTypes == null || cardTypes.isEmpty) {
-      // If document types are not available, display a loading indicator or placeholder
-      return Container(); // Placeholder loading indicator
+      return Container();
     } else {
-      // Document types are available, render the dropdown
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            Strings.chooseYourIdentityType,
+          DynText(
+            t.chooseYourIdentityType,
             style: GoogleFonts.inter(
               fontSize: 18,
               color: CustomColor.black,
               fontWeight: FontWeight.w500,
             ),
           ),
-          const SizedBox(
-            height: 5,
-          ),
+          const SizedBox(height: 5),
           DocumentTypeSelector(
             cardTypes: cardTypes,
             onSelected: (selectedType) {
@@ -313,7 +303,6 @@ class DottedBorderPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
 
-    // Dotted border pattern
     const double dashWidth = 5;
     const double dashSpace = 5;
 
@@ -361,8 +350,11 @@ class DocumentTypeSelector extends StatefulWidget {
   final List<Doc> cardTypes;
   final Function(String) onSelected;
 
-  const DocumentTypeSelector(
-      {required this.cardTypes, required this.onSelected, super.key});
+  const DocumentTypeSelector({
+    required this.cardTypes,
+    required this.onSelected,
+    super.key,
+  });
 
   @override
   _DocumentTypeSelectorState createState() => _DocumentTypeSelectorState();
@@ -403,7 +395,7 @@ class _DocumentTypeSelectorState extends State<DocumentTypeSelector> {
                 ),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(
+                  child: DynText(
                     type.type!,
                     style: GoogleFonts.inter(
                       fontSize: 16,

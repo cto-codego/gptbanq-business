@@ -1,8 +1,11 @@
 // ignore_for_file: camel_case_types, must_be_immutable
 
-import 'package:gptbanqbusiness/constant_string/User.dart';
+import 'package:gptbanqbusiness/keys/User.dart';
 import 'package:gptbanqbusiness/utils/validator.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import '../../translation/dyn_text.dart';
 
 class NationalitySelectorWidget extends StatefulWidget {
   final TextEditingController controller;
@@ -49,11 +52,11 @@ class _NationalitySelectorWidgetState extends State<NationalitySelectorWidget> {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
+        DynText(
           widget.label,
-          style: TextStyle(
+          style: GoogleFonts.inter(
             fontSize: 12,
-            fontFamily: 'pop',
+             
             color: myFocusNode.hasFocus || bordershoww
                 ? const Color(0xff10245C)
                 : const Color(0xffC4C4C4),
@@ -74,7 +77,7 @@ class _NationalitySelectorWidgetState extends State<NationalitySelectorWidget> {
                 enableDrag: true,
                 isScrollControlled: true,
                 backgroundColor: Colors.transparent,
-                barrierColor: Colors.black.withOpacity(0.7),
+                barrierColor: Colors.black.withValues(alpha:0.7),
                 useRootNavigator: true,
                 builder: (context) {
                   return StatefulBuilder(builder: (buildContext,
@@ -108,11 +111,11 @@ class _NationalitySelectorWidgetState extends State<NationalitySelectorWidget> {
                             height: 20,
                           ),
                           Container(
-                            child: Text(
+                            child: DynText(
                               widget.selectString,
-                              style: const TextStyle(
+                              style: GoogleFonts.inter(
                                 color: Color(0xff10245C),
-                                fontFamily: 'pop',
+                                 
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -130,7 +133,7 @@ class _NationalitySelectorWidgetState extends State<NationalitySelectorWidget> {
                                     Navigator.pop(context);
 
                                     widget.controller.text =
-                                        widget.listitems[index].countryName;
+                                        widget.listitems[index].itemDescription;
 
                                     widget.nationality == true
                                         ? User.Nationality =
@@ -150,11 +153,11 @@ class _NationalitySelectorWidgetState extends State<NationalitySelectorWidget> {
                                             bottom: BorderSide(
                                                 color: Colors.white,
                                                 width: 1))),
-                                    child: Text(
-                                      widget.listitems[index].countryName,
-                                      style: const TextStyle(
+                                    child: DynText(
+                                      widget.listitems[index].itemDescription,
+                                      style: GoogleFonts.inter(
                                           color: Colors.white,
-                                          fontFamily: 'pop',
+                                           
                                           fontSize: 14,
                                           fontWeight: FontWeight.w600),
                                     ),
@@ -173,6 +176,7 @@ class _NationalitySelectorWidgetState extends State<NationalitySelectorWidget> {
           validator: (value) {
             return Validator.validateValues(
               value: value,
+              context: context
             );
           },
           onChanged: (v) {
@@ -180,8 +184,8 @@ class _NationalitySelectorWidgetState extends State<NationalitySelectorWidget> {
               v == '' ? bordershoww = false : bordershoww = true;
             });
           },
-          style: const TextStyle(
-              fontFamily: 'pop',
+          style: GoogleFonts.inter(
+               
               fontSize: 12,
               height: 2,
               fontWeight: FontWeight.w500,
@@ -189,8 +193,8 @@ class _NationalitySelectorWidgetState extends State<NationalitySelectorWidget> {
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.all(20),
             hintText: widget.hint,
-            hintStyle: const TextStyle(
-                fontFamily: 'pop',
+            hintStyle: GoogleFonts.inter(
+                 
                 fontSize: 12,
                 height: 2,
                 fontWeight: FontWeight.w500,
@@ -216,8 +220,8 @@ class _NationalitySelectorWidgetState extends State<NationalitySelectorWidget> {
                   width: 1,
                 ),
                 borderRadius: BorderRadius.circular(11)),
-            errorStyle: const TextStyle(
-                fontFamily: 'pop', fontSize: 12, color: Colors.red),
+            errorStyle: GoogleFonts.inter(
+                  fontSize: 12, color: Colors.red),
             focusedBorder: OutlineInputBorder(
                 borderSide: const BorderSide(
                   color: Color(0xff10245C),

@@ -7,14 +7,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../keys/User.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../utils/strings.dart';
 import '../../../widgets/buttons/custom_floating_action_button.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/toast/custom_toast.dart';
 
 class CdgInvestmentDashboardScreen extends StatefulWidget {
@@ -58,7 +59,7 @@ class _CdgInvestmentDashboardScreenState
         backgroundColor: CustomColor.scaffoldBg,
         floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
         appBar: AppBar(
-          title: Text(
+          title: DynText(
             '${Strings.coinName} Investment Dashboard',
             textAlign: TextAlign.center,
             style: GoogleFonts.inter(
@@ -114,334 +115,334 @@ class _CdgInvestmentDashboardScreenState
                               left: 16, right: 16, top: 10, bottom: 60),
                           child: isInvestVisible
                               ? Column(
-                                  children: [
-                                    SizedBox(
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              0.7,
-                                      child: ListView.builder(
-                                        itemCount: state
-                                            .cdgDeviceListModel!.data!.length,
-                                        itemBuilder: (context, index) {
-                                          debugPrint(state
-                                              .cdgDeviceListModel!.data!.length
-                                              .toString());
-                                          return Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                                vertical: 10),
-                                            child: InkWell(
-                                              onTap: () {
-                                                // showModalBottomSheet(
-                          // useSafeArea: true,
-                                                //   context: context,
-                                                //   isScrollControlled: true,
-                                                //   elevation: 5,
-                                                //   builder: (context) {
-                                                //     return SizedBox(
-                                                //       height:
-                                                //           MediaQuery.of(context)
-                                                //                   .size
-                                                //                   .height *
-                                                //               0.8,
-                                                //       child:
-                                                //           OrderCdgMasternodeSheet(
-                                                //         quantity: state
-                                                //             .cdgDeviceListModel!
-                                                //             .quantity!,
-                                                //         price: state
-                                                //             .cdgDeviceListModel!
-                                                //             .data![index]
-                                                //             .labelDeviceCost!,
-                                                //         type: state
-                                                //             .cdgDeviceListModel!
-                                                //             .data![index]
-                                                //             .type!,
-                                                //         profitPerDay: state
-                                                //             .cdgDeviceListModel!
-                                                //             .data![index]
-                                                //             .labelProfit!,
-                                                //         shipmentCost: state
-                                                //             .cdgDeviceListModel!
-                                                //             .data![index]
-                                                //             .shippingCost!,
-                                                //         shipmentCostValue: state
-                                                //             .cdgDeviceListModel!
-                                                //             .data![index]
-                                                //             .shippingCost!,
-                                                //         deviceCostValue: state
-                                                //             .cdgDeviceListModel!
-                                                //             .data![index]
-                                                //             .deviceCost!,
-                                                //       ),
-                                                //     );
-                                                //   },
-                                                // );
-                                              },
-                                              child: Container(
-                                                padding:
-                                                    const EdgeInsets.all(16),
-                                                alignment: Alignment.center,
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(16),
-                                                  color: CustomColor
-                                                      .hubContainerBgColor,
+                            children: [
+                              SizedBox(
+                                height:
+                                MediaQuery.of(context).size.height *
+                                    0.7,
+                                child: ListView.builder(
+                                  itemCount: state
+                                      .cdgDeviceListModel!.data!.length,
+                                  itemBuilder: (context, index) {
+                                    debugPrint(state
+                                        .cdgDeviceListModel!.data!.length
+                                        .toString());
+                                    return Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 10),
+                                      child: InkWell(
+                                        onTap: () {
+                                          // showModalBottomSheet(
+                                          // useSafeArea: true,
+                                          //   context: context,
+                                          //   isScrollControlled: true,
+                                          //   elevation: 5,
+                                          //   builder: (context) {
+                                          //     return SizedBox(
+                                          //       height:
+                                          //           MediaQuery.of(context)
+                                          //                   .size
+                                          //                   .height *
+                                          //               0.8,
+                                          //       child:
+                                          //           OrderCdgMasternodeSheet(
+                                          //         quantity: state
+                                          //             .cdgDeviceListModel!
+                                          //             .quantity!,
+                                          //         price: state
+                                          //             .cdgDeviceListModel!
+                                          //             .data![index]
+                                          //             .labelDeviceCost!,
+                                          //         type: state
+                                          //             .cdgDeviceListModel!
+                                          //             .data![index]
+                                          //             .type!,
+                                          //         profitPerDay: state
+                                          //             .cdgDeviceListModel!
+                                          //             .data![index]
+                                          //             .labelProfit!,
+                                          //         shipmentCost: state
+                                          //             .cdgDeviceListModel!
+                                          //             .data![index]
+                                          //             .shippingCost!,
+                                          //         shipmentCostValue: state
+                                          //             .cdgDeviceListModel!
+                                          //             .data![index]
+                                          //             .shippingCost!,
+                                          //         deviceCostValue: state
+                                          //             .cdgDeviceListModel!
+                                          //             .data![index]
+                                          //             .deviceCost!,
+                                          //       ),
+                                          //     );
+                                          //   },
+                                          // );
+                                        },
+                                        child: Container(
+                                          padding:
+                                          const EdgeInsets.all(16),
+                                          alignment: Alignment.center,
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                            BorderRadius.circular(16),
+                                            color: CustomColor
+                                                .hubContainerBgColor,
+                                          ),
+                                          child: Column(
+                                            children: [
+                                              if (state
+                                                  .cdgDeviceListModel!
+                                                  .data![index]
+                                                  .image!
+                                                  .isNotEmpty)
+                                                Image.network(
+                                                  state
+                                                      .cdgDeviceListModel!
+                                                      .data![index]
+                                                      .image!,
+                                                  height: 100,
                                                 ),
-                                                child: Column(
-                                                  children: [
-                                                    if (state
-                                                        .cdgDeviceListModel!
-                                                        .data![index]
-                                                        .image!
-                                                        .isNotEmpty)
-                                                      Image.network(
-                                                        state
-                                                            .cdgDeviceListModel!
-                                                            .data![index]
-                                                            .image!,
-                                                        height: 100,
-                                                      ),
-                                                    Padding(
-                                                      padding: const EdgeInsets
-                                                          .symmetric(
-                                                          vertical: 8),
-                                                      child: Text(
-                                                        state
-                                                            .cdgDeviceListModel!
-                                                            .data![index]
-                                                            .type!,
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        style:
-                                                            GoogleFonts.inter(
-                                                          color:
-                                                              CustomColor.black,
-                                                          fontSize: 25,
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                        ),
-                                                      ),
+                                              Padding(
+                                                padding: const EdgeInsets
+                                                    .symmetric(
+                                                    vertical: 8),
+                                                child: DynText(
+                                                  state
+                                                      .cdgDeviceListModel!
+                                                      .data![index]
+                                                      .type!,
+                                                  textAlign:
+                                                  TextAlign.center,
+                                                  style:
+                                                  GoogleFonts.inter(
+                                                    color:
+                                                    CustomColor.black,
+                                                    fontSize: 25,
+                                                    fontWeight:
+                                                    FontWeight.w500,
+                                                  ),
+                                                ),
+                                              ),
+                                              Container(
+                                                padding: const EdgeInsets
+                                                    .symmetric(
+                                                    horizontal: 8,
+                                                    vertical: 4),
+                                                decoration: BoxDecoration(
+                                                  color: CustomColor
+                                                      .stakingSmallContainerColor,
+                                                  borderRadius:
+                                                  BorderRadius
+                                                      .circular(16),
+                                                  border: Border.all(
+                                                    color: CustomColor
+                                                        .dashboardProfileBorderColor,
+                                                  ),
+                                                ),
+                                                child: RichText(
+                                                  textAlign:
+                                                  TextAlign.center,
+                                                  text: TextSpan(
+                                                    text:
+                                                    'Guaranteed earnings ',
+                                                    style:
+                                                    GoogleFonts.inter(
+                                                      color: CustomColor
+                                                          .black
+                                                          .withOpacity(
+                                                          0.7),
+                                                      fontSize: 13,
+                                                      fontWeight:
+                                                      FontWeight.w400,
                                                     ),
-                                                    Container(
-                                                      padding: const EdgeInsets
-                                                          .symmetric(
-                                                          horizontal: 8,
-                                                          vertical: 4),
-                                                      decoration: BoxDecoration(
-                                                        color: CustomColor
-                                                            .stakingSmallContainerColor,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(16),
-                                                        border: Border.all(
+                                                    children: [
+                                                      TextSpan(
+                                                        text:
+                                                        'up to ${state.cdgDeviceListModel!.data![index].labelProfit}',
+                                                        style: GoogleFonts
+                                                            .inter(
                                                           color: CustomColor
-                                                              .dashboardProfileBorderColor,
+                                                              .black
+                                                              .withOpacity(
+                                                              0.7),
+                                                          fontSize: 13,
+                                                          fontWeight:
+                                                          FontWeight
+                                                              .w700,
                                                         ),
                                                       ),
-                                                      child: RichText(
-                                                        textAlign:
-                                                            TextAlign.center,
-                                                        text: TextSpan(
-                                                          text:
-                                                              'Guaranteed earnings ',
-                                                          style:
-                                                              GoogleFonts.inter(
-                                                            color: CustomColor
-                                                                .black
-                                                                .withOpacity(
-                                                                    0.7),
-                                                            fontSize: 13,
-                                                            fontWeight:
-                                                                FontWeight.w400,
-                                                          ),
-                                                          children: [
-                                                            TextSpan(
-                                                              text:
-                                                                  'up to ${state.cdgDeviceListModel!.data![index].labelProfit}',
-                                                              style: GoogleFonts
-                                                                  .inter(
-                                                                color: CustomColor
-                                                                    .black
-                                                                    .withOpacity(
-                                                                        0.7),
-                                                                fontSize: 13,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w700,
-                                                              ),
-                                                            ),
-                                                            TextSpan(
-                                                              text: ' per day',
-                                                              style: GoogleFonts
-                                                                  .inter(
-                                                                color: CustomColor
-                                                                    .black
-                                                                    .withOpacity(
-                                                                        0.7),
-                                                                fontSize: 13,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w400,
-                                                              ),
-                                                            ),
-                                                          ],
+                                                      TextSpan(
+                                                        text: ' per day',
+                                                        style: GoogleFonts
+                                                            .inter(
+                                                          color: CustomColor
+                                                              .black
+                                                              .withOpacity(
+                                                              0.7),
+                                                          fontSize: 13,
+                                                          fontWeight:
+                                                          FontWeight
+                                                              .w400,
                                                         ),
                                                       ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                              const SizedBox(height: 10),
+                                              Column(children: [
+                                                Row(
+                                                  children: [
+                                                    Icon(
+                                                      Icons
+                                                          .check_circle_outline,
+                                                      color: Colors.green,
+                                                      size: 18,
                                                     ),
-                                                    const SizedBox(height: 10),
-                                                    Column(children: [
-                                                      Row(
-                                                        children: [
-                                                          Icon(
-                                                            Icons
-                                                                .check_circle_outline,
-                                                            color: Colors.green,
-                                                            size: 18,
-                                                          ),
-                                                          SizedBox(
-                                                            width: 10,
-                                                          ),
-                                                          Expanded(
-                                                            child: Text(
-                                                              'Earn ${state.cdgDeviceListModel!.data![index].labelProfit} per day, with a minimum equivalent of ${state.cdgDeviceListModel!.data![index].labelEnduserProfit} daily.',
-                                                              style: GoogleFonts
-                                                                  .inter(
-                                                                color: CustomColor
-                                                                    .primaryTextHintColor,
-                                                                fontSize: 14,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w400,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ],
+                                                    SizedBox(
+                                                      width: 10,
+                                                    ),
+                                                    Expanded(
+                                                      child: DynText(
+                                                        'Earn ${state.cdgDeviceListModel!.data![index].labelProfit} per day, with a minimum equivalent of ${state.cdgDeviceListModel!.data![index].labelEnduserProfit} daily.',
+                                                        style: GoogleFonts
+                                                            .inter(
+                                                          color: CustomColor
+                                                              .primaryTextHintColor,
+                                                          fontSize: 14,
+                                                          fontWeight:
+                                                          FontWeight
+                                                              .w400,
+                                                        ),
                                                       ),
-                                                      SizedBox(
-                                                        height: 5,
-                                                      ),
-                                                      Row(
-                                                        children: [
-                                                          Icon(
-                                                            Icons
-                                                                .check_circle_outline,
-                                                            color: Colors.green,
-                                                            size: 18,
-                                                          ),
-                                                          SizedBox(
-                                                            width: 10,
-                                                          ),
-                                                          Expanded(
-                                                            child: Text(
-                                                              'Receive your CDG every 24 hours, with no delays',
-                                                              style: GoogleFonts
-                                                                  .inter(
-                                                                color: CustomColor
-                                                                    .primaryTextHintColor,
-                                                                fontSize: 14,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w400,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                      SizedBox(
-                                                        height: 5,
-                                                      ),
-                                                      Row(
-                                                        children: [
-                                                          Icon(
-                                                            Icons
-                                                                .check_circle_outline,
-                                                            color: Colors.green,
-                                                            size: 18,
-                                                          ),
-                                                          SizedBox(
-                                                            width: 10,
-                                                          ),
-                                                          Expanded(
-                                                            child: Text(
-                                                              'Your earnings are withdrawable at any time',
-                                                              style: GoogleFonts
-                                                                  .inter(
-                                                                color: CustomColor
-                                                                    .primaryTextHintColor,
-                                                                fontSize: 14,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w400,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                      SizedBox(
-                                                        height: 5,
-                                                      ),
-                                                      Row(
-                                                        children: [
-                                                          Icon(
-                                                            Icons
-                                                                .check_circle_outline,
-                                                            color: Colors.green,
-                                                            size: 18,
-                                                          ),
-                                                          SizedBox(
-                                                            width: 10,
-                                                          ),
-                                                          Expanded(
-                                                            child: Text(
-                                                              'Activate your masternode and enjoy passive income effortlessly.',
-                                                              style: GoogleFonts
-                                                                  .inter(
-                                                                color: CustomColor
-                                                                    .primaryTextHintColor,
-                                                                fontSize: 14,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w400,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ]),
-                                                    const SizedBox(height: 10),
-                                                    Image.asset(
-                                                      StaticAssets
-                                                          .cdgCurrencyIcon,
-                                                      height: 57,
                                                     ),
                                                   ],
                                                 ),
+                                                SizedBox(
+                                                  height: 5,
+                                                ),
+                                                Row(
+                                                  children: [
+                                                    Icon(
+                                                      Icons
+                                                          .check_circle_outline,
+                                                      color: Colors.green,
+                                                      size: 18,
+                                                    ),
+                                                    SizedBox(
+                                                      width: 10,
+                                                    ),
+                                                    Expanded(
+                                                      child: DynText(
+                                                        'Receive your CDG every 24 hours, with no delays',
+                                                        style: GoogleFonts
+                                                            .inter(
+                                                          color: CustomColor
+                                                              .primaryTextHintColor,
+                                                          fontSize: 14,
+                                                          fontWeight:
+                                                          FontWeight
+                                                              .w400,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                                SizedBox(
+                                                  height: 5,
+                                                ),
+                                                Row(
+                                                  children: [
+                                                    Icon(
+                                                      Icons
+                                                          .check_circle_outline,
+                                                      color: Colors.green,
+                                                      size: 18,
+                                                    ),
+                                                    SizedBox(
+                                                      width: 10,
+                                                    ),
+                                                    Expanded(
+                                                      child: DynText(
+                                                        'Your earnings are withdrawable at any time',
+                                                        style: GoogleFonts
+                                                            .inter(
+                                                          color: CustomColor
+                                                              .primaryTextHintColor,
+                                                          fontSize: 14,
+                                                          fontWeight:
+                                                          FontWeight
+                                                              .w400,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                                SizedBox(
+                                                  height: 5,
+                                                ),
+                                                Row(
+                                                  children: [
+                                                    Icon(
+                                                      Icons
+                                                          .check_circle_outline,
+                                                      color: Colors.green,
+                                                      size: 18,
+                                                    ),
+                                                    SizedBox(
+                                                      width: 10,
+                                                    ),
+                                                    Expanded(
+                                                      child: DynText(
+                                                        'Activate your masternode and enjoy passive income effortlessly.',
+                                                        style: GoogleFonts
+                                                            .inter(
+                                                          color: CustomColor
+                                                              .primaryTextHintColor,
+                                                          fontSize: 14,
+                                                          fontWeight:
+                                                          FontWeight
+                                                              .w400,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ]),
+                                              const SizedBox(height: 10),
+                                              Image.asset(
+                                                StaticAssets
+                                                    .cdgCurrencyIcon,
+                                                height: 57,
                                               ),
-                                            ),
-                                          );
-                                        },
+                                            ],
+                                          ),
+                                        ),
                                       ),
-                                    ),
-                                    PrimaryButtonWidget(
-                                      onPressed: () {
-                                        Navigator.pushNamedAndRemoveUntil(
-                                            context,
-                                            'cdgMasternodeDashboardScreen',
-                                            (route) => false);
-                                      },
-                                      buttonText: 'Dashboard',
-                                    ),
-                                  ],
-                                )
+                                    );
+                                  },
+                                ),
+                              ),
+                              PrimaryButtonWidget(
+                                onPressed: () {
+                                  Navigator.pushNamedAndRemoveUntil(
+                                      context,
+                                      'cdgMasternodeDashboardScreen',
+                                          (route) => false);
+                                },
+                                buttonText: 'Dashboard',
+                              ),
+                            ],
+                          )
                               : Center(
-                                  child: Text(
-                                  'Service Not Available',
-                                  style: GoogleFonts.inter(
-                                    color: CustomColor.primaryTextHintColor,
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                )),
+                              child: DynText(
+                                'Service Not Available',
+                                style: GoogleFonts.inter(
+                                  color: CustomColor.primaryTextHintColor,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              )),
                         ),
                       ),
                     ),
@@ -467,7 +468,7 @@ class _CdgInvestmentDashboardScreenState
               height: 24,
             ),
           ),
-          Text(
+          DynText(
             'Investment Dashboard',
             textAlign: TextAlign.center,
             style: GoogleFonts.inter(

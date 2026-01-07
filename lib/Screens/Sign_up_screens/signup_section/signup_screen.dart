@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/bloc/signup_bloc.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/signup_section/signup_verify_email.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanqbusiness/keys/User.dart';
+import 'package:gptbanqbusiness/widgets/custom_loading/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,6 +11,8 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:seon_sdk_flutter_plugin/seon_sdk_flutter_plugin.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../l10n/app_localizations.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/custom_style.dart';
 import '../../../utils/permissions/permission_manager.dart';
 import '../../../utils/strings.dart';
@@ -36,23 +38,22 @@ class _SignupScreenState extends State<SignupScreen> {
   final _seonSdkFlutterPlugin = SeonSdkFlutterPlugin();
 
   final _formKey = GlobalKey<FormState>();
-  FocusNode myFocusNode = FocusNode();
-  FocusNode passwordFocusNode = FocusNode();
   bool _isButtonEnabled = false;
   final SignupBloc _signupBloc = SignupBloc();
 
-  final TextEditingController _firstNameController = TextEditingController();
-  final TextEditingController _lastNameController = TextEditingController();
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
+  final _firstNameController = TextEditingController();
+  final _lastNameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
 
   void _validateForm() {
+    final valid = _formKey.currentState?.validate() == true;
     setState(() {
       _isButtonEnabled = _firstNameController.text.isNotEmpty &&
           _lastNameController.text.isNotEmpty &&
           _emailController.text.isNotEmpty &&
           _passwordController.text.isNotEmpty &&
-          _formKey.currentState?.validate() == true;
+          valid;
     });
   }
 
@@ -73,13 +74,11 @@ class _SignupScreenState extends State<SignupScreen> {
     PermissionManager.checkAndRequestPermissions(
       context,
       onDataCollected: (jsonData) {
-        debugPrint('Collected JSON data in AnotherScreen: $jsonData');
         UserDataManager().userDeviceInfoSave(jsonData.toString());
       },
     );
   }
 
-  // Method to get fingerprint
   Future<void> getFingerprint() async {
     setState(() {
       _isLoading = true;
@@ -107,178 +106,149 @@ class _SignupScreenState extends State<SignupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       resizeToAvoidBottomInset: true,
       body: BlocListener(
-          bloc: _signupBloc,
-          listener: (context, SignupState state) {
-            if (state.statusModel?.status == 0) {
-              CustomToast.showError(
-                  context, "Sorry!", state.statusModel!.message!);
+        bloc: _signupBloc,
+        listener: (context, SignupState state) {
+          if (state.userSignupAccountModel?.status == 1) {
+            final email = state.userSignupAccountModel!.email ?? '';
+            final message = state.userSignupAccountModel!.message ?? '';
+
+            if (email.isNotEmpty) {
+              UserDataManager().setUserEmailSave(email);
             }
 
-            if (state.userSignupAccountModel!.status == 1) {
-              String email = state.userSignupAccountModel!.email.toString();
-              String message = state.userSignupAccountModel!.message.toString();
-
-              if (email.isNotEmpty) {
-                UserDataManager().setUserEmailSave(email);
-              }
-
-              debugPrint("$email $message");
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => SignupEmailVerifyScreen(
-                    email: email,
-                    message: message,
-                    deviceType: Platform.isAndroid ? "Android" : "iOS",
-                  ),
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => SignupEmailVerifyScreen(
+                  email: email,
+                  message: message,
+                  deviceType: Platform.isAndroid ? "Android" : "iOS",
                 ),
-              );
-            }
-          },
-          child: BlocBuilder(
-              bloc: _signupBloc,
-              builder: (context, SignupState state) {
-                return SafeArea(
-                  child: ProgressHUD(
-                    inAsyncCall: state.isloading,
-                    child: Stack(
+              ),
+            );
+          } else if (state.userSignupAccountModel?.status == 0) {
+            CustomToast.showError(
+                context, t.commonSorry, state.userSignupAccountModel!.message!);
+          }
+        },
+        child: BlocBuilder(
+          bloc: _signupBloc,
+          builder: (context, SignupState state) {
+            return SafeArea(
+              child: ProgressHUD(
+                inAsyncCall: state.isloading,
+                child: Stack(
+                  children: [
+                    ListView(
+                      padding:
+                          const EdgeInsets.only(left: 16, right: 16, top: 30),
                       children: [
-                        Container(
-                          width: double.maxFinite,
-                          height: double.maxFinite,
-                          padding: const EdgeInsets.only(
-                              left: 16, right: 16, top: 30),
-                          child: ListView(
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            DefaultBackButtonWidget(onTap: () {
+                              Navigator.pushNamedAndRemoveUntil(
+                                  context, 'welcomeScreen', (route) => false);
+                            }),
+                            const SizedBox.shrink(),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        DynText(t.signUpTitle,
+                            style: CustomStyle.loginTitleStyle),
+                        DynText(t.signUpSubTitle,
+                            style: CustomStyle.loginSubTitleStyle),
+                        const SizedBox(height: 22),
+                        Form(
+                          key: _formKey,
+                          child: Column(
                             children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  DefaultBackButtonWidget(onTap: () {
-                                    Navigator.pushNamedAndRemoveUntil(context,
-                                        'welcomeScreen', (route) => false);
-                                  }),
-                                  Container(),
-                                ],
+                              DefaultInputFieldWithTitleWidget(
+                                controller: _firstNameController,
+                                title: t.firstNameTitle,
+                                hint: t.firstNameHint,
+                                isEmail: false,
+                                keyboardType: TextInputType.name,
+                                autofocus: true,
+                                isPassword: false,
+                                onChanged: (_) => _validateForm(),
                               ),
-                              const SizedBox(
-                                height: 10,
+                              DefaultInputFieldWithTitleWidget(
+                                controller: _lastNameController,
+                                title: t.lastNameTitle,
+                                hint: t.lastNameHint,
+                                isEmail: false,
+                                keyboardType: TextInputType.name,
+                                isPassword: false,
+                                onChanged: (_) => _validateForm(),
                               ),
-                              Text(
-                                Strings.signUpTitle,
-                                style: CustomStyle.loginTitleStyle,
+                              DefaultInputFieldWithTitleWidget(
+                                controller: _emailController,
+                                title: t.emailAccountTitle,
+                                hint: t.emailHint,
+                                isEmail: true,
+                                keyboardType: TextInputType.emailAddress,
+                                isPassword: false,
+                                onChanged: (_) => _validateForm(),
                               ),
-                              Text(
-                                Strings.signUpSubTitle,
-                                style: CustomStyle.loginSubTitleStyle,
-                              ),
-                              const SizedBox(
-                                height: 22,
-                              ),
-                              Form(
-                                  key: _formKey,
-                                  child: Column(
-                                    children: [
-                                      DefaultInputFieldWithTitleWidget(
-                                        controller: _firstNameController,
-                                        title:
-                                            'First name (as per bank account)',
-                                        hint: 'First Name',
-                                        isEmail: false,
-                                        keyboardType: TextInputType.name,
-                                        autofocus: true,
-                                        isPassword: false,
-                                        onChanged: (value) {
-                                          _validateForm();
-                                        },
-                                      ),
-                                      DefaultInputFieldWithTitleWidget(
-                                        controller: _lastNameController,
-                                        title:
-                                            'Last name (as per bank account)',
-                                        hint: 'Last Name',
-                                        isEmail: false,
-                                        keyboardType: TextInputType.name,
-                                        isPassword: false,
-                                        onChanged: (value) {
-                                          _validateForm();
-                                        },
-                                      ),
-                                      DefaultInputFieldWithTitleWidget(
-                                        controller: _emailController,
-                                        title: 'Email Account',
-                                        hint: 'Email',
-                                        isEmail: true,
-                                        keyboardType:
-                                            TextInputType.emailAddress,
-                                        isPassword: false,
-                                        onChanged: (value) {
-                                          _validateForm();
-                                        },
-                                      ),
-                                      PasswordInputFieldWithTitleWidget(
-                                        controller: _passwordController,
-                                        hint: 'Enter your password',
-                                        title: 'Password',
-                                        // Title above the password field
-                                        onChange: () {
-                                          _validateForm();
-                                        },
-                                      ),
-                                    ],
-                                  )),
-                              const SizedBox(
-                                height: 30,
-                              ),
-                              PrimaryButtonWidget(
-                                onPressed: _isButtonEnabled
-                                    ? () {
-                                        if (_formKey.currentState!.validate()) {
-                                          _isButtonEnabled = false;
-                                          User.email = _emailController.text;
-                                          User.password =
-                                              _passwordController.text;
-                                          User.deviceType = Platform.isAndroid
-                                              ? 'android'
-                                              : 'ios';
-
-                                          _signupBloc.add(UserSignupEvent(
-                                              name: _firstNameController.text,
-                                              surname: _lastNameController.text,
-                                              email: _emailController.text,
-                                              password:
-                                                  _passwordController.text,
-                                              devictype: User.deviceType!,
-                                              seonSession: _seonSession));
-                                        }
-                                      }
-                                    : null,
-                                buttonText: 'Continue',
+                              PasswordInputFieldWithTitleWidget(
+                                controller: _passwordController,
+                                title: t.passwordTitle,
+                                hint: t.passwordHint,
+                                onChange: _validateForm,
                               ),
                             ],
                           ),
                         ),
-                        if (_isLoading) // Show loading indicator if loading
-                          ModalBarrier(
-                            color: Colors.transparent,
-                            dismissible: false,
-                            onDismiss: () {},
-                          ),
-                        if (_isLoading) // Show loading indicator if loading
-                          const Center(
-                            child: SpinKitDualRing(
-                              color: Color(0xff10245C), // Customize color here
-                            ),
-                          ),
+                        const SizedBox(height: 30),
+                        PrimaryButtonWidget(
+                          onPressed: _isButtonEnabled
+                              ? () {
+                                  if (_formKey.currentState!.validate()) {
+                                    setState(() => _isButtonEnabled = false);
+
+                                    User.email = _emailController.text;
+                                    User.password = _passwordController.text;
+                                    User.deviceType =
+                                        Platform.isAndroid ? 'android' : 'ios';
+
+                                    _signupBloc.add(
+                                      UserSignupEvent(
+                                        name: _firstNameController.text,
+                                        surname: _lastNameController.text,
+                                        email: _emailController.text,
+                                        password: _passwordController.text,
+                                        devictype: User.deviceType!,
+                                        seonSession: _seonSession,
+                                      ),
+                                    );
+                                  }
+                                }
+                              : null,
+                          buttonText: t.commonContinue,
+                        ),
                       ],
                     ),
-                  ),
-                );
-              })),
+                    if (_isLoading)
+                      const ModalBarrier(
+                          dismissible: false, color: Colors.transparent),
+                    if (_isLoading)
+                      const Center(
+                        child: SpinKitDualRing(color: Color(0xff10245C)),
+                      ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }

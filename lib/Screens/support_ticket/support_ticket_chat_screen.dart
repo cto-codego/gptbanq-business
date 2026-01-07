@@ -9,6 +9,8 @@ import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
+import '../../l10n/app_localizations.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/app_bar/default_app_bar_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
@@ -105,6 +107,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
 
   // PDF viewer
   void _openPdfViewer(String source) {
+    final t = AppLocalizations.of(context)!;
     showModalBottomSheet(
       useSafeArea: true,
       context: context,
@@ -128,9 +131,9 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
                     const Icon(Icons.picture_as_pdf),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(
+                      child: DynText(
                         Uri.tryParse(source)?.pathSegments.last ??
-                            'Document.pdf',
+                            t.documentFileLabel, // "Document.pdf"
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.inter(
@@ -162,13 +165,14 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
   bool get _hasInfoIcon {
     final v = _lastModel?.result?.ticket?.infoIcon; // expect "0"/"1"
     if (v == null) return false;
-    if (v is String) return v == '1';
+    return v == '1';
     if (v is int) return v == 1;
     return false;
   }
 
   // Info popup
   void _showInfoPopup() {
+    final t = AppLocalizations.of(context)!;
     final info = _lastModel?.result?.info;
     if (info == null) return;
     final dateFmt = DateFormat('yyyy-MM-dd HH:mm');
@@ -187,7 +191,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
               child: Row(
                 children: [
                   Expanded(
-                    child: Text(
+                    child: DynText(
                       k,
                       style: GoogleFonts.inter(
                         color: CustomColor.primaryTextHintColor,
@@ -197,7 +201,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
                     ),
                   ),
                   Expanded(
-                    child: Text(
+                    child: DynText(
                       v ?? '-',
                       textAlign: TextAlign.right,
                       style: GoogleFonts.inter(
@@ -217,7 +221,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
           height: height,
           child: Column(
             children: [
-              // Header with drag handle + close button
+              // Header with drag handle
               Padding(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -244,8 +248,8 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      'Transaction details',
+                    DynText(
+                      t.transactionDetailsTitle,
                       style: GoogleFonts.inter(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -271,16 +275,16 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
                     ),
                     child: Column(
                       children: [
-                        row('Transaction ID', info.transactionId),
-                        row('Payment Mode', info.paymentMode),
-                        row('Type', info.type),
-                        row('Payment Reason', info.paymentReason),
-                        row('Amount', info.amount),
-                        row('Beneficiary Name', info.beneficiaryName),
-                        row('Description', info.description),
-                        row('Status', info.status),
+                        row(t.transactionIdLabel, info.transactionId),
+                        row(t.paymentModeLabel, info.paymentMode),
+                        row(t.typeLabel, info.type),
+                        row(t.paymentReasonLabel, info.paymentReason),
+                        row(t.amountLabel, info.amount),
+                        row(t.beneficiaryNameLabel, info.beneficiaryName),
+                        row(t.descriptionLabel, info.description),
+                        row(t.statusLabel, info.status),
                         row(
-                          'Transaction Date',
+                          t.transactionDateLabel,
                           info.transactionDate != null
                               ? dateFmt.format(info.transactionDate!)
                               : null,
@@ -300,6 +304,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
 
   // Send text with optimistic bubble
   void _sendText() {
+    final t = AppLocalizations.of(context)!;
     final text = _msgCtrl.text.trim();
     if (text.isEmpty) return;
 
@@ -308,7 +313,8 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
       text: text,
       isMe: true,
       time: DateTime.now(),
-      timeAgo: 'now',
+      timeAgo: t.uploadingLabel,
+      // "uploading…" (initial display)
       mediaUrl: null,
       senderName: 'You',
       isSeen: false,
@@ -358,6 +364,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
   }
 
   void _optimisticSendFile(String path) {
+    final t = AppLocalizations.of(context)!;
     final ext = path.split('.').last.toLowerCase();
     final isImage = ['png', 'jpg', 'jpeg'].contains(ext);
     final isPdf = ext == 'pdf';
@@ -367,7 +374,8 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
       text: isImage ? null : path.split(Platform.pathSeparator).last,
       isMe: true,
       time: DateTime.now(),
-      timeAgo: 'uploading…',
+      timeAgo: t.uploadingLabel,
+      // "uploading…"
       mediaUrl: path,
       // local preview
       senderName: 'You',
@@ -380,6 +388,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
   }
 
   Future<void> _openAttachmentSheet() async {
+    final t = AppLocalizations.of(context)!;
     final choice = await showModalBottomSheet<String>(
       context: context,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -387,12 +396,12 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ListTile(
             leading: const Icon(Icons.photo),
-            title: const Text('Image'),
+            title: DynText(t.attachmentImage), // "Image"
             onTap: () => Navigator.pop(context, 'image'),
           ),
           ListTile(
             leading: const Icon(Icons.picture_as_pdf),
-            title: const Text('PDF'),
+            title: DynText(t.attachmentPdf), // "PDF"
             onTap: () => Navigator.pop(context, 'pdf'),
           ),
         ]),
@@ -407,6 +416,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
 
   // API → UI mapping
   _ChatMessage _fromApi(Chat c) {
+    final t = AppLocalizations.of(context)!;
     final isMe = (c.isSentByUser ?? "0") == "1";
     final sender = isMe
         ? (c.userName?.trim().isNotEmpty == true ? c.userName : "You")
@@ -430,7 +440,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
     } else if (mt == 'pdf') {
       type = ChatMessageType.file;
       mediaUrl = c.file;
-      text = _inferNameFromUrl(c.file) ?? 'Document.pdf';
+      text = _inferNameFromUrl(c.file) ?? t.documentFileLabel;
     } else {
       final ext = _extOf(c.file);
       if (isImageType(ext)) {
@@ -439,7 +449,8 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
       } else if ((c.file ?? '').isNotEmpty) {
         type = ChatMessageType.file;
         mediaUrl = c.file;
-        text = _inferNameFromUrl(c.file) ?? 'Attachment';
+        text =
+            _inferNameFromUrl(c.file) ?? t.attachmentFileLabel; // "Attachment"
       } else {
         type = ChatMessageType.text;
         text = c.message ?? '';
@@ -483,10 +494,12 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: DefaultAppBarWidget(
         title:
-            "Ticket - ${widget.ticketTitle.isNotEmpty ? widget.ticketTitle : widget.ticketCode}",
+            "${t.ticketPrefix} ${widget.ticketTitle.isNotEmpty ? widget.ticketTitle : widget.ticketCode}",
+        // "Ticket - {code/title}"
         rightWidget: _hasInfoIcon == false
             ? InkWell(
                 onTap: _showInfoPopup, child: const Icon(Icons.info_outline))
@@ -507,7 +520,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
                 _canAutoRefresh()) {
               CustomToast.showError(
                 context,
-                "Sorry!",
+                t.sorryTitle,
                 state.statusModel?.message ?? "Something went wrong.",
               );
 
@@ -520,7 +533,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
             if (state.supportTicketChatModel?.status == 0) {
               CustomToast.showError(
                 context,
-                "Sorry!",
+                t.sorryTitle,
                 state.supportTicketChatModel?.message ??
                     "Something went wrong.",
               );
@@ -544,8 +557,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
               _pending.clear();
               _reloadInFlight = false;
               _scheduleScroll();
-              setState(
-                  () {}); // refresh app bar rightWidget if info_icon changed
+              setState(() {});
             }
           },
           child: BlocBuilder(
@@ -553,8 +565,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
             builder: (context, SupportTicketState state) {
               final apiChats =
                   state.supportTicketChatModel?.result?.chat ?? const <Chat>[];
-              final msgs =
-                  apiChats.map(_fromApi).toList(); // API is latest-first
+              final msgs = apiChats.map(_fromApi).toList();
 
               // reverse:true => index 0 is bottom. Put pending first to appear at bottom.
               final merged = <_ChatMessage>[
@@ -619,10 +630,12 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
                     Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Center(
-                        child: Text(
-                          "This ticket has been closed",
+                        child: DynText(
+                          t.ticketClosedMessage,
+                          // "This ticket has been closed"
                           textAlign: TextAlign.center,
-                          style: TextStyle(color: Colors.red, fontSize: 14),
+                          style: GoogleFonts.inter(
+                              color: Colors.red, fontSize: 14),
                         ),
                       ),
                     )
@@ -709,6 +722,7 @@ class _Composer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
     return Container(
       color: CustomColor.dashboardBgColor,
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
@@ -728,7 +742,7 @@ class _Composer extends StatelessWidget {
                 elevation: 0,
               ),
               child: Icon(Icons.attach_file,
-                  color: Colors.black.withOpacity(0.65), size: 20),
+                  color: Colors.black.withValues(alpha:0.65), size: 20),
             ),
           ),
           const SizedBox(width: 8),
@@ -738,9 +752,10 @@ class _Composer extends StatelessWidget {
               minLines: 1,
               maxLines: 4,
               decoration: InputDecoration(
-                hintText: 'Type a message',
+                hintText: t.typeMessageHint,
+                // "Type a message"
                 hintStyle:
-                    GoogleFonts.inter(color: Colors.black.withOpacity(0.4)),
+                    GoogleFonts.inter(color: Colors.black.withValues(alpha:0.4)),
                 filled: true,
                 fillColor: Colors.white,
                 contentPadding:
@@ -748,15 +763,15 @@ class _Composer extends StatelessWidget {
                 border: OutlineInputBorder(
                   borderRadius: const BorderRadius.all(Radius.circular(12)),
                   borderSide: BorderSide(
-                      color: Colors.black.withOpacity(0.08), width: 1),
+                      color: Colors.black.withValues(alpha:0.08), width: 1),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: const BorderRadius.all(Radius.circular(12)),
                   borderSide: BorderSide(
-                      color: Colors.black.withOpacity(0.08), width: 1),
+                      color: Colors.black.withValues(alpha:0.08), width: 1),
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                  borderRadius: const BorderRadius.all(Radius.circular(12)),
                   borderSide:
                       BorderSide(color: CustomColor.primaryColor, width: 1),
                 ),
@@ -799,6 +814,7 @@ class _ChatBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
     final isMe = message.isMe;
     final align = isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start;
     final radius = BorderRadius.only(
@@ -813,7 +829,7 @@ class _ChatBubble extends StatelessWidget {
     Widget content;
     switch (message.type) {
       case ChatMessageType.text:
-        content = Text(
+        content = DynText(
           message.text ?? '',
           style: GoogleFonts.inter(
               color: textColor, fontSize: 14, fontWeight: FontWeight.w500),
@@ -841,7 +857,8 @@ class _ChatBubble extends StatelessWidget {
         }
       case ChatMessageType.file:
         {
-          final name = message.text ?? 'Attachment';
+          final name = message.text ??
+              AppLocalizations.of(context)!.attachmentFileLabel; // "Attachment"
           final isPdf = message.isPdf ?? false;
           final icon = isPdf ? Icons.picture_as_pdf : Icons.insert_drive_file;
           final maxW = MediaQuery.of(context).size.width * 0.7;
@@ -857,7 +874,7 @@ class _ChatBubble extends StatelessWidget {
                     name: name,
                     urlOrPath: message.mediaUrl,
                     icon: icon,
-                    iconColor: textColor.withOpacity(0.9),
+                    iconColor: textColor.withValues(alpha:0.9),
                     textColor: textColor,
                     isPdf: isPdf,
                     onOpenPdf: onOpenPdf,
@@ -878,10 +895,10 @@ class _ChatBubble extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(bottom: 4, left: 4, right: 4),
-            child: Text(
+            child: DynText(
               message.senderName ?? '',
               style: GoogleFonts.inter(
-                  fontSize: 11, color: Colors.black.withOpacity(0.45)),
+                  fontSize: 11, color: Colors.black.withValues(alpha:0.45)),
             ),
           ),
           Container(
@@ -893,7 +910,7 @@ class _ChatBubble extends StatelessWidget {
               borderRadius: radius,
               boxShadow: [
                 BoxShadow(
-                    color: Colors.black.withOpacity(0.06),
+                    color: Colors.black.withValues(alpha:0.06),
                     offset: const Offset(0, 2),
                     blurRadius: 4,
                     spreadRadius: -1),
@@ -916,12 +933,13 @@ class _MetaRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
     final isMe = message.isMe;
     final timeText = message.time != null
         ? _fmtTime(message.time!)
         : (message.timeAgo ?? '');
     final style = GoogleFonts.inter(
-        color: Colors.black.withOpacity(0.45),
+        color: Colors.black.withValues(alpha:0.45),
         fontSize: 11,
         fontWeight: FontWeight.w500);
 
@@ -938,12 +956,12 @@ class _MetaRow extends StatelessWidget {
               size: 14,
               color: (message.isSeen ?? false)
                   ? CustomColor.primaryColor
-                  : Colors.black.withOpacity(0.45)),
+                  : Colors.black.withValues(alpha:0.45)),
         const SizedBox(width: 4),
-        Text(
+        DynText(
           message.isPending == true
-              ? 'Sending'
-              : ((message.isSeen ?? false) ? 'Seen' : ''),
+              ? t.sendingLabel // "Sending"
+              : ((message.isSeen ?? false) ? t.seenLabel : ''),
           style: style,
         ),
       ]);
@@ -952,7 +970,7 @@ class _MetaRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
       children: [
-        Text(timeText, style: style),
+        DynText(timeText, style: style),
         if (statusWidget != null) ...[const SizedBox(width: 6), statusWidget],
       ],
     );
@@ -1004,7 +1022,7 @@ class _FileTile extends StatelessWidget {
           Icon(icon, color: iconColor, size: 18),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(
+            child: DynText(
               name,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,

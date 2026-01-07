@@ -1,13 +1,17 @@
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/stake_confirm_screen.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
-import 'package:gptbanqbusiness/widgets/buttons/default_back_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/toast/custom_toast.dart';
+
+// 🔹 localization
+import '../../l10n/app_localizations.dart';
 
 class StakingScreen extends StatefulWidget {
   final String symbol;
@@ -38,6 +42,8 @@ class _StakingScreenState extends State<StakingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       body: BlocListener(
@@ -45,7 +51,7 @@ class _StakingScreenState extends State<StakingScreen> {
           listener: (context, CryptoState state) async {
             if (state.statusModel != null && state.statusModel!.status == 0) {
               CustomToast.showError(
-                  context, "Sorry!", state.statusModel!.message!);
+                  context, t.commonSorryTitle, state.statusModel!.message!);
             }
 
             if (state.stakeOrderModel != null &&
@@ -85,22 +91,27 @@ class _StakingScreenState extends State<StakingScreen> {
                       margin: const EdgeInsets.symmetric(horizontal: 20),
                       child: ListView(
                         children: [
-                          const SizedBox(
-                            height: 30,
-                          ),
+                          const SizedBox(height: 30),
                           Padding(
                             padding: const EdgeInsets.only(bottom: 10),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                DefaultBackButtonWidget(
-                                    onTap: () => Navigator.pop(context)),
-                                const Text(
-                                  "Staking",
-                                  style: TextStyle(
+                                InkWell(
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                  },
+                                  child: SizedBox(
+                                      width: 30,
+                                      child:
+                                      Image.asset('images/backarrow.png')),
+                                ),
+                                DynText(
+                                  t.stakingTitle,
+                                  style: GoogleFonts.inter(
                                       color: Colors.black,
                                       fontSize: 15,
-                                      fontFamily: 'pop',
+                                       
                                       fontWeight: FontWeight.bold),
                                 ),
                                 const SizedBox(width: 30),
@@ -117,32 +128,33 @@ class _StakingScreenState extends State<StakingScreen> {
                                   Radius.circular(10),
                                 ),
                                 color:
-                                    const Color(0xFF263159).withOpacity(0.05),
+                                const Color(0xFF263159).withValues(alpha:0.05),
                               ),
                               child: Column(
-                                // mainAxisAlignment:
-                                // MainAxisAlignment.center,
                                 children: [
                                   Padding(
                                     padding: const EdgeInsets.all(10.0),
                                     child: Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                       children: [
-                                        const Text(
-                                          "Amount",
-                                          style: TextStyle(
+                                        DynText(
+                                          t.stakingAmountLabel,
+                                          style: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 14,
-                                              fontFamily: 'pop',
+                                               
                                               fontWeight: FontWeight.bold),
                                         ),
-                                        Text(
-                                          "1 ${state.stakeFeeBalanceModel!.coin} = ${state.stakeFeeBalanceModel!.eurPrice}",
-                                          style: const TextStyle(
+                                        DynText(
+                                          t.stakingCoinRate(
+                                            state.stakeFeeBalanceModel!.coin!,
+                                            state.stakeFeeBalanceModel!.eurPrice!,
+                                          ),
+                                          style: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 14,
-                                              fontFamily: 'pop',
+                                               
                                               fontWeight: FontWeight.bold),
                                         ),
                                       ],
@@ -154,13 +166,13 @@ class _StakingScreenState extends State<StakingScreen> {
                                       autofocus: true,
                                       controller: _amountController,
                                       readOnly:
-                                          state.stakeOverviewModel!.isEdit == 0
-                                              ? false
-                                              : true,
+                                      state.stakeOverviewModel!.isEdit == 0
+                                          ? false
+                                          : true,
                                       keyboardType: TextInputType.number,
                                       validator: (value) {
                                         if (value == null || value.isEmpty) {
-                                          return 'Please enter an amount';
+                                          return t.stakingEnterAmountError;
                                         }
                                         final amount = double.tryParse(value);
                                         if (amount == null ||
@@ -168,25 +180,25 @@ class _StakingScreenState extends State<StakingScreen> {
                                                 double.parse(state
                                                     .stakeOverviewModel!.amount
                                                     .toString())) {
-                                          return 'Amount must be at least 500';
+                                          return t.stakingMinAmountError;
                                         }
                                         return null;
                                       },
-                                      style: const TextStyle(
+                                      style: GoogleFonts.inter(
                                           fontSize: 30,
                                           fontWeight: FontWeight.bold),
                                       decoration: InputDecoration(
                                           contentPadding:
-                                              const EdgeInsets.all(0),
-                                          hintText: '000.00',
-                                          hintStyle: const TextStyle(
-                                              fontFamily: 'pop',
+                                          const EdgeInsets.all(0),
+                                          hintText: t.stakingAmountHint,
+                                          hintStyle: GoogleFonts.inter(
+                                               
                                               fontSize: 30,
                                               height: 2,
                                               fontWeight: FontWeight.w900,
                                               color: Color(0xffC4C4C4)),
                                           enabledBorder:
-                                              const OutlineInputBorder(
+                                          const OutlineInputBorder(
                                             borderSide: BorderSide(
                                               color: Colors.transparent,
                                               width: 0,
@@ -199,21 +211,21 @@ class _StakingScreenState extends State<StakingScreen> {
                                             ),
                                           ),
                                           errorMaxLines: 1,
-                                          errorStyle: const TextStyle(
-                                            fontFamily: 'pop',
+                                          errorStyle: GoogleFonts.inter(
+                                             
                                             fontSize: 12,
                                             color: Colors.transparent,
                                           ),
                                           focusedBorder:
-                                              const OutlineInputBorder(
+                                          const OutlineInputBorder(
                                             borderSide: BorderSide(
                                               color: Colors.transparent,
                                               width: 0,
                                             ),
                                           ),
                                           suffixText:
-                                              state.stakeFeeBalanceModel!.coin!,
-                                          suffixStyle: const TextStyle(
+                                          state.stakeFeeBalanceModel!.coin!,
+                                          suffixStyle: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 12,
                                               fontWeight: FontWeight.bold)),
@@ -233,7 +245,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                   Radius.circular(10),
                                 ),
                                 color:
-                                    const Color(0xFF263159).withOpacity(0.05),
+                                const Color(0xFF263159).withValues(alpha:0.05),
                               ),
                               child: Column(
                                 children: [
@@ -241,25 +253,25 @@ class _StakingScreenState extends State<StakingScreen> {
                                     padding: const EdgeInsets.all(10.0),
                                     child: Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                       children: [
-                                        const Text(
-                                          "Price",
-                                          style: TextStyle(
+                                        DynText(
+                                          t.stakingPriceLabel,
+                                          style: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 14,
-                                              fontFamily: 'pop',
+                                               
                                               fontWeight: FontWeight.bold),
                                         ),
                                         if (state.stakeFeeBalanceModel!
                                             .eurPrice!.isNotEmpty)
-                                          Text(
+                                          DynText(
                                             state.stakeFeeBalanceModel!
                                                 .eurPrice!,
-                                            style: const TextStyle(
+                                            style: GoogleFonts.inter(
                                                 color: Colors.black,
                                                 fontSize: 14,
-                                                fontFamily: 'pop',
+                                                 
                                                 fontWeight: FontWeight.bold),
                                           ),
                                       ],
@@ -269,25 +281,25 @@ class _StakingScreenState extends State<StakingScreen> {
                                     padding: const EdgeInsets.all(10.0),
                                     child: Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                       children: [
-                                        const Text(
-                                          "Available Balance",
-                                          style: TextStyle(
+                                        DynText(
+                                          t.stakingAvailableBalanceLabel,
+                                          style: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 14,
-                                              fontFamily: 'pop',
+                                               
                                               fontWeight: FontWeight.bold),
                                         ),
                                         if (state.stakeFeeBalanceModel!.balance!
                                             .isNotEmpty)
-                                          Text(
+                                          DynText(
                                             state
                                                 .stakeFeeBalanceModel!.balance!,
-                                            style: const TextStyle(
+                                            style: GoogleFonts.inter(
                                                 color: Colors.black,
                                                 fontSize: 14,
-                                                fontFamily: 'pop',
+                                                 
                                                 fontWeight: FontWeight.bold),
                                           ),
                                       ],
@@ -297,25 +309,25 @@ class _StakingScreenState extends State<StakingScreen> {
                                     padding: const EdgeInsets.all(10.0),
                                     child: Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                       children: [
-                                        const Text(
-                                          "Staking Profit",
-                                          style: TextStyle(
+                                        DynText(
+                                          t.stakingProfitLabel,
+                                          style: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 14,
-                                              fontFamily: 'pop',
+                                               
                                               fontWeight: FontWeight.bold),
                                         ),
                                         if (state.stakeFeeBalanceModel!
                                             .stakingProfit!.isNotEmpty)
-                                          Text(
+                                          DynText(
                                             state.stakeFeeBalanceModel!
                                                 .stakingProfit!,
-                                            style: const TextStyle(
+                                            style: GoogleFonts.inter(
                                                 color: Colors.black,
                                                 fontSize: 14,
-                                                fontFamily: 'pop',
+                                                 
                                                 fontWeight: FontWeight.bold),
                                           ),
                                       ],
@@ -325,24 +337,26 @@ class _StakingScreenState extends State<StakingScreen> {
                                     padding: const EdgeInsets.all(10.0),
                                     child: Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                      MainAxisAlignment.spaceBetween,
                                       children: [
-                                        const Text(
-                                          "Period",
-                                          style: TextStyle(
+                                        DynText(
+                                          t.stakingPeriodLabel,
+                                          style: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 14,
-                                              fontFamily: 'pop',
+                                               
                                               fontWeight: FontWeight.bold),
                                         ),
                                         if (state.stakeOverviewModel!.period!
                                             .isNotEmpty)
-                                          Text(
-                                            "${state.stakeOverviewModel!.period!} Month",
-                                            style: const TextStyle(
+                                          DynText(
+                                            t.stakingPeriodMonth(
+                                              state.stakeOverviewModel!.period!,
+                                            ),
+                                            style: GoogleFonts.inter(
                                                 color: Colors.black,
                                                 fontSize: 14,
-                                                fontFamily: 'pop',
+                                                 
                                                 fontWeight: FontWeight.bold),
                                           ),
                                       ],
@@ -365,13 +379,13 @@ class _StakingScreenState extends State<StakingScreen> {
                               backgroundColor: const Color(0xffF57B3E),
                               minimumSize: const Size.fromHeight(55),
                             ),
-                            child: const Text(
-                              'Continue',
-                              style: TextStyle(
+                            child: DynText(
+                              t.commonContinue,
+                              style: GoogleFonts.inter(
                                   color: Colors.white,
                                   fontSize: 16,
                                   fontWeight: FontWeight.w700,
-                                  fontFamily: 'pop'),
+                                    ),
                             ),
                           ),
                         ],

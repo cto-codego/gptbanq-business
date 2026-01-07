@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../l10n/app_localizations.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
 import '../../../widgets/main_logo_widget.dart';
@@ -14,6 +16,8 @@ class IbanStatusCheckingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // ✅ add localization reference
+
     return Scaffold(
       backgroundColor: CustomColor.dashboardBgColor,
       body: BlocListener<ProfileBloc, ProfileState>(
@@ -23,7 +27,7 @@ class IbanStatusCheckingScreen extends StatelessWidget {
             Navigator.pushNamedAndRemoveUntil(
               context,
               '/',
-              (route) => false,
+                  (route) => false,
             );
           }
         },
@@ -44,8 +48,8 @@ class IbanStatusCheckingScreen extends StatelessWidget {
                   Container(
                       alignment: Alignment.center,
                       child: Image.asset('images/kyc_welcome.png')),
-                  Text(
-                    'Please wait while we verify your information, after while you will be redirected to your dashboard.',
+                  DynText(
+                    t.ibanStatusMessage, // ✅ localize this string
                     textAlign: TextAlign.center,
                     style: GoogleFonts.inter(
                         fontSize: 16,
@@ -59,7 +63,7 @@ class IbanStatusCheckingScreen extends StatelessWidget {
                     onPressed: () {
                       _profileBloc.add(LogoutEvent());
                     },
-                    buttonText: 'Logout',
+                    buttonText: t.logoutButtonText, // ✅ localize this button text
                   ),
                 ],
               ),

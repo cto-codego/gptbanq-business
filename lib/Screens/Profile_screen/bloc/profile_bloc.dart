@@ -35,12 +35,12 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is LogoutEvent) {
@@ -56,12 +56,12 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ChangePasswordEvent) {
@@ -80,12 +80,12 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ChangePasswordOtpEvent) {
@@ -104,12 +104,12 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is PayWithEvent) {
@@ -127,12 +127,12 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     }

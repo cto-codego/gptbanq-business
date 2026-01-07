@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:gptbanqbusiness/Screens/update_doc_section/bloc/update_doc_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,16 +8,17 @@ import 'package:flutter_face_api/flutter_face_api.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 
-import '../../../../../cutom_weidget/cutom_progress_bar.dart';
+import '../../../translation/dyn_text.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../../../utils/assets.dart';
 import '../../../../../utils/input_fields/custom_color.dart';
-import '../../../../../utils/strings.dart';
 import '../../../../../utils/user_data_manager.dart';
 import '../../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../../widgets/buttons/primary_button_widget.dart';
 import '../../../../../widgets/custom_image_widget.dart';
 import '../../../../../widgets/toast/custom_toast.dart';
-import '../../../constant_string/User.dart';
+import '../../../keys/User.dart';
+import '../../../l10n/app_localizations.dart';
 
 class UpdateFaceProofScreen extends StatefulWidget {
   const UpdateFaceProofScreen({super.key});
@@ -45,19 +47,20 @@ class _UpdateFaceProofScreenState extends State<UpdateFaceProofScreen> {
 
   Future<void> _init() async {
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-    if (!await _initializeSdk()) return;
+    await _initializeSdk();
     if (!mounted) return;
-    setState(() => status = "Ready");
+    setState(() => status = AppLocalizations.of(context)!.faceStatusReady);
   }
 
   Future<bool> _initializeSdk() async {
-    setState(() => status = "Initializing...");
+    final t = AppLocalizations.of(context)!;
+    setState(() => status = t.faceStatusInitializing);
     final lic = await _loadAssetIfExists("assets/regula.license");
     final config = lic != null ? InitConfig(lic) : null;
     final (ok, err) = await faceSdk.initialize(config: config);
     if (!ok) {
       if (!mounted) return false;
-      setState(() => status = err?.message ?? "Init failed");
+      setState(() => status = err?.message ?? t.faceStatusInitFailed);
       debugPrint("${err?.code}: ${err?.message}");
     }
     return ok;
@@ -95,55 +98,57 @@ class _UpdateFaceProofScreenState extends State<UpdateFaceProofScreen> {
     }
   }
 
-  Future<void> startLiveness() async {
-    try {
-      setState(() => status = "Processing...");
-      final result = await faceSdk.startLiveness(
-        config: LivenessConfig(skipStep: [LivenessSkipStep.ONBOARDING_STEP]),
-        notificationCompletion: (n) => debugPrint(n.status.toString()),
-      );
-      if (result.image == null) {
-        if (mounted) setState(() => status = "Ready");
-        return;
-      }
-
-      // Save as "live" second image
-      setImage(result.image!, ImageType.LIVE, 2);
-      if (!mounted) return;
-
-      setState(() => livenessStatus = result.liveness.name.toLowerCase());
-
-      final userImageB64 = base64Encode(result.image!);
-      UserDataManager().similarityImageSave(userImageB64);
-      // Keep if your backend expects a placeholder similarity:
-      UserDataManager().similaritySave("90.00");
-
-      if (userImageB64.isNotEmpty) {
-        _updateDocBloc.add(
-          KycFaceVerifyEvent(
-            image: userImageB64,
-            uniqueId: User.updateUniqueId,
-            docTypeStatus: User.updateDocTypeStatus,
-          ),
-        );
-      } else {
-        setState(() => status = "Please set the second image before matching!");
-        if (mounted) _showToastError();
-      }
-    } catch (e) {
-      if (mounted) {
-        _showToastError();
-        setState(() => status = "Ready");
-      }
-      debugPrint("Error during liveness check: $e");
-    }
-  }
+  // Future<void> startLiveness() async {
+  //   final t = AppLocalizations.of(context)!;
+  //   try {
+  //     setState(() => status = t.faceStatusProcessing);
+  //     final result = await faceSdk.startLiveness(
+  //       config: LivenessConfig(skipStep: [LivenessSkipStep.ONBOARDING_STEP]),
+  //       notificationCompletion: (n) => debugPrint(n.status.toString()),
+  //     );
+  //     if (result.image == null) {
+  //       if (mounted) setState(() => status = t.faceStatusReady);
+  //       return;
+  //     }
+  //
+  //     // Save as "live" second image
+  //     setImage(result.image!, ImageType.LIVE, 2);
+  //     if (!mounted) return;
+  //
+  //     setState(() => livenessStatus = result.liveness.name.toLowerCase());
+  //
+  //     final userImageB64 = base64Encode(result.image!);
+  //     UserDataManager().similarityImageSave(userImageB64);
+  //     // Keep if your backend expects a placeholder similarity:
+  //     UserDataManager().similaritySave("90.00");
+  //
+  //     if (userImageB64.isNotEmpty) {
+  //       _updateDocBloc.add(
+  //         KycFaceVerifyEvent(
+  //           image: userImageB64,
+  //           uniqueId: User.updateUniqueId,
+  //           docTypeStatus: User.updateDocTypeStatus,
+  //         ),
+  //       );
+  //     } else {
+  //       setState(() => status = t.faceSecondImageMissing);
+  //       if (mounted) _showToastError();
+  //     }
+  //   } catch (e) {
+  //     if (mounted) {
+  //       _showToastError();
+  //       setState(() => status = t.faceStatusReady);
+  //     }
+  //     debugPrint("Error during liveness check: $e");
+  //   }
+  // }
 
   void _showToastError() {
+    final t = AppLocalizations.of(context)!;
     CustomToast.showError(
       context,
-      "Sorry!",
-      "Can't get your Selfie Properly, Please try again",
+      t.toastSorryTitle,
+      t.selfieCaptureError,
     );
   }
 
@@ -155,12 +160,14 @@ class _UpdateFaceProofScreenState extends State<UpdateFaceProofScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return BlocListener<UpdateDocBloc, UpdateDocState>(
       bloc: _updateDocBloc,
       listener: (context, state) {
         if (state.kycGetUserImageModel?.status == 0) {
           CustomToast.showError(
-              context, "Sorry!", state.kycGetUserImageModel!.message!);
+              context, t.toastSorryTitle, state.kycGetUserImageModel!.message!);
         }
         if (state.kycGetUserImageModel?.status == 1) {
           final userImageUrl =
@@ -173,7 +180,7 @@ class _UpdateFaceProofScreenState extends State<UpdateFaceProofScreen> {
               context, 'updateDocScreen', (route) => false);
         } else if (state.kycFaceVerifyModel?.status == 0) {
           CustomToast.showError(
-              context, "Sorry!", state.kycFaceVerifyModel!.message!);
+              context, t.toastSorryTitle, state.kycFaceVerifyModel!.message!);
         }
       },
       child: Scaffold(
@@ -205,13 +212,60 @@ class _UpdateFaceProofScreenState extends State<UpdateFaceProofScreen> {
                               ],
                             ),
                             const SizedBox(height: 40),
-                            _uploadProofIdentity(),
+                            _uploadProofIdentity(t),
                           ],
                         ),
                       ),
                       PrimaryButtonWidget(
-                        onPressed: startLiveness,
-                        buttonText: 'Start',
+                        onPressed: () async {
+                          try {
+                            setState(() => status = t.faceStatusProcessing);
+                            final result = await faceSdk.startLiveness(
+                              config: LivenessConfig(
+                                  skipStep: [LivenessSkipStep.ONBOARDING_STEP]),
+                              notificationCompletion: (n) =>
+                                  debugPrint(n.status.toString()),
+                            );
+                            if (result.image == null) {
+                              if (mounted) {
+                                setState(() => status = t.faceStatusReady);
+                              }
+                              return;
+                            }
+
+                            // Save as "live" second image
+                            setImage(result.image!, ImageType.LIVE, 2);
+                            if (!mounted) return;
+
+                            setState(() => livenessStatus =
+                                result.liveness.name.toLowerCase());
+
+                            final userImageB64 = base64Encode(result.image!);
+                            UserDataManager().similarityImageSave(userImageB64);
+                            // Keep if your backend expects a placeholder similarity:
+                            UserDataManager().similaritySave("90.00");
+
+                            if (userImageB64.isNotEmpty) {
+                              _updateDocBloc.add(
+                                KycFaceVerifyEvent(
+                                  image: userImageB64,
+                                  uniqueId: User.updateUniqueId,
+                                  docTypeStatus: User.updateDocTypeStatus,
+                                ),
+                              );
+                            } else {
+                              setState(() => status = t.faceSecondImageMissing);
+                              if (mounted) _showToastError();
+                            }
+                          } catch (e) {
+                            if (mounted) {
+                              _showToastError();
+                              setState(() => status = t.faceStatusReady);
+                            }
+                            debugPrint("Error during liveness check: $e");
+                          }
+                        },
+                        buttonText: t.faceStart, // <-- localized
                       ),
                     ],
                   ),
@@ -224,7 +278,7 @@ class _UpdateFaceProofScreenState extends State<UpdateFaceProofScreen> {
     );
   }
 
-  Widget _uploadProofIdentity() {
+  Widget _uploadProofIdentity(AppLocalizations t) {
     return Center(
       child: Container(
         padding: const EdgeInsets.all(20.0),
@@ -238,8 +292,8 @@ class _UpdateFaceProofScreenState extends State<UpdateFaceProofScreen> {
               imageType: "svg",
               height: 250,
             ),
-            Text(
-              Strings.biometricTitle,
+            DynText(
+              t.biometricTitle,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 26,
@@ -247,8 +301,8 @@ class _UpdateFaceProofScreenState extends State<UpdateFaceProofScreen> {
                 color: CustomColor.black,
               ),
             ),
-            Text(
-              Strings.biometricSubTitle,
+            DynText(
+              t.biometricSubTitle,
               textAlign: TextAlign.center,
               style: GoogleFonts.inter(
                 fontSize: 14,
@@ -256,11 +310,12 @@ class _UpdateFaceProofScreenState extends State<UpdateFaceProofScreen> {
                 color: CustomColor.subtitleTextColor,
               ),
             ),
-            Text(
+            // Status text (only visible while processing)
+            DynText(
               status,
               style: GoogleFonts.inter(
                 fontSize: 18,
-                color: status == "Processing..."
+                color: status == t.faceStatusProcessing
                     ? Colors.black
                     : Colors.transparent,
               ),

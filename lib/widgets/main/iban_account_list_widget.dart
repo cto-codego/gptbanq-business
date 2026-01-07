@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../Models/iban_list/iban_list.dart';
+import '../../translation/dyn_text.dart';
 
 
 
@@ -53,12 +55,12 @@ class IbanAccountListWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const Text(
+              DynText(
                 'IBAN Accounts',
-                style: TextStyle(
+                style: GoogleFonts.inter(
                   color: Colors.black,
                   fontSize: 24,
-                  fontFamily: 'pop',
+                   
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -112,11 +114,11 @@ class IbanAccountListWidget extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                            DynText(
                               ibanInfo[index].label!,
-                              style: const TextStyle(
+                              style: GoogleFonts.inter(
                                 color: Colors.black,
-                                fontFamily: 'pop',
+                                 
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -125,11 +127,11 @@ class IbanAccountListWidget extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                Text(
+                                DynText(
                                   ibanInfo[index].iban!,
-                                  style: const TextStyle(
+                                  style: GoogleFonts.inter(
                                     color: Colors.black,
-                                    fontFamily: 'pop',
+                                     
                                     fontSize: 10,
                                     fontWeight: FontWeight.w400,
                                   ),
@@ -144,7 +146,7 @@ class IbanAccountListWidget extends StatelessWidget {
 
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       const SnackBar(
-                                        content: Text("IBAN number copied"),
+                                        content: DynText("IBAN number copied"),
                                       ),
                                     );
                                   },
@@ -158,11 +160,11 @@ class IbanAccountListWidget extends StatelessWidget {
                             ),
                             Row(
                               children: [
-                                Text(
+                                DynText(
                                   ibanInfo[index].bic!,
-                                  style: const TextStyle(
+                                  style: GoogleFonts.inter(
                                     color: Colors.black,
-                                    fontFamily: 'pop',
+                                     
                                     fontSize: 10,
                                     fontWeight: FontWeight.w400,
                                   ),
@@ -177,7 +179,7 @@ class IbanAccountListWidget extends StatelessWidget {
 
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       const SnackBar(
-                                        content: Text("BIC number copied"),
+                                        content: DynText("BIC number copied"),
                                       ),
                                     );
                                   },
@@ -196,20 +198,20 @@ class IbanAccountListWidget extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          Text(
+                          DynText(
                             ibanInfo[index].balance!,
-                            style: const TextStyle(
+                            style: GoogleFonts.inter(
                               color: Color(0xff253BAA),
-                              fontFamily: 'pop',
+                               
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          Text(
+                          DynText(
                             ibanInfo[index].currency!,
-                            style: const TextStyle(
+                            style: GoogleFonts.inter(
                               color: Color(0xff253BAA),
-                              fontFamily: 'pop',
+                               
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),

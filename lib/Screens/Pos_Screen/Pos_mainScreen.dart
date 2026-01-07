@@ -9,6 +9,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
@@ -95,7 +96,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Text(
+                            DynText(
                               'Amount Today',
                               style: GoogleFonts.inter(
                                   fontSize: 12,
@@ -106,7 +107,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                Text(
+                                DynText(
                                   'POS Dashobard',
                                   style: GoogleFonts.inter(
                                       fontSize: 12,
@@ -118,7 +119,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Text(
+                                      DynText(
                                         '€',
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black,
@@ -126,7 +127,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                           fontWeight: FontWeight.w700,
                                         ),
                                       ),
-                                      Text(
+                                      DynText(
                                         state.trxmodel!.totalAmount!,
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black,
@@ -172,7 +173,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                               clearOption: false,
                               validator: (value) {
                                 return Validator.validateValues(
-                                  value: value,
+                                  value: value, context: context,
                                 );
                               },
                               readOnly: true,
@@ -280,7 +281,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                             clearOption: false,
                             validator: (value) {
                               return Validator.validateValues(
-                                value: value,
+                                value: value, context: context,
                               );
                             },
                             readOnly: true,
@@ -413,7 +414,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                       ),
                       Container(
                         alignment: Alignment.centerLeft,
-                        child: Text('Transaction History',
+                        child: DynText('Transaction History',
                             textAlign: TextAlign.left,
                             style: GoogleFonts.inter(
                                 fontSize: 14,
@@ -498,7 +499,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   CrossAxisAlignment
                                                                       .start,
                                                               children: [
-                                                                Text(
+                                                                DynText(
                                                                   'Legal Name',
                                                                   textAlign:
                                                                       TextAlign
@@ -515,7 +516,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   ),
                                                                 ),
                                                                 Expanded(
-                                                                  child: Text(
+                                                                  child: DynText(
                                                                     alltrx[index]
                                                                         .leagalName!,
                                                                     textAlign:
@@ -546,7 +547,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   CrossAxisAlignment
                                                                       .start,
                                                               children: [
-                                                                Text(
+                                                                DynText(
                                                                   'Auth code',
                                                                   textAlign:
                                                                       TextAlign
@@ -563,7 +564,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   ),
                                                                 ),
                                                                 Expanded(
-                                                                  child: Text(
+                                                                  child: DynText(
                                                                     alltrx[index]
                                                                         .authcode!,
                                                                     textAlign:
@@ -594,7 +595,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   CrossAxisAlignment
                                                                       .start,
                                                               children: [
-                                                                Text(
+                                                                DynText(
                                                                   'Amount',
                                                                   textAlign:
                                                                       TextAlign
@@ -611,7 +612,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   ),
                                                                 ),
                                                                 Expanded(
-                                                                  child: Text(
+                                                                  child: DynText(
                                                                     '€${alltrx[index].rawAmount!}',
                                                                     textAlign:
                                                                         TextAlign
@@ -641,7 +642,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   CrossAxisAlignment
                                                                       .start,
                                                               children: [
-                                                                Text(
+                                                                DynText(
                                                                   'Commission',
                                                                   textAlign:
                                                                       TextAlign
@@ -658,7 +659,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   ),
                                                                 ),
                                                                 Expanded(
-                                                                  child: Text(
+                                                                  child: DynText(
                                                                     '€${alltrx[index].commission!}',
                                                                     textAlign:
                                                                         TextAlign
@@ -688,7 +689,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   CrossAxisAlignment
                                                                       .start,
                                                               children: [
-                                                                Text(
+                                                                DynText(
                                                                   'Non Stand',
                                                                   textAlign:
                                                                       TextAlign
@@ -705,7 +706,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   ),
                                                                 ),
                                                                 Expanded(
-                                                                  child: Text(
+                                                                  child: DynText(
                                                                     '€${alltrx[index].nscc!}',
                                                                     textAlign:
                                                                         TextAlign
@@ -735,7 +736,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   CrossAxisAlignment
                                                                       .start,
                                                               children: [
-                                                                Text(
+                                                                DynText(
                                                                   'Card',
                                                                   textAlign:
                                                                       TextAlign
@@ -752,7 +753,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   ),
                                                                 ),
                                                                 Expanded(
-                                                                  child: Text(
+                                                                  child: DynText(
                                                                     alltrx[index]
                                                                         .card!,
                                                                     textAlign:
@@ -783,7 +784,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   CrossAxisAlignment
                                                                       .start,
                                                               children: [
-                                                                Text(
+                                                                DynText(
                                                                   'Status',
                                                                   textAlign:
                                                                       TextAlign
@@ -800,7 +801,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   ),
                                                                 ),
                                                                 Expanded(
-                                                                  child: Text(
+                                                                  child: DynText(
                                                                     alltrx[index]
                                                                         .status!,
                                                                     textAlign:
@@ -831,7 +832,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   CrossAxisAlignment
                                                                       .start,
                                                               children: [
-                                                                Text(
+                                                                DynText(
                                                                   'Transaction date',
                                                                   textAlign:
                                                                       TextAlign
@@ -848,7 +849,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   ),
                                                                 ),
                                                                 Expanded(
-                                                                  child: Text(
+                                                                  child: DynText(
                                                                     alltrx[index]
                                                                         .transactionDate!,
                                                                     textAlign:
@@ -879,7 +880,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   CrossAxisAlignment
                                                                       .start,
                                                               children: [
-                                                                Text(
+                                                                DynText(
                                                                   'Paid date',
                                                                   textAlign:
                                                                       TextAlign
@@ -896,7 +897,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                                   ),
                                                                 ),
                                                                 Expanded(
-                                                                  child: Text(
+                                                                  child: DynText(
                                                                     alltrx[index]
                                                                         .paidDate!,
                                                                     textAlign:
@@ -953,7 +954,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.start,
                                               children: [
-                                                Text(
+                                                DynText(
                                                   alltrx[index].leagalName!,
                                                   style: GoogleFonts.inter(
                                                     fontSize: 10,
@@ -964,7 +965,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                 SizedBox(
                                                   height: 3,
                                                 ),
-                                                Text(
+                                                DynText(
                                                   alltrx[index].card!,
                                                   style: GoogleFonts.inter(
                                                     fontSize: 14,
@@ -975,7 +976,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                 SizedBox(
                                                   height: 3,
                                                 ),
-                                                Text(
+                                                DynText(
                                                   'AUTH CODE :${alltrx[index].authcode!} (${alltrx[index].serviceMsg!})',
                                                   style: GoogleFonts.inter(
                                                     fontSize: 10,
@@ -992,7 +993,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.end,
                                             children: [
-                                              Text(
+                                              DynText(
                                                 '${alltrx[index].symbol}${alltrx[index].rawAmount.toString()}',
                                                 style: GoogleFonts.inter(
                                                   fontSize: 14,
@@ -1000,7 +1001,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                                   fontWeight: FontWeight.w600,
                                                 ),
                                               ),
-                                              Text(
+                                              DynText(
                                                 '${alltrx[index].transactionDate} ${alltrx[index].transactionTime}',
                                                 style: GoogleFonts.inter(
                                                   fontSize: 10,
@@ -1017,7 +1018,7 @@ class _PosMainScreenState extends State<PosMainScreen> {
                                 },
                               )
                             : Center(
-                                child: Text(
+                                child: DynText(
                                     terminalid == '' || formattedDate == ''
                                         ? 'Select date and Terminal device first'
                                         : 'No Transactions'),

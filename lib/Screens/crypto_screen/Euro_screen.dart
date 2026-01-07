@@ -1,18 +1,22 @@
 import 'package:gptbanqbusiness/Models/Crypto_coins_model.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/WithdrawEuro_screen.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
-import '../../constant_string/User.dart';
+import '../../keys/User.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/assets.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
+
+// 🔹 localization
+import '../../l10n/app_localizations.dart';
 
 // ignore: must_be_immutable
 class EuroScreen extends StatefulWidget {
@@ -37,7 +41,6 @@ class _CoinDetailsState extends State<EuroScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     User.Screen = 'Euro coin';
 
@@ -46,6 +49,8 @@ class _CoinDetailsState extends State<EuroScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
         backgroundColor: CustomColor.scaffoldBg,
         floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
@@ -77,7 +82,7 @@ class _CoinDetailsState extends State<EuroScreen> {
                                     DefaultBackButtonWidget(onTap: () {
                                       Navigator.pop(context);
                                     }),
-                                    Text(
+                                    DynText(
                                       '',
                                       style: GoogleFonts.inter(
                                           color: CustomColor.black,
@@ -91,13 +96,12 @@ class _CoinDetailsState extends State<EuroScreen> {
                                 ),
                               ),
                               Container(
-                                margin: EdgeInsets.only(bottom: 10),
-                                padding: EdgeInsets.all(16),
+                                margin: const EdgeInsets.only(bottom: 10),
+                                padding: const EdgeInsets.all(16),
                                 decoration: BoxDecoration(
                                   color: CustomColor.whiteColor,
-                                  borderRadius: BorderRadius.circular(
-                                      16.0), // Rounded corners (16.dp)
-                                  boxShadow: [
+                                  borderRadius: BorderRadius.circular(16.0),
+                                  boxShadow: const [
                                     BoxShadow(
                                       color: Color(0x14000000),
                                       offset: Offset(0, 1),
@@ -142,8 +146,8 @@ class _CoinDetailsState extends State<EuroScreen> {
                                             Padding(
                                               padding: const EdgeInsets.only(
                                                   bottom: 5),
-                                              child: Text(
-                                                'My cash portfolio',
+                                              child: DynText(
+                                                t.euroMyCashPortfolio,
                                                 style: GoogleFonts.inter(
                                                   color: CustomColor
                                                       .inputFieldTitleTextColor,
@@ -186,7 +190,7 @@ class _CoinDetailsState extends State<EuroScreen> {
                                         )
                                       ],
                                     ),
-                                    Text(
+                                    DynText(
                                       state.coindetailsModel!.coin!
                                               .cryptoBalance ??
                                           '',
@@ -235,7 +239,8 @@ class _CoinDetailsState extends State<EuroScreen> {
                                             Container(
                                               width: 36,
                                               height: 36,
-                                              margin: EdgeInsets.only(right: 8),
+                                              margin: const EdgeInsets.only(
+                                                  right: 8),
                                               decoration: BoxDecoration(
                                                 shape: BoxShape.circle,
                                                 color: CustomColor.whiteColor,
@@ -251,22 +256,22 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                 ),
                                               ),
                                             ),
-                                            Text(
-                                              "Deposit",
-                                              style: GoogleFonts.inter(
-                                                  color:
-                                                      CustomColor.primaryColor,
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w500),
+                                            Flexible(
+                                              child: DynText(
+                                                t.commonDeposit,
+                                                style: GoogleFonts.inter(
+                                                    color:
+                                                        CustomColor.primaryColor,
+                                                    fontSize: 16,
+                                                    fontWeight: FontWeight.w500),
+                                              ),
                                             )
                                           ],
                                         ),
                                       ),
                                     ),
                                   ),
-                                  SizedBox(
-                                    width: 8,
-                                  ),
+                                  const SizedBox(width: 8),
                                   Expanded(
                                     child: InkWell(
                                       onTap: () {
@@ -301,7 +306,8 @@ class _CoinDetailsState extends State<EuroScreen> {
                                             Container(
                                               width: 36,
                                               height: 36,
-                                              margin: EdgeInsets.only(right: 8),
+                                              margin: const EdgeInsets.only(
+                                                  right: 8),
                                               decoration: BoxDecoration(
                                                 shape: BoxShape.circle,
                                                 color: CustomColor.whiteColor,
@@ -317,8 +323,8 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                 ),
                                               ),
                                             ),
-                                            Text(
-                                              "Withdraw",
+                                            DynText(
+                                              t.commonWithdraw,
                                               style: GoogleFonts.inter(
                                                   color:
                                                       CustomColor.primaryColor,
@@ -332,13 +338,11 @@ class _CoinDetailsState extends State<EuroScreen> {
                                   ),
                                 ],
                               ),
-                              const SizedBox(
-                                height: 5,
-                              ),
+                              const SizedBox(height: 5),
                               Padding(
                                 padding: const EdgeInsets.only(bottom: 10),
-                                child: Text(
-                                  'Transaction Logs',
+                                child: DynText(
+                                  t.euroTransactionLogsTitle,
                                   style: GoogleFonts.inter(
                                     color: CustomColor.black,
                                     fontSize: 16,
@@ -355,7 +359,8 @@ class _CoinDetailsState extends State<EuroScreen> {
                                               int index) {
                                             return InkWell(
                                               onTap: () {
-                                                showModalBottomSheet(useSafeArea: true,
+                                                showModalBottomSheet(
+                                                    useSafeArea: true,
                                                     context: context,
                                                     isDismissible: true,
                                                     enableDrag: true,
@@ -363,7 +368,7 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                     backgroundColor:
                                                         CustomColor.whiteColor,
                                                     barrierColor: Colors.black
-                                                        .withOpacity(0.7),
+                                                        .withValues(alpha:0.7),
                                                     useRootNavigator: true,
                                                     builder: (context) {
                                                       return Stack(
@@ -373,7 +378,7 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                                   const EdgeInsets
                                                                       .all(24),
                                                               decoration:
-                                                                  BoxDecoration(
+                                                                  const BoxDecoration(
                                                                 color: CustomColor
                                                                     .whiteColor,
                                                                 borderRadius: BorderRadius.only(
@@ -409,11 +414,11 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                                               child: Column(
                                                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                                                 children: [
-                                                                                  Text(
-                                                                                    "Review Transaction",
+                                                                                  DynText(
+                                                                                    t.euroReviewTransactionTitle,
                                                                                     style: GoogleFonts.inter(color: CustomColor.black, fontSize: 16, fontWeight: FontWeight.w600),
                                                                                   ),
-                                                                                  Text(
+                                                                                  DynText(
                                                                                     state.coindetailsModel!.trx![index].description!,
                                                                                     style: GoogleFonts.inter(color: CustomColor.primaryTextHintColor, fontSize: 14, fontWeight: FontWeight.w400),
                                                                                   ),
@@ -434,20 +439,20 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                                               Column(
                                                                                 crossAxisAlignment: CrossAxisAlignment.start,
                                                                                 children: [
-                                                                                  Text(
+                                                                                  DynText(
                                                                                     state.coindetailsModel!.trx![index].status!,
                                                                                     style: GoogleFonts.inter(color: CustomColor.primaryTextHintColor, fontSize: 13, fontWeight: FontWeight.w400),
                                                                                   ),
-                                                                                  Text(
+                                                                                  DynText(
                                                                                     state.coindetailsModel!.trx![index].amount!,
-                                                                                    style: GoogleFonts.inter(color: Color(0xff34C759), fontSize: 28, fontWeight: FontWeight.w500),
+                                                                                    style: GoogleFonts.inter(color: const Color(0xff34C759), fontSize: 28, fontWeight: FontWeight.w500),
                                                                                   ),
                                                                                 ],
                                                                               ),
                                                                               Container(
                                                                                 height: 44,
                                                                                 width: 44,
-                                                                                padding: EdgeInsets.all(8.0),
+                                                                                padding: const EdgeInsets.all(8.0),
                                                                                 decoration: BoxDecoration(
                                                                                   color: CustomColor.hubContainerBgColor,
                                                                                   borderRadius: BorderRadius.circular(12),
@@ -462,8 +467,9 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                                           ),
                                                                         ),
                                                                         Container(
-                                                                          padding:
-                                                                              EdgeInsets.all(16.0),
+                                                                          padding: const EdgeInsets
+                                                                              .all(
+                                                                              16.0),
                                                                           decoration:
                                                                               BoxDecoration(
                                                                             color:
@@ -478,8 +484,8 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                                                 crossAxisAlignment: CrossAxisAlignment.center,
                                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                                 children: [
-                                                                                  Text(
-                                                                                    'Fees',
+                                                                                  DynText(
+                                                                                    t.euroFeesLabel,
                                                                                     textAlign: TextAlign.center,
                                                                                     style: GoogleFonts.inter(
                                                                                       color: CustomColor.black,
@@ -487,14 +493,15 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                                                       fontSize: 14,
                                                                                     ),
                                                                                   ),
-                                                                                  Text(
+                                                                                  DynText(
                                                                                     state.coindetailsModel!.trx![index].fees!,
                                                                                     textAlign: TextAlign.center,
                                                                                     style: GoogleFonts.inter(
-                                                                                      color: CustomColor.black.withOpacity(0.6),
+                                                                                      color: CustomColor.black.withValues(alpha:0.6),
                                                                                       fontWeight: FontWeight.w400,
                                                                                       fontSize: 14,
-                                                                                    ),                                                                                  ),
+                                                                                    ),
+                                                                                  ),
                                                                                 ],
                                                                               ),
                                                                               const SizedBox(height: 10),
@@ -502,22 +509,24 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                                                 crossAxisAlignment: CrossAxisAlignment.center,
                                                                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                                                 children: [
-                                                                                   Text(
-                                                                                    'Amount',
+                                                                                  DynText(
+                                                                                    t.euroAmountLabel,
                                                                                     textAlign: TextAlign.center,
                                                                                     style: GoogleFonts.inter(
                                                                                       color: CustomColor.black,
                                                                                       fontWeight: FontWeight.w500,
                                                                                       fontSize: 14,
-                                                                                    ),                                                                                  ),
-                                                                                  Text(
+                                                                                    ),
+                                                                                  ),
+                                                                                  DynText(
                                                                                     state.coindetailsModel!.trx![index].amount!,
                                                                                     textAlign: TextAlign.center,
                                                                                     style: GoogleFonts.inter(
-                                                                                      color: CustomColor.black.withOpacity(0.6),
+                                                                                      color: CustomColor.black.withValues(alpha:0.6),
                                                                                       fontWeight: FontWeight.w400,
                                                                                       fontSize: 14,
-                                                                                    ),                                                                                   ),
+                                                                                    ),
+                                                                                  ),
                                                                                 ],
                                                                               ),
                                                                             ],
@@ -576,7 +585,8 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                           width: 48,
                                                           height: 48,
                                                           margin:
-                                                              EdgeInsets.only(
+                                                              const EdgeInsets
+                                                                  .only(
                                                                   right: 8),
                                                           decoration: BoxDecoration(
                                                               shape: BoxShape
@@ -613,7 +623,7 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                                 CrossAxisAlignment
                                                                     .start,
                                                             children: [
-                                                              Text(
+                                                              DynText(
                                                                 state
                                                                     .coindetailsModel!
                                                                     .trx![index]
@@ -627,7 +637,7 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                                         FontWeight
                                                                             .w500),
                                                               ),
-                                                              Text(
+                                                              DynText(
                                                                 state
                                                                     .coindetailsModel!
                                                                     .trx![index]
@@ -651,7 +661,7 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                           CrossAxisAlignment
                                                               .end,
                                                       children: [
-                                                        Text(
+                                                        DynText(
                                                           state
                                                               .coindetailsModel!
                                                               .trx![index]
@@ -664,7 +674,7 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                                   FontWeight
                                                                       .w500),
                                                         ),
-                                                        Text(
+                                                        DynText(
                                                           state
                                                               .coindetailsModel!
                                                               .trx![index]
@@ -687,7 +697,7 @@ class _CoinDetailsState extends State<EuroScreen> {
                                         )
                                       : Container(
                                           alignment: Alignment.center,
-                                          padding: EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                               vertical: 20),
                                           child: Column(
                                             children: [
@@ -697,11 +707,11 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                 imageType: 'svg',
                                                 height: 130,
                                               ),
-                                              Text(
-                                                "No Transaction",
+                                              DynText(
+                                                t.commonNoTransaction,
                                                 style: GoogleFonts.inter(
                                                   color: CustomColor.black
-                                                      .withOpacity(0.6),
+                                                      .withValues(alpha:0.6),
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 14,
                                                 ),

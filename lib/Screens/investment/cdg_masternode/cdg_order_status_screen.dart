@@ -4,6 +4,7 @@ import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../translation/dyn_text.dart';
 import '../../../utils/custom_style.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
@@ -98,7 +99,7 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
                   ),
                   Padding(
                     padding: const EdgeInsets.only(top: 10),
-                    child: Text(
+                    child: DynText(
                       widget.title,
                       textAlign: TextAlign.center,
                       style: CustomStyle.loginTitleStyle,
@@ -106,7 +107,7 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
                   ),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10, top: 10),
-                    child: Text(
+                    child: DynText(
                       widget.subTitle,
                       textAlign: TextAlign.center,
                       style: CustomStyle.loginSubTitleStyle,
@@ -124,7 +125,7 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
+                            DynText(
                               'Price',
                               textAlign: TextAlign.left,
                               style: GoogleFonts.inter(
@@ -133,11 +134,11 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
-                            Text(
+                            DynText(
                               '200 EUR',
                               textAlign: TextAlign.left,
                               style: GoogleFonts.inter(
-                                color: CustomColor.black.withOpacity(0.7),
+                                color: CustomColor.black.withValues(alpha:0.7),
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -150,7 +151,7 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
+                            DynText(
                               'Profit per day',
                               textAlign: TextAlign.left,
                               style: GoogleFonts.inter(
@@ -159,11 +160,11 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
-                            Text(
+                            DynText(
                               '50 CDG',
                               textAlign: TextAlign.left,
                               style: GoogleFonts.inter(
-                                color: CustomColor.black.withOpacity(0.7),
+                                color: CustomColor.black.withValues(alpha:0.7),
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -176,7 +177,7 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
+                            DynText(
                               'Shipment Cost',
                               textAlign: TextAlign.left,
                               style: GoogleFonts.inter(
@@ -185,11 +186,11 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
-                            Text(
+                            DynText(
                               '20,00 EUR',
                               textAlign: TextAlign.left,
                               style: GoogleFonts.inter(
-                                color: CustomColor.black.withOpacity(0.7),
+                                color: CustomColor.black.withValues(alpha:0.7),
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -202,7 +203,7 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
+                            DynText(
                               'Total Cost',
                               textAlign: TextAlign.left,
                               style: GoogleFonts.inter(
@@ -211,11 +212,11 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
-                            Text(
+                            DynText(
                               '220,00 EUR',
                               textAlign: TextAlign.left,
                               style: GoogleFonts.inter(
-                                color: CustomColor.black.withOpacity(0.7),
+                                color: CustomColor.black.withValues(alpha:0.7),
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -250,7 +251,7 @@ class _CdgSuccessWidgetState extends State<CdgSuccessWidget> {
             Navigator.pushNamedAndRemoveUntil(
                 context, 'dashboard', (route) => false);
           }),
-          Text(
+          DynText(
             '',
             style: GoogleFonts.inter(
                 color: CustomColor.black,

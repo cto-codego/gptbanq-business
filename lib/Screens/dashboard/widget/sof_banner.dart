@@ -5,8 +5,11 @@ import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 
+import '../../../translation/dyn_text.dart';
+
 class SofBanner extends StatelessWidget {
   const SofBanner({super.key, required this.text, this.onTap});
+
   final String text;
   final VoidCallback? onTap;
 
@@ -14,14 +17,14 @@ class SofBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap ??
-              () => Navigator.pushNamedAndRemoveUntil(
+          () => Navigator.pushNamedAndRemoveUntil(
               context, 'profileScreen', (route) => false),
       child: Container(
         margin: const EdgeInsets.only(left: 16, right: 16, top: 12),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(52.58),
-          color: CustomColor.errorColor.withOpacity(0.2),
+          color: CustomColor.errorColor.withValues(alpha:0.2),
           border: Border.all(color: CustomColor.whiteColor, width: 2),
         ),
         child: Row(
@@ -44,7 +47,7 @@ class SofBanner extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.only(right: 8),
-                child: Text(
+                child: DynText(
                   text,
                   textAlign: TextAlign.left,
                   style: GoogleFonts.inter(

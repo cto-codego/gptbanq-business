@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:gptbanqbusiness/Models/user_model.dart';
-import 'package:gptbanqbusiness/constant_string/constant_strings.dart';
 import 'package:gptbanqbusiness/utils/secure_st_manager.dart';
+import 'package:gptbanqbusiness/utils/strings.dart';
 import 'package:flutter/material.dart';
 
 class UserDataManager {
@@ -15,9 +15,7 @@ class UserDataManager {
   UserDataManager._internal();
 
   void saveUserId(String userId) async {
-    SecureSt()
-        .getInstance()
-        .write(key: ConstantStrings.USER_ID_KEY, value: userId);
+    SecureSt().getInstance().write(key: Strings.USER_ID_KEY, value: userId);
   }
 
   void savechatid(String chatid) async {
@@ -31,33 +29,29 @@ class UserDataManager {
 
   Future<String> getUserId() async {
     String? userId =
-        await SecureSt().getInstance().read(key: ConstantStrings.USER_ID_KEY) ??
-            '';
+        await SecureSt().getInstance().read(key: Strings.USER_ID_KEY) ?? '';
     return userId;
   }
 
   void saveMobileNumber(String mobileNumber) async {
     SecureSt()
         .getInstance()
-        .write(key: ConstantStrings.MOBILE_NUMBER_KEY, value: mobileNumber);
+        .write(key: Strings.MOBILE_NUMBER_KEY, value: mobileNumber);
   }
 
   Future<String> getMobileNumber() async {
-    String? mobileNumber = await SecureSt()
-        .getInstance()
-        .read(key: ConstantStrings.MOBILE_NUMBER_KEY);
+    String? mobileNumber =
+        await SecureSt().getInstance().read(key: Strings.MOBILE_NUMBER_KEY);
     return mobileNumber!;
   }
 
   void saveToken(String token) async {
-    SecureSt()
-        .getInstance()
-        .write(key: ConstantStrings.USER_ID_TOKEN, value: token);
+    SecureSt().getInstance().write(key: Strings.USER_ID_TOKEN, value: token);
   }
 
   Future<String> getToken() async {
     String? token =
-    await SecureSt().getInstance().read(key: ConstantStrings.USER_ID_TOKEN);
+        await SecureSt().getInstance().read(key: Strings.USER_ID_TOKEN);
     return token!;
   }
 
@@ -72,38 +66,38 @@ class UserDataManager {
   }
 
   void savePin(String token) async {
-    SecureSt().getInstance().write(key: ConstantStrings.PINK_KEY, value: token);
+    SecureSt().getInstance().write(key: Strings.PINK_KEY, value: token);
   }
 
   Future<String> getPin() async {
-    String? pin =
-    await SecureSt().getInstance().read(key: ConstantStrings.PINK_KEY);
+    String? pin = await SecureSt().getInstance().read(key: Strings.PINK_KEY);
     return pin!;
   }
 
   void saveIsUsingBiometricAuth(String isUsingBiometricAuth) async {
-    SecureSt().getInstance().write(
-        key: ConstantStrings.USING_BIOMETRIC_AUTH, value: isUsingBiometricAuth);
+    SecureSt()
+        .getInstance()
+        .write(key: Strings.USING_BIOMETRIC_AUTH, value: isUsingBiometricAuth);
   }
 
   Future<String> getIsUsingBiometricAuth() async {
     String usingBiometricAuth = await SecureSt()
-        .getInstance()
-        .read(key: ConstantStrings.USING_BIOMETRIC_AUTH) ??
+            .getInstance()
+            .read(key: Strings.USING_BIOMETRIC_AUTH) ??
         '';
     return usingBiometricAuth;
   }
 
   void saveMobileNumberCountryId(String mobileNumberCountryId) async {
     SecureSt().getInstance().write(
-        key: ConstantStrings.MOBILE_NUMBER_COUNTRY_ID_KEY,
+        key: Strings.MOBILE_NUMBER_COUNTRY_ID_KEY,
         value: mobileNumberCountryId);
   }
 
   Future<String> getMobileNumberCountryId() async {
     String? mobileNumberCountryId = await SecureSt()
         .getInstance()
-        .read(key: ConstantStrings.MOBILE_NUMBER_COUNTRY_ID_KEY);
+        .read(key: Strings.MOBILE_NUMBER_COUNTRY_ID_KEY);
     return mobileNumberCountryId!;
   }
 
@@ -817,19 +811,16 @@ class UserDataManager {
   }
 
   Future<String> getLongData() async {
-    String data =
-        await SecureSt().getInstance().read(key: 'long') ?? '';
+    String data = await SecureSt().getInstance().read(key: 'long') ?? '';
     return data;
   }
-
 
   void setLetDataSave(String let) async {
     SecureSt().getInstance().write(key: 'let', value: let);
   }
 
   Future<String> getLetData() async {
-    String data =
-        await SecureSt().getInstance().read(key: 'let') ?? '';
+    String data = await SecureSt().getInstance().read(key: 'let') ?? '';
     return data;
   }
 
@@ -844,14 +835,24 @@ class UserDataManager {
   }
 
 
+  Future<void> defaultLanguageSave(String language) async {
+    SecureSt().getInstance().write(key: 'language', value: language);
+  }
+
+  Future<String> getDefaultLanguage() async {
+    String language =
+        await SecureSt().getInstance().read(key: 'language') ?? 'en';
+    return language;
+  }
+
   Future<void> clearUserSessionData() async {
     final storage = SecureSt().getInstance();
 
     final keysToDelete = [
-      ConstantStrings.USER_ID_KEY,
-      ConstantStrings.USER_ID_TOKEN,
-      ConstantStrings.MOBILE_NUMBER_KEY,
-      ConstantStrings.PINK_KEY,
+      Strings.USER_ID_KEY,
+      Strings.USER_ID_TOKEN,
+      Strings.MOBILE_NUMBER_KEY,
+      Strings.PINK_KEY,
       'chatid',
       'fixedImei',
       'username',

@@ -1,17 +1,18 @@
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/input_textform.dart';
+import 'package:gptbanqbusiness/keys/User.dart';
+import 'package:gptbanqbusiness/widgets/input_fields/input_textform.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../Config/bloc/app_respotary.dart';
 import '../../../Models/base_model.dart';
-import '../../../cutom_weidget/cutom_progress_bar.dart';
-import '../../../cutom_weidget/select_funds.dart';
+import '../../../translation/dyn_text.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
+import '../../../widgets/select_funds.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../utils/custom_style.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../utils/input_fields/tax_country_selector_widget.dart';
-import '../../../utils/strings.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
 import '../../../widgets/toast/custom_toast.dart';
@@ -31,9 +32,9 @@ class _SignupUserInfoPage3ScreenState extends State<SignupUserInfoPage3Screen> {
   final TextEditingController _taxCountry = TextEditingController();
   final TextEditingController _taxNumberController = TextEditingController();
   final TextEditingController _sourceOfFundsController =
-  TextEditingController();
+      TextEditingController();
   final TextEditingController _purposeOfAccountController =
-  TextEditingController();
+      TextEditingController();
 
   bool active = false;
 
@@ -44,12 +45,13 @@ class _SignupUserInfoPage3ScreenState extends State<SignupUserInfoPage3Screen> {
   void initState() {
     _signupUserInfoPage3Key.currentState?.validate();
     super.initState();
-
     _signupBloc.add(incomesourceEvent());
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       resizeToAvoidBottomInset: true,
@@ -63,7 +65,7 @@ class _SignupUserInfoPage3ScreenState extends State<SignupUserInfoPage3Screen> {
                 context, 'kycWelcomeScreen', (route) => false);
           } else if (state.signUpResponseModel?.status == 0) {
             CustomToast.showError(
-                context, "Sorry!", state.signUpResponseModel!.message!);
+                context, t.sorryTitle, state.signUpResponseModel!.message!);
           }
         },
         child: BlocBuilder(
@@ -84,17 +86,17 @@ class _SignupUserInfoPage3ScreenState extends State<SignupUserInfoPage3Screen> {
                         children: [
                           DefaultBackButtonWidget(
                               onTap: () => Navigator.pop(context)),
-                          Text("Step 3/3",
-                              style: CustomStyle.loginSubTitleStyle),
+                          DynText(
+                            t.stepCounter(3, 3),
+                            style: CustomStyle.loginSubTitleStyle,
+                          ),
                         ],
                       ),
                       const SizedBox(height: 15),
-                      Text(Strings.signUpTitleStep3,
+                      DynText(t.signUpTitleStep3,
                           style: CustomStyle.loginTitleStyle),
-                      Text(Strings.signUpSubTitleStep3,
+                      DynText(t.signUpSubTitleStep3,
                           style: CustomStyle.loginSubTitleStyle),
-
-                      // Expanded must be here
                       Expanded(
                         child: Form(
                           key: _signupUserInfoPage3Key,
@@ -103,19 +105,18 @@ class _SignupUserInfoPage3ScreenState extends State<SignupUserInfoPage3Screen> {
                             children: [
                               TextCountrySelectorWidget(
                                 controller: _taxCountry,
-                                hint: 'Select Country',
-                                label: 'Country',
+                                hint: t.commonSelectCountry,
+                                label: t.countryTitle,
                                 nationality: true,
                                 listitems: BaseModel.availableCountriesList,
-                                selectString: 'Select Country',
+                                selectString: t.commonSelectCountry,
                                 onCountrySelected: (value) {},
                                 appRepo: appRespo,
                               ),
                               InputTextCustom(
                                 controller: _taxNumberController,
-                                hint: 'Tax Number',
-                                label:
-                                'Tax number (If you don\'t have write "N/A")',
+                                hint: t.taxNumberHint,
+                                label: t.taxNumberTitle,
                                 isEmail: false,
                                 isPassword: false,
                                 onChanged: () {
@@ -127,16 +128,16 @@ class _SignupUserInfoPage3ScreenState extends State<SignupUserInfoPage3Screen> {
                               ),
                               InputSelectFunds(
                                 controller: _sourceOfFundsController,
-                                hint: 'Source of funds',
-                                label: 'Source of funds',
+                                hint: t.sourceOfFundsHint,
+                                label: t.sourceOfFundsTitle,
                                 listItems:
-                                state.incomeModel?.incomeSource ?? const [],
-                                selectString: 'Source of funds',
+                                    state.incomeModel?.incomeSource ?? const [],
+                                selectString: t.sourceOfFundsHint,
                               ),
                               InputTextCustom(
                                 controller: _purposeOfAccountController,
-                                hint: 'Why you opening this account ?',
-                                label: 'purpose of account',
+                                hint: t.purposeOfAccountHint,
+                                label: t.purposeOfAccountTitle,
                                 isEmail: false,
                                 isPassword: false,
                                 onChanged: () {
@@ -148,7 +149,7 @@ class _SignupUserInfoPage3ScreenState extends State<SignupUserInfoPage3Screen> {
                               ),
                               Padding(
                                 padding:
-                                const EdgeInsets.symmetric(vertical: 20),
+                                    const EdgeInsets.symmetric(vertical: 20),
                                 child: PrimaryButtonWidget(
                                   onPressed: () {
                                     if (_signupUserInfoPage3Key.currentState!
@@ -163,7 +164,7 @@ class _SignupUserInfoPage3ScreenState extends State<SignupUserInfoPage3Screen> {
                                           .add(SignupPersonalDataEvent());
                                     }
                                   },
-                                  buttonText: 'Continue',
+                                  buttonText: t.commonContinue,
                                 ),
                               ),
                             ],

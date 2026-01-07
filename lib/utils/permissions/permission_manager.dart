@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mobile_operator_info/mobile_operator_info.dart';
+
+// import 'package:mobile_operator_info/mobile_operator_info.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:battery_plus/battery_plus.dart';
@@ -15,6 +17,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:dart_ipify/dart_ipify.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
 import '../assets.dart';
@@ -404,7 +407,7 @@ class _PermissionBottomSheetState extends State<_PermissionBottomSheet> {
                 ),
                 Expanded(
                   child: Center(
-                    child: Text(
+                    child: DynText(
                       'Manage Permissions',
                       style: GoogleFonts.inter(
                         fontSize: 18,
@@ -451,7 +454,7 @@ class _PermissionBottomSheetState extends State<_PermissionBottomSheet> {
     String permissionKey,
   ) {
     return ListTile(
-      title: Text(
+      title: DynText(
         title,
         style: GoogleFonts.inter(
           fontSize: 14,
@@ -459,7 +462,7 @@ class _PermissionBottomSheetState extends State<_PermissionBottomSheet> {
           color: CustomColor.black,
         ),
       ),
-      subtitle: Text(
+      subtitle: DynText(
         subtitle,
         style: GoogleFonts.inter(
           fontSize: 12,
@@ -469,9 +472,9 @@ class _PermissionBottomSheetState extends State<_PermissionBottomSheet> {
       ),
       trailing: Switch(
         activeThumbColor: CustomColor.primaryColor,
-        activeTrackColor: CustomColor.primaryColor.withOpacity(0.2),
-        inactiveTrackColor: CustomColor.black.withOpacity(0.2),
-        inactiveThumbColor: CustomColor.black.withOpacity(0.5),
+        activeTrackColor: CustomColor.primaryColor.withValues(alpha:0.2),
+        inactiveTrackColor: CustomColor.black.withValues(alpha:0.2),
+        inactiveThumbColor: CustomColor.black.withValues(alpha:0.5),
         value: _permissionStates[permissionKey] ?? false,
         onChanged: (value) {
           setState(() => _permissionStates[permissionKey] = value);

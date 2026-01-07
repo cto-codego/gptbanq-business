@@ -4,13 +4,16 @@ import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+ 
+ 
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../../../keys/User.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/custom_floating_action_button.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/toast/custom_toast.dart';
 import '../checkpos_screen.dart';
 
@@ -131,7 +134,7 @@ class _PosDashboardScreenState extends State<PosDashboardScreen> {
     return Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.only(top: 20),
-      child: Text(
+      child: DynText(
         'Pos Dashboard',
         style: GoogleFonts.inter(
             color: CustomColor.black,
@@ -193,7 +196,7 @@ class PosPlanCardWidget extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        DynText(
                           planName ?? '',
                           style: GoogleFonts.inter(
                             color: CustomColor.black,
@@ -204,7 +207,7 @@ class PosPlanCardWidget extends StatelessWidget {
                         ),
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 2),
-                          child: Text(
+                          child: DynText(
                             '$title',
                             style: GoogleFonts.inter(
                               color: CustomColor.black.withOpacity(0.8),
@@ -218,7 +221,7 @@ class PosPlanCardWidget extends StatelessWidget {
                         ),
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 2),
-                          child: Text(
+                          child: DynText(
                             '$subTitle',
                             textAlign: TextAlign.left,
                             overflow: TextOverflow.ellipsis,

@@ -20,10 +20,9 @@ import 'package:page_transition/page_transition.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../constant_string/User.dart';
-import '../../cutom_weidget/cutom_progress_bar.dart';
-import '../../cutom_weidget/notification_pop.dart';
-import '../../cutom_weidget/trx_biometric_confirmation_popup.dart';
+import '../../keys/User.dart';
+import '../../l10n/app_localizations.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/custom_scroll_behavior.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../utils/location_serveci.dart';
@@ -32,29 +31,25 @@ import '../../utils/user_data_manager.dart';
 import '../../utils/webview_screen.dart';
 import '../../widgets/buttons/custom_circle_button_widget.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
-import '../../widgets/buttons/primary_button_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/main/hub_popup_content.dart';
 import '../../widgets/main/iban_container_widget.dart';
 import '../../widgets/main/swift_transaction_details_widget.dart';
 import '../../widgets/main/transaction_card_widget.dart';
 import '../../widgets/main/transaction_details_widget.dart';
+import '../../widgets/notification_pop.dart';
 import '../../widgets/toast/custom_dialog_widget.dart';
 import '../../widgets/toast/default_custom_dialog_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
+import '../../widgets/trx_biometric_confirmation_popup.dart';
 import '../Profile_screen/Profile_screen.dart';
 import '../Profile_screen/bloc/profile_bloc.dart';
 import '../investment/cdg_masternode/cdg_investment_dashboard_screen.dart';
 import '../no_network_connection/updateapp_screen.dart';
 import 'bloc/dashboard_bloc.dart';
 import 'deposit_screen.dart';
-import 'widget/balance_card.dart';
-import 'widget/cdg_banner.dart';
-import 'widget/dashboard_appbar.dart';
 import 'widget/iban_status_checking_screen.dart';
 import 'widget/notification_carousel_section_widget.dart';
-import 'widget/quick_actions_row.dart';
-import 'widget/sof_banner.dart';
-import 'widget/three_ds_banner.dart';
 import 'widget/ticket_banner.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -186,6 +181,8 @@ class _DashboardScreenState extends State<DashboardScreen>
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return User.isIban == 0
         ? IbanStatusCheckingScreen()
         : Scaffold(
@@ -274,7 +271,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                             enableDrag: true,
                             isScrollControlled: true,
                             backgroundColor: Colors.transparent,
-                            barrierColor: Colors.black.withOpacity(0.7),
+                            barrierColor: Colors.black.withValues(alpha:0.7),
                             useRootNavigator: true,
                             builder: (context) {
                               var data =
@@ -314,7 +311,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                             enableDrag: true,
                             isScrollControlled: true,
                             backgroundColor: Colors.transparent,
-                            barrierColor: Colors.black.withOpacity(0.7),
+                            barrierColor: Colors.black.withValues(alpha:0.7),
                             useRootNavigator: true,
                             builder: (context) {
                               var data =
@@ -366,17 +363,17 @@ class _DashboardScreenState extends State<DashboardScreen>
                     if (state.statusModel?.status == 0) {
                       CustomDialogWidget.showErrorDialog(
                           context: context,
-                          title: "Sorry",
+                          title: t.sorryTitle,
                           subTitle: state.statusModel!.message!,
-                          btnOkText: 'Ok');
+                          btnOkText: t.ok);
                     }
 
                     if (state.transactionApprovedModel?.status == 1) {
                       CustomDialogWidget.showSuccessDialog(
                           context: context,
-                          title: "Hey!",
+                          title: t.heyTitle,
                           subTitle: state.transactionApprovedModel!.message!,
-                          btnOkText: 'Ok');
+                          btnOkText: t.ok);
                     }
 
                     //iban list
@@ -388,7 +385,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                           enableDrag: true,
                           isScrollControlled: true,
                           backgroundColor: Colors.transparent,
-                          barrierColor: Colors.black.withOpacity(0.7),
+                          barrierColor: Colors.black.withValues(alpha:0.7),
                           useRootNavigator: true,
                           builder: (context) {
                             return Container(
@@ -426,10 +423,10 @@ class _DashboardScreenState extends State<DashboardScreen>
                                             ),
                                             const SizedBox(width: 12),
                                             Expanded(
-                                              child: Text(
+                                              child: DynText(
                                                 User.isWallet == 0
-                                                    ? "IBAN Accounts"
-                                                    : "Your Accounts",
+                                                    ? t.ibanAccountsTitle
+                                                    : t.yourAccountsTitle,
                                                 textAlign: TextAlign.center,
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
@@ -489,10 +486,10 @@ class _DashboardScreenState extends State<DashboardScreen>
 
                                               CustomToast.showSuccess(
                                                 context,
-                                                'success',
+                                                t.success,
                                                 User.isWallet == 0
-                                                    ? "IBAN number copied"
-                                                    : "Account number copied",
+                                                    ? t.ibanCopied
+                                                    : t.accountCopied,
                                               );
                                             },
                                             onTapBicCopy: () async {
@@ -504,8 +501,8 @@ class _DashboardScreenState extends State<DashboardScreen>
 
                                               CustomToast.showSuccess(
                                                 context,
-                                                'success',
-                                                "BIC number copied",
+                                                t.success,
+                                                t.bicCopied,
                                               );
                                             },
                                           );
@@ -550,10 +547,10 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                 color: CustomColor.whiteColor,
                                               ),
                                             ),
-                                            Text(
+                                            DynText(
                                               User.isWallet == 0
-                                                  ? "Create new IBAN account"
-                                                  : "Create new Account",
+                                                  ? t.createNewIban
+                                                  : t.createNewAccount,
                                               style: GoogleFonts.inter(
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 14,
@@ -589,7 +586,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                     }
 
                     if (state.convertCurrencyListModel?.status == 0) {
-                      CustomToast.showError(context, "Sorry!",
+                      CustomToast.showError(context, t.sorryTitle,
                           state.convertCurrencyListModel!.message!);
                     }
 
@@ -597,7 +594,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                       Navigator.pushNamedAndRemoveUntil(context,
                           'walletTransferDashboardScreen', (route) => false);
                     } else if (state.walletTransferIbanListModel?.status == 0) {
-                      CustomToast.showError(context, "Sorry!",
+                      CustomToast.showError(context, t.sorryTitle,
                           state.walletTransferIbanListModel!.message!);
                     }
                   },
@@ -672,7 +669,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                       padding:
                                                           const EdgeInsets.only(
                                                               bottom: 12),
-                                                      child: Text(
+                                                      child: DynText(
                                                         'YOUR BALANCE',
                                                         style:
                                                             GoogleFonts.inter(
@@ -739,7 +736,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                                   .center,
                                                           children: [
                                                             Expanded(
-                                                              child: Text(
+                                                              child: DynText(
                                                                 "${state.dashboardModel?.accountLabel}: ${state.dashboardModel?.iban ?? 'N/A'}",
                                                                 style:
                                                                     GoogleFonts
@@ -893,7 +890,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                   //       borderRadius:
                                   //           BorderRadius.circular(52.58),
                                   //       color: const Color(0xFF007BFF)
-                                  //           .withOpacity(0.1),
+                                  //           .withValues(alpha:0.1),
                                   //       // Blue tint background
                                   //       border: Border.all(
                                   //           color: CustomColor.whiteColor,
@@ -925,7 +922,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                   //           child: Padding(
                                   //             padding: const EdgeInsets.only(
                                   //                 right: 8),
-                                  //             child: Text(
+                                  //             child: DynText(
                                   //               "This is emergency notification, please confirm the action.",
                                   //               textAlign: TextAlign.left,
                                   //               style: GoogleFonts.inter(
@@ -954,7 +951,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                                       onCloseNotification: (notifId) {
                                         _dashboardBloc.add(
                                           UpdateNotificationEvent(
-                                              notificationId: notifId.toString()),
+                                              notificationId:
+                                                  notifId.toString()),
                                         );
                                       },
                                       btnOkOnPressed: () {
@@ -1027,7 +1025,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                             borderRadius:
                                                 BorderRadius.circular(52.58),
                                             color: CustomColor.green
-                                                .withOpacity(0.2),
+                                                .withValues(alpha:0.2),
                                             border: Border.all(
                                                 color: CustomColor.whiteColor,
                                                 width: 2)),
@@ -1062,7 +1060,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                 child: Padding(
                                                   padding:
                                                       EdgeInsets.only(right: 8),
-                                                  child: Text(
+                                                  child: DynText(
                                                     state.dashboardModel!
                                                         .cdgText!,
                                                     textAlign: TextAlign.left,
@@ -1104,7 +1102,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                             borderRadius:
                                                 BorderRadius.circular(52.58),
                                             color: CustomColor.errorColor
-                                                .withOpacity(0.2),
+                                                .withValues(alpha:0.2),
                                             border: Border.all(
                                                 color: CustomColor.whiteColor,
                                                 width: 2)),
@@ -1132,7 +1130,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                               child: Padding(
                                                 padding:
                                                     EdgeInsets.only(right: 8),
-                                                child: Text(
+                                                child: DynText(
                                                   label!,
                                                   textAlign: TextAlign.left,
                                                   style: GoogleFonts.inter(
@@ -1184,15 +1182,14 @@ class _DashboardScreenState extends State<DashboardScreen>
                                               vertical: 10),
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 20),
-                                          child: Text(
+                                          child: DynText(
                                             state.dashboardModel?.the3Dsconf!
                                                     .body
                                                     .toString() ??
                                                 "",
                                             textAlign: TextAlign.center,
-                                            style: const TextStyle(
+                                            style: GoogleFonts.inter(
                                               color: Color(0xFFFF6B00),
-                                              fontFamily: 'Poppins',
                                               fontSize: 16,
                                               fontWeight: FontWeight.bold,
                                             ),
@@ -1222,7 +1219,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                             mainAxisAlignment:
                                                 MainAxisAlignment.spaceBetween,
                                             children: [
-                                              Text(
+                                              DynText(
                                                 "Transactions",
                                                 style: GoogleFonts.inter(
                                                   fontSize: 14,
@@ -1238,7 +1235,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                           'transactionScreen',
                                                           (route) => true);
                                                 },
-                                                child: Text(
+                                                child: DynText(
                                                   "Export PDF",
                                                   style: GoogleFonts.inter(
                                                     fontSize: 12,
@@ -1265,11 +1262,11 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                     imageType: 'svg',
                                                     height: 130,
                                                   ),
-                                                  Text(
+                                                  DynText(
                                                     "No Transaction",
                                                     style: GoogleFonts.inter(
                                                       color: CustomColor.black
-                                                          .withOpacity(0.6),
+                                                          .withValues(alpha:0.6),
                                                       fontWeight:
                                                           FontWeight.w500,
                                                       fontSize: 14,
@@ -1478,9 +1475,9 @@ class _DashboardScreenState extends State<DashboardScreen>
                 ),
               ),
               child: ClipOval(
-                child: profileImage != null && profileImage!.isNotEmpty
+                child: profileImage != null && profileImage.isNotEmpty
                     ? Image.network(
-                        profileImage!,
+                        profileImage,
                         fit: BoxFit.cover,
                         height: 48,
                         width: 48,
@@ -1540,7 +1537,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.07),
+                        color: Colors.black.withValues(alpha:0.07),
                         // Shadow color with 7% opacity
                         blurRadius: 6.0,
                         // Blur radius for the shadow
@@ -1680,24 +1677,8 @@ class _DashboardScreenState extends State<DashboardScreen>
             {
               final userDeviceInfo = UserDataManager().getUserDeviceInfo();
 
-              if (userDeviceInfo != null) {
-                _dashboardBloc.add(DeviceInfoEvent());
-              } else {
-                PermissionManager.checkAndRequestPermissions(
-                  context,
-                  onDataCollected: (jsonData) {
-                    debugPrint(
-                        'Collected JSON data in AnotherScreen: $jsonData');
-                    UserDataManager().userDeviceInfoSave(jsonData.toString());
-                  },
-                ).then((_) {
-                  _dashboardBloc.add(DeviceInfoEvent());
-                }).catchError((e) {
-                  debugPrint('Device info collection failed: $e');
-                  _dashboardBloc.add(DashboarddataEvent());
-                });
-              }
-              break;
+              _dashboardBloc.add(DeviceInfoEvent());
+                          break;
             }
 
           case 'current-location':
@@ -1849,13 +1830,12 @@ class _DashboardScreenState extends State<DashboardScreen>
                             child: ListView(
                               children: [
                                 const SizedBox(height: 20),
-                                Text(
+                                DynText(
                                   message.notification!.title!,
-                                  style: const TextStyle(
+                                  style: GoogleFonts.inter(
                                     fontSize: 18,
                                     color: Colors.black,
                                     fontWeight: FontWeight.w600,
-                                    fontFamily: 'pop',
                                   ),
                                   textAlign: TextAlign.center,
                                 ),
@@ -1878,14 +1858,13 @@ class _DashboardScreenState extends State<DashboardScreen>
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       const SizedBox(height: 20),
-                                      Text(
+                                      DynText(
                                         message.notification!.body!,
                                         textAlign: TextAlign.center,
-                                        style: const TextStyle(
+                                        style: GoogleFonts.inter(
                                           fontSize: 14,
                                           color: Colors.black,
                                           fontWeight: FontWeight.w500,
-                                          fontFamily: 'pop',
                                         ),
                                       ),
                                       const SizedBox(
@@ -1923,12 +1902,11 @@ class _DashboardScreenState extends State<DashboardScreen>
                                         elevation: 0,
                                         shadowColor: Colors.transparent,
                                         minimumSize: const Size.fromHeight(50)),
-                                    child: const Text(
+                                    child: DynText(
                                       "Confirm",
-                                      style: TextStyle(
+                                      style: GoogleFonts.inter(
                                           color: Colors.white,
                                           fontSize: 16,
-                                          fontFamily: 'pop',
                                           fontWeight: FontWeight.w600),
                                     ),
                                   ),
@@ -1947,13 +1925,12 @@ class _DashboardScreenState extends State<DashboardScreen>
                                     alignment: Alignment.center,
                                     width: double.infinity,
                                     height: 40,
-                                    child: Text(
+                                    child: DynText(
                                       'Cancel',
-                                      style: TextStyle(
-                                        color: Colors.black.withOpacity(0.7),
+                                      style: GoogleFonts.inter(
+                                        color: Colors.black.withValues(alpha:0.7),
                                         fontSize: 16,
                                         decoration: TextDecoration.underline,
-                                        fontFamily: 'pop',
                                       ),
                                     ),
                                   ),
@@ -1973,7 +1950,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         barrierDismissible: true,
         barrierLabel:
             MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
+        barrierColor: Colors.black.withValues(alpha:0.1),
         transitionDuration: const Duration(milliseconds: 0),
       );
     } catch (e) {
@@ -2006,13 +1983,12 @@ class _DashboardScreenState extends State<DashboardScreen>
                             child: ListView(
                               children: [
                                 const SizedBox(height: 20),
-                                Text(
+                                DynText(
                                   message.notification!.title!,
-                                  style: const TextStyle(
+                                  style: GoogleFonts.inter(
                                     fontSize: 18,
                                     color: Colors.black,
                                     fontWeight: FontWeight.w600,
-                                    fontFamily: 'pop',
                                   ),
                                   textAlign: TextAlign.center,
                                 ),
@@ -2035,14 +2011,13 @@ class _DashboardScreenState extends State<DashboardScreen>
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       const SizedBox(height: 20),
-                                      Text(
+                                      DynText(
                                         message.notification!.body!,
                                         textAlign: TextAlign.center,
-                                        style: const TextStyle(
+                                        style: GoogleFonts.inter(
                                           fontSize: 14,
                                           color: Colors.black,
                                           fontWeight: FontWeight.w500,
-                                          fontFamily: 'pop',
                                         ),
                                       ),
                                       const SizedBox(
@@ -2080,12 +2055,11 @@ class _DashboardScreenState extends State<DashboardScreen>
                                         elevation: 0,
                                         shadowColor: Colors.transparent,
                                         minimumSize: const Size.fromHeight(50)),
-                                    child: const Text(
+                                    child: DynText(
                                       "Confirm",
-                                      style: TextStyle(
+                                      style: GoogleFonts.inter(
                                           color: Colors.white,
                                           fontSize: 16,
-                                          fontFamily: 'pop',
                                           fontWeight: FontWeight.w600),
                                     ),
                                   ),
@@ -2104,13 +2078,12 @@ class _DashboardScreenState extends State<DashboardScreen>
                                     alignment: Alignment.center,
                                     width: double.infinity,
                                     height: 40,
-                                    child: Text(
+                                    child: DynText(
                                       'Cancel',
-                                      style: TextStyle(
-                                        color: Colors.black.withOpacity(0.7),
+                                      style: GoogleFonts.inter(
+                                        color: Colors.black.withValues(alpha:0.7),
                                         fontSize: 16,
                                         decoration: TextDecoration.underline,
-                                        fontFamily: 'pop',
                                       ),
                                     ),
                                   ),
@@ -2130,7 +2103,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         barrierDismissible: true,
         barrierLabel:
             MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
+        barrierColor: Colors.black.withValues(alpha:0.1),
         transitionDuration: const Duration(milliseconds: 0),
       );
     } catch (e) {
@@ -2163,13 +2136,12 @@ class _DashboardScreenState extends State<DashboardScreen>
                             child: ListView(
                               children: [
                                 const SizedBox(height: 20),
-                                Text(
+                                DynText(
                                   message.notification!.title!,
-                                  style: const TextStyle(
+                                  style: GoogleFonts.inter(
                                     fontSize: 18,
                                     color: Colors.black,
                                     fontWeight: FontWeight.w600,
-                                    fontFamily: 'pop',
                                   ),
                                   textAlign: TextAlign.center,
                                 ),
@@ -2192,14 +2164,13 @@ class _DashboardScreenState extends State<DashboardScreen>
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       const SizedBox(height: 20),
-                                      Text(
+                                      DynText(
                                         message.notification!.body!,
                                         textAlign: TextAlign.center,
-                                        style: const TextStyle(
+                                        style: GoogleFonts.inter(
                                           fontSize: 14,
                                           color: Colors.black,
                                           fontWeight: FontWeight.w500,
-                                          fontFamily: 'pop',
                                         ),
                                       ),
                                       const SizedBox(
@@ -2236,12 +2207,11 @@ class _DashboardScreenState extends State<DashboardScreen>
                                         elevation: 0,
                                         shadowColor: Colors.transparent,
                                         minimumSize: const Size.fromHeight(50)),
-                                    child: const Text(
+                                    child: DynText(
                                       "Confirm",
-                                      style: TextStyle(
+                                      style: GoogleFonts.inter(
                                           color: Colors.white,
                                           fontSize: 16,
-                                          fontFamily: 'pop',
                                           fontWeight: FontWeight.w600),
                                     ),
                                   ),
@@ -2260,13 +2230,12 @@ class _DashboardScreenState extends State<DashboardScreen>
                                     alignment: Alignment.center,
                                     width: double.infinity,
                                     height: 40,
-                                    child: Text(
+                                    child: DynText(
                                       'Cancel',
-                                      style: TextStyle(
-                                        color: Colors.black.withOpacity(0.7),
+                                      style: GoogleFonts.inter(
+                                        color: Colors.black.withValues(alpha:0.7),
                                         fontSize: 16,
                                         decoration: TextDecoration.underline,
-                                        fontFamily: 'pop',
                                       ),
                                     ),
                                   ),
@@ -2286,7 +2255,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         barrierDismissible: true,
         barrierLabel:
             MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
+        barrierColor: Colors.black.withValues(alpha:0.1),
         transitionDuration: const Duration(milliseconds: 0),
       );
     } catch (e) {
@@ -2354,13 +2323,12 @@ class _DashboardScreenState extends State<DashboardScreen>
                             child: ListView(
                               children: [
                                 const SizedBox(height: 20),
-                                Text(
+                                DynText(
                                   message.notification!.title!,
-                                  style: const TextStyle(
+                                  style: GoogleFonts.inter(
                                     fontSize: 18,
                                     color: Colors.black,
                                     fontWeight: FontWeight.w600,
-                                    fontFamily: 'pop',
                                   ),
                                   textAlign: TextAlign.center,
                                 ),
@@ -2383,14 +2351,13 @@ class _DashboardScreenState extends State<DashboardScreen>
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       const SizedBox(height: 20),
-                                      Text(
+                                      DynText(
                                         message.notification!.body!,
                                         textAlign: TextAlign.center,
-                                        style: const TextStyle(
+                                        style: GoogleFonts.inter(
                                           fontSize: 14,
                                           color: Colors.black,
                                           fontWeight: FontWeight.w500,
-                                          fontFamily: 'pop',
                                         ),
                                       ),
                                       const SizedBox(
@@ -2428,12 +2395,11 @@ class _DashboardScreenState extends State<DashboardScreen>
                                         elevation: 0,
                                         shadowColor: Colors.transparent,
                                         minimumSize: const Size.fromHeight(50)),
-                                    child: const Text(
+                                    child: DynText(
                                       "Confirm",
-                                      style: TextStyle(
+                                      style: GoogleFonts.inter(
                                           color: Colors.white,
                                           fontSize: 16,
-                                          fontFamily: 'pop',
                                           fontWeight: FontWeight.w600),
                                     ),
                                   ),
@@ -2452,13 +2418,12 @@ class _DashboardScreenState extends State<DashboardScreen>
                                     alignment: Alignment.center,
                                     width: double.infinity,
                                     height: 40,
-                                    child: Text(
+                                    child: DynText(
                                       'Cancel',
-                                      style: TextStyle(
-                                        color: Colors.black.withOpacity(0.7),
+                                      style: GoogleFonts.inter(
+                                        color: Colors.black.withValues(alpha:0.7),
                                         fontSize: 16,
                                         decoration: TextDecoration.underline,
-                                        fontFamily: 'pop',
                                       ),
                                     ),
                                   ),
@@ -2478,7 +2443,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         barrierDismissible: true,
         barrierLabel:
             MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
+        barrierColor: Colors.black.withValues(alpha:0.1),
         transitionDuration: const Duration(milliseconds: 0),
       );
     } catch (e) {
@@ -2518,7 +2483,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         enableDrag: true,
         isScrollControlled: true,
         backgroundColor: Colors.white,
-        barrierColor: Colors.black.withOpacity(0.7),
+        barrierColor: Colors.black.withValues(alpha:0.7),
         useRootNavigator: true,
         builder: (context) {
           return Container(
@@ -2552,41 +2517,38 @@ class _DashboardScreenState extends State<DashboardScreen>
                             )
                           : Image.network(image!),
                     ),
-                    Text(
+                    DynText(
                       date!,
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: const Color(0xff10245C).withOpacity(0.6),
-                          fontSize: 14,
-                          fontFamily: 'pop'),
+                      style: GoogleFonts.inter(
+                        color: const Color(0xff10245C).withValues(alpha:0.6),
+                        fontSize: 14,
+                      ),
                     ),
-                    Text(
+                    DynText(
                       status!,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: GoogleFonts.inter(
                           color: Colors.green,
                           fontSize: 14,
-                          fontFamily: 'pop',
                           fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 5),
-                    Text(
+                    DynText(
                       title!,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: GoogleFonts.inter(
                           color: Color(0xff10245C),
                           fontSize: 15,
-                          fontFamily: 'pop',
                           fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 5),
-                    Text(
+                    DynText(
                       description!,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: GoogleFonts.inter(
                           color: Color(0xff10245C),
                           fontSize: 14,
-                          fontFamily: 'pop',
                           fontWeight: FontWeight.w500),
                     ),
                     const SizedBox(height: 25),
@@ -2594,22 +2556,22 @@ class _DashboardScreenState extends State<DashboardScreen>
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
+                        DynText(
                           'Fees',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: Color(0xff10245C),
-                              fontWeight: FontWeight.w600,
-                              fontSize: 14,
-                              fontFamily: 'pop'),
+                          style: GoogleFonts.inter(
+                            color: Color(0xff10245C),
+                            fontWeight: FontWeight.w600,
+                            fontSize: 14,
+                          ),
                         ),
-                        Text(
+                        DynText(
                           fee!,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: const Color(0xff10245C).withOpacity(0.8),
-                              fontSize: 14,
-                              fontFamily: 'pop'),
+                          style: GoogleFonts.inter(
+                            color: const Color(0xff10245C).withValues(alpha:0.8),
+                            fontSize: 14,
+                          ),
                         ),
                       ],
                     ),
@@ -2618,22 +2580,22 @@ class _DashboardScreenState extends State<DashboardScreen>
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
+                        DynText(
                           'Amount',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: Color(0xff10245C),
-                              fontWeight: FontWeight.w600,
-                              fontSize: 14,
-                              fontFamily: 'pop'),
+                          style: GoogleFonts.inter(
+                            color: Color(0xff10245C),
+                            fontWeight: FontWeight.w600,
+                            fontSize: 14,
+                          ),
                         ),
-                        Text(
+                        DynText(
                           amount!,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: const Color(0xff10245C).withOpacity(0.8),
-                              fontSize: 14,
-                              fontFamily: 'pop'),
+                          style: GoogleFonts.inter(
+                            color: const Color(0xff10245C).withValues(alpha:0.8),
+                            fontSize: 14,
+                          ),
                         ),
                       ],
                     ),

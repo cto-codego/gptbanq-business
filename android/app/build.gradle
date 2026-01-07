@@ -40,6 +40,9 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21
+
+        coreLibraryDesugaringEnabled true
+
     }
 
     kotlinOptions {
@@ -92,4 +95,6 @@ dependencies {
     implementation 'com.android.support:appcompat-v7:22.2.0'
     implementation platform("com.google.firebase:firebase-bom:32.7.3")
     implementation "com.google.firebase:firebase-analytics"
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+
 }

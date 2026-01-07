@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../l10n/app_localizations.dart';
+import '../../../translation/dyn_text.dart'; // ✅ Add this import
+
 class NoteBanner extends StatelessWidget {
   const NoteBanner({super.key, this.label, this.onTap});
 
@@ -9,6 +12,8 @@ class NoteBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // ✅ Add localization reference
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -26,15 +31,14 @@ class NoteBanner extends StatelessWidget {
             Icon(Icons.info_outline, color: Colors.orange.shade700, size: 22),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(
-                label ?? "",
+              child: DynText(
+                label ?? t.noteBannerDefaultMessage, // ✅ Use localized string
                 style: GoogleFonts.inter(
                   color: Colors.orange.shade800,
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                   height: 1.5, // 👈 Better line spacing for readability
                 ),
-                softWrap: true, // 👈 ensures text wraps
                 overflow: TextOverflow.visible, // 👈 prevents clipping
               ),
             ),

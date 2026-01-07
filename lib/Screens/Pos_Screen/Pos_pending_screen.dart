@@ -1,13 +1,14 @@
 import 'package:gptbanqbusiness/Screens/Pos_Screen/bloc/pos_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/assets.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
 import '../../widgets/custom_image_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 
 
 class PosPendingScreen extends StatefulWidget {
@@ -51,7 +52,7 @@ class _PosPendingScreenState extends State<PosPendingScreen> {
                       ),
                       Container(
                         alignment: Alignment.center,
-                        child: Text(
+                        child: DynText(
                           'POS',
                           style: GoogleFonts.inter(
                               color: CustomColor.black,
@@ -75,7 +76,7 @@ class _PosPendingScreenState extends State<PosPendingScreen> {
                               Container(
                                 alignment: Alignment.center,
                                 padding: EdgeInsets.all(8),
-                                child: Text(
+                                child: DynText(
                                   'You have already sent request.',
                                   style: GoogleFonts.inter(
                                       color: CustomColor.black,

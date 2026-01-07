@@ -3,6 +3,7 @@ import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 
 class IbanCardWidget extends StatelessWidget {
@@ -66,7 +67,7 @@ class IbanCardWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  DynText(
                     label,
                     style: GoogleFonts.inter(
                       color: CustomColor.black,
@@ -75,60 +76,59 @@ class IbanCardWidget extends StatelessWidget {
                     ),
                   ),
                   if(iban.isNotEmpty)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          InkWell(
-                            onTap: onTapIbanCopy,
-                            child: CustomImageWidget(
-                              imagePath: StaticAssets.copy,
-                              imageType: 'svg',
-                              height: 12,
-                            ),
-                          ),
-                          const SizedBox(width: 3),
-                          Expanded(
-                            child: Text(
-                              iban,
-                              overflow: TextOverflow.ellipsis, // Optional: avoid multi-line overflow
-                              style: GoogleFonts.inter(
-                                color: CustomColor.primaryTextHintColor,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ),
-                        ],
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      InkWell(
+                        onTap: onTapIbanCopy,
+                        child: CustomImageWidget(
+                          imagePath: StaticAssets.copy,
+                          imageType: 'svg',
+                          height: 12,
+                        ),
                       ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 3),
+                        child: Text(
+                          iban,
+                          style: GoogleFonts.inter(
+                            color: CustomColor.primaryTextHintColor,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                   if(bic.isNotEmpty)
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          InkWell(
-                            onTap: onTapBicCopy,
-                            child: CustomImageWidget(
-                              imagePath: StaticAssets.copy,
-                              imageType: 'svg',
-                              height: 12,
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        InkWell(
+                          onTap: onTapBicCopy,
+                          child: CustomImageWidget(
+                            imagePath: StaticAssets.copy,
+                            imageType: 'svg',
+                            height: 12,
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 3),
+                          child: Text(
+                            bic,
+                            maxLines: 2,
+                            style: GoogleFonts.inter(
+                              color: CustomColor.primaryTextHintColor,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 3),
-                            child: Text(
-                              bic,
-                              maxLines: 2,
-                              style: GoogleFonts.inter(
-                                color: CustomColor.primaryTextHintColor,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
+                  ),
                 ],
               ),
             ),

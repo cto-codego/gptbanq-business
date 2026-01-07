@@ -1,6 +1,9 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
+import '../../../l10n/app_localizations.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/assets.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/custom_image_widget.dart';
@@ -28,6 +31,8 @@ class NotificationCarouselSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // ✅ Localization reference
+
     if (!showNotification || notifications.isEmpty) {
       return const SizedBox.shrink();
     }
@@ -61,22 +66,25 @@ class NotificationCarouselSection extends StatelessWidget {
                 onTap: () {
                   CustomDialogWidget.showWarningDialog(
                     context: context,
-                    title: notification.title ?? 'Notification',
+                    title: notification.title ?? t.notificationTitle,
+                    // ✅ Localized title
                     subTitle: notification.description ?? '',
-                    btnOkText: hasUrl ? 'View' : 'Ok',
+                    btnOkText: hasUrl ? t.view : t.ok,
+                    // ✅ Localized button text
                     btnOkOnPress: btnOkOnPressed,
                   );
                 },
                 child: Container(
                   height: 96,
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
-                    color: CustomColor.primaryColor, // use your main brand color
+                    color: CustomColor.primaryColor,
+                    // use your main brand color
                     borderRadius: BorderRadius.circular(20),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.04),
+                        color: Colors.black.withValues(alpha:0.04),
                         blurRadius: 12,
                         offset: const Offset(0, 4),
                       ),
@@ -91,7 +99,7 @@ class NotificationCarouselSection extends StatelessWidget {
                           shape: BoxShape.circle,
                           color: CustomColor.notificationBellBgColor,
                         ),
-                        child: CustomImageWidget(
+                        child: const CustomImageWidget(
                           imagePath: StaticAssets.notificationBell,
                           imageType: 'svg',
                           height: 22,
@@ -104,23 +112,23 @@ class NotificationCarouselSection extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                            DynText(
                               notification.title ?? '',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: GoogleFonts.inter(
                                 color: Colors.white,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                             const SizedBox(height: 4),
-                            Text(
+                            DynText(
                               notification.description ?? '',
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                color: Colors.white.withOpacity(0.9),
+                              style: GoogleFonts.inter(
+                                color: Colors.white.withValues(alpha:0.9),
                                 fontSize: 11,
                                 fontWeight: FontWeight.w400,
                               ),
@@ -130,14 +138,6 @@ class NotificationCarouselSection extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
                       // optional close icon
-                      // InkWell(
-                      //   onTap: () => onCloseNotification(notification.id),
-                      //   child: const Icon(
-                      //     Icons.close,
-                      //     size: 18,
-                      //     color: Colors.white,
-                      //   ),
-                      // ),
                     ],
                   ),
                 ),
@@ -170,7 +170,6 @@ class NotificationCarouselSection extends StatelessWidget {
             );
           }).toList(),
         ),
-        // const SizedBox(height: 12),
       ],
     );
   }

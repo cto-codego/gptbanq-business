@@ -3,6 +3,7 @@ import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 
 @immutable
@@ -11,7 +12,7 @@ class TransactionDetailsWidget extends StatelessWidget {
       {super.key,
       required this.trxDataMode,
       required this.amount,
-      this.beneficiaryName = "",
+      required this.beneficiaryName,
       required this.transactionDate,
       required this.fee,
       required this.accountHolder,
@@ -79,7 +80,7 @@ class TransactionDetailsWidget extends StatelessWidget {
                     height: 24,
                   ),
                 ),
-                Text(
+                DynText(
                   "Details",
                   style: GoogleFonts.inter(
                     fontSize: 18,
@@ -99,7 +100,7 @@ class TransactionDetailsWidget extends StatelessWidget {
           Container(
             alignment: Alignment.center,
             padding: EdgeInsets.only(bottom: 20),
-            child: Text(
+            child: DynText(
               (trxDataMode == 'debit' ? '-' : '+') +
                   amount +
                   beneficiaryCurrency,
@@ -109,23 +110,23 @@ class TransactionDetailsWidget extends StatelessWidget {
                   fontWeight: FontWeight.w600),
             ),
           ),
-          if (fee.isNotEmpty)
-            TransactionSmallContainerWidget(
+          if(fee.isNotEmpty)
+          TransactionSmallContainerWidget(
+            child: TransactionTextRowWidget(
+              label: "Transaction Fees",
+              value: "$fee ${currency.toUpperCase()}",
+            ),
+          ),
+          if(reference.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 10, bottom: 10),
+            child: TransactionSmallContainerWidget(
               child: TransactionTextRowWidget(
-                label: "Transaction Fees",
-                value: "$fee ${currency.toUpperCase()}",
+                label: "Reference",
+                value: reference,
               ),
             ),
-          if (reference.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 10, bottom: 10),
-              child: TransactionSmallContainerWidget(
-                child: TransactionTextRowWidget(
-                  label: "Reference",
-                  value: reference,
-                ),
-              ),
-            ),
+          ),
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: TransactionSmallContainerWidget(
@@ -176,7 +177,7 @@ class TransactionDetailsWidget extends StatelessWidget {
           Container(
             alignment: Alignment.topLeft,
             padding: EdgeInsets.only(top: 10, bottom: 6),
-            child: Text(
+            child: DynText(
               "From",
               style: GoogleFonts.inter(
                   fontSize: 14,
@@ -211,7 +212,7 @@ class TransactionDetailsWidget extends StatelessWidget {
                           trxDataMode == 'credit'
                               ? beneficiaryName.substring(0, 2)
                               : accountHolder.substring(0, 2),
-                          style: const TextStyle(
+                          style: GoogleFonts.inter(
                               color: Colors.white, fontSize: 14),
                         ),
                       ),
@@ -259,7 +260,7 @@ class TransactionDetailsWidget extends StatelessWidget {
           Container(
             alignment: Alignment.topLeft,
             padding: EdgeInsets.only(top: 20, bottom: 6),
-            child: Text(
+            child: DynText(
               trxDataMode == 'credit' ? "Received" : "To",
               style: GoogleFonts.inter(
                   fontSize: 14,
@@ -366,7 +367,7 @@ class TransactionTextRowWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Text(
+        DynText(
           label,
           style: GoogleFonts.inter(
             color: CustomColor.transactionDetailsTextColor,
@@ -378,7 +379,7 @@ class TransactionTextRowWidget extends StatelessWidget {
         Expanded(
           child: InkWell(
             onTap: onTap,
-            child: Text(
+            child: DynText(
               value,
               textAlign: TextAlign.end,
               style: GoogleFonts.inter(

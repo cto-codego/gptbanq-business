@@ -1,16 +1,19 @@
 import 'package:gptbanqbusiness/Screens/Pos_Screen/crypto_gateway/store_screen.dart';
-import 'package:gptbanqbusiness/cutom_weidget/input_textform.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+ 
+ 
 import 'package:page_transition/page_transition.dart';
 
+import '../../../keys/User.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/input_fields/amount_input_field_widget.dart';
+import '../../../widgets/input_fields/input_textform.dart';
 import '../../../widgets/toast/custom_toast.dart';
 import '../bloc/pos_bloc.dart';
 
@@ -254,7 +257,7 @@ class _RemotePaymentDashboardScreenState
               );
             },
           ),
-          const Text(
+          const DynText(
             'Remote Payment',
             style: TextStyle(
                 color: Color(0xff000000),

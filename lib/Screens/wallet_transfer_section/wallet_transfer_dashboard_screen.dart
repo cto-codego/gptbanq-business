@@ -4,10 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../Config/locale_cubit.dart';
 import '../../Models/wallet_transfer/wallet_transfer_iban_list_model.dart';
-import '../../constant_string/User.dart';
-import '../../cutom_weidget/custom_keyboard.dart';
-import '../../cutom_weidget/cutom_progress_bar.dart';
+import '../../keys/User.dart';
+import '../../translation/dyn_text.dart';
+import '../../translation/dynamic_translator.dart';
+import '../../widgets/custom_keyboard.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
+import '../../l10n/app_localizations.dart';
 import '../../utils/assets.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/input_fields/custom_color.dart';
@@ -17,9 +21,7 @@ import '../../widgets/input_fields/exchange_input_field_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
 
 class WalletTransferDashboardScreen extends StatefulWidget {
-  const WalletTransferDashboardScreen({
-    super.key,
-  });
+  const WalletTransferDashboardScreen({super.key});
 
   @override
   State<WalletTransferDashboardScreen> createState() =>
@@ -53,7 +55,6 @@ class _WalletTransferDashboardScreenState
   double fromIbanBalance = 0.00;
   double toIbanBalance = 0.00;
 
-  final FocusNode _amountFocusNode = FocusNode();
   final FocusNode _receiverAmountFocusNode = FocusNode();
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _receiverAmountController =
@@ -88,6 +89,7 @@ class _WalletTransferDashboardScreenState
     required String senderIbanBalance,
     required String receiverIbanBalance,
   }) {
+    final t = AppLocalizations.of(context)!;
     try {
       final senderAmount =
           double.parse(senderIbanBalance.replaceAll(RegExp(r'[^0-9.]'), ''));
@@ -98,23 +100,26 @@ class _WalletTransferDashboardScreenState
         fromIbanBalance = senderAmount;
         toIbanBalance = receiverAmount;
         message = fromIbanBalance < toIbanBalance
-            ? "You will convert a max of ${fromIbanBalance.toStringAsFixed(2)} $senderIbanCurrency"
+            ? t.maxTransferMessage(
+                fromIbanBalance.toStringAsFixed(2), senderIbanCurrency)
             : "";
       });
     } catch (e) {
       setState(() {
-        message = "Error checking balances";
+        message = t.balanceCheckError; // "Error checking balances"
       });
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
-      body: BlocListener(
+      body: BlocListener<WalletTransferBloc, WalletTransferState>(
         bloc: _walletTransferBloc,
-        listener: (context, WalletTransferState state) async {
+        listener: (context, state) async {
           if (state.walletTransferIbanListModel?.status == 1) {
             senderIbanId =
                 state.walletTransferIbanListModel!.senderIban!.first.ibanId!;
@@ -124,40 +129,37 @@ class _WalletTransferDashboardScreenState
                 state.walletTransferIbanListModel!.senderIban!.first.balance!;
             senderIbanCurrency =
                 state.walletTransferIbanListModel!.senderIban!.first.currency!;
-
-            fromIbanBalance = double.parse(state
-                .walletTransferIbanListModel!.senderIban!.first.balance!
-                .toString());
+            fromIbanBalance = double.parse(
+              state.walletTransferIbanListModel!.senderIban!.first.balance!,
+            );
           }
 
           if (state.statusModel?.status == 1) {
             CustomToast.showSuccess(
-                context, "Hey!", state.statusModel!.message!);
+                context, t.successTitle, state.statusModel!.message!);
             Navigator.pushNamedAndRemoveUntil(
                 context, 'dashboard', (route) => false);
           } else if (state.statusModel?.status == 0) {
             CustomToast.showError(
-                context, "Sorry!", state.statusModel!.message!);
+                context, t.sorryTitle, state.statusModel!.message!);
           }
         },
-        child: BlocBuilder(
+        child: BlocBuilder<WalletTransferBloc, WalletTransferState>(
           bloc: _walletTransferBloc,
-          builder: (context, WalletTransferState state) {
+          builder: (context, state) {
             return SafeArea(
               child: ProgressHUD(
                 inAsyncCall: state.isloading,
                 child: RefreshIndicator(
                   onRefresh: _onRefresh,
                   child: Container(
-                    padding: EdgeInsets.only(
-                      top: 16,
-                    ),
+                    padding: const EdgeInsets.only(top: 16),
                     child: Column(
                       children: [
                         _appBarTextSectionWidget(),
                         Container(
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 5, vertical: 16),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 5, vertical: 16),
                           margin: const EdgeInsets.symmetric(horizontal: 16),
                           child: Column(
                             children: [
@@ -167,12 +169,14 @@ class _WalletTransferDashboardScreenState
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 12, horizontal: 16),
                                   decoration: BoxDecoration(
+                                    color: CustomColor
+                                        .transactionFromContainerColor,
+                                    borderRadius: BorderRadius.circular(12),
+                                    border: Border.all(
                                       color: CustomColor
-                                          .transactionFromContainerColor,
-                                      borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(
-                                          color: CustomColor
-                                              .dashboardProfileBorderColor)),
+                                          .dashboardProfileBorderColor,
+                                    ),
+                                  ),
                                   child: Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
@@ -181,15 +185,15 @@ class _WalletTransferDashboardScreenState
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Text(
-                                            "Transfer from",
+                                          DynText(
+                                            t.transferFrom, // "Transfer from"
                                             style: GoogleFonts.inter(
                                               color: CustomColor.black,
                                               fontWeight: FontWeight.w500,
                                               fontSize: 15,
                                             ),
                                           ),
-                                          Text(
+                                          DynText(
                                             senderIbanLabel,
                                             style: GoogleFonts.inter(
                                               color: CustomColor
@@ -208,125 +212,135 @@ class _WalletTransferDashboardScreenState
                                 Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      "Transfer to",
+                                    DynText(
+                                      t.transferTo, // "Transfer to"
                                       style: GoogleFonts.inter(
                                         color: CustomColor.black,
                                         fontWeight: FontWeight.w500,
                                         fontSize: 15,
                                       ),
                                     ),
-                                    SizedBox(
-                                      height: 10,
-                                    ),
+                                    const SizedBox(height: 10),
                                     if (state.walletTransferIbanListModel!
                                         .receiverIban!.isNotEmpty)
                                       Container(
-                                        padding: EdgeInsets.only(
-                                            left: 16,
-                                            top: 8,
-                                            right: 0,
-                                            bottom: 20),
+                                        padding: const EdgeInsets.only(
+                                          left: 16,
+                                          top: 8,
+                                          right: 0,
+                                          bottom: 20,
+                                        ),
                                         decoration: BoxDecoration(
                                           borderRadius:
                                               BorderRadius.circular(20),
                                           border: Border.all(
-                                              color: CustomColor.primaryColor,
-                                              width: 0.5),
+                                            color: CustomColor.primaryColor,
+                                            width: 0.5,
+                                          ),
                                         ),
                                         child: Column(
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
-                                            if (state
-                                                .walletTransferIbanListModel!
-                                                .receiverIban!
-                                                .isNotEmpty)
-                                              CustomCurrencySelector(
-                                                ibanController: receiverIbanId,
-                                                currencySymbol:
-                                                    receiverCurrencySymbolController,
-                                                balanceController:
-                                                    receiverBalanceCheckController,
-                                                onChanged: (value,
-                                                    receiveIbanId,
-                                                    receiverCurrencyBalance,
-                                                    receiverCurrencySymbol) {
-                                                  setState(() {
-                                                    receiverIbanId.text =
-                                                        receiveIbanId;
-                                                    _receiverCurrencyController
-                                                        .text = value;
-                                                    receiverBalanceCheckController
-                                                            .text =
-                                                        receiverCurrencyBalance; // Fixed from == to =
-                                                    receiverCurrencySymbolController
-                                                            .text =
-                                                        receiverCurrencySymbol;
-                                                  });
+                                            CustomCurrencySelector(
+                                              ibanController: receiverIbanId,
+                                              currencySymbol:
+                                                  receiverCurrencySymbolController,
+                                              balanceController:
+                                                  receiverBalanceCheckController,
+                                              onChanged: (value,
+                                                  receiveIbanId,
+                                                  receiverCurrencyBalance,
+                                                  receiverCurrencySymbol) {
+                                                setState(() {
+                                                  receiverIbanId.text =
+                                                      receiveIbanId;
+                                                  _receiverCurrencyController
+                                                      .text = value;
+                                                  receiverBalanceCheckController
+                                                          .text =
+                                                      receiverCurrencyBalance;
+                                                  receiverCurrencySymbolController
+                                                          .text =
+                                                      receiverCurrencySymbol;
+                                                });
 
-                                                  _amountController.clear();
-                                                  _receiverAmountController
-                                                      .clear();
-                                                },
-                                                currencyList: state
-                                                    .walletTransferIbanListModel!
-                                                    .receiverIban!,
+                                                _amountController.clear();
+                                                _receiverAmountController
+                                                    .clear();
+                                              },
+                                              currencyList: state
+                                                  .walletTransferIbanListModel!
+                                                  .receiverIban!,
+                                              controller:
+                                                  _receiverCurrencyController,
+                                              amountController:
+                                                  _receiverAmountController,
+                                              initialCurrency: state
+                                                  .walletTransferIbanListModel!
+                                                  .receiverIban!
+                                                  .first
+                                                  .currency!,
+                                              focusNode:
+                                                  _receiverAmountFocusNode,
+                                              textInputField:
+                                                  ExchangeInputFieldWidget(
                                                 controller:
-                                                    _receiverCurrencyController,
-                                                amountController:
                                                     _receiverAmountController,
-                                                initialCurrency: state
-                                                    .walletTransferIbanListModel!
-                                                    .receiverIban!
-                                                    .first
-                                                    .currency!,
+                                                hint: '',
+                                                autofocus: true,
                                                 focusNode:
                                                     _receiverAmountFocusNode,
-                                                textInputField:
-                                                    ExchangeInputFieldWidget(
-                                                        controller:
-                                                            _receiverAmountController,
-                                                        hint: '',
-                                                        autofocus: true,
-                                                        focusNode:
-                                                            _receiverAmountFocusNode,
-                                                        readOnly: false,
-                                                        isEmail: false,
-                                                        isPassword: false,
-                                                        keyboardType:
-                                                            TextInputType.none,
-                                                        suffixText:
-                                                            receiverCurrencySymbolController
-                                                                .text,
-                                                        onChanged: (v) {
-                                                          checkBalanceFn(
-                                                              senderIbanBalance:
-                                                                  fromIbanBalance
-                                                                      .toString(),
-                                                              receiverIbanBalance:
-                                                                  _receiverAmountController
-                                                                      .text);
+                                                readOnly: false,
+                                                isEmail: false,
+                                                isPassword: false,
+                                                keyboardType:
+                                                    TextInputType.none,
+                                                suffixText:
+                                                    receiverCurrencySymbolController
+                                                        .text,
+                                                onChanged: (v) {
+                                                  checkBalanceFn(
+                                                    senderIbanBalance:
+                                                        fromIbanBalance
+                                                            .toString(),
+                                                    receiverIbanBalance:
+                                                        _receiverAmountController
+                                                            .text,
+                                                  );
 
-                                                          debugPrint("textfield $v");
-
-                                                          if (_receiverAmountController
-                                                              .text
-                                                              .isNotEmpty) {
-                                                            setState(() {
-                                                              toIbanBalance =
-                                                                  double.parse(
-                                                                      _receiverAmountController
-                                                                          .text);
-                                                            });
-                                                          }
-                                                        }),
+                                                  if (_receiverAmountController
+                                                      .text.isNotEmpty) {
+                                                    setState(() {
+                                                      toIbanBalance =
+                                                          double.parse(
+                                                        _receiverAmountController
+                                                            .text,
+                                                      );
+                                                    });
+                                                  }
+                                                },
                                               ),
+                                            ),
                                           ],
                                         ),
                                       ),
                                   ],
                                 ),
+                              if (message.isNotEmpty) ...[
+                                const SizedBox(height: 8),
+                                Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: DynText(
+                                    message,
+                                    style: GoogleFonts.inter(
+                                      color: CustomColor.errorColor,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ],
                           ),
                         ),
@@ -339,10 +353,11 @@ class _WalletTransferDashboardScreenState
                                     fromIbanBalance >= toIbanBalance
                                 ? () {
                                     active = false;
-                                    double senderAmount =
-                                        double.parse(senderIbanBalance);
-                                    double receiverAmount = double.parse(
-                                        _receiverAmountController.text);
+                                    final senderAmount =
+                                        double.tryParse(senderIbanBalance) ?? 0;
+                                    final receiverAmount = double.tryParse(
+                                            _receiverAmountController.text) ??
+                                        0;
                                     if (senderAmount >= receiverAmount &&
                                         receiverAmount != 0) {
                                       _walletTransferBloc
@@ -352,15 +367,15 @@ class _WalletTransferDashboardScreenState
                                         amount: _receiverAmountController.text,
                                       ));
                                     } else {
-                                      CustomToast.showError(context, "Sorry!",
-                                          "Insufficient balance");
+                                      CustomToast.showError(context,
+                                          t.sorryTitle, t.insufficientBalance);
                                     }
                                   }
                                 : null,
                             apiBackgroundColor: CustomColor.primaryColor,
                             disabledColor:
-                                CustomColor.primaryColor.withOpacity(0.3),
-                            buttonText: 'Confirm Transfer',
+                                CustomColor.primaryColor.withValues(alpha:0.3),
+                            buttonText: t.confirmTransferButton,
                           ),
                         ),
                         Expanded(
@@ -388,7 +403,8 @@ class _WalletTransferDashboardScreenState
     );
   }
 
-  Container _appBarTextSectionWidget() {
+  Widget _appBarTextSectionWidget() {
+    final t = AppLocalizations.of(context)!;
     return Container(
       padding: const EdgeInsets.only(top: 10, bottom: 16),
       margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -407,8 +423,8 @@ class _WalletTransferDashboardScreenState
           ),
           Container(
             alignment: Alignment.center,
-            child: Text(
-              "Wallet Transfer",
+            child: DynText(
+              t.walletTransferTitle, // "Wallet Transfer"
               style: GoogleFonts.inter(
                 fontWeight: FontWeight.w500,
                 fontSize: 18,
@@ -416,10 +432,7 @@ class _WalletTransferDashboardScreenState
               ),
             ),
           ),
-          SizedBox(
-            width: 24,
-            height: 24,
-          )
+          const SizedBox(width: 24, height: 24),
         ],
       ),
     );
@@ -498,39 +511,36 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
 
       if (widget.controller != null) {
         widget.controller?.text = selectedCurrency.currency!;
-        currencyIbanId = selectedCurrency.ibanId!;
         widget.ibanController!.text = currencyIbanId;
         widget.balanceController!.text = selectedCurrency.balance!;
         widget.currencySymbol!.text = selectedCurrency.currency!;
-        debugPrint("Currency list  ${widget.ibanController!.text}");
       }
     } else {
-      debugPrint("Currency list is empty. Please check the data source.");
-      selectedCurrency =
-          ErIban(currency: "Default Currency", label: "default_flag_url");
-      currencyIbanId = selectedCurrency.ibanId!;
+      // Fallback placeholder (shouldn't happen in normal flow)
+      selectedCurrency = ErIban(currency: "CUR", label: "Currency");
+      currencyIbanId = selectedCurrency.ibanId ?? '';
       if (widget.controller != null) {
-        widget.controller?.text = selectedCurrency.currency!;
-        currencyIbanId = selectedCurrency.ibanId!;
-        widget.ibanController!.text = currencyIbanId;
-        widget.balanceController!.text = selectedCurrency.balance!;
-        widget.currencySymbol!.text = selectedCurrency.currency!;
-        debugPrint(widget.ibanController!.text);
+        widget.controller?.text = selectedCurrency.currency ?? 'CUR';
+        widget.ibanController?.text = currencyIbanId;
+        widget.balanceController?.text = selectedCurrency.balance ?? '0.00';
+        widget.currencySymbol?.text = selectedCurrency.currency ?? 'CUR';
       }
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return InkWell(
       onTap: () =>
           _showCurrencyPicker(context, widget.onChanged, currencyIbanId),
       child: Container(
-        decoration: BoxDecoration(
-          color: CustomColor.whiteColor,
+        decoration: const BoxDecoration(
+          color: Colors.white,
         ),
-        padding: EdgeInsets.only(top: 15, left: 5, right: 5, bottom: 5),
-        margin: EdgeInsets.only(right: 5),
+        padding: const EdgeInsets.only(top: 15, left: 5, right: 5, bottom: 5),
+        margin: const EdgeInsets.only(right: 5),
         child: Row(
           children: [
             Flexible(
@@ -546,14 +556,12 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           image: DecorationImage(
-                            image: NetworkImage(
-                              selectedCurrency.image!,
-                            ),
+                            image: NetworkImage(selectedCurrency.image!),
                             fit: BoxFit.cover,
                           ),
                         ),
                       ),
-                      SizedBox(width: 8),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           RegExp(r'^[^\(]+')
@@ -578,12 +586,16 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                   Container(
                     alignment: Alignment.centerLeft,
                     padding: const EdgeInsets.only(top: 5),
-                    child: Text(
-                      "Balance: ${selectedCurrency.balance} ${selectedCurrency.currency}",
+                    child: DynText(
+                      // "Balance: {amount} {currency}"
+                      t.balanceWithCurrency(
+                        selectedCurrency.balance ?? '0.00',
+                        selectedCurrency.currency ?? '',
+                      ),
                       style: GoogleFonts.inter(
                         fontWeight: FontWeight.w500,
                         fontSize: 10,
-                        color: CustomColor.black.withOpacity(0.6),
+                        color: CustomColor.black.withValues(alpha:0.6),
                       ),
                     ),
                   ),
@@ -600,20 +612,68 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
     );
   }
 
-  void _showCurrencyPicker(BuildContext context,
-      Function(String, String, String, String)? onChanged, String currencyId) {
+  void _showCurrencyPicker(
+    BuildContext context,
+    Function(String, String, String, String)? onChanged,
+    String currencyId,
+  ) {
+    final t = AppLocalizations.of(context)!;
+
     showModalBottomSheet(useSafeArea: true,
       context: context,
       backgroundColor: CustomColor.whiteColor,
-      shape: RoundedRectangleBorder(
+      shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       isScrollControlled: true,
       builder: (context) {
         String searchQuery = '';
 
+        // ✅ dynamic translated cached strings for this sheet
+        String titleTr = 'Select Currency';
+        String searchHintTr = 'Search Currency';
+        String? lastLocaleTag;
+        bool loading = false;
+
+        Future<void> loadSheetTexts(StateSetter setSheetState) async {
+          final localeTag = context.read<LocaleCubit>().state.toLanguageTag();
+          if (loading || lastLocaleTag == localeTag) return;
+
+          loading = true;
+          lastLocaleTag = localeTag;
+
+          try {
+            final translator = context.read<DynamicTranslator>();
+            await translator.predownloadTargetModel(localeTag);
+
+            final t1 = await translator.translateTo(
+              'Select Currency',
+              localeTag,
+              detectSource: false,
+              sourceBcp47: 'en',
+            );
+            final t2 = await translator.translateTo(
+              'Search Currency',
+              localeTag,
+              detectSource: false,
+              sourceBcp47: 'en',
+            );
+
+            setSheetState(() {
+              titleTr = t1;
+              searchHintTr = t2;
+            });
+          } catch (_) {
+            // keep defaults
+          } finally {
+            loading = false;
+          }
+        }
+
         return StatefulBuilder(
           builder: (context, setState) {
+            loadSheetTexts(setState);
+
             final filteredCurrencies = widget.currencyList
                 .where((currency) => currency.label!
                     .toLowerCase()
@@ -621,7 +681,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                 .toList();
 
             return Container(
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               height: MediaQuery.of(context).size.height * 0.8,
               child: Column(
                 children: [
@@ -629,21 +689,21 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       IconButton(
-                        icon: Icon(Icons.close),
+                        icon: const Icon(Icons.close),
                         onPressed: () => Navigator.pop(context),
                       ),
-                      Text(
-                        "Select Currency",
+                      DynText(
+                        t.selectCurrencyTitle, // "Select Currency"
                         style: GoogleFonts.inter(
                           fontWeight: FontWeight.w600,
                           fontSize: 18,
                           color: CustomColor.black,
                         ),
                       ),
-                      SizedBox(width: 48),
+                      const SizedBox(width: 48),
                     ],
                   ),
-                  SizedBox(height: 10),
+                  const SizedBox(height: 10),
                   TextField(
                     onChanged: (value) {
                       setState(() {
@@ -651,7 +711,8 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                       });
                     },
                     decoration: InputDecoration(
-                      hintText: "Search Currency",
+                      hintText: searchHintTr,
+                      // "Search Currency"
                       hintStyle: CustomStyle.loginInputTextHintStyle,
                       filled: true,
                       fillColor: CustomColor.primaryInputHintColor,
@@ -679,7 +740,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                       ),
                     ),
                   ),
-                  SizedBox(height: 10),
+                  const SizedBox(height: 10),
                   Expanded(
                     child: ListView.builder(
                       itemCount: filteredCurrencies.length,
@@ -694,11 +755,11 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
 
                             if (onChanged != null) {
                               onChanged(
-                                  currency.label!,
-                                  // Changed from toString() to currency!
-                                  currency.ibanId!,
-                                  currency.balance!,
-                                  currency.currency!);
+                                currency.label!,
+                                currency.ibanId!,
+                                currency.balance!,
+                                currency.currency!,
+                              );
                             }
 
                             if (widget.controller != null) {
@@ -725,7 +786,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                                     ),
                                   ),
                                 ),
-                                SizedBox(width: 10),
+                                const SizedBox(width: 10),
                                 Expanded(
                                   child: Text(
                                     currency.label!,

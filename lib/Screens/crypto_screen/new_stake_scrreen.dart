@@ -4,7 +4,6 @@ import 'package:gptbanqbusiness/Models/crypto/stake_custom_period_model.dart';
 import 'package:gptbanqbusiness/Models/stake/iban_get_custom_account_model.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/staking_overivew.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
@@ -15,10 +14,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/main/default_dropdown_field_with_title_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
+
+// 🔹 localization
+import '../../l10n/app_localizations.dart';
 
 // ignore: must_be_immutable
 class NewStakingScreen extends StatefulWidget {
@@ -34,10 +38,10 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
   final CryptoBloc _cryptoBloc = CryptoBloc();
   final TextEditingController _amountController = TextEditingController();
   final SingleValueDropDownController _dropDownController =
-      SingleValueDropDownController();
+  SingleValueDropDownController();
 
   final SingleValueDropDownController _ibanAccountDropDownController =
-      SingleValueDropDownController();
+  SingleValueDropDownController();
 
   final _formKey = GlobalKey<FormState>();
   bool active = false;
@@ -54,7 +58,7 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
   double payableAmount = 0.00;
 
   StreamController<Object> streamController =
-      StreamController<Object>.broadcast();
+  StreamController<Object>.broadcast();
   final GlobalKey<FormState> _newStakingformKey = GlobalKey<FormState>();
 
   final TextEditingController payableAmountController = TextEditingController();
@@ -89,6 +93,8 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       body: BlocListener(
@@ -96,19 +102,19 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
           listener: (context, CryptoState state) async {
             if (state.statusModel != null && state.statusModel!.status == 0) {
               CustomToast.showError(
-                  context, "Sorry!!", state.statusModel!.message!);
+                  context, t.commonSorryTitle2, state.statusModel!.message!);
             }
 
             if (state.ibanGetCustomAccountsModel != null &&
                 state.ibanGetCustomAccountsModel!.status == 0) {
-              CustomToast.showError(context, "Sorry!!",
+              CustomToast.showError(context, t.commonSorryTitle2,
                   state.ibanGetCustomAccountsModel!.message!);
             }
 
             if (state.newStakeRequestModel != null &&
                 state.newStakeRequestModel!.status == 1) {
-              CustomToast.showSuccess(
-                  context, "Thank You!!", state.newStakeRequestModel!.message!);
+              CustomToast.showSuccess(context, t.stakeThankYouTitle,
+                  state.newStakeRequestModel!.message!);
 
               Navigator.pushAndRemoveUntil(
                   context,
@@ -118,12 +124,12 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
                       isIos: true,
                       duration: const Duration(microseconds: 500),
                       child: StakingOverviewScreen(symbol: widget.symbol)),
-                  (route) => false);
+                      (route) => false);
             }
             if (state.newStakeRequestModel != null &&
                 state.newStakeRequestModel!.status == 0) {
               CustomToast.showError(
-                  context, "Sorry!!", state.newStakeRequestModel!.message!);
+                  context, t.commonSorryTitle2, state.newStakeRequestModel!.message!);
             }
           },
           child: BlocBuilder(
@@ -141,16 +147,16 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
                           children: [
                             Padding(
                               padding:
-                                  const EdgeInsets.only(bottom: 30, top: 10),
+                              const EdgeInsets.only(bottom: 30, top: 10),
                               child: Row(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                MainAxisAlignment.spaceBetween,
                                 children: [
                                   DefaultBackButtonWidget(onTap: () {
                                     Navigator.pop(context);
                                   }),
-                                  Text(
-                                    "New Staking Request",
+                                  DynText(
+                                    t.newStakingRequestTitle,
                                     style: GoogleFonts.inter(
                                         color: CustomColor.black,
                                         fontSize: 18,
@@ -163,7 +169,7 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
                               ),
                             ),
                             AmountInputField(
-                              label: "Request Amount",
+                              label: t.newStakingRequestAmountLabel,
                               controller: _amountController,
                               currencySymbol: state.stakeFeeBalanceModel!.coin!
                                   .toUpperCase(),
@@ -201,20 +207,22 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
                                 padding: const EdgeInsets.only(top: 20),
                                 child: DefaultDropDownFieldWithTitleWidget(
                                   controller: _dropDownController,
-                                  title: "Duration",
-                                  hint: "Select Period",
+                                  title: t.newStakingDurationTitle,
+                                  hint: t.newStakingSelectPeriodHint,
                                   dropDownItemCount: state
-                                          .stakeCustomPeriodModel
-                                          ?.period
-                                          ?.length ??
+                                      .stakeCustomPeriodModel
+                                      ?.period
+                                      ?.length ??
                                       0,
                                   dropDownList: state
-                                          .stakeCustomPeriodModel?.period
-                                          ?.map<DropDownValueModel>(
-                                              (Period period) {
+                                      .stakeCustomPeriodModel?.period
+                                      ?.map<DropDownValueModel>(
+                                          (Period period) {
                                         return DropDownValueModel(
-                                          name:
-                                              "${period.month} Month (Profit ${period.profit}% Per Month)",
+                                          name: t.newStakingPeriodItem(
+                                            period.month!,
+                                            period.profit!,
+                                          ),
                                           value: period,
                                         );
                                       }).toList() ??
@@ -253,20 +261,23 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
                                 padding: const EdgeInsets.only(top: 0),
                                 child: DefaultDropDownFieldWithTitleWidget(
                                   controller: _ibanAccountDropDownController,
-                                  title: "Pay with",
-                                  hint: "Select Iban",
+                                  title: t.newStakingPayWithTitle,
+                                  hint: t.newStakingSelectIbanHint,
                                   dropDownItemCount: state
-                                          .ibanGetCustomAccountsModel!
-                                          .ibaninfo!
-                                          .length ??
+                                      .ibanGetCustomAccountsModel!
+                                      .ibaninfo!
+                                      .length ??
                                       0,
                                   dropDownList: state
-                                          .ibanGetCustomAccountsModel!.ibaninfo!
-                                          .map<DropDownValueModel>(
-                                              (Ibaninfo iban) {
+                                      .ibanGetCustomAccountsModel!.ibaninfo!
+                                      .map<DropDownValueModel>(
+                                          (Ibaninfo iban) {
                                         return DropDownValueModel(
-                                          name:
-                                              "${iban.label} (${iban.balance} ${iban.currency})",
+                                          name: t.newStakingIbanItem(
+                                            iban.label!,
+                                            iban.balance!,
+                                            iban.currency!,
+                                          ),
                                           value: iban,
                                         );
                                       }).toList() ??
@@ -298,22 +309,28 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
                               ),
                             Padding(
                               padding: const EdgeInsets.symmetric(vertical: 5),
-                              child: Text(
-                                "Your Monthly Profit: ${userProfit.toStringAsFixed(2)} ${widget.symbol.toUpperCase()}",
+                              child: DynText(
+                                t.newStakingMonthlyProfit(
+                                  userProfit.toStringAsFixed(2),
+                                  widget.symbol.toUpperCase(),
+                                ),
                                 style: GoogleFonts.inter(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w500,
-                                    color: CustomColor.black.withOpacity(0.4)),
+                                    color: CustomColor.black.withValues(alpha:0.4)),
                               ),
                             ),
                             Padding(
                               padding: const EdgeInsets.symmetric(vertical: 5),
-                              child: Text(
-                                "Your have to pay: ${payableAmountController.text} $selectedIbanCurrency",
+                              child: DynText(
+                                t.newStakingYouHaveToPay(
+                                  payableAmountController.text,
+                                  selectedIbanCurrency,
+                                ),
                                 style: GoogleFonts.inter(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w500,
-                                    color: CustomColor.black.withOpacity(0.4)),
+                                    color: CustomColor.black.withValues(alpha:0.4)),
                               ),
                             ),
                             const SizedBox(height: 10),
@@ -340,14 +357,16 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
                                       ),
                                     ),
                                     Expanded(
-                                      child: Text(
-                                        "Note: ${state.stakeCustomPeriodModel!.message!}",
+                                      child: DynText(
+                                        t.newStakingNote(
+                                          state.stakeCustomPeriodModel!.message!,
+                                        ),
                                         textAlign: TextAlign.justify,
                                         style: GoogleFonts.inter(
                                           fontSize: 13,
                                           fontWeight: FontWeight.w500,
                                           color: CustomColor.black
-                                              .withOpacity(0.4),
+                                              .withValues(alpha:0.4),
                                         ),
                                       ),
                                     ),
@@ -360,21 +379,21 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
                             PrimaryButtonWidget(
                               onPressed: active
                                   ? () {
-                                      active = false;
-                                      if (_newStakingformKey.currentState!
-                                          .validate()) {
-                                        _cryptoBloc.add(StakeRequestEvent(
-                                          symbol:
-                                              state.stakeFeeBalanceModel!.coin,
-                                          amount: _amountController.text,
-                                          period: selectedPeriod.toString(),
-                                          isCustom: "1",
-                                          ibanId: ibanId,
-                                        ));
-                                      }
-                                    }
+                                active = false;
+                                if (_newStakingformKey.currentState!
+                                    .validate()) {
+                                  _cryptoBloc.add(StakeRequestEvent(
+                                    symbol:
+                                    state.stakeFeeBalanceModel!.coin,
+                                    amount: _amountController.text,
+                                    period: selectedPeriod.toString(),
+                                    isCustom: "1",
+                                    ibanId: ibanId,
+                                  ));
+                                }
+                              }
                                   : null,
-                              buttonText: 'Send Request',
+                              buttonText: t.newStakingSendRequestButton,
                             ),
                           ],
                         ),
@@ -383,7 +402,6 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
                   ),
                 );
               })),
-      // bottomNavigationBar: CustomBottomBar(index: 1),
     );
   }
 }

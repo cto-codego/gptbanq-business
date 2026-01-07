@@ -7,22 +7,26 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../constant_string/User.dart';
-import '../../cutom_weidget/custom_keyboard.dart';
-import '../../cutom_weidget/cutom_progress_bar.dart';
+import '../../Config/locale_cubit.dart';
+import '../../keys/User.dart';
+import '../../translation/dyn_text.dart';
+import '../../translation/dynamic_translator.dart';
 import '../../utils/assets.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
+import '../../widgets/custom_keyboard.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/input_fields/exchange_input_field_widget.dart';
 import '../../widgets/toast/custom_dialog_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
+import 'package:gptbanqbusiness/l10n/app_localizations.dart'; // ✅ i18n
 
 class CurrencyExchangeDashboardScreen extends StatefulWidget {
-  String buyCurrency;
+  final String buyCurrency;
 
-  CurrencyExchangeDashboardScreen({
+  const CurrencyExchangeDashboardScreen({
     super.key,
     required this.buyCurrency,
   });
@@ -58,21 +62,18 @@ class _CurrencyExchangeDashboardScreenState
   final TextEditingController buyBalanceCheckController =
       TextEditingController();
 
-  // String sellCurrencyIbanId = "";
-  // String buyCurrencyIbanId = "";
   String message = "";
   double sellUserBalance1 = 0.00;
   double convertBalance = 0.00;
   bool _isTimerRunning = false;
 
-  // Create FocusNodes
   final FocusNode _amountFocusNode = FocusNode();
   final FocusNode _convertedAmountFocusNode = FocusNode();
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _convertedAmountController =
       TextEditingController();
 
-  Timer? _updateRateTimer; // Declare a Timer variable
+  Timer? _updateRateTimer;
 
   Future<void> _onRefresh() async {
     debugPrint('_onRefresh');
@@ -89,19 +90,15 @@ class _CurrencyExchangeDashboardScreenState
           .add(ConvertCurrencyListEvent(buyCurrency: widget.buyCurrency));
     }
 
-    // Determine the platform
     if (Platform.isAndroid) {
       platform = TargetPlatform.android;
     } else {
       platform = TargetPlatform.iOS;
     }
 
-    // Add listeners to the FocusNodes
     _amountFocusNode.addListener(_focusListener);
     _convertedAmountFocusNode.addListener(_focusListener);
-    // Set initial currency and ibanId
 
-    //call fn
     _startUpdateRateTimer();
   }
 
@@ -111,56 +108,49 @@ class _CurrencyExchangeDashboardScreenState
 
   @override
   void dispose() {
-    // Dispose of the FocusNodes
     _amountFocusNode.removeListener(_focusListener);
     _convertedAmountFocusNode.removeListener(_focusListener);
     _amountController.dispose();
     _convertedAmountController.dispose();
     _amountFocusNode.dispose();
     _convertedAmountFocusNode.dispose();
-    // Stop the timer
     _stopUpdateRateTimer();
     super.dispose();
   }
 
   void _startUpdateRateTimer() {
-    if (_isTimerRunning) {
-      return; // Prevent starting a new timer if one is already running
-    }
+    if (_isTimerRunning) return;
 
-    _updateRateTimer = Timer.periodic(Duration(seconds: 10), (timer) {
+    _updateRateTimer = Timer.periodic(const Duration(seconds: 10), (timer) {
       if (sellCurrencyIbanId.text.isNotEmpty &&
           buyCurrencyIbanId.text.isNotEmpty) {
-        updateCurrencyRate(); // Call the updateCurrencyRate function
+        updateCurrencyRate();
       }
     });
 
-    _isTimerRunning = true; // Set the flag to true
+    _isTimerRunning = true;
   }
 
   void _stopUpdateRateTimer() {
     if (_updateRateTimer != null) {
-      _updateRateTimer!.cancel(); // Cancel the timer if it's running
-      _updateRateTimer = null; // Set it to null to avoid using it again
-      _isTimerRunning = false; // Reset the flag
+      _updateRateTimer!.cancel();
+      _updateRateTimer = null;
+      _isTimerRunning = false;
     }
   }
 
   void updateCurrencyRate() {
     _converterBloc.add(CurrencyRateNoLoadingEvent(
       sellCurrency: sellCurrencyIbanId.text,
-      // Use the IBAN ID here
       buyCurrency: buyCurrencyIbanId.text,
     ));
   }
 
   void _onAmountChanged(String value, String conversionRate) {
-    // Convert the amount based on the conversion rate
-    double amount = double.tryParse(value) ?? 0.0;
-    double rate = double.tryParse(conversionRate) ?? 1.0;
-    double convertedAmount = amount * rate;
+    final double amount = double.tryParse(value) ?? 0.0;
+    final double rate = double.tryParse(conversionRate) ?? 1.0;
+    final double convertedAmount = amount * rate;
 
-    // Update the converted amount controller
     _convertedAmountController.text = convertedAmount.toStringAsFixed(2);
 
     if (value.isNotEmpty) {
@@ -174,12 +164,10 @@ class _CurrencyExchangeDashboardScreenState
   }
 
   void _onConvertedAmountChanged(String value, String conversionRate) {
-    // Convert the amount back based on the conversion rate
-    double convertedAmount = double.tryParse(value) ?? 0.0;
-    double rate = double.tryParse(conversionRate) ?? 1.0;
-    double amount = convertedAmount / rate;
+    final double convertedAmount = double.tryParse(value) ?? 0.0;
+    final double rate = double.tryParse(conversionRate) ?? 1.0;
+    final double amount = convertedAmount / rate;
 
-    // Update the amount controller
     _amountController.text = amount.toStringAsFixed(2);
 
     if (_amountController.text.isNotEmpty) {
@@ -198,7 +186,8 @@ class _CurrencyExchangeDashboardScreenState
     required String sellUserBalance,
     required String amountConvertBalance,
   }) {
-    // Remove all non-numeric characters
+    final t = AppLocalizations.of(context)!; // ✅ i18n here (State has context)
+
     sellUserBalance = sellUserBalance.replaceAll(RegExp(r'[^0-9.]'), '');
     amountConvertBalance =
         amountConvertBalance.replaceAll(RegExp(r'[^0-9.]'), '');
@@ -207,7 +196,7 @@ class _CurrencyExchangeDashboardScreenState
     convertBalance = double.parse(amountConvertBalance);
 
     if (sellUserBalance1 < convertBalance) {
-      message = "You will convert a max of ${sellBalanceCheckController.text}";
+      message = t.convertMaxNotice(sellBalanceCheckController.text);
     } else {
       message = "";
     }
@@ -215,17 +204,21 @@ class _CurrencyExchangeDashboardScreenState
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // ✅
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       body: BlocListener(
         bloc: _converterBloc,
         listener: (context, ConverterState state) async {
+          final t = AppLocalizations.of(context)!; // ✅
+
           if (state.statusModel?.status == 0) {
             CustomDialogWidget.showErrorDialog(
               context: context,
-              title: "Sorry",
+              title: t.sorryTitle, // "Sorry"
               subTitle: state.statusModel!.message!,
-              btnOkText: 'Ok',
+              btnOkText: t.okButton, // "Ok"
             );
           }
 
@@ -241,10 +234,8 @@ class _CurrencyExchangeDashboardScreenState
             convertRate = state.currencyRateModel!.rate!;
             convertLabel = state.currencyRateModel!.rateLabel!;
             message = "";
-            // Check if amountController is not empty
             if (_amountController.text.isNotEmpty) {
-              _onAmountChanged(
-                  _amountController.text, convertRate); // Call _onAmountChanged
+              _onAmountChanged(_amountController.text, convertRate);
             }
           } else if (state.currencyRateModel!.status == 0) {
             message = state.currencyRateModel!.message!;
@@ -256,16 +247,14 @@ class _CurrencyExchangeDashboardScreenState
 
           if (state.convertConfirmModel?.status == 1) {
             CustomToast.showSuccess(
-                context, "Hey!", state.convertConfirmModel!.message!);
+                context, t.heyTitle, state.convertConfirmModel!.message!);
             active = true;
             Navigator.pushNamedAndRemoveUntil(
                 context, 'dashboard', (route) => false);
           } else if (state.convertConfirmModel?.status == 0) {
             CustomToast.showError(
-                context, "Sorry!", state.convertConfirmModel!.message!);
+                context, t.sorryTitle, state.convertConfirmModel!.message!);
             active = true;
-            // Navigator.pushNamedAndRemoveUntil(
-            //     context, 'dashboard', (route) => false);
           }
         },
         child: BlocBuilder(
@@ -277,9 +266,7 @@ class _CurrencyExchangeDashboardScreenState
                 child: RefreshIndicator(
                   onRefresh: _onRefresh,
                   child: Container(
-                    padding: EdgeInsets.only(
-                      top: 16,
-                    ),
+                    padding: const EdgeInsets.only(top: 16),
                     child: Column(
                       children: [
                         _appBarTextSectionWidget(),
@@ -287,7 +274,7 @@ class _CurrencyExchangeDashboardScreenState
                           padding: const EdgeInsets.symmetric(horizontal: 40),
                           child: Row(
                             children: [
-                              CustomImageWidget(
+                              const CustomImageWidget(
                                 imagePath: StaticAssets.rateIcon,
                                 imageType: 'svg',
                                 height: 10,
@@ -308,11 +295,10 @@ class _CurrencyExchangeDashboardScreenState
                           ),
                         ),
                         Container(
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 5, vertical: 16),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 5, vertical: 16),
                           margin: const EdgeInsets.symmetric(horizontal: 16),
                           child: Column(
-                            // mainAxisSize: MainAxisSize.min,
                             children: [
                               Stack(
                                 alignment: Alignment.center,
@@ -320,7 +306,7 @@ class _CurrencyExchangeDashboardScreenState
                                   Column(
                                     children: [
                                       Container(
-                                        padding: EdgeInsets.only(
+                                        padding: const EdgeInsets.only(
                                             left: 16,
                                             top: 8,
                                             right: 0,
@@ -359,16 +345,11 @@ class _CurrencyExchangeDashboardScreenState
                                                   sellCurrencySymbolController
                                                           .text =
                                                       sellCurrencySymbol;
-                                                  debugPrint(
-                                                      "Sell Currency IBAN ID: $sellCurrencyIbanId"); // Debugging
-                                                  debugPrint(
-                                                      "Buy Currency IBAN ID: $buyCurrencyIbanId"); // Debugging
 
                                                   _converterBloc
                                                       .add(CurrencyRateEvent(
                                                     sellCurrency:
                                                         sellCurrencyIbanId.text,
-                                                    // Use the IBAN ID here
                                                     buyCurrency:
                                                         buyCurrencyIbanId.text,
                                                   ));
@@ -415,11 +396,9 @@ class _CurrencyExchangeDashboardScreenState
                                           ],
                                         ),
                                       ),
-                                      SizedBox(
-                                        height: 10,
-                                      ),
+                                      const SizedBox(height: 10),
                                       Container(
-                                        padding: EdgeInsets.only(
+                                        padding: const EdgeInsets.only(
                                             left: 16,
                                             top: 8,
                                             right: 0,
@@ -458,17 +437,10 @@ class _CurrencyExchangeDashboardScreenState
                                                   buyCurrencySymbolController
                                                       .text = buyCurrencySymbol;
 
-
-                                                  debugPrint(
-                                                      "Sell Currency IBAN ID: $sellCurrencyIbanId + symbol $sellCurrencySymbolController"); // Debugging
-                                                  debugPrint(
-                                                      "Buy Currency IBAN ID: $buyCurrencyIbanId + symbol $buyCurrencySymbolController"); // Debugging
-
                                                   _converterBloc
                                                       .add(CurrencyRateEvent(
                                                     sellCurrency:
                                                         sellCurrencyIbanId.text,
-                                                    // Use the IBAN ID here
                                                     buyCurrency:
                                                         buyCurrencyIbanId.text,
                                                   ));
@@ -520,12 +492,13 @@ class _CurrencyExchangeDashboardScreenState
                                   ),
                                   Container(
                                     decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: CustomColor.whiteColor,
-                                        border: Border.all(
-                                          color: CustomColor.primaryColor,
-                                        )),
-                                    padding: EdgeInsets.all(8),
+                                      shape: BoxShape.circle,
+                                      color: CustomColor.whiteColor,
+                                      border: Border.all(
+                                        color: CustomColor.primaryColor,
+                                      ),
+                                    ),
+                                    padding: const EdgeInsets.all(8),
                                     child: Icon(
                                       Icons.arrow_downward_rounded,
                                       color: CustomColor.primaryColor,
@@ -537,7 +510,6 @@ class _CurrencyExchangeDashboardScreenState
                             ],
                           ),
                         ),
-
                         Padding(
                           padding: const EdgeInsets.only(
                               left: 16, right: 16, top: 10),
@@ -561,24 +533,24 @@ class _CurrencyExchangeDashboardScreenState
                                 : CustomColor.primaryColor,
                             disabledColor: message.isNotEmpty
                                 ? CustomColor.errorColor
-                                : CustomColor.primaryColor.withOpacity(0.3),
+                                : CustomColor.primaryColor.withValues(alpha:0.3),
                             buttonText: message.isNotEmpty
                                 ? message
-                                : 'Convert to ${_toCurrencyController.text} ${_convertedAmountController.text}',
+                                : t.convertToButton(
+                                    _toCurrencyController.text,
+                                    _convertedAmountController.text,
+                                  ),
                           ),
                         ),
-
                         if (_amountFocusNode.hasFocus)
                           Expanded(
-                            // height: 300,
                             child: Container(
                               color: const Color(0xffF7F9FD),
                               child: KeyPad2(
                                 pinController: _amountController,
                                 onChange: (String pin) {
                                   setState(() {
-                                    _amountController.text =
-                                        pin; // Update the controller text
+                                    _amountController.text = pin;
                                     _onAmountChanged(
                                         _amountController.text, convertRate);
                                   });
@@ -586,19 +558,15 @@ class _CurrencyExchangeDashboardScreenState
                               ),
                             ),
                           ),
-
-                        // if(_convertedAmountController.addListener(_amountListener))
                         if (_convertedAmountFocusNode.hasFocus)
                           Expanded(
-                            // height: 300,
                             child: Container(
                               color: const Color(0xffF7F9FD),
                               child: KeyPad2(
                                 pinController: _convertedAmountController,
                                 onChange: (String pin) {
                                   setState(() {
-                                    _convertedAmountController.text =
-                                        pin; // Update the controller text
+                                    _convertedAmountController.text = pin;
                                     _onConvertedAmountChanged(
                                         _convertedAmountController.text,
                                         convertRate);
@@ -620,6 +588,7 @@ class _CurrencyExchangeDashboardScreenState
   }
 
   Container _appBarTextSectionWidget() {
+    final t = AppLocalizations.of(context)!; // ✅
     return Container(
       padding: const EdgeInsets.only(top: 10, bottom: 16),
       margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -632,15 +601,15 @@ class _CurrencyExchangeDashboardScreenState
               Navigator.pushNamedAndRemoveUntil(
                   context, 'dashboard', (route) => false);
             },
-            child: CustomImageWidget(
+            child: const CustomImageWidget(
               imagePath: StaticAssets.arrowNarrowLeft,
               height: 24,
             ),
           ),
           Container(
             alignment: Alignment.center,
-            child: Text(
-              "Exchange",
+            child: DynText(
+              t.exchangeTitle, // "Exchange"
               style: GoogleFonts.inter(
                 fontWeight: FontWeight.w500,
                 fontSize: 18,
@@ -648,10 +617,7 @@ class _CurrencyExchangeDashboardScreenState
               ),
             ),
           ),
-          SizedBox(
-            width: 24,
-            height: 24,
-          )
+          const SizedBox(width: 24, height: 24),
         ],
       ),
     );
@@ -685,7 +651,7 @@ class CustomCurrencySelector extends StatefulWidget {
   final FocusNode? focusNode;
   final Function(String, String, String, String)? onChanged;
   final Widget? textInputField;
-  final String initialCurrency; // Add this parameter for initial currency
+  final String initialCurrency;
 
   const CustomCurrencySelector({
     super.key,
@@ -698,7 +664,7 @@ class CustomCurrencySelector extends StatefulWidget {
     this.focusNode,
     required this.initialCurrency,
     this.textInputField,
-    this.currencySymbol, // Accept initial currency value
+    this.currencySymbol,
   });
 
   @override
@@ -713,27 +679,21 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
   void initState() {
     super.initState();
 
-    // Check if the currency list is not empty
     if (widget.currencyList.isNotEmpty) {
-      // If initialCurrency is provided, find the corresponding currency
       if (widget.initialCurrency.isNotEmpty) {
         selectedCurrency = widget.currencyList.firstWhere(
           (currency) => currency.currency == widget.initialCurrency,
-          orElse: () => widget
-              .currencyList.first, // Fallback to the first item if no match
+          orElse: () => widget.currencyList.first,
         );
       } else {
-        // Fallback to the first item if initialCurrency is empty
         selectedCurrency = widget.currencyList.first;
       }
 
-      // Set the currencyIbanId based on the selected currency
       currencyIbanId = selectedCurrency.ibanId!;
       widget.ibanController!.text = currencyIbanId;
       widget.balanceController!.text = selectedCurrency.balance!;
       widget.currencySymbol!.text = selectedCurrency.symbol!;
 
-      // If a controller is passed, set its initial value
       if (widget.controller != null) {
         widget.controller?.text = selectedCurrency.currency!;
         currencyIbanId = selectedCurrency.ibanId!;
@@ -743,12 +703,10 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
         debugPrint("Currency list  ${widget.ibanController!.text}");
       }
     } else {
-      // Handle the case where the currency list is empty
-      debugPrint("Currency list is empty. Please check the data source.");
-      // You might want to set a default value or show an error message
+      // Fallback values if list is empty (unchanged logic)
       selectedCurrency =
           CurrencyList(currency: "Default Currency", flag: "default_flag_url");
-      currencyIbanId = selectedCurrency.ibanId!; // Set a default ibanId
+      currencyIbanId = selectedCurrency.ibanId!;
       if (widget.controller != null) {
         widget.controller?.text = selectedCurrency.currency!;
         currencyIbanId = selectedCurrency.ibanId!;
@@ -762,15 +720,16 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // ✅
     return InkWell(
       onTap: () =>
           _showCurrencyPicker(context, widget.onChanged, currencyIbanId),
       child: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: CustomColor.whiteColor,
         ),
-        padding: EdgeInsets.only(top: 15, left: 5, right: 5, bottom: 5),
-        margin: EdgeInsets.only(right: 5),
+        padding: const EdgeInsets.only(top: 15, left: 5, right: 5, bottom: 5),
+        margin: const EdgeInsets.only(right: 5),
         child: Row(
           children: [
             Flexible(
@@ -793,7 +752,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                           ),
                         ),
                       ),
-                      SizedBox(width: 8),
+                      const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           RegExp(r'^[^\(]+')
@@ -808,7 +767,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                           ),
                         ),
                       ),
-                      Icon(
+                      const Icon(
                         Icons.keyboard_arrow_down_rounded,
                         color: CustomColor.black,
                         size: 24,
@@ -818,12 +777,13 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                   Container(
                     alignment: Alignment.centerLeft,
                     padding: const EdgeInsets.only(top: 5),
-                    child: Text(
-                      "Balance: ${selectedCurrency.balance}",
+                    child: DynText(
+                      "${t.balancePrefix} ${selectedCurrency.balance}",
+                      // "Balance: ..."
                       style: GoogleFonts.inter(
                         fontWeight: FontWeight.w500,
                         fontSize: 10,
-                        color: CustomColor.black.withOpacity(0.6),
+                        color: CustomColor.black.withValues(alpha:0.6),
                       ),
                     ),
                   ),
@@ -842,18 +802,64 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
 
   void _showCurrencyPicker(BuildContext context,
       Function(String, String, String, String)? onChanged, String currencyId) {
+    final t = AppLocalizations.of(context)!; // ✅
     showModalBottomSheet(useSafeArea: true,
       context: context,
       backgroundColor: CustomColor.whiteColor,
-      shape: RoundedRectangleBorder(
+      shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       isScrollControlled: true,
       builder: (context) {
         String searchQuery = '';
 
+        // ✅ dynamic translated cached strings for this sheet
+        String titleTr = 'Select Currency';
+        String searchHintTr = 'Search Currency';
+        String? lastLocaleTag;
+        bool loading = false;
+
+        Future<void> loadSheetTexts(StateSetter setSheetState) async {
+          final localeTag = context.read<LocaleCubit>().state.toLanguageTag();
+          if (loading || lastLocaleTag == localeTag) return;
+
+          loading = true;
+          lastLocaleTag = localeTag;
+
+          try {
+            final translator = context.read<DynamicTranslator>();
+            await translator.predownloadTargetModel(localeTag);
+
+            final t1 = await translator.translateTo(
+              'Select Currency',
+              localeTag,
+              detectSource: false,
+              sourceBcp47: 'en',
+            );
+            final t2 = await translator.translateTo(
+              'Search Currency',
+              localeTag,
+              detectSource: false,
+              sourceBcp47: 'en',
+            );
+
+            setSheetState(() {
+              titleTr = t1;
+              searchHintTr = t2;
+            });
+          } catch (_) {
+            // keep defaults
+          } finally {
+            loading = false;
+          }
+        }
+
+
         return StatefulBuilder(
           builder: (context, setState) {
+            loadSheetTexts(setState);
+
+
             final filteredCurrencies = widget.currencyList
                 .where((currency) => currency.currency!
                     .toLowerCase()
@@ -861,7 +867,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                 .toList();
 
             return Container(
-              padding: EdgeInsets.all(16),
+              padding: const EdgeInsets.all(16),
               height: MediaQuery.of(context).size.height * 0.8,
               child: Column(
                 children: [
@@ -870,21 +876,21 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       IconButton(
-                        icon: Icon(Icons.close),
+                        icon: const Icon(Icons.close),
                         onPressed: () => Navigator.pop(context),
                       ),
-                      Text(
-                        "Select Currency",
+                      DynText(
+                        titleTr, // "Select Currency"
                         style: GoogleFonts.inter(
                           fontWeight: FontWeight.w600,
                           fontSize: 18,
                           color: CustomColor.black,
                         ),
                       ),
-                      SizedBox(width: 48), // Spacer for alignment
+                      const SizedBox(width: 48),
                     ],
                   ),
-                  SizedBox(height: 10),
+                  const SizedBox(height: 10),
                   // Search Bar
                   TextField(
                     onChanged: (value) {
@@ -893,19 +899,19 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                       });
                     },
                     decoration: InputDecoration(
-                      hintText: "Search Currency",
+                      hintText: searchHintTr,
                       hintStyle: CustomStyle.loginInputTextHintStyle,
                       filled: true,
                       fillColor: CustomColor.primaryInputHintColor,
                       enabledBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
+                        borderSide: const BorderSide(
                           color: CustomColor.primaryInputHintBorderColor,
                           width: 1,
                         ),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       focusedBorder: OutlineInputBorder(
-                        borderSide: BorderSide(
+                        borderSide: const BorderSide(
                           color: CustomColor.primaryInputHintBorderColor,
                           width: 1,
                         ),
@@ -921,7 +927,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                       ),
                     ),
                   ),
-                  SizedBox(height: 10),
+                  const SizedBox(height: 10),
                   // Currency List
                   Expanded(
                     child: ListView.builder(
@@ -934,7 +940,6 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                               selectedCurrency = currency;
                               currencyId = currency.ibanId!;
                             });
-                            // Trigger the onChanged callback if provided
                             if (onChanged != null) {
                               onChanged(
                                   selectedCurrency.toString(),
@@ -946,10 +951,8 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
 
                             if (widget.controller != null) {
                               currencyId = currency.ibanId!;
-
                               widget.controller?.text =
                                   selectedCurrency.currency!;
-
                               widget.balanceController!.text =
                                   currency.balance!;
                             }
@@ -971,7 +974,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                                     ),
                                   ),
                                 ),
-                                SizedBox(width: 10),
+                                const SizedBox(width: 10),
                                 // Currency Name
                                 Expanded(
                                   child: Text(

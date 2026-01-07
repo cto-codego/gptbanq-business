@@ -1,7 +1,11 @@
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanqbusiness/widgets/custom_loading/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
 
+import '../../../l10n/app_localizations.dart';
+import '../../../translation/dyn_text.dart';
+import '../../../widgets/main_logo_widget.dart';
 import '../../../widgets/toast/custom_toast.dart';
 import '../bloc/signup_bloc.dart';
 
@@ -15,17 +19,16 @@ class KycSubmitScreen extends StatefulWidget {
 class _KycSubmitScreenState extends State<KycSubmitScreen> {
   final SignupBloc _kycSubmitBloc = SignupBloc();
 
-  bool completed = false;
-
   @override
   void initState() {
     super.initState();
-
     _kycSubmitBloc.add(KycSubmitEvent());
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return BlocListener(
       bloc: _kycSubmitBloc,
       listener: (context, SignupState state) {
@@ -54,85 +57,38 @@ class _KycSubmitScreenState extends State<KycSubmitScreen> {
                       Expanded(
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Container(
-                              width: 300,
-                              alignment: Alignment.center,
-                              child: Image.asset(
-                                'images/applogo.png',
+                            MainLogoWidget(
+                              height: 180,
+                            ),
+                            const SizedBox(height: 32),
+                            DynText(
+                              t.kycSubmittingTitle,
+                              textAlign: TextAlign.center,
+                              style: GoogleFonts.inter(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xFF2C2C2C),
                               ),
                             ),
-                            const SizedBox(
-                              height: 42,
-                            ),
-
-                            // Container(
-                            //   width: 100,
-                            //   alignment: Alignment.center,
-                            //   child: Image.asset(
-                            //     'images/proof-address.png',
-                            //   ),
-                            // ),
-                            Container(
+                            const SizedBox(height: 8),
+                            Padding(
                               padding:
                                   const EdgeInsets.symmetric(horizontal: 10),
-                              child: const Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  // Expanded(
-                                  //   child: Text(
-                                  //     User.kycmessage,
-                                  //     textAlign: TextAlign.center,
-                                  //     style: const TextStyle(
-                                  //         color: Colors.black,
-                                  //         fontFamily: 'pop',
-                                  //         fontSize: 18,
-                                  //         fontWeight: FontWeight.w500),
-                                  //   ),
-                                  // ),
-                                ],
+                              child: DynText(
+                                t.kycSubmittingMessage,
+                                textAlign: TextAlign.center,
+                                style: GoogleFonts.inter(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                  color: Color(0xFF2C2C2C),
+                                ),
                               ),
-                            ),
-                            const SizedBox(
-                              height: 50,
                             ),
                           ],
                         ),
                       ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      // Container(
-                      //   height: 60,
-                      //   width: double.infinity,
-                      //   decoration: BoxDecoration(
-                      //       borderRadius: BorderRadius.circular(11)),
-                      //   child: ElevatedButton(
-                      //       onPressed: () {
-                      //         Navigator.pushNamedAndRemoveUntil(
-                      //             context, '/', (route) => false);
-                      //       },
-                      //       style: ElevatedButton.styleFrom(
-                      //           backgroundColor: const Color(0xff10245C),
-                      //           elevation: 0,
-                      //           shadowColor: Colors.transparent,
-                      //           minimumSize: const Size.fromHeight(40),
-                      //           shape: RoundedRectangleBorder(
-                      //               borderRadius: BorderRadius.circular(11))),
-                      //       child: const Text(
-                      //         'Proceed',
-                      //         style: TextStyle(
-                      //             color: Colors.white,
-                      //             fontSize: 15,
-                      //             fontFamily: 'pop',
-                      //             fontWeight: FontWeight.w500),
-                      //       )),
-                      // ),
-                      const SizedBox(
-                        height: 30,
-                      )
+                      const SizedBox(height: 30),
                     ],
                   ),
                 ),

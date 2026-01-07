@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../l10n/app_localizations.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 
 class BalanceCard extends StatelessWidget {
@@ -18,6 +20,9 @@ class BalanceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(
+        context)!; // ✅ add this to get the localized strings
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: _box(),
@@ -27,7 +32,7 @@ class BalanceCard extends StatelessWidget {
               child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                Text('YOUR BALANCE',
+                DynText(t.balanceTitle, // ✅ localized string
                     style: GoogleFonts.inter(
                         fontSize: 12,
                         color: CustomColor.inputFieldTitleTextColor)),
@@ -48,7 +53,9 @@ class BalanceCard extends StatelessWidget {
                 if (provider != 'wallet')
                   Padding(
                     padding: const EdgeInsets.only(top: 12),
-                    child: Text("${accountLabel ?? 'IBAN'}: ${iban ?? 'N/A'}",
+                    child: DynText(
+                        "${accountLabel ?? t.ibanLabel}: ${iban ?? 'N/A'}",
+                        // ✅ localized
                         style: GoogleFonts.inter(
                             fontSize: 12,
                             color: CustomColor.inputFieldTitleTextColor)),

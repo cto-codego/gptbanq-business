@@ -3,16 +3,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../cutom_weidget/cutom_progress_bar.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/input_fields/defult_input_field_with_title_widget.dart';
 import '../../../widgets/main/default_dropdown_field_with_title_widget.dart';
 import '../../../widgets/toast/custom_toast.dart';
 import '../../dashboard/bloc/dashboard_bloc.dart';
 
 class CardLimitSheetWidget extends StatefulWidget {
-  CardLimitSheetWidget({
+  const CardLimitSheetWidget({
     super.key,
     required this.editType,
     required this.trxType, // lock Type if non-empty
@@ -23,13 +25,13 @@ class CardLimitSheetWidget extends StatefulWidget {
     this.cardLimitId,
   });
 
-  String editType;
-  String trxType;
-  String period;
-  String currency;
-  String maxAmount;
-  String maxAttempts;
-  String? cardLimitId;
+  final String editType;
+  final String trxType;
+  final String period;
+  final String currency;
+  final String maxAmount;
+  final String maxAttempts;
+  final String? cardLimitId;
 
   @override
   State<CardLimitSheetWidget> createState() => _CardLimitSheetWidgetState();
@@ -85,6 +87,8 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // ✅ add this
+
     return BlocConsumer<DashboardBloc, DashboardState>(
       bloc: _bloc,
       listenWhen: (prev, curr) =>
@@ -93,11 +97,12 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
       listener: (context, state) {
         if (state.statusModel?.status == 1) {
           CustomToast.showSuccess(
-              context, "Success", state.statusModel!.message!);
+              context, t.success, state.statusModel!.message!); // ✅ localized
           Navigator.pushNamedAndRemoveUntil(
               context, 'cardSettingsScreen', (route) => true);
         } else if (state.statusModel?.status == 0) {
-          CustomToast.showError(context, "Sorry", state.statusModel!.message!);
+          CustomToast.showError(
+              context, t.sorry, state.statusModel!.message!); // ✅ localized
           Navigator.pop(context);
         }
 
@@ -155,8 +160,8 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
             }
           });
         } else if (state.cardLimitTypeModel?.status == 0) {
-          CustomToast.showError(
-              context, "Sorry", state.cardLimitTypeModel!.message!);
+          CustomToast.showError(context, t.sorry,
+              state.cardLimitTypeModel!.message!); // ✅ localized
           Navigator.pop(context);
         }
       },
@@ -196,10 +201,10 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
+                        DynText(
                           widget.editType == "add"
-                              ? 'Add Card Limit'
-                              : 'Update Card Limit',
+                              ? t.addCardLimit // ✅ localized
+                              : t.updateCardLimit, // ✅ localized
                           style: GoogleFonts.inter(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
@@ -220,8 +225,10 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
                     if (_canEditCurrency)
                       DefaultDropDownFieldWithTitleWidget(
                         controller: _currencyCtrl,
-                        title: 'Currency',
-                        hint: 'Select currency',
+                        title: t.currency,
+                        // ✅ localized
+                        hint: t.selectCurrency,
+                        // ✅ localized
                         dropDownList: ddlCurrency,
                         dropDownItemCount: ddlCurrency.length,
                         showBorder: true,
@@ -235,8 +242,10 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
                     if (_canEditType)
                       DefaultDropDownFieldWithTitleWidget(
                         controller: _typeCtrl,
-                        title: 'Type',
-                        hint: 'Select type',
+                        title: t.type,
+                        // ✅ localized
+                        hint: t.selectType,
+                        // ✅ localized
                         dropDownList: ddlType,
                         dropDownItemCount: ddlType.length,
                         showBorder: true,
@@ -250,8 +259,10 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
                     if (_canEditPeriod)
                       DefaultDropDownFieldWithTitleWidget(
                         controller: _periodCtrl,
-                        title: 'Period',
-                        hint: 'Select period',
+                        title: t.period,
+                        // ✅ localized
+                        hint: t.selectPeriod,
+                        // ✅ localized
                         dropDownList: ddlPeriod,
                         dropDownItemCount: ddlPeriod.length,
                         showBorder: true,
@@ -263,9 +274,11 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
 
                     // MAX AMOUNT (prefilled)
                     DefaultInputFieldWithTitleWidget(
-                      title: 'Max Amount',
+                      title: t.maxAmount,
+                      // ✅ localized
                       controller: _maxAmountCtrl,
-                      hint: 'Max Amount',
+                      hint: t.maxAmountHint,
+                      // ✅ localized
                       isEmail: false,
                       keyboardType: TextInputType.number,
                       isPassword: false,
@@ -273,9 +286,11 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
 
                     // MAX ATTEMPTS (prefilled)
                     DefaultInputFieldWithTitleWidget(
-                      title: 'Max Attempts',
+                      title: t.maxAttempts,
+                      // ✅ localized
                       controller: _maxAttemptsCtrl,
-                      hint: 'Max Attempts',
+                      hint: t.maxAttemptsHint,
+                      // ✅ localized
                       isEmail: false,
                       keyboardType: TextInputType.number,
                       isPassword: false,
@@ -303,7 +318,9 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
                             ));
                           }
                         },
-                        buttonText: widget.editType == "add" ? "Add" : 'Update',
+                        buttonText: widget.editType == "add"
+                            ? t.addButton // ✅ localized
+                            : t.updateButton, // ✅ localized
                       ),
                     ),
                   ],
@@ -316,53 +333,9 @@ class _CardLimitSheetWidgetState extends State<CardLimitSheetWidget> {
     );
   }
 
-  String _displayTypeLabel(String code, List<DropDownValueModel> options) {
+  String displayTypeLabel(String code, List<DropDownValueModel> options) {
     if (code.isEmpty) return '';
     final m = options.where((d) => d.value.toString() == code);
     return m.isNotEmpty ? m.first.name.toString() : code;
-  }
-}
-
-class _ReadOnlyRow extends StatelessWidget {
-  const _ReadOnlyRow({required this.title, required this.value});
-
-  final String title;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 10, bottom: 5),
-          child: Text(
-            title,
-            style: GoogleFonts.inter(
-              color: CustomColor.inputFieldTitleTextColor,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          decoration: BoxDecoration(
-            color: Colors.grey.shade100,
-            borderRadius: BorderRadius.circular(11),
-            border: Border.all(color: CustomColor.primaryInputHintBorderColor),
-          ),
-          child: Text(
-            value,
-            style: GoogleFonts.inter(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: CustomColor.black,
-            ),
-          ),
-        ),
-      ],
-    );
   }
 }

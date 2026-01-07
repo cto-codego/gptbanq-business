@@ -35,8 +35,8 @@
 //       textFieldDecoration: InputDecoration(
 //         contentPadding: const EdgeInsets.symmetric(horizontal: 20),
 //         hintText: 'Select Iban',
-//         hintStyle: const TextStyle(
-//           fontFamily: 'pop',
+//         hintStyle: style: GoogleFonts.inter(
+//            
 //           fontSize: 12,
 //           height: 2,
 //           fontWeight: FontWeight.w500,
@@ -64,8 +64,8 @@
 //           ),
 //           borderRadius: BorderRadius.circular(11),
 //         ),
-//         errorStyle: const TextStyle(
-//           fontFamily: 'pop',
+//         errorStyle: style: GoogleFonts.inter(
+//            
 //           fontSize: 10,
 //           color: Colors.red,
 //         ),
@@ -92,8 +92,8 @@
 //         ),
 //         enabled: true,
 //       ),
-//       textStyle: const TextStyle(
-//         fontFamily: 'pop',
+//       textStyle: style: GoogleFonts.inter(
+//          
 //         fontSize: 12,
 //         height: 2,
 //         fontWeight: FontWeight.w500,

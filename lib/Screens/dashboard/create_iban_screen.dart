@@ -1,5 +1,4 @@
 import 'package:gptbanqbusiness/Screens/dashboard/bloc/dashboard_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:flutter/material.dart';
@@ -8,14 +7,17 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../Models/dashboard/iban_currency_model.dart';
 import '../../Models/dashboard/create_iban_list_model.dart';
-import '../../constant_string/User.dart';
-import '../../cutom_weidget/input_textform.dart';
+import '../../keys/User.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/custom_style.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
+import '../../widgets/input_fields/input_textform.dart';
 import '../../widgets/main/currency_selector_widget.dart';
 import '../../widgets/main/iban_selector_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
+import '../../l10n/app_localizations.dart';
 
 class CreateIbanScreen extends StatefulWidget {
   const CreateIbanScreen({super.key});
@@ -47,9 +49,7 @@ class _CreateIbanScreenState extends State<CreateIbanScreen> {
     User.Screen = 'Create Iban Screen';
     _dashboardBloc.add(GetIbanCurrencyEvent());
 
-    // Add listeners to check form validity
     _currencyController.addListener(_checkFormValidity);
-    // _ibanController.addListener(_checkFormValidity);
     _ibanLabel.addListener(_checkFormValidity);
   }
 
@@ -62,6 +62,8 @@ class _CreateIbanScreenState extends State<CreateIbanScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       body: BlocListener(
@@ -69,16 +71,16 @@ class _CreateIbanScreenState extends State<CreateIbanScreen> {
         listener: (context, DashboardState state) async {
           if (state.ibanKycCheckModel?.status == 0) {
             CustomToast.showError(
-                context, "Sorry!", state.ibanKycCheckModel!.message!);
+                context, t.sorry, state.ibanKycCheckModel!.message!);
           }
           if (state.statusModel?.status == 0) {
             CustomToast.showError(
-                context, "Sorry!", state.statusModel!.message!);
+                context, t.sorry, state.statusModel!.message!);
           }
 
           if (state.statusModel?.status == 1) {
             CustomToast.showSuccess(
-                context, "Hey!", state.statusModel!.message!);
+                context, t.hey, state.statusModel!.message!);
             Navigator.pushNamedAndRemoveUntil(
                 context, 'dashboard', (route) => false);
           }
@@ -92,12 +94,6 @@ class _CreateIbanScreenState extends State<CreateIbanScreen> {
                 state.ibanKycCheckModel!.sumsubtoken.toString());
             UserDataManager()
                 .statusMessageSave(state.ibanKycCheckModel!.message.toString());
-
-            // Navigator.pushNamedAndRemoveUntil(
-            //     context, 'ibanKycScreen', (route) => true);
-
-            Navigator.pushReplacementNamed(context, 'loaderScreen');
-
           }
 
           if (state.ibanCurrencyModel?.status == 1) {
@@ -125,24 +121,25 @@ class _CreateIbanScreenState extends State<CreateIbanScreen> {
                         Expanded(
                           child: ListView(
                             children: [
-                              Text(
+                              DynText(
                                 User.isWallet == 0
-                                    ? 'Create Virtual IBAN'
-                                    : 'Create Virtual Account',
+                                    ? t.createVirtualIban
+                                    : t.createVirtualAccount,
                                 style: CustomStyle.loginTitleStyle,
                               ),
                               Padding(
                                 padding: const EdgeInsets.only(bottom: 10),
-                                child: Text(
-                                    User.isWallet == 0
-                                        ? "Easily generate virtual IBANs for seamless international transactions."
-                                        : "Easily generate virtual Accounts for seamless international transactions.",
-                                    style: CustomStyle.loginSubTitleStyle),
+                                child: DynText(
+                                  User.isWallet == 0
+                                      ? t.createIbanSubtitle
+                                      : t.createAccountSubtitle,
+                                  style: CustomStyle.loginSubTitleStyle,
+                                ),
                               ),
                               CurrencySelector(
                                 controller: _currencyController,
-                                label: "Select Currency",
-                                hint: 'Select Currency',
+                                label: t.selectCurrency,
+                                hint: t.selectCurrency,
                                 currencies: currencies,
                                 onChanged: (value) {
                                   if (state.ibanCurrencyModel!.iswallet == 0 &&
@@ -165,25 +162,25 @@ class _CreateIbanScreenState extends State<CreateIbanScreen> {
                                 IbanSelector(
                                   ibanController: _ibanController,
                                   label: User.isWallet == 0
-                                      ? 'Select IBAN'
-                                      : 'Select Account',
+                                      ? t.selectIban
+                                      : t.selectAccount,
                                   hint: User.isWallet == 0
-                                      ? 'Select IBAN'
-                                      : 'Select Account',
+                                      ? t.selectIban
+                                      : t.selectAccount,
                                   ibans: iBans,
                                 ),
                               if (showIbanLabel)
                                 InputTextCustom(
                                   controller: _ibanLabel,
-                                  hint: 'Write label',
-                                  label: 'Label',
+                                  hint: t.writeLabel,
+                                  label: t.label,
                                   isEmail: false,
                                   isPassword: false,
                                 ),
                             ],
                           ),
                         ),
-                        const SizedBox(height: 10), // Space before buttons
+                        const SizedBox(height: 10),
                         PrimaryButtonWidget(
                           onPressed: isButtonEnabled
                               ? () {
@@ -195,7 +192,7 @@ class _CreateIbanScreenState extends State<CreateIbanScreen> {
                                 iban: _ibanController.text));
                           }
                               : null,
-                          buttonText: 'Confirm',
+                          buttonText: t.confirm,
                         )
                       ],
                     ),
@@ -206,11 +203,12 @@ class _CreateIbanScreenState extends State<CreateIbanScreen> {
           },
         ),
       ),
-      // bottomNavigationBar: CustomBottomBar(index: 0),
     );
   }
 
   Padding appBarSection(BuildContext context, state) {
+    final t = AppLocalizations.of(context)!;
+
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
       child: Row(
@@ -220,16 +218,15 @@ class _CreateIbanScreenState extends State<CreateIbanScreen> {
             Navigator.pushNamedAndRemoveUntil(
                 context, 'dashboard', (route) => false);
           }),
-          Text(
-            User.isWallet == 0 ? 'Create IBAN' : 'Create Account',
+          DynText(
+            User.isWallet == 0 ? t.createIban : t.createAccount,
             style: GoogleFonts.inter(
-                color: CustomColor.black,
-                fontSize: 18,
-                fontWeight: FontWeight.w500),
+              color: CustomColor.black,
+              fontSize: 18,
+              fontWeight: FontWeight.w500,
+            ),
           ),
-          Container(
-            width: 20,
-          )
+          const SizedBox(width: 20),
         ],
       ),
     );

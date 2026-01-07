@@ -3,13 +3,16 @@ class StaticAssets {
   static const String mainLogo = 'assets/logo/applogo.png';
   static const String appIcon = 'images/icon/logo.png';
 
-
   // static const String appIcon = 'assets/logo/applogo.png';
 
   //splash screen
   static const String splashBg = 'assets/gifs/splash.gif';
 
+  // static const String splashBg = 'assets/splash/splash-screen.png';
+
+
   //icons
+  static const String languageIcon = 'assets/svg/lan.svg';
   static const String fingerprint = 'assets/svg/Fingerprint.svg';
   static const String arrowNarrowLeft = 'assets/svg/arrow-narrow-left.svg';
   static const String calendar = 'assets/svg/calendar.svg';
@@ -43,6 +46,7 @@ class StaticAssets {
   static const String send = 'assets/svg/send.svg';
   static const String cards = 'assets/svg/cards.svg';
   static const String giftCards = 'assets/svg/gift-cards.svg';
+  static const String dataMining = 'assets/svg/data-mining.svg';
   static const String addPeople = 'assets/svg/add-people.svg';
   static const String close = 'assets/svg/close.svg';
   static const String closeBlack = 'assets/svg/close-black.svg';
@@ -54,6 +58,8 @@ class StaticAssets {
   static const String noTransaction = 'assets/svg/no-transaction.svg';
   static const String noNotification = 'assets/svg/no-notification.svg';
   static const String arrowExchange = 'assets/svg/arrow-exchange.svg';
+  static const String arrowWhiteExchange =
+      'assets/svg/arrow-white-exchange.svg';
   static const String securityUser = 'assets/svg/security-user.svg';
   static const String copy = 'assets/svg/copy.svg';
   static const String notificationBell = 'assets/svg/notification-bell.svg';
@@ -81,7 +87,7 @@ class StaticAssets {
   static const String lock = 'assets/svg/lock.svg';
   static const String contactUs = 'assets/svg/contact-us.svg';
   static const String logout = 'assets/svg/logout.svg';
-  static const String forgotPassword = 'assets/svg/forgot-password.svg';
+  static const String forgotPassword = 'assets/images/forgot-password.png';
   static const String profile = 'assets/svg/profile.svg';
   static const String errorDialog = 'assets/svg/error-dialog.svg';
   static const String warningDialog = 'assets/svg/warning-dialog.svg';
@@ -89,23 +95,23 @@ class StaticAssets {
   static const String showDetails = 'assets/svg/show-details.svg';
   static const String share = 'assets/svg/share.svg';
   static const String delete = 'assets/svg/delete.svg';
-  static const String pos = 'assets/svg/pos.svg';
-  static const String posIcon = 'assets/svg/pos-icon.svg';
-  static const String storeIcon = 'assets/svg/store-icon.svg';
-  static const String personInPayment = 'assets/svg/person-in-payment.svg';
-  static const String remotePayment = 'assets/svg/remote-payment.svg';
-  static const String paid = 'assets/svg/paid.svg';
-  static const String unpaid = 'assets/svg/unpaid.svg';
-  static const String exchangeIcon = 'assets/svg/exchange-icon.svg';
-  static const String bank = 'assets/svg/bank.svg';
-  static const String rateIcon = 'assets/svg/rate-icon.svg';
-  static const String cdgExchange = 'assets/svg/cdg-exchange.svg';
-  static const String qrScan = 'assets/svg/qr-scan.svg';
-  static const String dataMining = 'assets/svg/data-mining.svg';
+  static const String convert = 'assets/svg/currency-exchange.svg';
   static const String addCircle = 'assets/svg/add_circle.svg';
   static const String cardToCard = 'assets/svg/card-to-card.svg';
   static const String blockCard = 'assets/svg/block-card.svg';
   static const String replaceCard = 'assets/svg/replace-card.svg';
+  static const String exchangeIcon = 'assets/svg/exchange-icon.svg';
+  static const String bank = 'assets/svg/bank.svg';
+  static const String rateIcon = 'assets/svg/rate-icon.svg';
+  static const String paid = 'assets/svg/paid.svg';
+  static const String unpaid = 'assets/svg/unpaid.svg';
+  static const String cdgExchange = 'assets/svg/cdg-exchange.svg';
+  static const String qrScan = 'assets/svg/qr-scan.svg';
+  static const String personInPayment = 'assets/svg/person-in-payment.svg';
+  static const String remotePayment = 'assets/svg/remote-payment.svg';
+  static const String pos = 'assets/svg/pos.svg';
+  static const String posIcon = 'assets/svg/pos-icon.svg';
+  static const String storeIcon = 'assets/svg/store-icon.svg';
   static const String walletTransferIcon = 'assets/svg/wallet-transfer.svg';
   static const String mianInvestmentIcon = 'assets/svg/main-investment.svg';
   static const String cloudMiningIcon = 'assets/svg/cloud-mining.svg';
@@ -130,5 +136,6 @@ class StaticAssets {
   static const String cdgDevice = 'assets/cdg/cdg-device.png';
   static const String cdgDeviceInvisible =
       'assets/cdg/cdg-device-invisible.png';
-  static const String paymentImage = 'assets/profile/payment.png';
+  static const String paymentImage =
+      'assets/profile/payment.png';
 }

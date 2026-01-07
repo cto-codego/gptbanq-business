@@ -6,13 +6,15 @@ import 'package:gptbanqbusiness/widgets/input_fields/amount_input_field_widget.d
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+ 
 import 'package:page_transition/page_transition.dart';
 
-import '../../../cutom_weidget/custom_crypto_keyboard.dart';
+import '../../../keys/User.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
+import '../../../widgets/custom_crypto_keyboard.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/toast/custom_toast.dart';
 import 'person_make_payment_screen.dart';
 
@@ -228,7 +230,7 @@ class _PersonInPaymentDashboardScreenState
               );
             },
           ),
-          const Text(
+          DynText(
             'Payment in person',
             style: TextStyle(
                 color: Color(0xff000000),

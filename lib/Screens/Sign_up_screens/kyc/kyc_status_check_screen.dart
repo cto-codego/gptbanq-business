@@ -1,8 +1,9 @@
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanqbusiness/widgets/custom_loading/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../constant_string/User.dart';
+import '../../../keys/User.dart';
+import '../../../widgets/main_logo_widget.dart';
 import '../bloc/signup_bloc.dart';
 
 class KycCheckStatusScreen extends StatefulWidget {
@@ -29,7 +30,7 @@ class _KycCheckStatusScreenState extends State<KycCheckStatusScreen> {
     return BlocListener(
       bloc: _kycSubmitBloc,
       listener: (context, SignupState state) {
-        if (state.kycStatusModel!.status == 1 ) {
+        if (state.kycStatusModel!.status == 1) {
           User.showAddressProof = state.kycStatusModel!.showAddressProof!;
         }
 
@@ -66,19 +67,13 @@ class _KycCheckStatusScreenState extends State<KycCheckStatusScreen> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Container(
-                              width: 300,
-                              alignment: Alignment.center,
-                              child: Image.asset(
-                                'images/applogo.png',
-                              ),
-                            ),
+                            MainLogoWidget(),
                             const SizedBox(
                               height: 42,
                             ),
                             Container(
                               padding:
-                              const EdgeInsets.symmetric(horizontal: 10),
+                                  const EdgeInsets.symmetric(horizontal: 10),
                               child: const Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 crossAxisAlignment: CrossAxisAlignment.center,

@@ -13,7 +13,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:gptbanqbusiness/Models/status_model.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
+import 'package:gptbanqbusiness/keys/User.dart';
 import 'package:gptbanqbusiness/networking/network_manager.dart';
 import 'package:gptbanqbusiness/utils/api_exception.dart';
 import 'package:gptbanqbusiness/utils/get_imei.dart';
@@ -33,7 +33,10 @@ class UpdateDocRepo {
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
   Future Sendkyc() async {
-    String? imei = await DeviceIMEI().creatrandom();
+     String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
 
     String userID;
     userID = await UserDataManager().getUserId();
@@ -47,7 +50,7 @@ class UpdateDocRepo {
         'user_id': userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -57,11 +60,11 @@ class UpdateDocRepo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -70,7 +73,10 @@ class UpdateDocRepo {
   //kyc section
 
   Future getKycUserStatus() async {
-    String? imei = await DeviceIMEI().creatrandom();
+     String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
 
     try {
       Map<String, dynamic> bodyData = {
@@ -80,7 +86,7 @@ class UpdateDocRepo {
         "imei": imei,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -90,11 +96,11 @@ class UpdateDocRepo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return GetKycUserStatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -111,7 +117,7 @@ class UpdateDocRepo {
         "user_id": userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -125,11 +131,11 @@ class UpdateDocRepo {
       debugPrint(jsonResponse["doc"][0]["type"]);
       return KycDocumentTypeModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -228,10 +234,10 @@ class UpdateDocRepo {
         debugPrint("Error: ${response.reasonPhrase}");
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow; // Rethrow ApiException for handling in higher-level code
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow; // Rethrow other exceptions for handling in higher-level code
     }
   }
@@ -313,10 +319,10 @@ class UpdateDocRepo {
         throw Exception("Upload failed: ${response.reasonPhrase}");
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow; // Rethrow ApiException for handling in higher-level code
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow; // Rethrow other exceptions for handling in higher-level code
     }
   }
@@ -334,7 +340,7 @@ class UpdateDocRepo {
         "unique_id": uniqueId,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -346,11 +352,11 @@ class UpdateDocRepo {
       debugPrint("${jsonResponse["profileimage"]}");
       return KycGetUserImageModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -385,7 +391,7 @@ class UpdateDocRepo {
         "userimage": "data:image/png;base64,$userImage",
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -400,11 +406,11 @@ class UpdateDocRepo {
 
       return KycFaceVerifyModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -422,7 +428,7 @@ class UpdateDocRepo {
         "user_id": userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -433,11 +439,11 @@ class UpdateDocRepo {
 
       return KycSubmitModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -455,7 +461,7 @@ class UpdateDocRepo {
         "user_id": userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -466,18 +472,21 @@ class UpdateDocRepo {
 
       return KycSubmitModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
   }
 
   Future userKycStatusCheck() async {
-    String? imei = await DeviceIMEI().creatrandom();
+     String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
     String userID;
     userID = await UserDataManager().getUserId();
 
@@ -490,7 +499,7 @@ class UpdateDocRepo {
         "user_id": userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -501,18 +510,21 @@ class UpdateDocRepo {
 
       return UserKycCheckStatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
   }
 
   Future kycStatusCheck() async {
-    String? imei = await DeviceIMEI().creatrandom();
+     String imei = (await UserDataManager().getImei()).trim();
+    if (imei.isEmpty) {
+      imei = await DeviceIMEI().creatrandom();
+    }
 
     try {
       Map<String, dynamic> bodyData = {
@@ -522,7 +534,7 @@ class UpdateDocRepo {
         "imei": imei,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -533,11 +545,11 @@ class UpdateDocRepo {
 
       return KycStatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -555,7 +567,7 @@ class UpdateDocRepo {
         "user_id": userID,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -566,11 +578,11 @@ class UpdateDocRepo {
 
       return KycCreateModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -600,11 +612,11 @@ class UpdateDocRepo {
 
       return UpdateDocCheckModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }

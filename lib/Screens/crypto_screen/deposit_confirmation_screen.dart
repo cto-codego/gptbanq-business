@@ -1,16 +1,20 @@
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../constant_string/User.dart';
+import '../../keys/User.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/assets.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/buttons/secondary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/success/success_widget.dart';
+
+// 🔹 localization
+import '../../l10n/app_localizations.dart';
 
 // ignore: must_be_immutable
 class DepositConfirmationScreen extends StatefulWidget {
@@ -18,9 +22,9 @@ class DepositConfirmationScreen extends StatefulWidget {
 
   DepositConfirmationScreen(
       {super.key,
-      required this.title,
-      required this.body,
-      required this.uniqueId});
+        required this.title,
+        required this.body,
+        required this.uniqueId});
 
   @override
   State<DepositConfirmationScreen> createState() =>
@@ -39,6 +43,8 @@ class _DepositConfirmationScreenState extends State<DepositConfirmationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.whiteColor,
       body: BlocListener(
@@ -51,9 +57,9 @@ class _DepositConfirmationScreenState extends State<DepositConfirmationScreen> {
                   builder: (ctx) => SuccessWidget(
                     disableButton: false,
                     imageType: SuccessImageType.success,
-                    title: 'Hey!',
+                    title: t.heyTitle,
                     subTitle: state.ibanDepositEurToCryptoCancelModel!.message!,
-                    btnText: 'Go Back',
+                    btnText: t.goBack,
                     onTap: () {
                       Navigator.pushNamedAndRemoveUntil(
                           ctx, 'cryptoScreen', (route) => false);
@@ -63,16 +69,15 @@ class _DepositConfirmationScreenState extends State<DepositConfirmationScreen> {
                     (route) => false,
               );
             } else if (state.ibanDepositEurToCryptoCancelModel?.status == 0) {
-
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(
                   builder: (ctx) => SuccessWidget(
                     disableButton: false,
                     imageType: SuccessImageType.error,
-                    title: 'Sorry!',
+                    title: t.commonSorryTitle,
                     subTitle: state.ibanDepositEurToCryptoCancelModel!.message!,
-                    btnText: 'Go Back',
+                    btnText: t.goBack,
                     onTap: () {
                       Navigator.pushNamedAndRemoveUntil(
                           ctx, 'cryptoScreen', (route) => false);
@@ -94,11 +99,11 @@ class _DepositConfirmationScreenState extends State<DepositConfirmationScreen> {
                       height: MediaQuery.of(context).size.height,
                       width: MediaQuery.of(context).size.width,
                       padding:
-                          EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
+                          DynText(
                             widget.title,
                             style: GoogleFonts.inter(
                               fontSize: 18,
@@ -132,7 +137,7 @@ class _DepositConfirmationScreenState extends State<DepositConfirmationScreen> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     const SizedBox(height: 20),
-                                    Text(
+                                    DynText(
                                       widget.body,
                                       textAlign: TextAlign.center,
                                       style: GoogleFonts.inter(
@@ -141,9 +146,7 @@ class _DepositConfirmationScreenState extends State<DepositConfirmationScreen> {
                                         fontWeight: FontWeight.w500,
                                       ),
                                     ),
-                                    const SizedBox(
-                                      height: 20,
-                                    ),
+                                    const SizedBox(height: 20),
                                   ],
                                 ),
                               ),
@@ -154,7 +157,7 @@ class _DepositConfirmationScreenState extends State<DepositConfirmationScreen> {
                                     completed: 'Completed',
                                   ));
                                 },
-                                buttonText: 'Confirm',
+                                buttonText: t.commonConfirm,
                               ),
                               SecondaryButtonWidget(
                                 onPressed: () {
@@ -163,14 +166,12 @@ class _DepositConfirmationScreenState extends State<DepositConfirmationScreen> {
                                     completed: 'Canceled',
                                   ));
                                 },
-                                buttonText: "Cancel",
+                                buttonText: t.commonCancel,
                                 apiBackgroundColor: CustomColor.whiteColor,
                               ),
                             ],
                           ),
-                          SizedBox(
-                            height: 50,
-                          )
+                          const SizedBox(height: 50),
                         ],
                       ),
                     ),

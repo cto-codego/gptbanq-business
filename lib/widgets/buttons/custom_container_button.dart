@@ -3,6 +3,8 @@ import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../translation/dyn_text.dart';
+
 class CustomContainerButton extends StatelessWidget {
   final String imagePath;
   final String buttonText;
@@ -32,8 +34,8 @@ class CustomContainerButton extends StatelessWidget {
           boxShadow: [
             BoxShadow(
               color: transferButton!
-                  ? CustomColor.transferButtonColor.withOpacity(0.3)
-                  : CustomColor.depositButtonColor.withOpacity(0.3),
+                  ? CustomColor.transferButtonColor.withValues(alpha:0.3)
+                  : CustomColor.depositButtonColor.withValues(alpha:0.3),
               offset: Offset(0, 0), // No offset
               spreadRadius: 2,
               blurRadius: 0,
@@ -50,7 +52,7 @@ class CustomContainerButton extends StatelessWidget {
               height: 24,
             ),
             SizedBox(width: 4), // Gap
-            Text(
+            DynText(
               buttonText,
               style: GoogleFonts.inter(
                 color: CustomColor.black,

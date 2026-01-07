@@ -6,15 +6,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../Models/card/card_limit_default_type_model.dart';
-import '../../constant_string/User.dart';
-import '../../cutom_weidget/cutom_progress_bar.dart';
-import '../../cutom_weidget/input_textform.dart';
+import '../../keys/User.dart';
+import '../../l10n/app_localizations.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/assets.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
+import '../../widgets/input_fields/input_textform.dart';
 import '../../widgets/main/card_transaction_details_widget.dart';
 import '../../widgets/main_logo_widget.dart';
 import '../../widgets/toast/custom_dialog_widget.dart';
@@ -34,11 +36,11 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
   int? _recurringPayments;
   int? _contactless;
   int? _pinBlockUnblock;
-  String? _blockCardMessage;
+  String? blockCardMessage;
   String symbol = "";
 
-  String? _isVirtual;
-  String? _provider;
+  String? isVirtual;
+  String? provider;
 
   List<CardLimit> _limits = [];
 
@@ -62,148 +64,181 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // ✅ add this
+
     return Scaffold(
-        backgroundColor: CustomColor.scaffoldBg,
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-        body: BlocListener(
-            bloc: _cardSettingBloc,
-            listener: (context, DashboardState state) {
-              if (state.statusModel?.status == 0) {
-                CustomToast.showError(
-                    context, "Sorry!", state.statusModel!.message!);
-              }
-              if (state.userCardDetailsModel?.status == 1) {
-                _onlinePayment = int.parse(state
-                    .userCardDetailsModel!.userCardDetails!.cardSetting!.online
-                    .toString());
-                _pinBlockUnblock = int.parse(state.userCardDetailsModel!
-                    .userCardDetails!.cardSetting!.atmlBlock
-                    .toString());
-                _recurringPayments = int.parse(state.userCardDetailsModel!
-                    .userCardDetails!.cardSetting!.recurring
-                    .toString());
-                _contactless = int.parse(state.userCardDetailsModel!
-                    .userCardDetails!.cardSetting!.contactless
-                    .toString());
+      backgroundColor: CustomColor.scaffoldBg,
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      body: BlocListener(
+        bloc: _cardSettingBloc,
+        listener: (context, DashboardState state) {
+          if (state.statusModel?.status == 0) {
+            CustomToast.showError(
+              context,
+              t.sorryTitle, // ✅ localized
+              state.statusModel!.message!,
+            );
+          }
 
-                _blockCardMessage = state.userCardDetailsModel!.userCardDetails!
-                    .cardSetting!.blockCardMessage
-                    .toString();
+          if (state.userCardDetailsModel?.status == 1) {
+            _onlinePayment = int.parse(state
+                .userCardDetailsModel!.userCardDetails!.cardSetting!.online
+                .toString());
+            _pinBlockUnblock = int.parse(state
+                .userCardDetailsModel!.userCardDetails!.cardSetting!.atmlBlock
+                .toString());
+            _recurringPayments = int.parse(state
+                .userCardDetailsModel!.userCardDetails!.cardSetting!.recurring
+                .toString());
+            _contactless = int.parse(state
+                .userCardDetailsModel!.userCardDetails!.cardSetting!.contactless
+                .toString());
 
-                _isVirtual = state
-                    .userCardDetailsModel!.userCardDetails!.cardMaterial
-                    .toString();
-                _provider = state
-                    .userCardDetailsModel!.userCardDetails!.provider!
-                    .toString();
+            blockCardMessage = state.userCardDetailsModel!.userCardDetails!
+                .cardSetting!.blockCardMessage
+                .toString();
 
-                debugPrint("----------check-----------");
-                debugPrint(_onlinePayment.toString());
-                debugPrint(_recurringPayments.toString());
-                debugPrint(_contactless.toString());
-                debugPrint(_pinBlockUnblock.toString());
-                debugPrint("----------check-----------");
-                symbol = state.userCardDetailsModel!.userCardDetails!.symbol
-                    .toString();
-              }
+            isVirtual = state
+                .userCardDetailsModel!.userCardDetails!.cardMaterial
+                .toString();
+            provider = state.userCardDetailsModel!.userCardDetails!.provider!
+                .toString();
 
-              if (state.cardBlockUnblockModel?.status == 1) {
-                CustomToast.showSuccess(
-                    context, "Success!", state.cardBlockUnblockModel!.message!);
-                Navigator.pushNamedAndRemoveUntil(
-                    context, 'cardScreen', (route) => false);
-              }
+            debugPrint("----------check-----------");
+            debugPrint(_onlinePayment.toString());
+            debugPrint(_recurringPayments.toString());
+            debugPrint(_contactless.toString());
+            debugPrint(_pinBlockUnblock.toString());
+            debugPrint("----------check-----------");
 
-              if (state.cardReplaceModel?.status == 1) {
-                CustomToast.showSuccess(
-                    context, "Success!", state.cardReplaceModel!.message!);
-              }
+            symbol =
+                state.userCardDetailsModel!.userCardDetails!.symbol.toString();
+          }
 
-              if (state.cardLimitDefaultTypeModel?.status == 1) {
-                final cardLimitList =
-                    state.cardLimitDefaultTypeModel?.cardLimit ?? [];
-                setState(() {
-                  _limits = List<CardLimit>.from(cardLimitList);
-                });
-              } else if (state.cardLimitDefaultTypeModel?.status == 0) {
-                CustomToast.showError(
-                  context,
-                  "Sorry!",
-                  state.cardLimitDefaultTypeModel!.message!,
-                );
-              }
+          if (state.cardBlockUnblockModel?.status == 1) {
+            CustomToast.showSuccess(
+              context,
+              t.successTitle, // ✅ localized
+              state.cardBlockUnblockModel!.message!,
+            );
+            Navigator.pushNamedAndRemoveUntil(
+                context, 'cardScreen', (route) => false);
+          }
 
-              if (state.statusModel?.status == 1) {
-                CustomToast.showSuccess(
-                    context, "Success", state.statusModel!.message!);
-              } else if (state.statusModel?.status == 0) {
-                CustomToast.showError(
-                    context, "Sorry!", state.statusModel!.message!);
-              }
-              if (state.deleteCardLimitModel?.status == 1) {
-                Navigator.pushNamedAndRemoveUntil(
-                    context, 'cardSettingsScreen', (route) => true);
-              } else if (state.deleteCardLimitModel?.status == 0) {
-                CustomToast.showError(
-                    context, "Sorry!", state.deleteCardLimitModel!.message!);
-              }
-            },
-            child: BlocBuilder(
-                bloc: _cardSettingBloc,
-                builder: (context, DashboardState state) {
-                  return SafeArea(
-                    child: ProgressHUD(
-                      inAsyncCall: state.isloading,
-                      child: RefreshIndicator(
-                        onRefresh: _onRefresh,
-                        child: Container(
-                          margin: EdgeInsets.only(
-                              left: 16, right: 16, top: 10, bottom: 60),
-                          child: ListView(
-                            children: [
-                              appBarSection(context, state),
-                              cardSection(context, state),
-                              settingSection(context, state),
-                              if (_provider == "quicko")
-                                defaultCardLimitsAdd(context, state),
-                              if (_provider == "quicko" && _limits.isNotEmpty)
-                                defaultCardLimits(context, state)
-                            ],
-                          ),
-                        ),
-                      ),
+          if (state.cardReplaceModel?.status == 1) {
+            CustomToast.showSuccess(
+              context,
+              t.successTitle, // ✅ localized
+              state.cardReplaceModel!.message!,
+            );
+          }
+
+          if (state.cardLimitDefaultTypeModel?.status == 1) {
+            final cardLimitList =
+                state.cardLimitDefaultTypeModel?.cardLimit ?? [];
+            setState(() {
+              _limits = List<CardLimit>.from(cardLimitList);
+            });
+          } else if (state.cardLimitDefaultTypeModel?.status == 0) {
+            CustomToast.showError(
+              context,
+              t.sorryTitle, // ✅ localized
+              state.cardLimitDefaultTypeModel!.message!,
+            );
+          }
+
+          if (state.statusModel?.status == 1) {
+            CustomToast.showSuccess(
+              context,
+              t.successTitle, // ✅ localized
+              state.statusModel!.message!,
+            );
+          } else if (state.statusModel?.status == 0) {
+            CustomToast.showError(
+              context,
+              t.sorryTitle, // ✅ localized
+              state.statusModel!.message!,
+            );
+          }
+
+          if (state.deleteCardLimitModel?.status == 1) {
+            Navigator.pushNamedAndRemoveUntil(
+                context, 'cardSettingsScreen', (route) => true);
+          } else if (state.deleteCardLimitModel?.status == 0) {
+            CustomToast.showError(
+              context,
+              t.sorryTitle, // ✅ localized
+              state.deleteCardLimitModel!.message!,
+            );
+          }
+        },
+        child: BlocBuilder(
+          bloc: _cardSettingBloc,
+          builder: (context, DashboardState state) {
+            return SafeArea(
+              child: ProgressHUD(
+                inAsyncCall: state.isloading,
+                child: RefreshIndicator(
+                  onRefresh: _onRefresh,
+                  child: Container(
+                    margin: const EdgeInsets.only(
+                        left: 16, right: 16, top: 10, bottom: 60),
+                    child: ListView(
+                      children: [
+                        appBarSection(context, state, t), // ✅ pass t
+                        cardSection(context, state, t), // ✅ pass t
+                        settingSection(context, state, t), // ✅ pass t
+                        if (provider == "quicko")
+                          defaultCardLimitsAdd(context, state), // ✅ pass t
+                        if (provider == "quicko" && _limits.isNotEmpty)
+                          defaultCardLimits(context, state), // ✅ pass t
+                      ],
                     ),
-                  );
-                })),
-        floatingActionButton: CustomFloatingActionButton());
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+      floatingActionButton: CustomFloatingActionButton(),
+    );
   }
 
-  Container appBarSection(BuildContext context, state) {
+  Container appBarSection(
+    BuildContext context,
+    state,
+    AppLocalizations t,
+  ) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 20),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          DefaultBackButtonWidget(onTap: () {
-            Navigator.pushNamedAndRemoveUntil(
-                context, 'debitCardScreen', (route) => false);
-          }),
-          Text(
-            'Card Setting',
-            style: GoogleFonts.inter(
-                color: CustomColor.black,
-                fontSize: 18,
-                fontWeight: FontWeight.w500),
+          DefaultBackButtonWidget(
+            onTap: () {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                'debitCardScreen',
+                (route) => false,
+              );
+            },
           ),
-          SizedBox(
-            width: 20,
-          )
+          DynText(
+            t.cardSettingTitle, // ✅ localized
+            style: GoogleFonts.inter(
+              color: CustomColor.black,
+              fontSize: 18,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(width: 20),
         ],
       ),
     );
   }
 
-  Center cardSection(BuildContext context, state) {
+  Center cardSection(BuildContext context, state, AppLocalizations t) {
     return Center(
       child: Image.network(
         state.userCardDetailsModel!.userCardDetails!.cardImage.toString(),
@@ -214,65 +249,64 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
             return child;
           } else {
             return const Center(
-                child: MainLogoWidget(
-              height: 200,
-            ));
+              child: MainLogoWidget(height: 200),
+            );
           }
         },
         errorBuilder:
             (BuildContext context, Object error, StackTrace? stackTrace) {
           debugPrint('Error loading image: $error');
-          return MainLogoWidget(
-            height: 200,
-          );
+          return const MainLogoWidget(height: 200);
         },
       ),
     );
   }
 
-  Container settingSection(BuildContext context, state) {
+  Container settingSection(BuildContext context, state, AppLocalizations t) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 20),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          if (_provider == "quicko")
+          if (provider == "quicko")
             Expanded(
               child: GestureDetector(
                 onTap: () {
                   CustomDialogWidget.showWarningDialog(
-                      context: context,
-                      title: "Change Pin",
-                      subTitle: "Do you want to change pin?",
-                      btnOkText: "Yes",
-                      btnCancelText: "Cancel",
-                      btnOkOnPress: () {
-                        Navigator.pushNamedAndRemoveUntil(
-                            context, 'cardChangePinScreen', (route) => false);
-                      },
-                      btnCancelOnPress: () {});
+                    context: context,
+                    title: t.changePinTitle,
+                    // ✅
+                    subTitle: t.changePinConfirm,
+                    // ✅
+                    btnOkText: t.yes,
+                    // ✅
+                    btnCancelText: t.cancel,
+                    // ✅
+                    btnOkOnPress: () {
+                      Navigator.pushNamedAndRemoveUntil(
+                        context,
+                        'cardChangePinScreen',
+                        (route) => false,
+                      );
+                    },
+                    btnCancelOnPress: () {},
+                  );
                 },
                 child: Container(
                   alignment: Alignment.center,
                   height: 44,
-                  padding: EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(1000),
-                    color: CustomColor.green.withOpacity(0.1),
+                    color: CustomColor.green.withValues(alpha:0.1),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
-                        Icons.lock,
-                        color: CustomColor.green,
-                        size: 18,
-                      ),
-                      SizedBox(
-                        width: 8,
-                      ),
-                      Text(
-                        'Change Pin',
+                      Icon(Icons.lock, color: CustomColor.green, size: 18),
+                      const SizedBox(width: 8),
+                      DynText(
+                        t.changePin, // ✅
                         textAlign: TextAlign.center,
                         style: GoogleFonts.inter(
                           color: CustomColor.green,
@@ -285,21 +319,23 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                 ),
               ),
             ),
-          if (_provider == "quicko")
-          SizedBox(
-            width: 5,
-          ),
+          if (provider == "quicko") const SizedBox(width: 5),
           Expanded(
             child: GestureDetector(
               onTap: () {
                 CustomDialogWidget.showWarningDialog(
                   context: context,
-                  title: "Block Card",
+                  title: t.blockCardTitle,
+                  // ✅
                   subTitle: state.userCardDetailsModel!.userCardDetails!
-                      .cardSetting!.blockCardMessage!
-                      .toString(),
-                  btnOkText: "Block",
-                  btnCancelText: "Cancel",
+                          .cardSetting!.blockCardMessage
+                          ?.toString() ??
+                      t.blockCardSubtitleFallback,
+                  // ✅ fallback
+                  btnOkText: t.block,
+                  // ✅
+                  btnCancelText: t.cancel,
+                  // ✅
                   btnOkOnPress: () {
                     UserDataManager().cardBlockUnblockStatusSave("block");
                     _cardSettingBloc.add(CardBlockUnblockEvent());
@@ -310,10 +346,10 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
               child: Container(
                 alignment: Alignment.center,
                 height: 44,
-                padding: EdgeInsets.all(12),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(1000),
-                  color: CustomColor.errorColor.withOpacity(0.1),
+                  color: CustomColor.errorColor.withValues(alpha:0.1),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -323,11 +359,9 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                       imageType: 'svg',
                       height: 14,
                     ),
-                    SizedBox(
-                      width: 8,
-                    ),
-                    Text(
-                      'Block Card',
+                    const SizedBox(width: 8),
+                    DynText(
+                      t.blockCard, // ✅
                       textAlign: TextAlign.center,
                       style: GoogleFonts.inter(
                         color: CustomColor.errorColor,
@@ -345,7 +379,13 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
     );
   }
 
+// ======= LOCALIZED defaultCardLimitsAdd + defaultCardLimits =======
+// NOTE: using your existing `t` localization keys style (like t.scanTouchId).
+// If some keys don't exist yet, add them in your l10n json/arb as shown below.
+
   Widget defaultCardLimitsAdd(BuildContext context, DashboardState state) {
+    final t = AppLocalizations.of(context)!; // ✅ add this
+
     return Column(
       children: [
         Container(
@@ -353,22 +393,23 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: CustomColor.black.withOpacity(0.1)),
+            border: Border.all(color: CustomColor.black.withValues(alpha:0.1)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Card Limits',
+              DynText(
+                t.cardLimitsTitle, // was: 'Card Limits'
                 style: GoogleFonts.inter(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: CustomColor.primaryColor),
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: CustomColor.primaryColor,
+                ),
               ),
               GestureDetector(
                 onTap: () {
                   showModalBottomSheet(
-                          useSafeArea: true,
+                    useSafeArea: true,
                     context: context,
                     isScrollControlled: true,
                     backgroundColor: Colors.white,
@@ -395,14 +436,15 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(1000),
-                    color: CustomColor.green.withOpacity(0.1),
+                    color: CustomColor.green.withValues(alpha:0.1),
                   ),
-                  child: Text(
-                    'Add',
+                  child: DynText(
+                    t.add, // was: 'Add'
                     style: GoogleFonts.inter(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                        color: CustomColor.green),
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: CustomColor.green,
+                    ),
                   ),
                 ),
               ),
@@ -414,9 +456,12 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
   }
 
   Widget defaultCardLimits(BuildContext context, DashboardState state) {
+    final t = AppLocalizations.of(context)!; // ✅ add this
+
     return Column(
       children: [
         const SizedBox(height: 12),
+
         // Render each limit as its own card
         ListView.builder(
           itemCount: _limits.length,
@@ -424,13 +469,14 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
           physics: const NeverScrollableScrollPhysics(),
           itemBuilder: (ctx, i) {
             final l = _limits[i];
+
             return Container(
               margin: const EdgeInsets.symmetric(vertical: 8),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: CustomColor.black.withOpacity(0.1)),
+                border: Border.all(color: CustomColor.black.withValues(alpha:0.1)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -439,8 +485,9 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        'Card Limit ${i + 1}',
+                      DynText(
+                        // was: 'Card Limit ${i + 1}'
+                        '${t.cardLimitTitle} ${i + 1}',
                         style: GoogleFonts.inter(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
@@ -450,7 +497,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                       GestureDetector(
                         onTap: () {
                           showModalBottomSheet(
-                          useSafeArea: true,
+                            useSafeArea: true,
                             context: context,
                             isScrollControlled: true,
                             backgroundColor: Colors.white,
@@ -476,10 +523,10 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(1000),
-                            color: CustomColor.green.withOpacity(0.1),
+                            color: CustomColor.green.withValues(alpha:0.1),
                           ),
-                          child: Text(
-                            'Edit',
+                          child: DynText(
+                            t.edit, // was: 'Edit'
                             style: GoogleFonts.inter(
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
@@ -495,35 +542,35 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
 
                   // Fields
                   TransactionTextRowWidget(
-                    label: 'Type',
+                    label: t.typeLabel, // was: 'Type'
                     value: (l.type?.isNotEmpty ?? false)
                         ? l.type!
-                        : 'Not selected yet',
+                        : t.notSelectedYet, // was: 'Not selected yet'
                   ),
                   const SizedBox(height: 8),
                   TransactionTextRowWidget(
-                    label: 'Max Amount',
+                    label: t.maxAmountLabel, // was: 'Max Amount'
                     value:
                         '${l.maxAmount ?? '-'} ${(l.currency ?? '-').toUpperCase()}',
                   ),
                   const SizedBox(height: 8),
                   TransactionTextRowWidget(
-                    label: 'Max Attempts',
+                    label: t.maxAttemptsLabel, // was: 'Max Attempts'
                     value: l.maxAttempts ?? '-',
                   ),
                   const SizedBox(height: 8),
                   TransactionTextRowWidget(
-                    label: 'Period',
+                    label: t.periodLabel, // was: 'Period'
                     value: (l.period?.isNotEmpty ?? false)
                         ? l.period!
-                        : 'Not selected yet',
+                        : t.notSelectedYet,
                   ),
                   const SizedBox(height: 8),
                   TransactionTextRowWidget(
-                    label: 'Currency',
+                    label: t.currencyLabel, // was: 'Currency'
                     value: (l.currency?.isNotEmpty ?? false)
                         ? l.currency!.toUpperCase()
-                        : 'Not selected yet',
+                        : t.notSelectedYet,
                   ),
 
                   // Delete button
@@ -533,10 +580,14 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                       onTap: () {
                         CustomDialogWidget.showWarningDialog(
                           context: context,
-                          title: "Card Limit",
-                          subTitle: "Do you want to delete this card limit?",
-                          btnOkText: "Yes",
-                          btnCancelText: "No",
+                          title: t.cardLimitTitle,
+                          // was: "Card Limit"
+                          subTitle: t.deleteCardLimitConfirm,
+                          // was: "Do you want to delete this card limit?"
+                          btnOkText: t.yes,
+                          // was: "Yes"
+                          btnCancelText: t.no,
+                          // was: "No"
                           btnOkOnPress: () {
                             _cardSettingBloc.add(
                               DeleteCardLimitTypeEvent(
@@ -551,10 +602,10 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                         height: 44,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(1000),
-                          color: CustomColor.errorColor.withOpacity(0.1),
+                          color: CustomColor.errorColor.withValues(alpha:0.1),
                         ),
-                        child: Text(
-                          'Delete',
+                        child: DynText(
+                          t.delete, // was: 'Delete'
                           style: GoogleFonts.inter(
                             color: CustomColor.errorColor,
                             fontSize: 12,
@@ -622,9 +673,9 @@ class _DailyLimitWidgetState extends State<DailyLimitWidget> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   final TextEditingController _dailyLimitAmountController =
-      TextEditingController();
+  TextEditingController();
   final TextEditingController _contactlassLimitAmountController =
-      TextEditingController();
+  TextEditingController();
 
   @override
   void initState() {
@@ -634,11 +685,17 @@ class _DailyLimitWidgetState extends State<DailyLimitWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // ✅ localization
+
     return BlocListener(
       bloc: _cardSettingBloc,
       listener: (context, DashboardState state) {
         if (state.statusModel?.status == 0) {
-          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
+          CustomToast.showError(
+            context,
+            t.sorryTitle, // ✅ localized
+            state.statusModel!.message!,
+          );
         }
 
         if (state.cardSettingsModel?.status == 1) {
@@ -648,109 +705,106 @@ class _DailyLimitWidgetState extends State<DailyLimitWidget> {
         }
       },
       child: BlocBuilder(
-          bloc: _cardSettingBloc,
-          builder: (context, DashboardState state) {
-            _dailyLimitAmountController.text = state
-                .userCardDetailsModel!.userCardDetails!.cardSetting!.dailyLimit
-                .toString();
-            _contactlassLimitAmountController.text = state.userCardDetailsModel!
-                .userCardDetails!.cardSetting!.contactlessLimit
-                .toString();
-            return Container(
-              height: MediaQuery.of(context).size.height * 0.8,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-              decoration: BoxDecoration(
-                color: CustomColor.scaffoldBg,
-                borderRadius: BorderRadius.only(
-                  topRight: Radius.circular(20),
-                  topLeft: Radius.circular(20),
-                ),
+        bloc: _cardSettingBloc,
+        builder: (context, DashboardState state) {
+          _dailyLimitAmountController.text = state
+              .userCardDetailsModel!.userCardDetails!.cardSetting!.dailyLimit
+              .toString();
+
+          _contactlassLimitAmountController.text = state.userCardDetailsModel!
+              .userCardDetails!.cardSetting!.contactlessLimit
+              .toString();
+
+          return Container(
+            height: MediaQuery.of(context).size.height * 0.8,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+            decoration: const BoxDecoration(
+              color: CustomColor.scaffoldBg,
+              borderRadius: BorderRadius.only(
+                topRight: Radius.circular(20),
+                topLeft: Radius.circular(20),
               ),
-              child: ProgressHUD(
-                inAsyncCall: state.isloading,
-                child: Form(
-                  key: _formKey,
-                  child: ListView(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Container(
-                            alignment: Alignment.topLeft,
-                            child: GestureDetector(
-                                onTap: () {
-                                  Navigator.pop(context);
-                                },
-                                child: CustomImageWidget(
-                                  imagePath: StaticAssets.xClose,
-                                  imageType: 'svg',
-                                  height: 24,
-                                )),
+            ),
+            child: ProgressHUD(
+              inAsyncCall: state.isloading,
+              child: Form(
+                key: _formKey,
+                child: ListView(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        GestureDetector(
+                          onTap: () => Navigator.pop(context),
+                          child: CustomImageWidget(
+                            imagePath: StaticAssets.xClose,
+                            imageType: 'svg',
+                            height: 24,
                           ),
-                          Container(
-                            alignment: Alignment.center,
-                            child: GestureDetector(
-                              onTap: () {
-                                Navigator.pop(context);
-                              },
-                              child: Text(
-                                "Limits",
-                                style: GoogleFonts.inter(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w500,
-                                    color: CustomColor.black),
-                              ),
+                        ),
+                        GestureDetector(
+                          onTap: () => Navigator.pop(context),
+                          child: DynText(
+                            t.limitsTitle, // ✅ localized
+                            style: GoogleFonts.inter(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w500,
+                              color: CustomColor.black,
                             ),
                           ),
-                          Container(
-                            width: 40,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      InputTextCustom(
-                          controller: _dailyLimitAmountController,
-                          hint: 'daily limit',
-                          label: 'POS Daily Limit',
-                          isEmail: false,
-                          isPassword: false,
-                          onChanged: () {}),
-                      InputTextCustom(
-                          controller: _contactlassLimitAmountController,
-                          hint: 'contactless limit',
-                          label: 'Contactless Limit',
-                          isEmail: false,
-                          isPassword: false,
-                          onChanged: () {}),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      PrimaryButtonWidget(
-                        onPressed: () {
-                          if (_formKey.currentState!.validate()) {
-                            // All fields are valid, continue with the action
-                            UserDataManager().cardDailyLimitSave(
-                                _dailyLimitAmountController.text);
-                            UserDataManager().cardContactlessLimitSave(
-                                _contactlassLimitAmountController.text);
+                        ),
+                        const SizedBox(width: 40),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
 
-                            _cardSettingBloc.add(CardSettingsEvent());
-                          }
-                        },
-                        buttonText: 'Continue',
-                      ),
-                    ],
-                  ),
+                    /// POS Daily Limit
+                    InputTextCustom(
+                      controller: _dailyLimitAmountController,
+                      hint: t.dailyLimitHint, // ✅ localized
+                      label: t.posDailyLimitLabel, // ✅ localized
+                      isEmail: false,
+                      isPassword: false,
+                      onChanged: () {},
+                    ),
+
+                    /// Contactless Limit
+                    InputTextCustom(
+                      controller: _contactlassLimitAmountController,
+                      hint: t.contactlessLimitHint, // ✅ localized
+                      label: t.contactlessLimitLabel, // ✅ localized
+                      isEmail: false,
+                      isPassword: false,
+                      onChanged: () {},
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    PrimaryButtonWidget(
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          UserDataManager().cardDailyLimitSave(
+                              _dailyLimitAmountController.text);
+                          UserDataManager().cardContactlessLimitSave(
+                              _contactlassLimitAmountController.text);
+
+                          _cardSettingBloc.add(CardSettingsEvent());
+                        }
+                      },
+                      buttonText: t.continueText, // ✅ localized
+                    ),
+                  ],
                 ),
               ),
-            );
-          }),
+            ),
+          );
+        },
+      ),
     );
   }
 }
+
 
 class VirtualDailyLimitWidget extends StatefulWidget {
   const VirtualDailyLimitWidget({super.key});
@@ -765,7 +819,7 @@ class _VirtualDailyLimitWidgetState extends State<VirtualDailyLimitWidget> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   final TextEditingController _contactlassLimitAmountController =
-      TextEditingController();
+  TextEditingController();
 
   @override
   void initState() {
@@ -775,11 +829,17 @@ class _VirtualDailyLimitWidgetState extends State<VirtualDailyLimitWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // ✅ add this
+
     return BlocListener(
       bloc: _cardSettingBloc,
       listener: (context, DashboardState state) {
         if (state.statusModel?.status == 0) {
-          CustomToast.showError(context, "Sorry!", state.statusModel!.message!);
+          CustomToast.showError(
+            context,
+            t.sorryTitle, // ✅ localized
+            state.statusModel!.message!,
+          );
         }
 
         if (state.cardSettingsModel?.status == 1) {
@@ -789,95 +849,90 @@ class _VirtualDailyLimitWidgetState extends State<VirtualDailyLimitWidget> {
         }
       },
       child: BlocBuilder(
-          bloc: _cardSettingBloc,
-          builder: (context, DashboardState state) {
-            _contactlassLimitAmountController.text = state.userCardDetailsModel!
-                .userCardDetails!.cardSetting!.contactlessLimit
-                .toString();
-            return Container(
-              height: MediaQuery.of(context).size.height * 0.8,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-              decoration: BoxDecoration(
-                color: CustomColor.scaffoldBg,
-                borderRadius: BorderRadius.only(
-                  topRight: Radius.circular(20),
-                  topLeft: Radius.circular(20),
-                ),
+        bloc: _cardSettingBloc,
+        builder: (context, DashboardState state) {
+          _contactlassLimitAmountController.text = state.userCardDetailsModel!
+              .userCardDetails!.cardSetting!.contactlessLimit
+              .toString();
+
+          return Container(
+            height: MediaQuery.of(context).size.height * 0.8,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+            decoration: BoxDecoration(
+              color: CustomColor.scaffoldBg,
+              borderRadius: const BorderRadius.only(
+                topRight: Radius.circular(20),
+                topLeft: Radius.circular(20),
               ),
-              child: ProgressHUD(
-                inAsyncCall: state.isloading,
-                child: Form(
-                  key: _formKey,
-                  child: ListView(
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Container(
-                            alignment: Alignment.topLeft,
-                            child: GestureDetector(
-                                onTap: () {
-                                  Navigator.pop(context);
-                                },
-                                child: CustomImageWidget(
-                                  imagePath: StaticAssets.xClose,
-                                  imageType: 'svg',
-                                  height: 24,
-                                )),
+            ),
+            child: ProgressHUD(
+              inAsyncCall: state.isloading,
+              child: Form(
+                key: _formKey,
+                child: ListView(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Container(
+                          alignment: Alignment.topLeft,
+                          child: GestureDetector(
+                            onTap: () => Navigator.pop(context),
+                            child: CustomImageWidget(
+                              imagePath: StaticAssets.xClose,
+                              imageType: 'svg',
+                              height: 24,
+                            ),
                           ),
-                          Container(
-                            alignment: Alignment.center,
-                            child: GestureDetector(
-                              onTap: () {
-                                Navigator.pop(context);
-                              },
-                              child: Text(
-                                "Limits",
-                                style: GoogleFonts.inter(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w500,
-                                    color: CustomColor.black),
+                        ),
+                        Container(
+                          alignment: Alignment.center,
+                          child: GestureDetector(
+                            onTap: () => Navigator.pop(context),
+                            child: DynText(
+                              t.limitsTitle, // ✅ localized
+                              style: GoogleFonts.inter(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w500,
+                                color: CustomColor.black,
                               ),
                             ),
                           ),
-                          Container(
-                            width: 45,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      InputTextCustom(
-                          controller: _contactlassLimitAmountController,
-                          hint: 'contactless limit',
-                          label: 'Contactless Limit',
-                          isEmail: false,
-                          isPassword: false,
-                          onChanged: () {}),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      PrimaryButtonWidget(
-                        onPressed: () {
-                          if (_formKey.currentState!.validate()) {
-                            // All fields are valid, continue with the action
-                            UserDataManager().cardDailyLimitSave("");
-                            UserDataManager().cardContactlessLimitSave(
-                                _contactlassLimitAmountController.text);
+                        ),
+                        const SizedBox(width: 45),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    InputTextCustom(
+                      controller: _contactlassLimitAmountController,
+                      hint: t.contactlessLimitHint, // ✅ localized
+                      label: t.contactlessLimitLabel, // ✅ localized
+                      isEmail: false,
+                      isPassword: false,
+                      onChanged: () {},
+                    ),
+                    const SizedBox(height: 10),
+                    PrimaryButtonWidget(
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          UserDataManager().cardDailyLimitSave("");
+                          UserDataManager().cardContactlessLimitSave(
+                              _contactlassLimitAmountController.text);
 
-                            _cardSettingBloc.add(CardSettingsEvent());
-                          }
-                        },
-                        buttonText: 'Continue',
-                      ),
-                    ],
-                  ),
+                          _cardSettingBloc.add(CardSettingsEvent());
+                        }
+                      },
+                      buttonText: t.continueText, // ✅ localized
+                    ),
+                  ],
                 ),
               ),
-            );
-          }),
+            ),
+          );
+        },
+      ),
     );
   }
 }
+

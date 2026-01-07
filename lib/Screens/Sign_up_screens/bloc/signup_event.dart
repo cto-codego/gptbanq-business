@@ -3,6 +3,12 @@ part of 'signup_bloc.dart';
 @immutable
 abstract class SignupEvent {}
 
+class LanguageSelectEvent extends SignupEvent {
+  final String lang;
+
+  LanguageSelectEvent({required this.lang});
+}
+
 class sendemailotpEvent extends SignupEvent {
   final String email;
 
@@ -134,10 +140,9 @@ class ForgotPassVerifyFaceBioEvent extends SignupEvent {
 
   ForgotPassVerifyFaceBioEvent(
       {required this.userImage,
-        required this.similarity,
-        required this.userId});
+      required this.similarity,
+      required this.userId});
 }
-
 
 //kyc section
 

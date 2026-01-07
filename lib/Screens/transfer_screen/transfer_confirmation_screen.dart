@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:gptbanqbusiness/Screens/transfer_screen/bloc/transfer_bloc.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanqbusiness/keys/User.dart';
+import 'package:gptbanqbusiness/widgets/custom_loading/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/widgets/toast/custom_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -12,6 +12,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:location/location.dart';
 import 'package:http/http.dart' as http;
 
+import '../../l10n/app_localizations.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
@@ -179,8 +181,9 @@ class _TransferConfirmationScreenState
   }
 
   Future<void> _startLiveness() async {
+    final t = AppLocalizations.of(context)!;
     try {
-      setState(() => status = "Processing...");
+      setState(() => status = t.commonProcessing);
       final result = await faceSdk.startLiveness(
         config: LivenessConfig(skipStep: [LivenessSkipStep.ONBOARDING_STEP]),
         notificationCompletion: (n) => debugPrint(n.status.toString()),
@@ -197,20 +200,21 @@ class _TransferConfirmationScreenState
     } catch (e) {
       if (mounted) {
         CustomToast.showError(
-            context, "Sorry!!", "Unable to start liveness. Try again.");
+            context, t.commonSorryBang, t.errorStartLiveness);
         setState(() => status = "Ready");
       }
     }
   }
 
   Future<void> _matchFaces() async {
+    final t = AppLocalizations.of(context)!;
     if (image1 == null || image2 == null) {
-      CustomToast.showError(context, "Sorry!!", "Profile or selfie missing.");
+      CustomToast.showError(context, t.commonSorryBang, t.errorProfileMissing);
       return;
     }
     setState(() {
-      status = "Processing...";
-      _similarity = "Processing...";
+      status = t.commonProcessing;
+      _similarity = t.commonProcessing;
     });
     final req = MatchFacesRequest([image1!, image2!]);
     final resp = await faceSdk.matchFaces(req);
@@ -238,13 +242,15 @@ class _TransferConfirmationScreenState
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return BlocListener(
       bloc: _transferBloc,
       listener: (context, TransferState state) {
         if (state.pushModel?.status == 2) {
           setState(() {
             buttonActive = true;
-            _kycId = state.pushModel?.kycid; // <— save it
+            _kycId = state.pushModel?.kycid;
           });
           _startLiveness();
         } else if (state.pushModel?.status == 1) {
@@ -255,12 +261,15 @@ class _TransferConfirmationScreenState
               builder: (ctx) => SuccessWidget(
                 disableButton: false,
                 imageType: SuccessImageType.success,
-                title: 'Transaction Success',
+                title: t.successTxnTitle,
                 subTitle: state.pushModel!.message!,
-                btnText: 'Home',
+                btnText: t.homeButton,
                 onTap: () {
                   Navigator.pushNamedAndRemoveUntil(
-                      ctx, "dashboard", (route) => false);
+                    ctx, // <-- use the builder's ctx (alive for this route)
+                    'dashboard',
+                        (route) => false,
+                  );
                 },
               ),
             ),
@@ -274,9 +283,9 @@ class _TransferConfirmationScreenState
               builder: (ctx) => SuccessWidget(
                 disableButton: false,
                 imageType: SuccessImageType.error,
-                title: 'Transaction Failed!',
+                title: t.failedTxnTitle,
                 subTitle: state.pushModel!.message!,
-                btnText: 'Home',
+                btnText: t.homeButton,
                 onTap: () {
                   Navigator.pushNamedAndRemoveUntil(
                       ctx, "dashboard", (route) => false);
@@ -290,15 +299,15 @@ class _TransferConfirmationScreenState
         // Regula biometric update response
         if (state.regulaModel?.status == 0) {
           setState(() => buttonActive = true);
-          CustomToast.showError(
-              context, "Sorry!!", state.regulaModel!.message!);
+          CustomToast.showError(context, t.commonSorryBang,
+              state.regulaModel!.message!);
         } else if (state.regulaModel?.status == 1) {
           setState(() => buttonActive = true);
           CustomDialogWidget.showSuccessDialog(
             context: context,
-            title: "Hey!",
+            title: t.dialogHey,
             subTitle: state.regulaModel!.message!,
-            btnOkText: "ok",
+            btnOkText: t.dialogOk,
             btnOkOnPress: () {
               Navigator.pushNamedAndRemoveUntil(
                   context, 'dashboard', (route) => false);
@@ -309,7 +318,7 @@ class _TransferConfirmationScreenState
         if (state.statusModel?.status == 0) {
           setState(() => buttonActive = true);
           CustomToast.showError(
-              context, "Sorry!!", state.statusModel!.message!);
+              context, t.commonSorryBang, state.statusModel!.message!);
         }
       },
       child: BlocBuilder<TransferBloc, TransferState>(
@@ -337,8 +346,8 @@ class _TransferConfirmationScreenState
                                 children: [
                                   DefaultBackButtonWidget(
                                       onTap: () => Navigator.pop(context)),
-                                  Text(
-                                    'Transfer Confirmation',
+                                  DynText(
+                                    t.transferConfirmationTitle,
                                     style: GoogleFonts.inter(
                                       color: CustomColor.black,
                                       fontSize: 18,
@@ -373,13 +382,13 @@ class _TransferConfirmationScreenState
                                 mainAxisAlignment:
                                 MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text("Amount",
+                                  DynText(t.amountLabel,
                                       style: GoogleFonts.inter(
                                         color: CustomColor.black,
                                         fontWeight: FontWeight.w500,
                                         fontSize: 14,
                                       )),
-                                  Text(widget.amount,
+                                  DynText(widget.amount,
                                       style: GoogleFonts.inter(
                                         color: CustomColor
                                             .transactionDetailsTextColor,
@@ -405,7 +414,7 @@ class _TransferConfirmationScreenState
                                   Container(
                                     alignment: Alignment.topLeft,
                                     padding: const EdgeInsets.only(bottom: 5),
-                                    child: Text('Detail Transaction',
+                                    child: DynText(t.detailTransactionTitle,
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black,
                                           fontSize: 16,
@@ -416,69 +425,73 @@ class _TransferConfirmationScreenState
                                     const SizedBox.shrink(),
                                   if (widget.accountNumber.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "A/C:",
+                                        label: t.accountNumberShort,
                                         value: widget.accountNumber),
                                   if (widget.bic.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "BIC/SWIFT:", value: widget.bic),
+                                        label: t.swiftBicLabel,
+                                        value: widget.bic),
                                   if (widget.iban.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "IBAN", value: widget.iban),
+                                        label: t.ibanLabel, value: widget.iban),
                                   if (widget.ifsc.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "IFSC", value: widget.ifsc),
+                                        label: t.ifscLabel, value: widget.ifsc),
                                   if (widget.bankCode.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "Bank Code",
+                                        label: t.bankCodeLabel,
                                         value: widget.bankCode),
                                   if (widget.branchCode.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "Branch Code",
+                                        label: t.branchCodeLabel,
                                         value: widget.branchCode),
                                   if (widget.aba.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "Aba", value: widget.aba),
+                                        label: t.abaLabel, value: widget.aba),
                                   if (widget.sortCode.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "Sort Code",
+                                        label: t.sortCodeLabel,
                                         value: widget.sortCode),
                                   if (widget.clabe.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "clabe", value: widget.clabe),
+                                        label: t.clabeLabel,
+                                        value: widget.clabe),
                                   if (widget.cnaps.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "Cnaps", value: widget.cnaps),
+                                        label: t.cnapsLabel,
+                                        value: widget.cnaps),
                                   if (widget.bsbCode.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "Bsb Code",
+                                        label: t.bsbCodeLabel,
                                         value: widget.bsbCode),
                                   if (widget.institutionNo.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "Institution No",
+                                        label: t.institutionNoLabel,
                                         value: widget.institutionNo),
                                   DetailsRowWidget(
-                                      label: "Payment Type",
+                                      label: t.paymentTypeLabel,
                                       value: widget.type),
                                   if (widget.commision.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "Commissions",
+                                        label: t.commissionsLabel,
                                         value: widget.commision),
                                   if (widget.refesnce.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "Reference",
+                                        label: t.referenceLabel,
                                         value: widget.refesnce),
                                   if (widget.amount.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "Amount", value: widget.amount),
+                                        label: t.amountLabel,
+                                        value: widget.amount),
                                   if (widget.exchangeAmount.isNotEmpty &&
                                       widget.provider != 'ccy')
                                     DetailsRowWidget(
-                                        label: "Exchange Amount",
+                                        label: t.exchangeAmountLabel,
                                         value: widget.exchangeAmount),
                                   if (widget.exchangeRate.isNotEmpty &&
                                       widget.provider != 'ccy')
                                     DetailsRowWidget(
-                                        label: "Exchange Rate",
+                                        label: t.exchangeRateLabel,
                                         value: widget.exchangeRate),
                                   if (widget.trxFee.isNotEmpty)
                                     DetailsRowWidget(
@@ -487,11 +500,11 @@ class _TransferConfirmationScreenState
                                   if (widget.exchangeFee.isNotEmpty &&
                                       widget.provider != 'ccy')
                                     DetailsRowWidget(
-                                        label: "Exchange Fee",
+                                        label: t.exchangeFeeLabel,
                                         value: widget.exchangeFee),
                                   if (widget.totalPay.isNotEmpty)
                                     DetailsRowWidget(
-                                        label: "Your Total",
+                                        label: t.yourTotalLabel,
                                         value: widget.totalPay),
                                 ],
                               ),
@@ -521,11 +534,11 @@ class _TransferConfirmationScreenState
                           }
                         }
                             : null,
-                        buttonText: 'Transfer',
+                        buttonText: t.primaryTransferButton,
                       ),
                       const SizedBox(height: 12),
-                      if (status == "Processing...")
-                        Text("Verifying face...",
+                      if (status == t.commonProcessing)
+                        DynText(t.verifyingFaceText,
                             style: GoogleFonts.inter(fontSize: 12)),
                     ],
                   ),
@@ -556,14 +569,14 @@ class DetailsRowWidget extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label,
+          DynText(label,
               style: GoogleFonts.inter(
                 color: CustomColor.transactionDetailsTextColor,
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               )),
           Expanded(
-            child: Text(value,
+            child: DynText(value,
                 textAlign: TextAlign.right,
                 maxLines: 2,
                 style: GoogleFonts.inter(

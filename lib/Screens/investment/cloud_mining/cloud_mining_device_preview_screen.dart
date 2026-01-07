@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../cutom_weidget/cutom_progress_bar.dart';
+import '../../../l10n/app_localizations.dart'; // <-- added
+import '../../../translation/dyn_text.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../utils/assets.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
@@ -62,7 +64,7 @@ class _CloudMiningDevicePreviewScreenState
     final raw = (s ?? '0').trim().replaceAll(',', '');
     if (raw.isEmpty) return '0';
 
-    bool neg = raw.startsWith('-');
+    final neg = raw.startsWith('-');
     final n = neg ? raw.substring(1) : raw;
 
     final parts = n.split('.');
@@ -108,6 +110,8 @@ class _CloudMiningDevicePreviewScreenState
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // <-- added
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       body: SafeArea(
@@ -128,18 +132,27 @@ class _CloudMiningDevicePreviewScreenState
               });
             } else if (m?.status == 0) {
               CustomToast.showError(
-                  context, "Sorry!", m?.message ?? 'Unknown error');
+                context,
+                t.toastSorry, // <-- localized
+                m?.message ?? t.errorUnknown, // <-- localized
+              );
               Navigator.pop(context);
             }
 
             if (state.statusModel?.status == 1) {
               CustomToast.showSuccess(
-                  context, "Success", state.statusModel?.message ?? 'Success');
+                context,
+                t.toastSuccess, // <-- localized
+                state.statusModel?.message ?? t.toastSuccess,
+              );
               Navigator.pushNamedAndRemoveUntil(
                   context, 'cloudMiningDashboardScreen', (r) => false);
             } else if (state.statusModel?.status == 0) {
-              CustomToast.showError(context, "Sorry!",
-                  state.statusModel?.message ?? 'Unknown error');
+              CustomToast.showError(
+                context,
+                t.toastSorry, // <-- localized
+                state.statusModel?.message ?? t.errorUnknown,
+              );
               Navigator.pop(context);
             }
           },
@@ -152,15 +165,15 @@ class _CloudMiningDevicePreviewScreenState
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
                   child: Column(
                     children: [
-                      _appBarSection(context),
+                      _appBarSection(context, t),
                       Expanded(
                         child: ListView(
                           children: [
                             Column(
                               children: [
                                 _thumb(_device?.image),
-                                Text(
-                                  _device?.model ?? 'Device',
+                                DynText(
+                                  _device?.model ?? t.labelDevice, // <-- localized fallback
                                   style: GoogleFonts.inter(
                                     color: CustomColor.black,
                                     fontSize: 18,
@@ -168,7 +181,7 @@ class _CloudMiningDevicePreviewScreenState
                                   ),
                                 ),
                                 const SizedBox(height: 4),
-                                Text(
+                                DynText(
                                   _machine?.note ?? "",
                                   style: GoogleFonts.inter(
                                     color: CustomColor.primaryTextHintColor,
@@ -184,8 +197,8 @@ class _CloudMiningDevicePreviewScreenState
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
-                                  'Quantity',
+                                DynText(
+                                  t.labelQuantity, // <-- localized
                                   style: GoogleFonts.inter(
                                     color: CustomColor.black,
                                     fontSize: 14,
@@ -198,8 +211,8 @@ class _CloudMiningDevicePreviewScreenState
                                     initialValue: _qty,
                                     decoration: InputDecoration(
                                       contentPadding:
-                                          const EdgeInsets.symmetric(
-                                              horizontal: 12, vertical: 8),
+                                      const EdgeInsets.symmetric(
+                                          horizontal: 12, vertical: 8),
                                       border: OutlineInputBorder(
                                         borderRadius: BorderRadius.circular(12),
                                         borderSide: BorderSide(
@@ -210,7 +223,7 @@ class _CloudMiningDevicePreviewScreenState
                                         setState(() => _qty = v ?? 1),
                                     items: _qtyOpts
                                         .map((e) => DropdownMenuItem(
-                                            value: e, child: Text('$e')))
+                                        value: e, child: DynText('$e')))
                                         .toList(),
                                   ),
                                 ),
@@ -228,23 +241,26 @@ class _CloudMiningDevicePreviewScreenState
                               ),
                               child: Column(
                                 children: [
-                                  _tile('Power (kW)', _device?.powerKw ?? "-"),
+                                  _tile(t.specPowerKw, _device?.powerKw ?? "-"),
                                   // rate stays per kWh (do NOT multiply)
-                                  _tile('Electricity (per kWh)',
+                                  _tile(t.specElectricityPerKwh,
                                       _sym(_device?.electricityCostPerKwh)),
                                   // multiply by quantity
                                   _tile(
-                                      'Daily Energy Cost',
+                                      t.specDailyEnergyCost,
                                       _sym(_mulOrDash(
                                           _device?.dailyEnergyCostUsd))),
-                                  _tile('Hashrate (TH/s)',
-                                      _mulOrDash(_device?.hashrateThS) ?? '-'),
                                   _tile(
-                                      'Daily Revenue',
+                                      t.specHashrateThs,
+                                      _mulOrDash(
+                                          _device?.hashrateThS) ??
+                                          '-'),
+                                  _tile(
+                                      t.specDailyRevenue,
                                       _sym(_mulOrDash(
                                           _device?.dailyRevenueUsd))),
                                   _tile(
-                                      'Daily Net Profit',
+                                      t.specDailyNetProfit,
                                       _sym(_mulOrDash(
                                           _device?.dailyNetProfitUsd))),
                                 ],
@@ -265,18 +281,19 @@ class _CloudMiningDevicePreviewScreenState
                                 children: [
                                   _tile(
                                     (_machine?.subTotalLabel ??
-                                        'Machine Subtotal'),
+                                        t.labelMachineSubtotal), // <-- localized fallback
                                     _sym(_mulOrDash(_device?.priceMachineUsd)),
                                   ),
                                   _tile(
                                     (_machine?.electricityLabel ??
-                                        'Electricity Upfront'),
+                                        t.labelElectricityUpfront), // <-- localized fallback
                                     _sym(_mulOrDash(
                                         _device?.monthlyEnergyCostUsd)),
                                   ),
                                   _tileBold(
-                                      'Total Pay', _withSym(_grandTotalStr)),
-                                  // multiplied, scale preserved
+                                    t.labelTotalPay, // <-- localized
+                                    _withSym(_grandTotalStr),
+                                  ),
                                 ],
                               ),
                             ),
@@ -286,21 +303,21 @@ class _CloudMiningDevicePreviewScreenState
                             // ---- Pay From ----
                             DefaultDropDownFieldWithTitleWidget(
                               controller: _payCtrl,
-                              title: "Select Account",
-                              hint: "Select Account",
+                              title: t.dropdownSelectAccount, // <-- localized
+                              hint: t.dropdownHintSelectAccount, // <-- localized
                               dropDownItemCount: _payList.length,
                               dropDownList:
-                                  _payList.map<DropDownValueModel>((pf) {
+                              _payList.map<DropDownValueModel>((pf) {
                                 final label = pf.showlabel ??
                                     pf.label ??
                                     pf.iban ??
-                                    'Account';
+                                    t.labelAccount; // <-- localized fallback
                                 return DropDownValueModel(
                                     name: label, value: pf);
                               }).toList(),
                               onChanged: (val) {
                                 final pf = (val as DropDownValueModel).value
-                                    as PayFrom;
+                                as PayFrom;
                                 setState(() => _selectedPayFrom = pf);
                               },
                             ),
@@ -310,16 +327,17 @@ class _CloudMiningDevicePreviewScreenState
                             PrimaryButtonWidget(
                               onPressed: _canProceed && _hasSufficientBalance()
                                   ? () {
-                                      _investmentBloc
-                                          .add(CloudMiningOrderDeviceEvent(
-                                        deviceId: widget.deviceId,
-                                        ibanId:
-                                            _selectedPayFrom!.ibanId.toString(),
-                                        quantity: _qty.toString(),
-                                      ));
-                                    }
+                                _investmentBloc
+                                    .add(CloudMiningOrderDeviceEvent(
+                                  deviceId: widget.deviceId,
+                                  ibanId:
+                                  _selectedPayFrom!.ibanId.toString(),
+                                  quantity: _qty.toString(),
+                                ));
+                              }
                                   : null,
-                              buttonText: 'Pay ${_withSym(_grandTotalStr)}',
+                              buttonText: t
+                                  .buttonPayAmount(_withSym(_grandTotalStr)), // <-- localized with placeholder
                             ),
                           ],
                         ),
@@ -342,7 +360,7 @@ class _CloudMiningDevicePreviewScreenState
     return total <= bal;
   }
 
-  Widget _appBarSection(BuildContext context) {
+  Widget _appBarSection(BuildContext context, AppLocalizations t) {
     return Padding(
       padding: const EdgeInsets.only(top: 8.0, bottom: 8.0),
       child: Row(
@@ -356,8 +374,8 @@ class _CloudMiningDevicePreviewScreenState
             ),
           ),
           const Spacer(),
-          Text(
-            'Order Preview',
+          DynText(
+            t.appbarOrderPreview, // <-- localized
             style: GoogleFonts.inter(
               color: CustomColor.black,
               fontSize: 18,
@@ -397,7 +415,7 @@ class _CloudMiningDevicePreviewScreenState
       child: Row(
         children: [
           Expanded(
-            child: Text(
+            child: DynText(
               k,
               style: GoogleFonts.inter(
                 color: CustomColor.primaryTextHintColor,
@@ -406,7 +424,7 @@ class _CloudMiningDevicePreviewScreenState
               ),
             ),
           ),
-          Text(
+          DynText(
             v,
             style: GoogleFonts.inter(
               color: CustomColor.black,
@@ -425,7 +443,7 @@ class _CloudMiningDevicePreviewScreenState
       child: Row(
         children: [
           Expanded(
-            child: Text(
+            child: DynText(
               k,
               style: GoogleFonts.inter(
                 color: CustomColor.black,
@@ -434,7 +452,7 @@ class _CloudMiningDevicePreviewScreenState
               ),
             ),
           ),
-          Text(
+          DynText(
             v,
             style: GoogleFonts.inter(
               color: CustomColor.black,

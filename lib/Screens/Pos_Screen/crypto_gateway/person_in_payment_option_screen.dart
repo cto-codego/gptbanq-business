@@ -4,13 +4,16 @@ import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+ 
+ 
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../../../keys/User.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../../widgets/toast/custom_toast.dart';
 import 'person_make_payment_screen.dart';
 
@@ -174,7 +177,7 @@ class _PersonInPaymentOptionScreenState
                                                 padding:
                                                     const EdgeInsets.only(
                                                         left: 8, bottom: 3),
-                                                child: Text(
+                                                child: DynText(
                                                   "${state.coinListModel!.coinlist![index].coinname!} ${state.coinListModel!.coinlist![index].network!}",
                                                   style: GoogleFonts.inter(
                                                     fontSize: 16,
@@ -190,7 +193,7 @@ class _PersonInPaymentOptionScreenState
                                               // Padding(
                                               //   padding: const EdgeInsets
                                               //       .symmetric(horizontal: 8),
-                                              //   child: Text(
+                                              //   child: DynText(
                                               //     "1 ${state.coinListModel!.coinlist![index].symbol!} = ${state.coinListModel!.coinlist![index].price!}",
                                               //     style: GoogleFonts.inter(
                                               //       fontSize: 12,
@@ -258,7 +261,7 @@ class _PersonInPaymentOptionScreenState
               Navigator.pop(context);
             },
           ),
-          Text(
+          DynText(
             'Payment in person',
             style: GoogleFonts.inter(
                 color: CustomColor.black,

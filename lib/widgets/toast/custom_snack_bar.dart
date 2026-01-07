@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import '../../Config/locale_cubit.dart';
+import '../../translation/dynamic_translator.dart';
+import '../../translation/dyn_text.dart';
 
 enum SnackType { success, error, warning }
 
 class CustomSnackBar {
   static void show(
-    BuildContext context,
-    String title,
-    String message,
-    SnackType type, {
-    Duration duration = const Duration(seconds: 3),
-  }) {
+      BuildContext context,
+      String title,
+      String message,
+      SnackType type, {
+        Duration duration = const Duration(seconds: 3),
+      }) {
     final spec = _spec(type);
     final bottom = MediaQuery.of(context).padding.bottom;
 
@@ -73,27 +79,97 @@ class _SnackSpec {
   });
 }
 
-class _SnackCard extends StatelessWidget {
+class _SnackCard extends StatefulWidget {
   final String title;
   final String message;
   final _SnackSpec spec;
 
-  const _SnackCard(
-      {required this.title, required this.message, required this.spec});
+  const _SnackCard({
+    required this.title,
+    required this.message,
+    required this.spec,
+  });
+
+  @override
+  State<_SnackCard> createState() => _SnackCardState();
+}
+
+class _SnackCardState extends State<_SnackCard> {
+  String _titleTr = '';
+  String _messageTr = '';
+  String? _lastLocaleTag;
+  bool _loading = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final localeTag = context.watch<LocaleCubit>().state.toLanguageTag();
+    if (_lastLocaleTag != localeTag) {
+      _lastLocaleTag = localeTag;
+      _translate(localeTag);
+    }
+  }
+
+  Future<void> _translate(String localeTag) async {
+    if (_loading) return;
+    _loading = true;
+
+    try {
+      final translator = context.read<DynamicTranslator>();
+
+      await translator.predownloadTargetModel(localeTag);
+
+      final out = await Future.wait<String>([
+        translator.translateTo(
+          widget.title,
+          localeTag,
+          detectSource: false,
+          sourceBcp47: 'en',
+        ),
+        translator.translateTo(
+          widget.message,
+          localeTag,
+          detectSource: false,
+          sourceBcp47: 'en',
+        ),
+      ]);
+
+      if (!mounted) return;
+      setState(() {
+        _titleTr = out[0];
+        _messageTr = out[1];
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _titleTr = widget.title;
+        _messageTr = widget.message;
+      });
+    } finally {
+      _loading = false;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final title = _titleTr.isNotEmpty ? _titleTr : widget.title;
+    final message = _messageTr.isNotEmpty ? _messageTr : widget.message;
+
     return Material(
       color: Colors.transparent,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: spec.bg,
+          color: widget.spec.bg,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: spec.border, width: 1),
+          border: Border.all(color: widget.spec.border, width: 1),
           boxShadow: const [
             BoxShadow(
-                blurRadius: 8, offset: Offset(0, 2), color: Color(0x1A000000)),
+              blurRadius: 8,
+              offset: Offset(0, 2),
+              color: Color(0x1A000000),
+            ),
           ],
         ),
         child: Row(
@@ -103,29 +179,33 @@ class _SnackCard extends StatelessWidget {
               height: 28,
               width: 28,
               decoration:
-                  BoxDecoration(color: spec.iconBg, shape: BoxShape.circle),
+              BoxDecoration(color: widget.spec.iconBg, shape: BoxShape.circle),
               alignment: Alignment.center,
-              child: Icon(spec.icon, size: 18, color: spec.iconFg),
+              child: Icon(widget.spec.icon, size: 18, color: widget.spec.iconFg),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF101828),
-                      )),
+                  DynText(
+                    title,
+                    style: GoogleFonts.inter(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0xFF101828),
+                    ),
+                  ),
                   if (message.isNotEmpty) ...[
                     const SizedBox(height: 2),
-                    Text(message,
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w400,
-                          color: Color(0xFF475467),
-                        )),
+                    DynText(
+                      message,
+                      style: GoogleFonts.inter(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w400,
+                        color: const Color(0xFF475467),
+                      ),
+                    ),
                   ],
                 ],
               ),

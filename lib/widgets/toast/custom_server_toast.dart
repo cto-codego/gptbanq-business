@@ -1,8 +1,12 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../Models/application.dart';
+import '../../Config/locale_cubit.dart';
+import '../../translation/dynamic_translator.dart';
+import '../../translation/dyn_text.dart';
 
 /// CustomServerToast – fixed to work globally (no Overlay crash)
 /// Use for showing API/server messages, even when called from NetworkManager.
@@ -17,8 +21,12 @@ class CustomServerToast {
   static void showWarning(BuildContext c, String title, String subTitle) =>
       _show(context: c, title: title, subtitle: subTitle, spec: _specWarning);
 
-  static void showError(BuildContext c, String title, String subTitle) =>
-      _show(context: c, title: title, subtitle: subTitle, spec: _specDestructive);
+  static void showError(BuildContext c, String title, String subTitle) => _show(
+    context: c,
+    title: title,
+    subtitle: subTitle,
+    spec: _specDestructive,
+  );
 
   // ✅ FIXED: safe overlay handling
   static void _show({
@@ -70,7 +78,6 @@ class CustomServerToast {
 
     overlay.insert(entry);
   }
-
 
   // ✅ Visual specs
   static final _ToastSpec _specSuccess = _ToastSpec(
@@ -226,7 +233,7 @@ class _ToastOverlayState extends State<_ToastOverlay>
   }
 }
 
-class _ToastCard extends StatelessWidget {
+class _ToastCard extends StatefulWidget {
   final String title;
   final String subtitle;
   final _ToastSpec spec;
@@ -240,23 +247,86 @@ class _ToastCard extends StatelessWidget {
   });
 
   @override
+  State<_ToastCard> createState() => _ToastCardState();
+}
+
+class _ToastCardState extends State<_ToastCard> {
+  String _titleTr = '';
+  String _subTitleTr = '';
+  String? _lastLocaleTag;
+  bool _loading = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final localeTag = context.watch<LocaleCubit>().state.toLanguageTag();
+    if (_lastLocaleTag != localeTag) {
+      _lastLocaleTag = localeTag;
+      _translate(localeTag);
+    }
+  }
+
+  Future<void> _translate(String localeTag) async {
+    if (_loading) return;
+    _loading = true;
+
+    try {
+      final translator = context.read<DynamicTranslator>();
+
+      await translator.predownloadTargetModel(localeTag);
+
+      final out = await Future.wait<String>([
+        translator.translateTo(
+          widget.title,
+          localeTag,
+          detectSource: false,
+          sourceBcp47: 'en',
+        ),
+        translator.translateTo(
+          widget.subtitle,
+          localeTag,
+          detectSource: false,
+          sourceBcp47: 'en',
+        ),
+      ]);
+
+      if (!mounted) return;
+      setState(() {
+        _titleTr = out[0];
+        _subTitleTr = out[1];
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _titleTr = widget.title;
+        _subTitleTr = widget.subtitle;
+      });
+    } finally {
+      _loading = false;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final key = ValueKey<int>(DateTime.now().microsecondsSinceEpoch);
+
+    final title = _titleTr.isNotEmpty ? _titleTr : widget.title;
+    final subtitle = _subTitleTr.isNotEmpty ? _subTitleTr : widget.subtitle;
 
     return Dismissible(
       key: key,
       direction: DismissDirection.horizontal,
       resizeDuration: const Duration(milliseconds: 120),
       movementDuration: const Duration(milliseconds: 180),
-      onDismissed: (_) => onClose(),
+      onDismissed: (_) => widget.onClose(),
       child: Material(
         color: Colors.transparent,
         child: Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            color: spec.bg,
+            color: widget.spec.bg,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: spec.border, width: 1),
+            border: Border.all(color: widget.spec.border, width: 1),
             boxShadow: const [
               BoxShadow(
                 blurRadius: 8,
@@ -272,17 +342,19 @@ class _ToastCard extends StatelessWidget {
               Container(
                 height: 32,
                 width: 32,
-                decoration:
-                BoxDecoration(color: spec.iconBg, shape: BoxShape.circle),
+                decoration: BoxDecoration(
+                  color: widget.spec.iconBg,
+                  shape: BoxShape.circle,
+                ),
                 alignment: Alignment.center,
-                child: Icon(spec.icon, size: 20, color: spec.iconFg),
+                child: Icon(widget.spec.icon, size: 20, color: widget.spec.iconFg),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    DynText(
                       title,
                       style: GoogleFonts.inter(
                         fontSize: 14,
@@ -292,7 +364,7 @@ class _ToastCard extends StatelessWidget {
                     ),
                     if (subtitle.isNotEmpty) ...[
                       const SizedBox(height: 2),
-                      Text(
+                      DynText(
                         subtitle,
                         style: GoogleFonts.inter(
                           fontSize: 13,
@@ -308,7 +380,7 @@ class _ToastCard extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
                 icon: const Icon(Icons.close, size: 18, color: Color(0xFF475467)),
-                onPressed: onClose,
+                onPressed: widget.onClose,
                 tooltip: 'Close',
               ),
             ],

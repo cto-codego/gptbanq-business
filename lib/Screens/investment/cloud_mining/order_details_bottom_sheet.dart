@@ -1,22 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../l10n/app_localizations.dart'; // <-- added
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 
 void showOrderDetailsBottomSheet(
-  BuildContext context, {
-  required String? model,
-  required String? status,
-  required String? totalMachine,
-  required String? totalHashrateThS,
-  required String? totalElectryCost,
-  required String? totalPowerKw,
-  required String? electricityCostPerKwh,
-  required DateTime? nextEnergyCostDate,
-  Color? statusColor,
-}) {
+    BuildContext context, {
+      required String? model,
+      required String? status,
+      required String? totalMachine,
+      required String? totalHashrateThS,
+      required String? totalElectryCost,
+      required String? totalPowerKw,
+      required String? electricityCostPerKwh,
+      required DateTime? nextEnergyCostDate,
+      Color? statusColor,
+    }) {
+  final t = AppLocalizations.of(context)!; // <-- added
+
   showModalBottomSheet(
-                          useSafeArea: true,
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
@@ -37,21 +40,20 @@ void showOrderDetailsBottomSheet(
               borderRadius: BorderRadius.circular(4),
             ),
           ),
-          // Header with model, status, close button
+          // Header with model + status
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            margin: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
               color: CustomColor.hubContainerBgColor,
               borderRadius: BorderRadius.circular(12),
-              border:
-                  Border.all(color: CustomColor.dashboardProfileBorderColor),
+              border: Border.all(color: CustomColor.dashboardProfileBorderColor),
             ),
             child: Row(
               children: [
                 Expanded(
-                  child: Text(
-                    (model?.isNotEmpty ?? false) ? model! : "Device",
+                  child: DynText(
+                    (model?.isNotEmpty ?? false) ? model! : t.sheetDevice, // <-- localized
                     style: GoogleFonts.inter(
                       color: CustomColor.black,
                       fontSize: 18,
@@ -61,13 +63,12 @@ void showOrderDetailsBottomSheet(
                 ),
                 if ((status?.isNotEmpty ?? false))
                   Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     decoration: BoxDecoration(
                       color: statusColor ?? Colors.grey,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Text(
+                    child: DynText(
                       status!,
                       style: GoogleFonts.inter(
                         color: Colors.white,
@@ -87,35 +88,31 @@ void showOrderDetailsBottomSheet(
                 // Specs Card
                 Container(
                   width: double.infinity,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   decoration: BoxDecoration(
                     color: CustomColor.hubContainerBgColor,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                        color: CustomColor.dashboardProfileBorderColor),
+                    border: Border.all(color: CustomColor.dashboardProfileBorderColor),
                   ),
                   child: Column(
                     children: [
-                      _specRow("Total Machines", (totalMachine ?? "").trim()),
+                      _specRow(t.specTotalMachines, (totalMachine ?? "").trim()),
                       const SizedBox(height: 10),
-                      _specRow("Total Hashrate (TH/s)",
-                          (totalHashrateThS ?? "").trim()),
+                      _specRow(t.specTotalHashrateThs, (totalHashrateThS ?? "").trim()),
                       const SizedBox(height: 10),
-                      _specRow("Total Electricity Cost (USD)",
-                          (totalElectryCost ?? "").trim()),
+                      _specRow(t.specTotalElectricityCostUsd, (totalElectryCost ?? "").trim()),
                       const SizedBox(height: 10),
-                      _specRow("Total Power (kW)", (totalPowerKw ?? "").trim()),
+                      _specRow(t.specTotalPowerKw, (totalPowerKw ?? "").trim()),
                       const SizedBox(height: 10),
                       _specRow(
-                        "Electricity (per kWh)",
+                        t.specElectricityPerKwh,
                         (electricityCostPerKwh?.isNotEmpty ?? false)
                             ? "${electricityCostPerKwh!.trim()} USD"
                             : "--",
                       ),
                       const SizedBox(height: 10),
                       _specRow(
-                        "Next Energy Cost Date",
+                        t.specNextEnergyCostDate,
                         nextEnergyCostDate != null
                             ? "${nextEnergyCostDate.year}-${nextEnergyCostDate.month.toString().padLeft(2, '0')}-${nextEnergyCostDate.day.toString().padLeft(2, '0')}"
                             : "--",
@@ -137,7 +134,7 @@ Widget _specRow(String label, String value) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
-      Text(
+      DynText(
         label,
         style: GoogleFonts.inter(
           color: Colors.grey[600],
@@ -146,7 +143,7 @@ Widget _specRow(String label, String value) {
         ),
       ),
       Flexible(
-        child: Text(
+        child: DynText(
           value.isEmpty ? "--" : value,
           textAlign: TextAlign.right,
           overflow: TextOverflow.ellipsis,

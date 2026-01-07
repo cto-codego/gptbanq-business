@@ -75,104 +75,104 @@ class CustomStyle {
     fontWeight: FontWeight.w500,
   );
 
-//   static var welComeTo = TextStyle(
+//   static var welComeTo = GoogleFonts.inter(
 //     fontSize: Dimensions.defaultTextSize * 2,
 //     fontWeight: FontWeight.w700,
 //   );
 //
-//   static var welComeSubTitle = TextStyle(
+//   static var welComeSubTitle = GoogleFonts.inter(
 //       fontSize: Dimensions.smallTextSize * 1.5,
 //       fontWeight: FontWeight.w500,
-//       color: CustomColor.secondaryColor.withOpacity(0.7)
+//       color: CustomColor.secondaryColor.withValues(alpha:0.7)
 //   );
 //
 //
-//   static var welComeBack = TextStyle(
+//   static var welComeBack = GoogleFonts.inter(
 //     fontSize: Dimensions.smallTextSize * 2,
 //     fontWeight: FontWeight.w700,
 //   );
 //
-//   static var welComeBackSubTitle = TextStyle(
+//   static var welComeBackSubTitle = GoogleFonts.inter(
 //     fontSize: Dimensions.largeTextSize,
 //     fontWeight: FontWeight.w500,
 //     color: CustomColor.secondaryColor,
 //   );
 //
-//   static var alreadyAccountTitle = const TextStyle(
+//   static var alreadyAccountTitle = style: GoogleFonts.inter(
 //     color: CustomColor.secondaryColor,
 //   );
-//   static var dontHaveAnAccount = const TextStyle(
+//   static var dontHaveAnAccount = style: GoogleFonts.inter(
 //     color: CustomColor.secondaryColor,
 //   );
-//   static var enterTheVerification = TextStyle(
+//   static var enterTheVerification = GoogleFonts.inter(
 //     fontWeight: FontWeight.w500,
 //     fontSize: Dimensions.largeTextSize,
 //     color: CustomColor.secondaryColor,
 //   );
-//   static var oTPFieldTextStyle = TextStyle(
+//   static var oTPFieldTextStyle = GoogleFonts.inter(
 //     fontWeight: FontWeight.w500,
 //     fontSize: Dimensions.largeTextSize,
 //   );
-//   static var congratulations = TextStyle(
+//   static var congratulations = GoogleFonts.inter(
 //     fontWeight: FontWeight.w700,
 //     fontSize: Dimensions.extraLargeTextSize,
 //   );
-//   static var resetSuccessfully = TextStyle(
+//   static var resetSuccessfully = GoogleFonts.inter(
 //     fontWeight: FontWeight.w500,
 //     fontSize: Dimensions.smallTextSize * 1.5,
 //   );
 //
 //   static var agreeTextStyle =
-//   const TextStyle(fontSize: 12, color:CustomColor.secondaryColor);
-//   static var buttonTextStyle = TextStyle(
+//   style: GoogleFonts.inter(fontSize: 12, color:CustomColor.secondaryColor);
+//   static var buttonTextStyle = GoogleFonts.inter(
 //       fontSize: Dimensions.extraLargeTextSize, fontWeight: FontWeight.w600);
 //
-//   static var policyOrUserAgreementTextStyle = const TextStyle(
+//   static var policyOrUserAgreementTextStyle = style: GoogleFonts.inter(
 //     fontSize:12,
 //     fontWeight: FontWeight.bold,
 //     color: CustomColor.primaryColor,
 //   );
-//   static var orTextStyle =  TextStyle(
-//     color: CustomColor.secondaryColor.withOpacity(0.30),
+//   static var orTextStyle =  GoogleFonts.inter(
+//     color: CustomColor.secondaryColor.withValues(alpha:0.30),
 //   );
-//   static var servicesTextStyle = TextStyle(
+//   static var servicesTextStyle = GoogleFonts.inter(
 //     fontSize: Dimensions.extraLargeTextSize - 4,
 //     color: CustomColor.whiteColor,
 //     fontWeight: FontWeight.w600,
 //   );
-//   static var servicesSubTitleStyle = TextStyle(
+//   static var servicesSubTitleStyle = GoogleFonts.inter(
 //     fontSize: Dimensions.extraSmallTextSize,
-//     color: CustomColor.whiteColor.withOpacity(0.6),
+//     color: CustomColor.whiteColor.withValues(alpha:0.6),
 //     fontWeight: FontWeight.w600,
 //   );
 //
 // // My Cart
-//   static var clearButtonTextStyle = TextStyle(
+//   static var clearButtonTextStyle = GoogleFonts.inter(
 //     fontSize: Dimensions.largeTextSize,
 //     fontWeight: FontWeight.w500,
 //     color: CustomColor.primaryColor,
 //   );
 //
-//   static var itemCountTextStyle = TextStyle(
+//   static var itemCountTextStyle = GoogleFonts.inter(
 //     fontSize: Dimensions.extraSmallTextSize,
 //     fontWeight: FontWeight.w500,
 //     color: CustomColor.secondaryColor,
 //   );
-//   static var unitTextStyle = TextStyle(
+//   static var unitTextStyle = GoogleFonts.inter(
 //     fontSize: Dimensions.defaultTextSize,
 //     color: CustomColor.primaryColor,
 //     fontWeight: FontWeight.w700,
 //   );
 //
 //   //Notifications
-//   static var dateOrSubtitleStyle = TextStyle(
+//   static var dateOrSubtitleStyle = GoogleFonts.inter(
 //     fontSize: Dimensions.extraSmallTextSize*1.2,
 //     color: CustomColor.secondaryColor,
 //     fontWeight: FontWeight.w400,
 //   );
 //
 //   // ac basic Service
-//   static var basicServiceTextStyle = TextStyle(
+//   static var basicServiceTextStyle = GoogleFonts.inter(
 //     fontSize: Dimensions.largeTextSize*0.7,
 //     fontWeight: FontWeight.w500,
 //     color: CustomColor.whiteColor,

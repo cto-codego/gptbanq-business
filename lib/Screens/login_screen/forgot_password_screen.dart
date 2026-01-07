@@ -1,19 +1,23 @@
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/bloc/signup_bloc.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../../keys/User.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/assets.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/input_fields/defult_input_field_with_title_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
 import 'forgot_password_otp_screen.dart';
+
+// 🔹 localization
+import '../../l10n/app_localizations.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -39,17 +43,20 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
-      resizeToAvoidBottomInset: true, // Important for handling keyboard
+      resizeToAvoidBottomInset: true,
       body: BlocListener(
         bloc: _signupBloc,
         listener: (context, SignupState state) {
-          // Handle different states based on your loginResponse
-
           if (state.forgotPasswordModel?.status == 0) {
             CustomToast.showError(
-                context, "Sorry!", state.forgotPasswordModel!.message!);
+              context,
+              t.sorryTitle,
+              state.forgotPasswordModel!.message!,
+            );
             Navigator.pushNamedAndRemoveUntil(
                 context, 'forgotPasswordScreen', (route) => false);
           }
@@ -89,42 +96,28 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                             Navigator.pushNamedAndRemoveUntil(
                                 context, 'login', (route) => false);
                           }),
-                          // Text(
-                          //   'Forgot Password',
-                          //   style: GoogleFonts.inter(
-                          //       color: CustomColor.black,
-                          //       fontSize: 18,
-                          //       fontWeight: FontWeight.w500),
-                          // ),
-                          SizedBox(
-                            width: 20,
-                          )
+                          const SizedBox(width: 20),
                         ],
                       ),
                       const SizedBox(height: 20),
-                      // Image.asset(
-                      //   'images/forgot-password.png',
-                      //   height: 300,
-                      // ),
-
                       Padding(
                         padding: const EdgeInsets.all(13.0),
                         child: CustomImageWidget(
                           imagePath: StaticAssets.forgotPassword,
-                          imageType: 'svg',
+                          imageType: 'png',
                           height: 300,
                         ),
                       ),
-                      Text(
-                        'Forgot your Password?',
+                      DynText(
+                        t.forgotPasswordTitle,
                         style: GoogleFonts.inter(
                           fontSize: 25,
                           fontWeight: FontWeight.w600,
                           color: CustomColor.black,
                         ),
                       ),
-                      Text(
-                        'Don\'t worry, it happens. We\'ll help you get back into your account. Please enter your email address below.',
+                      DynText(
+                        t.forgotPasswordSubTitle,
                         style: GoogleFonts.inter(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
@@ -135,21 +128,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       Form(
                         key: _forgotPasswordFormKey,
                         child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            // InputTextCustom(
-                            //   controller: _emailController,
-                            //   hint: 'Enter your email id',
-                            //   label: 'Email account',
-                            //   isEmail: true,
-                            //   isPassword: false,
-                            //   onChanged: () {},
-                            // ),
-
                             DefaultInputFieldWithTitleWidget(
                               controller: _emailController,
-                              title: 'Email Account',
-                              hint: 'Email',
+                              title: t.emailAddress,
+                              hint: t.emailHint,
                               isEmail: true,
                               keyboardType: TextInputType.emailAddress,
                               isPassword: false,
@@ -162,12 +145,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       PrimaryButtonWidget(
                         onPressed: () {
                           if (_forgotPasswordFormKey.currentState!.validate()) {
-                            // Add your forgot password logic here
-                            _signupBloc.add(ForgotPasswordEvent(
-                                email: _emailController.text));
+                            _signupBloc.add(
+                              ForgotPasswordEvent(
+                                  email: _emailController.text),
+                            );
                           }
                         },
-                        buttonText: 'Submit',
+                        buttonText: t.submitButton,
                       ),
                       const SizedBox(height: 200),
                     ],

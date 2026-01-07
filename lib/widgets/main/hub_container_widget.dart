@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../custom_image_widget.dart';
 
@@ -43,7 +44,7 @@ class HubContainerWidget extends StatelessWidget {
               height: 24,
             ),
             SizedBox(height: 5),
-            Text(
+            DynText(
               title,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,

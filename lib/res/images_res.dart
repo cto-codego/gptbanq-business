@@ -7,5 +7,5 @@ class ImagesRes {
   ImagesRes._();
 
   static const String PROJECT_NAME = 'gptbanqbusiness';
-  static const String PROJECT_VERSION = '1.0.8+9';
+  static const String PROJECT_VERSION = '1.0.9+10';
 }

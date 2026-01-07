@@ -4,10 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'dart:io';
 
-import '../../../../cutom_weidget/cutom_progress_bar.dart';
+import '../../../../translation/dyn_text.dart';
+import '../../../../widgets/custom_loading/cutom_progress_bar.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../utils/assets.dart';
 import '../../../../utils/input_fields/custom_color.dart';
-import '../../../../utils/strings.dart';
 import '../../../../utils/user_data_manager.dart';
 import '../../../../widgets/buttons/default_back_button_widget.dart';
 import '../../../../widgets/buttons/primary_button_widget.dart';
@@ -34,6 +35,8 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return BlocListener(
       bloc: _kycAddressVerifyBloc,
       listener: (context, SignupState state) {
@@ -42,7 +45,10 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
               context, 'kycStartScreen', (route) => false);
         } else if (state.kycAddressVerifyModel?.status == 0) {
           CustomToast.showError(
-              context, "Sorry!", state.kycAddressVerifyModel!.message!);
+            context,
+            t.commonSorry,                          // "Sorry!"
+            state.kycAddressVerifyModel!.message!,
+          );
         }
       },
       child: Scaffold(
@@ -60,7 +66,7 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
                       width: double.maxFinite,
                       height: double.maxFinite,
                       padding:
-                          const EdgeInsets.only(left: 16, right: 16, top: 40),
+                      const EdgeInsets.only(left: 16, right: 16, top: 40),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -68,26 +74,28 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               DefaultBackButtonWidget(onTap: () {
-                                Navigator.pushNamedAndRemoveUntil(context,
-                                    'kycStartScreen', (route) => false);
+                                Navigator.pushNamedAndRemoveUntil(
+                                    context, 'kycStartScreen', (route) => false);
                               }),
                               Container()
                             ],
                           ),
                           const SizedBox(height: 30),
-                          Text(
-                            Strings.addressProofTitle,
+                          DynText(
+                            t.addressProofTitle,
                             style: GoogleFonts.inter(
-                                fontSize: 26,
-                                fontWeight: FontWeight.w600,
-                                color: CustomColor.black),
+                              fontSize: 26,
+                              fontWeight: FontWeight.w600,
+                              color: CustomColor.black,
+                            ),
                           ),
-                          Text(
-                            Strings.addressProofSubTitle1,
+                          DynText(
+                            t.addressProofSubTitle1,
                             style: GoogleFonts.inter(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w400,
-                                color: CustomColor.subtitleTextColor),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                              color: CustomColor.subtitleTextColor,
+                            ),
                           ),
                           const SizedBox(height: 10),
                           Expanded(
@@ -95,10 +103,10 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
                               shrinkWrap: true,
                               children: [
                                 const SizedBox(height: 40),
-                                _uploadProofIdentity(context),
+                                _uploadProofIdentity(context, t),
                                 if (_selectionMessage != null) ...[
                                   const SizedBox(height: 10),
-                                  Text(
+                                  DynText(
                                     _selectionMessage!,
                                     textAlign: TextAlign.center,
                                     style: GoogleFonts.inter(
@@ -109,8 +117,8 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
                                   ),
                                 ],
                                 const SizedBox(height: 20),
-                                Text(
-                                  "Proof of Address",
+                                DynText(
+                                  t.proofOfAddressHeader, // "Proof of Address"
                                   textAlign: TextAlign.center,
                                   style: GoogleFonts.inter(
                                     fontSize: 16,
@@ -119,8 +127,8 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
                                   ),
                                 ),
                                 const SizedBox(height: 10),
-                                Text(
-                                  "${Strings.uploadAddressProofSubTitle}\n\nNote: Only PDF files are accepted.",
+                                DynText(
+                                  "${t.uploadAddressProofSubTitle}\n\n${t.notePdfOnly}",
                                   maxLines: 8,
                                   overflow: TextOverflow.ellipsis,
                                   style: GoogleFonts.inter(
@@ -136,11 +144,11 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
                           PrimaryButtonWidget(
                             onPressed: _isButtonEnabled
                                 ? () {
-                                    _kycAddressVerifyBloc
-                                        .add(KycAddressVerifyEvent());
-                                  }
+                              _kycAddressVerifyBloc
+                                  .add(KycAddressVerifyEvent());
+                            }
                                 : null,
-                            buttonText: 'Continue',
+                            buttonText: t.commonContinue, // localized "Continue"
                           ),
                         ],
                       ),
@@ -151,13 +159,14 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
                   Container(
                     color: Colors.black45,
                     child: Center(
-                      child: Text(
-                        "Processing...",
+                      child: DynText(
+                        t.commonProcessing, // "Processing..."
                         textAlign: TextAlign.center,
                         style: GoogleFonts.inter(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w400,
-                            color: CustomColor.subtitleTextColor),
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                          color: CustomColor.subtitleTextColor,
+                        ),
                       ),
                     ),
                   ),
@@ -169,23 +178,20 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
     );
   }
 
-  Widget _uploadProofIdentity(BuildContext context) {
+  Widget _uploadProofIdentity(BuildContext context, AppLocalizations t) {
     return InkWell(
-      onTap: () {
-        _uploadPicture(context);
-      },
+      onTap: () => _uploadPicture(context, t),
       child: Center(
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.0),
-            border: Border.all(color: CustomColor.black.withOpacity(0.4)),
+            border: Border.all(color: CustomColor.black.withValues(alpha:0.4)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                // constrain left cluster
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
@@ -196,9 +202,8 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
                     ),
                     const SizedBox(width: 8),
                     Flexible(
-                      // allow ellipsis
-                      child: Text(
-                        "Upload Address Proof (PDF only)",
+                      child: DynText(
+                        t.uploadAddressProofCta, // "Upload Address Proof (PDF only)"
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.inter(
@@ -220,9 +225,9 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
               else if (_isFileUploaded && _isButtonEnabled)
                 const Icon(Icons.check_circle, color: Colors.green, size: 20)
               else if (_selectionMessage != null && !_isButtonEnabled)
-                const Icon(Icons.error_outline, color: Colors.red, size: 22)
-              else
-                Icon(Icons.upload_file, color: CustomColor.black, size: 30),
+                  const Icon(Icons.error_outline, color: Colors.red, size: 22)
+                else
+                  Icon(Icons.upload_file, color: CustomColor.black, size: 30),
             ],
           ),
         ),
@@ -230,7 +235,7 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
     );
   }
 
-  Future<void> _uploadPicture(BuildContext context) async {
+  Future<void> _uploadPicture(BuildContext context, AppLocalizations t) async {
     setState(() {
       _isLoading = true;
       _isFileUploaded = false;
@@ -238,7 +243,7 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
     });
 
     try {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.platform.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['pdf'],
       );
@@ -252,16 +257,15 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
           setState(() {
             _isButtonEnabled = true;
             _isFileUploaded = true;
-            _selectionMessage = "PDF selected.";
+            _selectionMessage = t.pdfSelected; // "PDF selected."
             _selectionMessageColor = Colors.green;
           });
         } else {
-          _showInvalidSelectionMessage(context);
+          _showInvalidSelectionMessage(context, t);
           setState(() {
             _isButtonEnabled = false;
             _isFileUploaded = false;
-            _selectionMessage =
-                "Unsupported file type. Please upload a PDF document.";
+            _selectionMessage = t.pdfOnlyError;
             _selectionMessageColor = Colors.red;
           });
         }
@@ -276,7 +280,7 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
       setState(() {
         _isButtonEnabled = false;
         _isFileUploaded = false;
-        _selectionMessage = "Failed to pick file. Try again.";
+        _selectionMessage = t.filePickFailed;
         _selectionMessageColor = Colors.red;
       });
     } finally {
@@ -286,12 +290,12 @@ class _AddressProofScreenState extends State<AddressProofScreen> {
     }
   }
 
-  void _showInvalidSelectionMessage(BuildContext context) {
+  void _showInvalidSelectionMessage(BuildContext context, AppLocalizations t) {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Only PDF files are accepted for address proof.'),
+      SnackBar(
+        content: DynText(t.pdfOnlySnack),
         behavior: SnackBarBehavior.floating,
-        duration: Duration(seconds: 3),
+        duration: const Duration(seconds: 3),
       ),
     );
   }

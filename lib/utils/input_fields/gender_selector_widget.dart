@@ -1,22 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../translation/dyn_text.dart';
 import 'custom_color.dart';
 
 class OptionSelectorWidget extends StatefulWidget {
   final TextEditingController controller;
   final String label;
-  final List<String> listItems;
-  final Color selectedColor; // Color for the selected option
-  final Color unselectedColor; // Color for the unselected option
+  final List<String> listItems; // fixed internal values
+  final Map<String, String>? localizedLabels;
+  // key = value from listItems, value = localized text
+
+  final Color selectedColor;
+  final Color unselectedColor;
 
   OptionSelectorWidget({
     super.key,
     required this.controller,
     required this.label,
     required this.listItems,
-    Color? selectedColor, // Default primary color
-    this.unselectedColor = const Color(0xffF4F6F8), // Default unselected color
+    this.localizedLabels, // pass translations
+    Color? selectedColor,
+    this.unselectedColor = const Color(0xffF4F6F8),
   }) : selectedColor = selectedColor ?? CustomColor.primaryColor;
 
   @override
@@ -40,10 +45,11 @@ class _OptionSelectorWidgetState extends State<OptionSelectorWidget> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Localized label for title
         Padding(
           padding: const EdgeInsets.only(top: 15, bottom: 5),
-          child: Text(
-            widget.label,
+          child: DynText(
+            widget.label, // already dynamic if passed from l10n
             style: GoogleFonts.inter(
               fontSize: 14,
               color: CustomColor.primaryColor,
@@ -51,8 +57,13 @@ class _OptionSelectorWidgetState extends State<OptionSelectorWidget> {
             ),
           ),
         ),
+
         Row(
           children: widget.listItems.map((String value) {
+            // Show localized text if available, otherwise raw value
+            final displayText =
+                widget.localizedLabels?[value] ?? value;
+
             return Expanded(
               child: GestureDetector(
                 onTap: () {
@@ -64,23 +75,22 @@ class _OptionSelectorWidgetState extends State<OptionSelectorWidget> {
                 child: Container(
                   alignment: Alignment.center,
                   padding:
-                      const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+                  const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
                   margin: const EdgeInsets.only(right: 5),
                   decoration: BoxDecoration(
                     color: selectedValue == value
                         ? widget.selectedColor
                         : widget.unselectedColor,
                     borderRadius: BorderRadius.circular(8),
-                    // Rounded edges for buttons
                     border: Border.all(
                       color: selectedValue == value
                           ? widget.selectedColor
-                          : Color(0xffE3E3E3),
+                          : const Color(0xffE3E3E3),
                       width: 1,
                     ),
                   ),
-                  child: Text(
-                    value,
+                  child: DynText(
+                    displayText, // localized label
                     style: GoogleFonts.inter(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,

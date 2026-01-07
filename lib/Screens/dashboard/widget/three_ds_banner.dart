@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../translation/dyn_text.dart';
+
 class ThreeDSBanner extends StatelessWidget {
   const ThreeDSBanner({super.key, required this.text, this.onTap});
+
   final String text;
   final VoidCallback? onTap;
 
@@ -24,7 +27,7 @@ class ThreeDSBanner extends StatelessWidget {
         child: Container(
           margin: const EdgeInsets.symmetric(vertical: 10),
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
+          child: DynText(
             text,
             textAlign: TextAlign.center,
             style: GoogleFonts.inter(

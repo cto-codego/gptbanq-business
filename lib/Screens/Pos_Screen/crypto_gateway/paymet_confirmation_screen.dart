@@ -4,7 +4,9 @@ import 'package:gptbanqbusiness/Screens/Pos_Screen/bloc/pos_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import 'package:gptbanqbusiness/constant_string/User.dart';
+import '../../../keys/User.dart';
+import '../../../translation/dyn_text.dart';
+
 
 
 class PaymentConfirmationScreen extends StatefulWidget {
@@ -56,7 +58,7 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
             Center(
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: Text(
+                child: DynText(
                   widget.message,
                   textAlign: TextAlign.center,
                   style: TextStyle(
@@ -73,14 +75,14 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    Text(
+                    DynText(
                       "Transaction Id:",
                       style: TextStyle(
                           fontSize: 16,
                           color: Colors.black.withOpacity(0.7),
                           fontWeight: FontWeight.w500),
                     ),
-                    Text(
+                    DynText(
                       widget.trxId,
                       textAlign: TextAlign.center,
                       overflow: TextOverflow.ellipsis,
@@ -101,7 +103,7 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
                           // Optional: Show a snackbar or toast to inform the user
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
-                              content: Text(
+                              content: DynText(
                                   'Transaction ID copied to clipboard!'),
                               duration: Duration(seconds: 2),
                             ),
@@ -128,7 +130,7 @@ class _PaymentConfirmationScreenState extends State<PaymentConfirmationScreen> {
                     border: Border.all(color: Colors.grey),
                     borderRadius:
                         const BorderRadius.all(Radius.circular(10))),
-                child: const Text(
+                child: DynText(
                   "Go back",
                   textAlign: TextAlign.center,
                   style: TextStyle(

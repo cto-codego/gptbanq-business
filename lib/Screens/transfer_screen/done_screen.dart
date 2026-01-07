@@ -1,12 +1,14 @@
 import 'package:gptbanqbusiness/Screens/dashboard/dashboard_screen.dart';
 import 'package:gptbanqbusiness/Screens/transfer_screen/binficiary_screen.dart';
 import 'package:gptbanqbusiness/Screens/transfer_screen/bloc/transfer_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanqbusiness/widgets/custom_loading/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../../l10n/app_localizations.dart';
+import '../../translation/dyn_text.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
 
@@ -27,12 +29,17 @@ class _DoneScreenState extends State<DoneScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // <-- added
+
     return BlocListener(
       bloc: _transferBloc,
       listener: (context, TransferState state) {
         if (state.statusModel?.status == 0) {
           CustomToast.showError(
-              context, "Sorry!", state.statusModel!.message!);
+            context,
+            t.commonSorryBang, // was "Sorry!"
+            state.statusModel!.message!,
+          );
           Navigator.pushReplacement(
             context,
             PageTransition(
@@ -43,11 +50,12 @@ class _DoneScreenState extends State<DoneScreen> {
               child: const BeneficiaryListScreen(),
             ),
           );
-
         } else if (state.statusModel?.status == 1) {
-
           CustomToast.showSuccess(
-              context, "Thank You!", state.statusModel!.message!);
+            context,
+            t.commonThankYouBang, // was "Thank You!"
+            state.statusModel!.message!,
+          );
           Navigator.pushReplacement(
             context,
             PageTransition(
@@ -58,7 +66,6 @@ class _DoneScreenState extends State<DoneScreen> {
               child: const DashboardScreen(),
             ),
           );
-
         }
       },
       child: BlocBuilder(
@@ -72,19 +79,18 @@ class _DoneScreenState extends State<DoneScreen> {
                 child: Container(
                   width: double.maxFinite,
                   height: double.maxFinite,
-                  padding:
-                      const EdgeInsets.only(left: 16, right: 16, top: 70),
+                  padding: const EdgeInsets.only(left: 16, right: 16, top: 70),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                       Text(
-                        'To complete your payment open your email and proceed with biometric recognition',
+                      DynText(
+                        t.doneScreenInstruction, // was hardcoded long sentence
                         textAlign: TextAlign.center,
                         style: GoogleFonts.inter(
                           fontSize: 25,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xff2C2C2C),
+                          color: const Color(0xff2C2C2C),
                         ),
                       ),
                       Container(
@@ -95,21 +101,18 @@ class _DoneScreenState extends State<DoneScreen> {
                           height: 198,
                         ),
                       ),
-
                       PrimaryButtonWidget(
                         onPressed: () {
-                          _transferBloc.add(
-                              ApproveibanTransactionEvent(
-                                  uniqueId: "",
-                                  completed: 'Completed',
-                                  lat: '',
-                                  long: ''));
+                          _transferBloc.add(ApproveibanTransactionEvent(
+                            uniqueId: "",
+                            completed: 'Completed',
+                            lat: '',
+                            long: '',
+                          ));
                         },
-                        buttonText: 'Submit',
+                        buttonText: t.commonSubmit, // was 'Submit'
                       ),
-                      const SizedBox(
-                        height: 1,
-                      )
+                      const SizedBox(height: 1)
                     ],
                   ),
                 ),

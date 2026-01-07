@@ -3,6 +3,7 @@ import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 
 class TransactionCardWidget extends StatelessWidget {
@@ -66,15 +67,14 @@ class TransactionCardWidget extends StatelessWidget {
                       color: Color(0x1A10245D),
                       shape: BoxShape.circle,
                     ),
-                    child:
-                    image == ''
-                        ?
-                    CustomImageWidget(
+                    child: image == ''
+                        ? CustomImageWidget(
                             imagePath: StaticAssets.transactionIcon,
                             imageType: 'svg',
-                      height: 24,
+                            height: 24,
                           )
                         : CircleAvatar(
+                            backgroundColor: CustomColor.whiteColor,
                             backgroundImage: NetworkImage(image!),
                           ),
                   ),
@@ -85,16 +85,16 @@ class TransactionCardWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         if (beneficiaryName.isNotEmpty)
-                          Text(
+                          DynText(
                             beneficiaryName,
                             style: GoogleFonts.inter(
-                              fontSize: 14,
+                              fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: CustomColor.black,
                             ),
                           ),
                         if (reasonPayment.isNotEmpty)
-                          Text(
+                          DynText(
                             reasonPayment,
                             style: GoogleFonts.inter(
                               fontSize: 10,
@@ -102,13 +102,12 @@ class TransactionCardWidget extends StatelessWidget {
                               fontWeight: FontWeight.w400,
                             ),
                           ),
-                        Text(
+                        DynText(
                           created,
-                          style:  GoogleFonts.inter(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xff7F7373)
-                          ),
+                          style: GoogleFonts.inter(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xff7F7373)),
                         ),
                       ],
                     ),
@@ -120,7 +119,7 @@ class TransactionCardWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(
+                DynText(
                   amount,
                   style: GoogleFonts.inter(
                     fontSize: 15,
@@ -130,15 +129,13 @@ class TransactionCardWidget extends StatelessWidget {
                         : CustomColor.primaryColor,
                   ),
                 ),
-                Text(
+                DynText(
                   status,
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontFamily: 'pop',
-                    color: status == 'Completed'
-                        ? CustomColor.green
-                        : CustomColor.warning
-                  ),
+                  style: GoogleFonts.inter(
+                      fontSize: 10,
+                      color: status == 'Completed'
+                          ? CustomColor.green
+                          : CustomColor.warning),
                 ),
               ],
             ),

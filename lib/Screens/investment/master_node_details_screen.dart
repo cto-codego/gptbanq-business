@@ -3,13 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:gptbanqbusiness/Screens/dashboard/bloc/dashboard_bloc.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../keys/User.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/assets.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/custom_image_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/toast/custom_toast.dart';
 
 class MasterNodeDetailsScreen extends StatefulWidget {
@@ -83,21 +84,21 @@ class _MasterNodeDetailsScreenState extends State<MasterNodeDetailsScreen> {
                                       children: [
                                         Row(
                                           mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
+                                          MainAxisAlignment.spaceBetween,
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.center,
+                                          CrossAxisAlignment.center,
                                           children: [
-                                             Padding(
+                                            Padding(
                                               padding: EdgeInsets.symmetric(
                                                   horizontal: 3),
-                                              child: Text("Masternode Id",
+                                              child: DynText("Masternode Id",
                                                   style: GoogleFonts.inter(
                                                     color: CustomColor.black,
                                                     fontSize: 11,
                                                     fontWeight: FontWeight.w500,
                                                   )),
                                             ),
-                                            Text(
+                                            DynText(
                                                 state.nodeProfitLogModel!
                                                     .orderId!,
                                                 style: GoogleFonts.inter(
@@ -109,22 +110,22 @@ class _MasterNodeDetailsScreenState extends State<MasterNodeDetailsScreen> {
                                         ),
                                         Row(
                                           mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
+                                          MainAxisAlignment.spaceBetween,
                                           crossAxisAlignment:
-                                              CrossAxisAlignment.center,
+                                          CrossAxisAlignment.center,
                                           // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
-                                             Padding(
+                                            Padding(
                                               padding: EdgeInsets.symmetric(
                                                   horizontal: 3),
-                                              child: Text("Paid Profit",
+                                              child: DynText("Paid Profit",
                                                   style: GoogleFonts.inter(
                                                     color: CustomColor.black,
                                                     fontSize: 11,
                                                     fontWeight: FontWeight.w500,
                                                   )),
                                             ),
-                                            Text(
+                                            DynText(
                                                 state.nodeProfitLogModel!
                                                     .totalPaid!
                                                     .toUpperCase(),
@@ -154,7 +155,7 @@ class _MasterNodeDetailsScreenState extends State<MasterNodeDetailsScreen> {
                                               horizontal: 10, vertical: 5),
                                           decoration: BoxDecoration(
                                             borderRadius:
-                                                const BorderRadius.all(
+                                            const BorderRadius.all(
                                               Radius.circular(10),
                                             ),
                                             border: Border.all(
@@ -162,16 +163,16 @@ class _MasterNodeDetailsScreenState extends State<MasterNodeDetailsScreen> {
                                                   .dashboardProfileBorderColor,
                                             ),
                                             color:
-                                                CustomColor.hubContainerBgColor,
+                                            CustomColor.hubContainerBgColor,
                                           ),
                                           child: Row(
                                             mainAxisAlignment:
-                                                MainAxisAlignment.spaceAround,
+                                            MainAxisAlignment.spaceAround,
                                             children: [
                                               Padding(
                                                 padding:
-                                                    const EdgeInsets.all(8.0),
-                                                child: Text(
+                                                const EdgeInsets.all(8.0),
+                                                child: DynText(
                                                   '${state.nodeProfitLogModel?.logs![index].id}',
                                                   textAlign: TextAlign.left,
                                                   style: GoogleFonts.inter(
@@ -183,8 +184,8 @@ class _MasterNodeDetailsScreenState extends State<MasterNodeDetailsScreen> {
                                               ),
                                               Padding(
                                                 padding:
-                                                    const EdgeInsets.all(8.0),
-                                                child: Text(
+                                                const EdgeInsets.all(8.0),
+                                                child: DynText(
                                                   '${state.nodeProfitLogModel?.logs![index].profit!.toUpperCase()}',
                                                   textAlign: TextAlign.left,
                                                   style: GoogleFonts.inter(
@@ -196,46 +197,46 @@ class _MasterNodeDetailsScreenState extends State<MasterNodeDetailsScreen> {
                                               ),
                                               Padding(
                                                 padding:
-                                                    const EdgeInsets.all(8.0),
+                                                const EdgeInsets.all(8.0),
                                                 child: SizedBox(
                                                   width: 80,
-                                                  child: Text(
+                                                  child: DynText(
                                                     '${state.nodeProfitLogModel?.logs![index].status!.toUpperCase()}',
                                                     textAlign: TextAlign.center,
                                                     style: GoogleFonts.inter(
-                                                        color: state
-                                                                    .nodeProfitLogModel
-                                                                    ?.logs![
-                                                                        index]
-                                                                    .status ==
-                                                                "processing"
-                                                            ? CustomColor.warning
-                                                            : state
-                                                                        .nodeProfitLogModel
-                                                                        ?.logs![
-                                                                            index]
-                                                                        .status ==
-                                                                    "unpaid"
-                                                                ? CustomColor.errorColor
-                                                                : CustomColor.green,
-                                                        fontSize: 9,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                     ),
+                                                      color: state
+                                                          .nodeProfitLogModel
+                                                          ?.logs![
+                                                      index]
+                                                          .status ==
+                                                          "processing"
+                                                          ? CustomColor.warning
+                                                          : state
+                                                          .nodeProfitLogModel
+                                                          ?.logs![
+                                                      index]
+                                                          .status ==
+                                                          "unpaid"
+                                                          ? CustomColor.errorColor
+                                                          : CustomColor.green,
+                                                      fontSize: 9,
+                                                      fontWeight:
+                                                      FontWeight.w500,
+                                                    ),
                                                   ),
                                                 ),
                                               ),
                                               Padding(
                                                 padding:
-                                                    const EdgeInsets.all(8.0),
-                                                child: Text(
+                                                const EdgeInsets.all(8.0),
+                                                child: DynText(
                                                   '${state.nodeProfitLogModel?.logs![index].date}',
                                                   textAlign: TextAlign.left,
                                                   style: GoogleFonts.inter(
-                                                      color: CustomColor.black,
-                                                      fontSize: 11,
-                                                      fontWeight:
-                                                          FontWeight.w500,
+                                                    color: CustomColor.black,
+                                                    fontSize: 11,
+                                                    fontWeight:
+                                                    FontWeight.w500,
                                                   ),
                                                 ),
                                               )
@@ -248,7 +249,7 @@ class _MasterNodeDetailsScreenState extends State<MasterNodeDetailsScreen> {
                                 //   alignment: Alignment.bottomCenter,
                                 //   padding:
                                 //       const EdgeInsets.symmetric(vertical: 5),
-                                //   child:  Text(
+                                //   child:  DynText(
                                 //     '***${widget.profit} Profit in ${widget.time}\n***Daily profit payment',
                                 //     textAlign: TextAlign.left,
                                 //     style: const TextStyle(
@@ -284,7 +285,7 @@ class _MasterNodeDetailsScreenState extends State<MasterNodeDetailsScreen> {
               imageType: 'svg',
               height: 20,
             )),
-        Text(
+        DynText(
           'MasterNode',
           style: GoogleFonts.inter(
               color: CustomColor.black,
@@ -350,7 +351,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
               child: Container(
                 height: 375,
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
                 width: MediaQuery.of(context).size.width,
                 decoration: const BoxDecoration(
                   borderRadius: BorderRadius.vertical(
@@ -378,7 +379,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                               onTap: () {
                                 Navigator.pop(context);
                               },
-                              child: const Text(
+                              child: const DynText(
                                 'Cancel',
                                 textAlign: TextAlign.left,
                                 style: TextStyle(
@@ -394,11 +395,11 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                               width: 141,
                               alignment: Alignment.center,
                               decoration:
-                                  const BoxDecoration(color: Color(0xff6F6E6E)),
+                              const BoxDecoration(color: Color(0xff6F6E6E)),
                             ),
                             InkWell(
                               onTap: () {},
-                              child: const Text(
+                              child: const DynText(
                                 'Cancel',
                                 textAlign: TextAlign.left,
                                 style: TextStyle(
@@ -417,7 +418,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Text(
+                              DynText(
                                 'Buy Virtual Master',
                                 style: TextStyle(
                                     color: Color(0xff000000),
@@ -426,7 +427,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                     fontWeight: FontWeight.w500,
                                     height: 1),
                               ),
-                              Text(
+                              DynText(
                                 'Node',
                                 style: TextStyle(
                                     color: Color(0xff3C14AE),
@@ -454,9 +455,9 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                     horizontal: 10, vertical: 10),
                                 child: Row(
                                   mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                  MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
+                                    DynText(
                                       'how many masternodes\ndo you want to purchase?',
                                       textAlign: TextAlign.left,
                                       style: TextStyle(
@@ -466,7 +467,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                           fontWeight: FontWeight.normal,
                                           height: 1),
                                     ),
-                                    Text(
+                                    DynText(
                                       'dropwdown',
                                       textAlign: TextAlign.left,
                                       style: TextStyle(
@@ -484,9 +485,9 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                     horizontal: 10, vertical: 10),
                                 child: Row(
                                   mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                  MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
+                                    DynText(
                                       'MasterNode Price',
                                       textAlign: TextAlign.left,
                                       style: TextStyle(
@@ -496,7 +497,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                           fontWeight: FontWeight.normal,
                                           height: 1),
                                     ),
-                                    Text(
+                                    DynText(
                                       '5000 USDT',
                                       textAlign: TextAlign.left,
                                       style: TextStyle(
@@ -514,9 +515,9 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                     horizontal: 10, vertical: 10),
                                 child: Row(
                                   mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                  MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
+                                    DynText(
                                       'Profit per day',
                                       textAlign: TextAlign.left,
                                       style: TextStyle(
@@ -526,7 +527,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                           fontWeight: FontWeight.normal,
                                           height: 1),
                                     ),
-                                    Text(
+                                    DynText(
                                       '13,69 USDT',
                                       textAlign: TextAlign.left,
                                       style: TextStyle(
@@ -544,9 +545,9 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                     horizontal: 10, vertical: 10),
                                 child: Row(
                                   mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                  MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
+                                    DynText(
                                       'Total payment days',
                                       textAlign: TextAlign.left,
                                       style: TextStyle(
@@ -556,7 +557,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                           fontWeight: FontWeight.normal,
                                           height: 1),
                                     ),
-                                    Text(
+                                    DynText(
                                       '1095 Days',
                                       textAlign: TextAlign.left,
                                       style: TextStyle(
@@ -574,9 +575,9 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                     horizontal: 10, vertical: 10),
                                 child: Row(
                                   mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                  MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
+                                    DynText(
                                       'Total Cost Masternode',
                                       textAlign: TextAlign.left,
                                       style: TextStyle(
@@ -586,7 +587,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                           fontWeight: FontWeight.normal,
                                           height: 1),
                                     ),
-                                    Text(
+                                    DynText(
                                       '5000,00 USDT',
                                       textAlign: TextAlign.left,
                                       style: TextStyle(
@@ -647,16 +648,16 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                     },
                                     style: ElevatedButton.styleFrom(
                                         backgroundColor:
-                                            const Color(0xff3C14AE),
+                                        const Color(0xff3C14AE),
                                         elevation: 0,
                                         disabledBackgroundColor:
-                                            const Color(0xffC4C4C4),
+                                        const Color(0xffC4C4C4),
                                         shadowColor: Colors.transparent,
                                         minimumSize: const Size.fromHeight(40),
                                         shape: RoundedRectangleBorder(
                                             borderRadius:
-                                                BorderRadius.circular(11))),
-                                    child: const Text(
+                                            BorderRadius.circular(11))),
+                                    child: const DynText(
                                       'pay',
                                       style: TextStyle(
                                           color: Colors.white,

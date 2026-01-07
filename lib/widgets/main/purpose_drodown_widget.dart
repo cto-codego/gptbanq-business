@@ -1,11 +1,16 @@
 // ignore_for_file: camel_case_types, must_be_immutable
 
-import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'package:gptbanqbusiness/utils/assets.dart';
+
+import '../../Config/locale_cubit.dart';
 import '../../Models/beneficiary/swift_send_money_user_model.dart';
+import '../../translation/dynamic_translator.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../buttons/custom_icon_button_widget.dart';
@@ -14,7 +19,10 @@ import '../custom_image_widget.dart';
 class PurposeDropdownWidget extends StatefulWidget {
   final TextEditingController controller;
   final String label;
+
+  /// Base (English) hint text
   final String hint;
+
   final List<Pc> dataLList;
   final Function(String?)? onChanged;
 
@@ -28,35 +36,98 @@ class PurposeDropdownWidget extends StatefulWidget {
   });
 
   @override
-  State<PurposeDropdownWidget> createState() =>
-      _PurposeDropdownWidgetState();
+  State<PurposeDropdownWidget> createState() => _PurposeDropdownWidgetState();
 }
 
-class _PurposeDropdownWidgetState
-    extends State<PurposeDropdownWidget> {
-  FocusNode myFocusNode = FocusNode();
+class _PurposeDropdownWidgetState extends State<PurposeDropdownWidget> {
+  final FocusNode myFocusNode = FocusNode();
   bool isBorderHighlighted = false;
   String searchQuery = '';
-  String? selectCode; // New variable to store selected flag URL
-  String? itemDescription; // New variable to store selected flag URL
+  String? selectCode;
+  String? itemDescription;
+
+  // ---- translated strings for String-only widgets ----
+  String _hintTr = '';
+  String _sheetTitleTr = 'Purpose of Payment';
+  String _searchHintTr = 'Search';
+  String? _lastLocaleTag;
+  bool _loadingTr = false;
 
   @override
   void initState() {
     super.initState();
-    myFocusNode.addListener(() {
-      setState(() {});
-    });
+    myFocusNode.addListener(() => setState(() {}));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final localeTag = context.watch<LocaleCubit>().state.toLanguageTag();
+    if (_lastLocaleTag != localeTag) {
+      _lastLocaleTag = localeTag;
+      _loadTranslations(localeTag);
+    }
+  }
+
+  Future<void> _loadTranslations(String localeTag) async {
+    if (_loadingTr) return;
+    _loadingTr = true;
+
+    try {
+      final translator = context.read<DynamicTranslator>();
+
+      // optional: reduce first-time lag
+      await translator.predownloadTargetModel(localeTag);
+
+      final results = await Future.wait<String>([
+        translator.translateTo(
+          widget.hint,
+          localeTag,
+          detectSource: false,
+          sourceBcp47: 'en',
+        ),
+        translator.translateTo(
+          'Purpose of Payment',
+          localeTag,
+          detectSource: false,
+          sourceBcp47: 'en',
+        ),
+        translator.translateTo(
+          'Search',
+          localeTag,
+          detectSource: false,
+          sourceBcp47: 'en',
+        ),
+      ]);
+
+      if (!mounted) return;
+      setState(() {
+        _hintTr = results[0];
+        _sheetTitleTr = results[1];
+        _searchHintTr = results[2];
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _hintTr = widget.hint; // fallback
+      });
+    } finally {
+      _loadingTr = false;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final hint = _hintTr.isNotEmpty ? _hintTr : widget.hint;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Label for the input field
+        // Label for the input field (DynText already handles dynamic translation)
         Padding(
           padding: const EdgeInsets.only(top: 10, bottom: 5),
-          child: Text(
+          child: DynText(
             widget.label,
             style: GoogleFonts.inter(
               color: myFocusNode.hasFocus
@@ -67,6 +138,7 @@ class _PurposeDropdownWidgetState
             ),
           ),
         ),
+
         // Main TextFormField that triggers the bottom sheet
         TextFormField(
           controller: widget.controller,
@@ -78,7 +150,7 @@ class _PurposeDropdownWidgetState
           style: CustomStyle.loginInputTextStyle,
           decoration: InputDecoration(
             contentPadding: const EdgeInsets.all(16),
-            hintText: widget.hint,
+            hintText: hint,
             hintStyle: CustomStyle.loginInputTextHintStyle,
             filled: true,
             fillColor: myFocusNode.hasFocus
@@ -94,44 +166,43 @@ class _PurposeDropdownWidgetState
               borderRadius: BorderRadius.circular(11),
             ),
             focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(
+              borderSide:  BorderSide(
                 color: CustomColor.primaryColor,
                 width: 1,
               ),
               borderRadius: BorderRadius.circular(11),
             ),
-
             suffixIcon: Padding(
               padding: const EdgeInsets.all(15.0),
               child: SvgPicture.asset(
                 StaticAssets.chevronDown,
-                colorFilter: ColorFilter.mode(
-                  CustomColor.black,
-                  BlendMode.srcIn,
-                ),
+                colorFilter:
+                const ColorFilter.mode(CustomColor.black, BlendMode.srcIn),
               ),
             ),
           ),
         ),
+
         const SizedBox(height: 10),
       ],
     );
   }
 
   void _showCurrencySelectionSheet(BuildContext context) {
-    showModalBottomSheet(useSafeArea: true,
+    showModalBottomSheet(
+      useSafeArea: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: CustomColor.whiteColor,
-      barrierColor: Colors.black.withOpacity(0.2),
+      barrierColor: Colors.black.withValues(alpha:0.2),
       builder: (context) {
         return StatefulBuilder(
           builder: (buildContext, setState) {
-            // Filtered currency list based on search query
             final filteredCurrencies = widget.dataLList
-                .where((country) => country.paymentDescription!
-                .toLowerCase()
-                .contains(searchQuery.toLowerCase()))
+                .where((p) =>
+                (p.paymentDescription ?? '')
+                    .toLowerCase()
+                    .contains(searchQuery.toLowerCase()))
                 .toList();
 
             return Container(
@@ -144,13 +215,10 @@ class _PurposeDropdownWidgetState
               ),
               child: Column(
                 children: [
-                  // Header with close button and title
                   _buildSheetHeader(context),
                   const SizedBox(height: 20),
-                  // Search bar
                   _buildSearchField(setState),
                   const SizedBox(height: 10),
-                  // Currency list view
                   Expanded(
                     child: ListView.builder(
                       itemCount: filteredCurrencies.length,
@@ -168,7 +236,6 @@ class _PurposeDropdownWidgetState
     );
   }
 
-  // Builds the header for the bottom sheet
   Row _buildSheetHeader(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -177,8 +244,8 @@ class _PurposeDropdownWidgetState
           onTap: () => Navigator.pop(context),
           svgAssetPath: StaticAssets.closeBlack,
         ),
-        Text(
-          'Purpose of Payment',
+        DynText(
+          _sheetTitleTr,
           style: GoogleFonts.inter(
             color: CustomColor.primaryColor,
             fontSize: 17,
@@ -190,28 +257,25 @@ class _PurposeDropdownWidgetState
     );
   }
 
-  // Builds the search field within the bottom sheet
   TextField _buildSearchField(StateSetter setState) {
     return TextField(
       onChanged: (value) {
-        setState(() {
-          searchQuery = value;
-        });
+        setState(() => searchQuery = value);
       },
       decoration: InputDecoration(
-        hintText: "Search",
+        hintText: _searchHintTr,
         hintStyle: CustomStyle.loginInputTextHintStyle,
         filled: true,
         fillColor: CustomColor.primaryInputHintColor,
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
+          borderSide: const BorderSide(
             color: CustomColor.primaryInputHintBorderColor,
             width: 1,
           ),
           borderRadius: BorderRadius.circular(12),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
+          borderSide: const BorderSide(
             color: CustomColor.primaryInputHintBorderColor,
             width: 1,
           ),
@@ -229,23 +293,17 @@ class _PurposeDropdownWidgetState
     );
   }
 
-  // Builds individual currency list items
-  Widget _buildCurrencyItem(dataList) {
+  Widget _buildCurrencyItem(Pc dataList) {
     return InkWell(
       onTap: () {
         Navigator.pop(context);
-        widget.controller.text = dataList.paymentDescription;
+        widget.controller.text = dataList.paymentDescription ?? '';
         itemDescription = dataList.paymentDescription;
         selectCode = dataList.paymentCode;
 
-        // User.countryCode == country.code;
-
         debugPrint(dataList.paymentCode);
-        setState(() {
-          isBorderHighlighted = true;
-        });
+        setState(() => isBorderHighlighted = true);
 
-        // Trigger the callback if it’s provided
         if (widget.onChanged != null) {
           widget.onChanged!(dataList.paymentCode);
         }
@@ -263,8 +321,8 @@ class _PurposeDropdownWidgetState
         child: Row(
           children: [
             Expanded(
-              child: Text(
-                dataList.paymentDescription,
+              child: DynText(
+                dataList.paymentDescription ?? '',
                 style: GoogleFonts.inter(
                   color: CustomColor.black,
                   fontSize: 14,

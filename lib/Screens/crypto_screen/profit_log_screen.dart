@@ -1,15 +1,19 @@
 import 'dart:async';
 
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/assets.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
+
+// 🔹 localization
+import '../../l10n/app_localizations.dart';
 
 class ProfitLogScreen extends StatefulWidget {
   final String orderId;
@@ -28,8 +32,6 @@ class _ProfitLogScreenState extends State<ProfitLogScreen> {
     _cryptoBloc.add(StakeProfitLogEvent(orderId: widget.orderId));
   }
 
-
-
   @override
   void initState() {
     super.initState();
@@ -44,6 +46,8 @@ class _ProfitLogScreenState extends State<ProfitLogScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       body: BlocListener(
@@ -74,8 +78,8 @@ class _ProfitLogScreenState extends State<ProfitLogScreen> {
                                   DefaultBackButtonWidget(onTap: () {
                                     Navigator.pop(context);
                                   }),
-                                  Text(
-                                    "Profit Logs",
+                                  DynText(
+                                    t.profitLogsTitle,
                                     style: GoogleFonts.inter(
                                         color: CustomColor.black,
                                         fontSize: 18,
@@ -144,22 +148,22 @@ class _ProfitLogScreenState extends State<ProfitLogScreen> {
                                                             CrossAxisAlignment
                                                                 .start,
                                                         children: [
-                                                          Text(
-                                                            "Profit",
+                                                          DynText(
+                                                            t.profitLogProfitLabel,
                                                             style: GoogleFonts.inter(
-                                                                color: Color(
+                                                                color: const Color(
                                                                     0xff26273C),
                                                                 fontSize: 16,
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .w500),
                                                           ),
-                                                          Text(
-                                                            "Period",
+                                                          DynText(
+                                                            t.profitLogPeriodLabel,
                                                             style: GoogleFonts.inter(
                                                                 color: CustomColor
                                                                     .black
-                                                                    .withOpacity(
+                                                                    .withValues(alpha:
                                                                         0.7),
                                                                 fontSize: 12,
                                                                 fontWeight:
@@ -175,22 +179,22 @@ class _ProfitLogScreenState extends State<ProfitLogScreen> {
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.end,
                                                   children: [
-                                                    Text(
+                                                    DynText(
                                                       "${state.stakeProfitLog!.logs![index].profit} ${state.stakeProfitLog!.logs![index].coin}"
                                                           .toUpperCase(),
                                                       style: GoogleFonts.inter(
-                                                          color:
-                                                              Color(0xff26273C),
+                                                          color: const Color(
+                                                              0xff26273C),
                                                           fontSize: 15,
                                                           fontWeight:
                                                               FontWeight.w500),
                                                     ),
-                                                    Text(
+                                                    DynText(
                                                       "${state.stakeProfitLog!.logs![index].period}",
                                                       style: GoogleFonts.inter(
                                                           color: CustomColor
                                                               .black
-                                                              .withOpacity(0.7),
+                                                              .withValues(alpha:0.7),
                                                           fontSize: 11,
                                                           fontWeight:
                                                               FontWeight.w500),
@@ -204,8 +208,8 @@ class _ProfitLogScreenState extends State<ProfitLogScreen> {
                                       )
                                     : Container(
                                         alignment: Alignment.center,
-                                        padding:
-                                            EdgeInsets.symmetric(vertical: 20),
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 20),
                                         child: Column(
                                           children: [
                                             CustomImageWidget(
@@ -214,11 +218,11 @@ class _ProfitLogScreenState extends State<ProfitLogScreen> {
                                               imageType: 'svg',
                                               height: 130,
                                             ),
-                                            Text(
-                                              "No Transactions",
+                                            DynText(
+                                              t.profitLogsNoTransactions,
                                               style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.6),
+                                                    .withValues(alpha:0.6),
                                                 fontWeight: FontWeight.w500,
                                                 fontSize: 14,
                                               ),

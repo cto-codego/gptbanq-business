@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../../l10n/app_localizations.dart';
+import '../../../translation/dyn_text.dart'; // ✅ Add this import
+
 class TicketBanner extends StatelessWidget {
   const TicketBanner({super.key, this.label, this.onTap});
 
@@ -9,6 +12,8 @@ class TicketBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // ✅ Localization reference
+
     return GestureDetector(
       onTap: onTap ??
           () => Navigator.pushNamedAndRemoveUntil(
@@ -26,8 +31,8 @@ class TicketBanner extends StatelessWidget {
             const Icon(Icons.error_outline, color: Colors.red),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(
-                label ?? "You have an open support ticket. Tap here to view.",
+              child: DynText(
+                label ?? t.openSupportTicketMessage, // ✅ Localized label
                 style: GoogleFonts.inter(
                   color: Colors.red.shade800,
                   fontSize: 14,

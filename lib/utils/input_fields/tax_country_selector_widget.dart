@@ -1,6 +1,6 @@
 // ignore_for_file: camel_case_types, must_be_immutable
 
-import 'package:gptbanqbusiness/constant_string/User.dart';
+import 'package:gptbanqbusiness/keys/User.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/utils/validator.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +9,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../Models/base_model.dart';
 import '../../Models/country_info_model.dart';
+import '../../translation/dyn_text.dart';
 import '../../widgets/buttons/custom_icon_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
 import '../custom_style.dart';
@@ -102,7 +103,7 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
       children: [
         Padding(
           padding: const EdgeInsets.only(top: 10, bottom: 5),
-          child: Text(
+          child: DynText(
             widget.label,
             style: GoogleFonts.inter(
               color: myFocusNode.hasFocus
@@ -124,7 +125,7 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
               enableDrag: true,
               isScrollControlled: true,
               backgroundColor: CustomColor.whiteColor,
-              barrierColor: Colors.black.withOpacity(0.2),
+              barrierColor: Colors.black.withValues(alpha:0.2),
               useRootNavigator: true,
               builder: (context) {
                 return StatefulBuilder(
@@ -149,7 +150,7 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
                                 },
                                 svgAssetPath: StaticAssets.xClose,
                               ),
-                              Text(
+                              DynText(
                                 'Select Country',
                                 style: GoogleFonts.inter(
                                   color: CustomColor.primaryColor,
@@ -276,7 +277,7 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
                                             width: 36,
                                           ),
                                         ),
-                                        Text(
+                                        DynText(
                                           filteredItems[index].countryName!,
                                           style: GoogleFonts.inter(
                                             color: CustomColor.black,
@@ -305,6 +306,7 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
           validator: (value) {
             return Validator.validateValues(
               value: value,
+              context: context
             );
           },
           onChanged: (v) {
@@ -314,7 +316,7 @@ class _TextCountrySelectorWidgetState extends State<TextCountrySelectorWidget> {
           },
           style: CustomStyle.loginInputTextStyle,
           decoration: InputDecoration(
-            errorStyle: TextStyle(color: CustomColor.errorColor),
+            errorStyle: GoogleFonts.inter(color: CustomColor.errorColor),
             contentPadding: const EdgeInsets.all(16),
             hintText: widget.hint,
             hintStyle: CustomStyle.loginInputTextHintStyle,

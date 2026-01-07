@@ -1,4 +1,5 @@
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
+// ✅ add this import (if not already in this file)
+
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/widgets/buttons/default_back_button_widget.dart';
 import 'package:gptbanqbusiness/widgets/buttons/primary_button_widget.dart';
@@ -6,7 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../l10n/app_localizations.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_pincode_input_field_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/toast/custom_toast.dart';
 import '../dashboard/bloc/dashboard_bloc.dart';
 
@@ -34,11 +38,14 @@ class _CardChangePinScreenState extends State<CardChangePinScreen> {
   void dispose() {
     _newPinController.dispose();
     _confirmPinController.dispose();
+    _bloc.close();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // ✅ add this
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       resizeToAvoidBottomInset: false,
@@ -47,12 +54,21 @@ class _CardChangePinScreenState extends State<CardChangePinScreen> {
         listener: (context, state) {
           if (state.statusModel?.status == 1) {
             CustomToast.showSuccess(
-                context, "Success!", state.statusModel!.message!);
+              context,
+              t.successTitle, // ✅ localized
+              state.statusModel!.message!,
+            );
             Navigator.pushNamedAndRemoveUntil(
-                context, 'cardSettingsScreen', (route) => false);
+              context,
+              'cardSettingsScreen',
+                  (route) => false,
+            );
           } else if (state.statusModel?.status == 0) {
             CustomToast.showError(
-                context, "Sorry!", state.statusModel!.message!);
+              context,
+              t.sorryTitle, // ✅ localized
+              state.statusModel!.message!,
+            );
             Navigator.pop(context);
           }
         },
@@ -74,12 +90,13 @@ class _CardChangePinScreenState extends State<CardChangePinScreen> {
                         children: [
                           DefaultBackButtonWidget(
                             onTap: () => Navigator.pushNamedAndRemoveUntil(
-                                context,
-                                'cardSettingsScreen',
-                                (route) => false),
+                              context,
+                              'cardSettingsScreen',
+                                  (route) => false,
+                            ),
                           ),
-                          Text(
-                            "Change PIN",
+                          DynText(
+                            t.changePinTitle, // ✅ localized
                             style: GoogleFonts.inter(
                               color: CustomColor.black,
                               fontSize: 18,
@@ -98,8 +115,8 @@ class _CardChangePinScreenState extends State<CardChangePinScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              "New PIN",
+                            DynText(
+                              t.newPinLabel, // ✅ localized
                               style: GoogleFonts.inter(
                                 color: CustomColor.black,
                                 fontSize: 14,
@@ -113,10 +130,10 @@ class _CardChangePinScreenState extends State<CardChangePinScreen> {
                               autoFocus: true,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return "Enter a 4-digit PIN";
+                                  return t.pinEmptyError; // ✅ localized
                                 }
                                 if (!RegExp(r'^\d{4}$').hasMatch(value)) {
-                                  return "PIN must be exactly 4 digits";
+                                  return t.pinInvalidError; // ✅ localized
                                 }
                                 return null;
                               },
@@ -128,9 +145,8 @@ class _CardChangePinScreenState extends State<CardChangePinScreen> {
                             const SizedBox(height: 16),
 
                             // Confirm PIN
-                            Text(
-                              "Confirm PIN",
-                              // consider a dedicated "Confirm PIN" key
+                            DynText(
+                              t.confirmPinLabel, // ✅ localized
                               style: GoogleFonts.inter(
                                 color: CustomColor.black,
                                 fontSize: 14,
@@ -144,13 +160,13 @@ class _CardChangePinScreenState extends State<CardChangePinScreen> {
                               autoFocus: false,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return "Re-enter your 4-digit PIN";
+                                  return t.pinReenterError; // ✅ localized
                                 }
                                 if (!RegExp(r'^\d{4}$').hasMatch(value)) {
-                                  return "PIN must be exactly 4 digits";
+                                  return t.pinInvalidError; // ✅ localized
                                 }
                                 if (value != _newPinController.text) {
-                                  return "PINs do not match";
+                                  return t.pinMismatchError; // ✅ localized
                                 }
                                 return null;
                               },
@@ -167,12 +183,14 @@ class _CardChangePinScreenState extends State<CardChangePinScreen> {
                                 FocusScope.of(context).unfocus();
                                 if (_cardChangePinFormKey.currentState!
                                     .validate()) {
-                                  _bloc.add(CardChangePinEvent(
-                                    pin: _newPinController.text,
-                                  ));
+                                  _bloc.add(
+                                    CardChangePinEvent(
+                                      pin: _newPinController.text,
+                                    ),
+                                  );
                                 }
                               },
-                              buttonText: "Submit",
+                              buttonText: t.submitButton, // ✅ localized
                             ),
                           ],
                         ),

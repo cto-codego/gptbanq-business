@@ -1,10 +1,11 @@
 import 'dart:io';
 
 import 'package:camera/camera.dart';
+import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../../../utils/input_fields/custom_color.dart';
+import '../../../../translation/dyn_text.dart';
 import '../captuer/capture_controller.dart';
 import '../image_preview/front_preview_screen.dart';
 
@@ -125,9 +126,9 @@ class _CaptureViewFrontScreenState extends State<CaptureViewFrontScreen> {
                     Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 20, vertical: 10),
-                      child: Text(
+                      child: DynText(
                         widget.title,
-                        style: const TextStyle(
+                        style: GoogleFonts.inter(
                           color: Colors.white,
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
@@ -140,9 +141,9 @@ class _CaptureViewFrontScreenState extends State<CaptureViewFrontScreen> {
                         padding: const EdgeInsets.symmetric(
                           horizontal: 20,
                         ),
-                        child: Text(
+                        child: DynText(
                           widget.info!,
-                          style: const TextStyle(color: Colors.white),
+                          style: GoogleFonts.inter(color: Colors.white),
                         ),
                       ),
                   ],
@@ -165,7 +166,7 @@ class _CaptureViewFrontScreenState extends State<CaptureViewFrontScreen> {
                     decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(20)),
-                    child: Text(
+                    child: DynText(
                         "Take a photo of the front page of your\nID card/driving license",
                         textAlign: TextAlign.center,
                         style: GoogleFonts.inter(

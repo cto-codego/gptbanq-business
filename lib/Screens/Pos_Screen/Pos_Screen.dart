@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 
 
@@ -96,7 +97,7 @@ class _PosScreenState extends State<PosScreen> {
                           DefaultBackButtonWidget(onTap: () {
                             Navigator.pop(context);
                           }),
-                          Text(
+                          DynText(
                             'POS Payment Page',
                             style: GoogleFonts.inter(
                                 color: CustomColor.black,
@@ -120,7 +121,7 @@ class _PosScreenState extends State<PosScreen> {
                                 crossAxisAlignment:
                                     CrossAxisAlignment.start,
                                 children: [
-                              Text(
+                              DynText(
                                 'Total Transacted',
                                 style: GoogleFonts.inter(
                                     color: CustomColor.black,
@@ -138,7 +139,7 @@ class _PosScreenState extends State<PosScreen> {
                                   crossAxisAlignment:
                                       CrossAxisAlignment.start,
                                   children: [
-                                    Text(
+                                    DynText(
                                       '€',
                                       style: GoogleFonts.inter(
                                           color: CustomColor.black,
@@ -147,7 +148,7 @@ class _PosScreenState extends State<PosScreen> {
                                        ),
                                     ),
                                     Expanded(
-                                      child: Text(
+                                      child: DynText(
                                         state.trxlogmodel!.totalTransacted!,
                                         overflow: TextOverflow.ellipsis,
                                         textAlign: TextAlign.start,
@@ -168,7 +169,7 @@ class _PosScreenState extends State<PosScreen> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                Text(
+                                DynText(
                                   'Total Commission',
                                   style: GoogleFonts.inter(
                                       color: CustomColor.black,
@@ -187,7 +188,7 @@ class _PosScreenState extends State<PosScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Expanded(
-                                        child: Text(
+                                        child: DynText(
                                           state.trxlogmodel!
                                               .totalCommission!,
                                           overflow: TextOverflow.ellipsis,
@@ -217,7 +218,7 @@ class _PosScreenState extends State<PosScreen> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
+                                DynText(
                                   'Total Credit',
                                   style: GoogleFonts.inter(
                                       color: CustomColor.black,
@@ -235,7 +236,7 @@ class _PosScreenState extends State<PosScreen> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      Text(
+                                      DynText(
                                         '€',
                                         style: GoogleFonts.inter(
                                             color: CustomColor.black,
@@ -244,7 +245,7 @@ class _PosScreenState extends State<PosScreen> {
                                         ),
                                       ),
                                       Expanded(
-                                        child: Text(
+                                        child: DynText(
                                           state.trxlogmodel!.totalCredit!,
                                           overflow: TextOverflow.ellipsis,
                                           textAlign: TextAlign.start,
@@ -266,7 +267,7 @@ class _PosScreenState extends State<PosScreen> {
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                Text(
+                                DynText(
                                   'Total Pending',
                                   style: GoogleFonts.inter(
                                       color: CustomColor.black,
@@ -285,7 +286,7 @@ class _PosScreenState extends State<PosScreen> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Expanded(
-                                        child: Text(
+                                        child: DynText(
                                           state.trxlogmodel!.totalPending
                                               .toString(),
                                           overflow: TextOverflow.ellipsis,
@@ -320,7 +321,7 @@ class _PosScreenState extends State<PosScreen> {
                             clearOption: false,
                             validator: (value) {
                               return Validator.validateValues(
-                                value: value,
+                                value: value, context: context,
                               );
                             },
                             readOnly: true,
@@ -430,7 +431,7 @@ class _PosScreenState extends State<PosScreen> {
                             clearOption: false,
                             validator: (value) {
                               return Validator.validateValues(
-                                value: value,
+                                value: value, context: context,
                               );
                             },
                             readOnly: true,
@@ -546,7 +547,7 @@ class _PosScreenState extends State<PosScreen> {
                             ),
                             children: [
                               TableRow(children: [
-                                Text(
+                                DynText(
                                   'TRX Date / Terminal Date Payments',
                                   textAlign: TextAlign.left,
                                   style: GoogleFonts.inter(
@@ -555,7 +556,7 @@ class _PosScreenState extends State<PosScreen> {
                                       fontSize: 8,
                                       fontWeight: FontWeight.w500),
                                 ),
-                                Text(
+                                DynText(
                                   'TRX Amount Commission',
                                   textAlign: TextAlign.center,
                                   style: GoogleFonts.inter(
@@ -563,7 +564,7 @@ class _PosScreenState extends State<PosScreen> {
                                       fontSize: 8,
                                       fontWeight: FontWeight.w500),
                                 ),
-                                Text(
+                                DynText(
                                   'Credited',
                                   textAlign: TextAlign.center,
                                   style: GoogleFonts.inter(
@@ -571,7 +572,7 @@ class _PosScreenState extends State<PosScreen> {
                                       fontSize: 8,
                                       fontWeight: FontWeight.w500),
                                 ),
-                                Text(
+                                DynText(
                                   'Hold Amount',
                                   textAlign: TextAlign.center,
                                   style: GoogleFonts.inter(
@@ -579,7 +580,7 @@ class _PosScreenState extends State<PosScreen> {
                                       fontSize: 8,
                                       fontWeight: FontWeight.w500),
                                 ),
-                                Text(
+                                DynText(
                                   'Status',
                                   textAlign: TextAlign.end,
                                   style: GoogleFonts.inter(
@@ -599,7 +600,7 @@ class _PosScreenState extends State<PosScreen> {
                                       SizedBox(
                                         height: 5,
                                       ),
-                                      Text(
+                                      DynText(
                                         i.trxDate!,
                                         style: GoogleFonts.inter(
                                             color: CustomColor.black,
@@ -609,7 +610,7 @@ class _PosScreenState extends State<PosScreen> {
                                       SizedBox(
                                         height: 5,
                                       ),
-                                      Text(
+                                      DynText(
                                         i.leagalName!,
                                         style: GoogleFonts.inter(
                                             color: CustomColor.black,
@@ -619,7 +620,7 @@ class _PosScreenState extends State<PosScreen> {
                                       SizedBox(
                                         height: 5,
                                       ),
-                                      Text(
+                                      DynText(
                                         i.datePayment!,
                                         style: GoogleFonts.inter(
                                             color: CustomColor.black,
@@ -634,7 +635,7 @@ class _PosScreenState extends State<PosScreen> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.center,
                                     children: [
-                                      Text(
+                                      DynText(
                                         "€${i.amount!}",
                                         textAlign: TextAlign.center,
                                         style: GoogleFonts.inter(
@@ -645,7 +646,7 @@ class _PosScreenState extends State<PosScreen> {
                                       SizedBox(
                                         height: 5,
                                       ),
-                                      Text(
+                                      DynText(
                                         "€${i.commision!}",
                                         textAlign: TextAlign.center,
                                         style: GoogleFonts.inter(
@@ -655,7 +656,7 @@ class _PosScreenState extends State<PosScreen> {
                                       ),
                                     ],
                                   ),
-                                  Text(
+                                  DynText(
                                     "€${i.creditAmount!}",
                                     textAlign: TextAlign.center,
                                     style: GoogleFonts.inter(
@@ -663,7 +664,7 @@ class _PosScreenState extends State<PosScreen> {
                                         fontSize: 8,
                                         fontWeight: FontWeight.w500),
                                   ),
-                                  Text(
+                                  DynText(
                                     "€${i.holdAmount!}",
                                     textAlign: TextAlign.center,
                                     style: GoogleFonts.inter(

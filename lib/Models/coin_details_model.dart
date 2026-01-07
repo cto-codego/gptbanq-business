@@ -19,6 +19,7 @@ class CoindetailsModel {
   int? isCstaking;
   int? isButton;
   String? paircurrency;
+  String? message;
 
   CoindetailsModel({
     this.status,
@@ -32,6 +33,7 @@ class CoindetailsModel {
     this.isCstaking,
     this.isButton,
     this.paircurrency,
+    this.message,
   });
 
   factory CoindetailsModel.fromJson(Map<String, dynamic> json) =>
@@ -47,6 +49,7 @@ class CoindetailsModel {
         isCstaking: json["is_cstaking"],
         isButton: json["is_button"],
         paircurrency: json["paircurrency"],
+        message: json["message"],
       );
 }
 
@@ -98,52 +101,52 @@ class coininfo {
   });
 
   factory coininfo.fromJson(Map<String, dynamic> json) => coininfo(
-        coinid: json["coinid"],
-        coinType: json["coin_type"],
-        currencySymbol: json["currency_symbol"],
-        currencyName: json["currency_name"],
-        image: json["image"],
-        cmcRank: json["cmc_rank"],
-        blockNumber: json["block_number"],
-        isLocal: json["is_local"],
-        change24H: json["change_24h"],
-        withdrawalStatus: json["withdrawal_status"],
-        depositStatus: json["deposit_status"],
-        isMemo: json["is_memo"],
-        expoloerLink: json["expoloer_link"],
-        officialLink: json["official_link"],
-        decimal: json["decimal"],
-        isQrcode: json["is_qrcode"],
-        fiatBalance: json["fiat_balance"],
-        price: json["price"],
-        cryptoBalance: json["crypto_balance"],
-        isCoinbaseCoin: json["is_coinbase_coin"],
-        paircurrency: json["paircurrency"],
-      );
+    coinid: json["coinid"],
+    coinType: json["coin_type"],
+    currencySymbol: json["currency_symbol"],
+    currencyName: json["currency_name"],
+    image: json["image"],
+    cmcRank: json["cmc_rank"],
+    blockNumber: json["block_number"],
+    isLocal: json["is_local"],
+    change24H: json["change_24h"],
+    withdrawalStatus: json["withdrawal_status"],
+    depositStatus: json["deposit_status"],
+    isMemo: json["is_memo"],
+    expoloerLink: json["expoloer_link"],
+    officialLink: json["official_link"],
+    decimal: json["decimal"],
+    isQrcode: json["is_qrcode"],
+    fiatBalance: json["fiat_balance"],
+    price: json["price"],
+    cryptoBalance: json["crypto_balance"],
+    isCoinbaseCoin: json["is_coinbase_coin"],
+    paircurrency: json["paircurrency"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "coinid": coinid,
-        "coin_type": coinType,
-        "currency_symbol": currencySymbol,
-        "currency_name": currencyName,
-        "image": image,
-        "cmc_rank": cmcRank,
-        "block_number": blockNumber,
-        "is_local": isLocal,
-        "change_24h": change24H,
-        "withdrawal_status": withdrawalStatus,
-        "deposit_status": depositStatus,
-        "is_memo": isMemo,
-        "expoloer_link": expoloerLink,
-        "official_link": officialLink,
-        "decimal": decimal,
-        "is_qrcode": isQrcode,
-        "fiat_balance": fiatBalance,
-        "price": price,
-        "crypto_balance": cryptoBalance,
-        "is_coinbase_coin": isCoinbaseCoin,
-        "paircurrency": paircurrency,
-      };
+    "coinid": coinid,
+    "coin_type": coinType,
+    "currency_symbol": currencySymbol,
+    "currency_name": currencyName,
+    "image": image,
+    "cmc_rank": cmcRank,
+    "block_number": blockNumber,
+    "is_local": isLocal,
+    "change_24h": change24H,
+    "withdrawal_status": withdrawalStatus,
+    "deposit_status": depositStatus,
+    "is_memo": isMemo,
+    "expoloer_link": expoloerLink,
+    "official_link": officialLink,
+    "decimal": decimal,
+    "is_qrcode": isQrcode,
+    "fiat_balance": fiatBalance,
+    "price": price,
+    "crypto_balance": cryptoBalance,
+    "is_coinbase_coin": isCoinbaseCoin,
+    "paircurrency": paircurrency,
+  };
 }
 
 class Trx {
@@ -172,28 +175,28 @@ class Trx {
   });
 
   factory Trx.fromJson(Map<String, dynamic> json) => Trx(
-        sign: json["sign"],
-        description: json["description"],
-        type: json["type"],
-        transactionId: json["transaction_id"],
-        status: json["status"],
-        amount: json["amount"],
-        fees: json["fees"],
-        total: json["total"],
-        date: json["date"],
-        coinsymbol: json["coinsymbol"],
-      );
+    sign: json["sign"],
+    description: json["description"],
+    type: json["type"],
+    transactionId: json["transaction_id"],
+    status: json["status"],
+    amount: json["amount"],
+    fees: json["fees"],
+    total: json["total"],
+    date: json["date"],
+    coinsymbol: json["coinsymbol"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "sign": sign,
-        "description": description,
-        "type": type,
-        "transaction_id": transactionId,
-        "status": status,
-        "amount": amount,
-        "fees": fees,
-        "total": total,
-        "date": date,
-        "coinsymbol": coinsymbol,
-      };
+    "sign": sign,
+    "description": description,
+    "type": type,
+    "transaction_id": transactionId,
+    "status": status,
+    "amount": amount,
+    "fees": fees,
+    "total": total,
+    "date": date,
+    "coinsymbol": coinsymbol,
+  };
 }

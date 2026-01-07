@@ -3,9 +3,6 @@ import 'dart:io';
 import 'package:gptbanqbusiness/Models/application.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/bloc/signup_bloc.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/touchID_screen.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/constant_string/constant_strings.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/location_serveci.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:gptbanqbusiness/utils/validator.dart';
@@ -19,11 +16,15 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:seon_sdk_flutter_plugin/seon_sdk_flutter_plugin.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../keys/User.dart';
+import '../../l10n/app_localizations.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/assets.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../utils/input_fields/custom_pincode_input_field_widget.dart';
 import '../../utils/strings.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/toast/custom_toast.dart';
 
 class CardVerifyGetPinScreen extends StatefulWidget {
@@ -130,6 +131,8 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
   }
 
   Future<void> _authorizeNow() async {
+    final t = AppLocalizations.of(context)!; // ✅ add this
+
     final canCheckBiometrics = await _localAuthentication.canCheckBiometrics;
     FocusScope.of(context).requestFocus(FocusNode());
 
@@ -142,7 +145,7 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
 
         if (availableBiometricTypes.contains(BiometricType.face)) {
           final isAuthenticated = await _localAuthentication.authenticate(
-              localizedReason: ConstantStrings.SCAN_TOUCH_ID,
+              localizedReason: t.scanTouchId,
               options: const AuthenticationOptions(
                   stickyAuth: true, useErrorDialogs: true));
 
@@ -157,7 +160,7 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
         } else if (availableBiometricTypes
             .contains(BiometricType.fingerprint)) {
           final isAuthenticated = await _localAuthentication.authenticate(
-              localizedReason: ConstantStrings.SCAN_TOUCH_ID,
+              localizedReason: t.scanTouchId,
               options: const AuthenticationOptions(
                   stickyAuth: true, useErrorDialogs: true));
 
@@ -174,7 +177,7 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
 
         if (availableBiometricTypes.contains(BiometricType.strong)) {
           final isAuthenticated = await _localAuthentication.authenticate(
-              localizedReason: ConstantStrings.SCAN_TOUCH_ID,
+              localizedReason: t.scanTouchId,
               options: const AuthenticationOptions(
                   stickyAuth: true, useErrorDialogs: true));
 
@@ -187,7 +190,7 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
         } else if (availableBiometricTypes
             .contains(BiometricType.fingerprint)) {
           final isAuthenticated = await _localAuthentication.authenticate(
-              localizedReason: ConstantStrings.SCAN_TOUCH_ID,
+              localizedReason: t.scanTouchId,
               options: const AuthenticationOptions(
                   stickyAuth: true, useErrorDialogs: true));
 
@@ -245,6 +248,8 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // ✅ add this
+
     return Scaffold(
         backgroundColor: CustomColor.scaffoldBg,
         resizeToAvoidBottomInset: false,
@@ -295,8 +300,8 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
                             ),
                             Container(
                               alignment: Alignment.center,
-                              child: Text(
-                                'Enter 4-digit Pin',
+                              child: DynText(
+                                t.enter4DigitPin, // ✅ localized
                                 style: CustomStyle.loginVerifyTitleTextStyle,
                               ),
                             ),
@@ -329,8 +334,9 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
                                   },
                                   validator: (value) {
                                     return Validator.validateValues(
-                                        value:
-                                            value!); // Replace with your validation logic
+                                        value: value!,
+                                        context:
+                                            context); // Replace with your validation logic
                                   },
                                 )),
                             const SizedBox(
@@ -369,8 +375,8 @@ class _CardVerifyGetPinScreenState extends State<CardVerifyGetPinScreen> {
                             Application.isBiometricsSupported
                                 ? Container(
                                     alignment: Alignment.center,
-                                    child: Text(
-                                      'Use Finger Print or Face ID',
+                                    child: DynText(
+                                      t.useFingerprintOrFaceId, // ✅ localized
                                       textAlign: TextAlign.center,
                                       style:
                                           CustomStyle.setPinSubTitleTextStyle,

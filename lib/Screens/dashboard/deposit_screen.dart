@@ -1,14 +1,16 @@
 import 'package:gptbanqbusiness/Screens/dashboard/bloc/dashboard_bloc.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../keys/User.dart';
+import '../../l10n/app_localizations.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/assets.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/toast/custom_toast.dart';
 
 class DashboardDepositScreen extends StatefulWidget {
@@ -42,6 +44,8 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // <-- Added localization
+
     return Scaffold(
       backgroundColor: CustomColor.notificationBgColor,
       body: BlocListener(
@@ -49,12 +53,12 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
           listener: (context, DashboardState state) async {
             if (state.statusModel?.status == 0) {
               CustomToast.showError(
-                  context, "Sorry!", state.statusModel!.message!);
+                  context, t.toastSorry, state.statusModel!.message!);
             }
 
             if (state.depositDashboardModel?.status == 0) {
               CustomToast.showError(
-                  context, "Sorry!", state.depositDashboardModel!.message!);
+                  context, t.toastSorry, state.depositDashboardModel!.message!);
             }
 
             if (state.depositDashboardModel?.status == 1) {
@@ -163,6 +167,7 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                               ),
                               child: Row(
                                 children: [
+                                  // Local Button
                                   Expanded(
                                     child: InkWell(
                                       onTap: () {
@@ -184,30 +189,29 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                               ? [
                                                   BoxShadow(
                                                     color: Color(0x0D000000),
-                                                    // Shadow color
                                                     offset: Offset(0, 2),
-                                                    // Offset of the shadow
                                                     blurRadius: 4,
-                                                    // Blur radius
-                                                    spreadRadius:
-                                                        0, // Spread radius (0px)
+                                                    spreadRadius: 0,
                                                   ),
                                                 ]
                                               : [],
                                         ),
-                                        child: Text(
-                                          'Local',
+                                        child: DynText(
+                                          AppLocalizations.of(context)!.local,
+                                          // <-- localized text
                                           style: GoogleFonts.inter(
-                                              color: local
-                                                  ? CustomColor.black
-                                                  : CustomColor.black
-                                                      .withOpacity(0.6),
-                                              fontSize: 13,
-                                              fontWeight: FontWeight.w400),
+                                            color: local
+                                                ? CustomColor.black
+                                                : CustomColor.black
+                                                    .withValues(alpha:0.6),
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w400,
+                                          ),
                                         ),
                                       ),
                                     ),
                                   ),
+                                  // Swift Button
                                   Expanded(
                                     child: InkWell(
                                       onTap: () {
@@ -230,29 +234,27 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                               : [
                                                   BoxShadow(
                                                     color: Color(0x0D000000),
-                                                    // Shadow color
                                                     offset: Offset(0, 2),
-                                                    // Offset of the shadow
                                                     blurRadius: 4,
-                                                    // Blur radius
-                                                    spreadRadius:
-                                                        0, // Spread radius (0px)
+                                                    spreadRadius: 0,
                                                   ),
                                                 ],
                                         ),
-                                        child: Text(
-                                          'Swift',
+                                        child: DynText(
+                                          AppLocalizations.of(context)!.swift,
+                                          // <-- localized text
                                           style: GoogleFonts.inter(
-                                              color: local
-                                                  ? CustomColor.black
-                                                      .withOpacity(0.6)
-                                                  : CustomColor.black,
-                                              fontSize: 13,
-                                              fontWeight: FontWeight.w400),
+                                            color: local
+                                                ? CustomColor.black
+                                                    .withValues(alpha:0.6)
+                                                : CustomColor.black,
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w400,
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  )
+                                  ),
                                 ],
                               ),
                             ),
@@ -265,8 +267,10 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(
-                                        "For domestic transfers only",
+                                      DynText(
+                                        AppLocalizations.of(context)!
+                                            .forDomesticTransfersOnly,
+                                        // <-- localized text
                                         style: GoogleFonts.inter(
                                           fontWeight: FontWeight.w500,
                                           fontSize: 14,
@@ -276,8 +280,8 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                       ),
                                       InkWell(
                                         onTap: () {},
-                                        child: Text(
-                                          "",
+                                        child: DynText(
+                                          "", // Localize if needed
                                           style: GoogleFonts.inter(
                                             fontWeight: FontWeight.w400,
                                             fontSize: 13,
@@ -295,22 +299,24 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                       borderRadius: BorderRadius.circular(16)),
                                   child: Column(
                                     children: [
+                                      // Beneficiary
                                       if (state.depositDashboardModel!.account!
                                           .local!.beneficiary!.isNotEmpty)
                                         BeneficiaryInfoWidget(
-                                          label: "Beneficiary",
+                                          label: AppLocalizations.of(context)!
+                                              .beneficiary,
+                                          // <-- localized text
                                           title: state.depositDashboardModel!
                                               .account!.local!.beneficiary!,
                                           onCopy: () {
                                             copyToClipboard(
-                                                context,
-                                                state
-                                                    .depositDashboardModel!
-                                                    .account!
-                                                    .local!
-                                                    .beneficiary!);
+                                              context,
+                                              state.depositDashboardModel!
+                                                  .account!.local!.beneficiary!,
+                                            );
                                           },
                                         ),
+                                      // IBAN
                                       if (state.depositDashboardModel!.account!
                                           .local!.iban!.isNotEmpty)
                                         BeneficiaryInfoWidget(
@@ -325,6 +331,7 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                                     .account!.local!.iban!);
                                           },
                                         ),
+                                      // BIC/SWIFT
                                       if (state.depositDashboardModel!.account!
                                           .local!.bicSwift!.isNotEmpty)
                                         BeneficiaryInfoWidget(
@@ -340,23 +347,29 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                             );
                                           },
                                         ),
+                                      // Bank Name
                                       if (state.depositDashboardModel!.account!
                                           .local!.bankName!.isNotEmpty)
                                         BeneficiaryInfoWidget(
-                                          label: "Bank Name",
+                                          label: AppLocalizations.of(context)!
+                                              .bankName, // <-- localized text
                                           title: state.depositDashboardModel!
                                               .account!.local!.bankName!,
                                           onCopy: () {
                                             copyToClipboard(
-                                                context,
-                                                state.depositDashboardModel!
-                                                    .account!.local!.bankName!);
+                                              context,
+                                              state.depositDashboardModel!
+                                                  .account!.local!.bankName!,
+                                            );
                                           },
                                         ),
+                                      // Bank Address
                                       if (state.depositDashboardModel!.account!
                                           .local!.bankAddress!.isNotEmpty)
                                         BeneficiaryInfoWidget(
-                                          label: "Bank Address",
+                                          label: AppLocalizations.of(context)!
+                                              .bankAddress,
+                                          // <-- localized text
                                           title: state.depositDashboardModel!
                                               .account!.local!.bankAddress!,
                                           onCopy: () {
@@ -367,10 +380,12 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                             );
                                           },
                                         ),
+                                      // Reference
                                       if (state.depositDashboardModel!.account!
                                           .local!.reference!.isNotEmpty)
                                         BeneficiaryInfoWidget(
-                                          label: "Reference",
+                                          label: AppLocalizations.of(context)!
+                                              .reference, // <-- localized text
                                           title: state.depositDashboardModel!
                                               .account!.local!.reference!,
                                           onCopy: () {
@@ -381,10 +396,13 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                             );
                                           },
                                         ),
+                                      // Note
                                       if (state.depositDashboardModel!.account!
                                           .local!.note!.isNotEmpty)
                                         BeneficiaryInfoWidget(
-                                          label: "Note",
+                                          label: AppLocalizations.of(context)!
+                                              .note,
+                                          // <-- localized text
                                           title: state.depositDashboardModel!
                                               .account!.local!.note!,
                                           titleColor: CustomColor.errorColor,
@@ -413,8 +431,10 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
                                     children: [
-                                      Text(
-                                        "For cross-border transfers only",
+                                      DynText(
+                                        AppLocalizations.of(context)!
+                                            .forCrossBorderTransfersOnly,
+                                        // <-- localized text
                                         style: GoogleFonts.inter(
                                           fontWeight: FontWeight.w500,
                                           fontSize: 14,
@@ -424,8 +444,8 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                       ),
                                       InkWell(
                                         onTap: () {},
-                                        child: Text(
-                                          "",
+                                        child: DynText(
+                                          "", // Localize if needed
                                           style: GoogleFonts.inter(
                                             fontWeight: FontWeight.w400,
                                             fontSize: 13,
@@ -443,10 +463,13 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                       borderRadius: BorderRadius.circular(16)),
                                   child: Column(
                                     children: [
+                                      // Beneficiary
                                       if (state.depositDashboardModel!.account!
                                           .swift!.beneficiary!.isNotEmpty)
                                         BeneficiaryInfoWidget(
-                                          label: "Beneficiary",
+                                          label: AppLocalizations.of(context)!
+                                              .beneficiary,
+                                          // <-- localized text
                                           title: state.depositDashboardModel!
                                               .account!.swift!.beneficiary!,
                                           onCopy: () {
@@ -457,6 +480,7 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                             );
                                           },
                                         ),
+                                      // IBAN
                                       if (state.depositDashboardModel!.account!
                                           .swift!.iban!.isNotEmpty)
                                         BeneficiaryInfoWidget(
@@ -471,6 +495,7 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                                     .account!.swift!.iban!);
                                           },
                                         ),
+                                      // BIC/SWIFT
                                       if (state.depositDashboardModel!.account!
                                           .swift!.bicSwift!.isNotEmpty)
                                         BeneficiaryInfoWidget(
@@ -485,10 +510,12 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                                     .account!.swift!.bicSwift!);
                                           },
                                         ),
+                                      // Bank Name
                                       if (state.depositDashboardModel!.account!
                                           .swift!.bankName!.isNotEmpty)
                                         BeneficiaryInfoWidget(
-                                          label: "Bank Name",
+                                          label: AppLocalizations.of(context)!
+                                              .bankName, // <-- localized text
                                           title: state.depositDashboardModel!
                                               .account!.swift!.bankName!,
                                           onCopy: () {
@@ -499,10 +526,13 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                             );
                                           },
                                         ),
+                                      // Bank Address
                                       if (state.depositDashboardModel!.account!
                                           .swift!.bankAddress!.isNotEmpty)
                                         BeneficiaryInfoWidget(
-                                          label: "Bank Address",
+                                          label: AppLocalizations.of(context)!
+                                              .bankAddress,
+                                          // <-- localized text
                                           title: state.depositDashboardModel!
                                               .account!.swift!.bankAddress!,
                                           onCopy: () {
@@ -513,10 +543,12 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                             );
                                           },
                                         ),
+                                      // Reference
                                       if (state.depositDashboardModel!.account!
                                           .swift!.reference!.isNotEmpty)
                                         BeneficiaryInfoWidget(
-                                          label: "Reference",
+                                          label: AppLocalizations.of(context)!
+                                              .reference, // <-- localized text
                                           title: state.depositDashboardModel!
                                               .account!.swift!.reference!,
                                           onCopy: () {
@@ -527,10 +559,13 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                             );
                                           },
                                         ),
+                                      // Note
                                       if (state.depositDashboardModel!.account!
                                           .swift!.note!.isNotEmpty)
                                         BeneficiaryInfoWidget(
-                                          label: "Note",
+                                          label: AppLocalizations.of(context)!
+                                              .note,
+                                          // <-- localized text
                                           title: state.depositDashboardModel!
                                               .account!.swift!.note!,
                                           titleColor: CustomColor.errorColor,
@@ -560,24 +595,25 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                 borderRadius: BorderRadius.circular(16)),
                             child: Column(
                               children: [
+                                // First Container (Protected Deposit)
                                 Container(
                                   padding: EdgeInsets.all(8),
                                   child: Row(
                                     children: [
                                       Container(
-                                          margin: EdgeInsets.only(right: 10),
-                                          padding: EdgeInsets.all(10),
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(12.0),
-                                            color: CustomColor.primaryColor,
-                                          ),
-                                          child: CustomImageWidget(
-                                            imagePath:
-                                                StaticAssets.shieldDollar,
-                                            imageType: 'svg',
-                                            height: 30,
-                                          )),
+                                        margin: EdgeInsets.only(right: 10),
+                                        padding: EdgeInsets.all(10),
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(12.0),
+                                          color: CustomColor.primaryColor,
+                                        ),
+                                        child: CustomImageWidget(
+                                          imagePath: StaticAssets.shieldDollar,
+                                          imageType: 'svg',
+                                          height: 30,
+                                        ),
+                                      ),
                                       Expanded(
                                         child: Column(
                                           mainAxisAlignment:
@@ -585,16 +621,20 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              "Protected Deposit",
+                                            DynText(
+                                              AppLocalizations.of(context)!
+                                                  .protectedDeposit,
+                                              // <-- localized text
                                               style: GoogleFonts.inter(
                                                 color: CustomColor.black,
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500,
                                               ),
                                             ),
-                                            Text(
-                                              "Your money is protected by the Local Deposit Guarantee Scheme.",
+                                            DynText(
+                                              AppLocalizations.of(context)!
+                                                  .protectedDepositDescription,
+                                              // <-- localized text
                                               style: GoogleFonts.inter(
                                                 color: CustomColor
                                                     .primaryTextHintColor,
@@ -612,23 +652,25 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                   color:
                                       CustomColor.dashboardProfileBorderColor,
                                 ),
+                                // Second Container (Cross-platform transfer)
                                 Container(
                                   padding: EdgeInsets.all(8),
                                   child: Row(
                                     children: [
                                       Container(
-                                          margin: EdgeInsets.only(right: 10),
-                                          padding: EdgeInsets.all(10),
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(12.0),
-                                            color: CustomColor.primaryColor,
-                                          ),
-                                          child: CustomImageWidget(
-                                            imagePath: StaticAssets.light,
-                                            imageType: 'svg',
-                                            height: 30,
-                                          )),
+                                        margin: EdgeInsets.only(right: 10),
+                                        padding: EdgeInsets.all(10),
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(12.0),
+                                          color: CustomColor.primaryColor,
+                                        ),
+                                        child: CustomImageWidget(
+                                          imagePath: StaticAssets.light,
+                                          imageType: 'svg',
+                                          height: 30,
+                                        ),
+                                      ),
                                       Expanded(
                                         child: Column(
                                           mainAxisAlignment:
@@ -636,16 +678,20 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
-                                            Text(
-                                              "Cross-platform transfer",
+                                            DynText(
+                                              AppLocalizations.of(context)!
+                                                  .crossPlatformTransfer,
+                                              // <-- localized text
                                               style: GoogleFonts.inter(
                                                 color: CustomColor.black,
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500,
                                               ),
                                             ),
-                                            Text(
-                                              "Receive transfers from Euro bank into your Payment Account using these details.",
+                                            DynText(
+                                              AppLocalizations.of(context)!
+                                                  .crossPlatformTransferDescription,
+                                              // <-- localized text
                                               style: GoogleFonts.inter(
                                                 color: CustomColor
                                                     .primaryTextHintColor,
@@ -665,8 +711,9 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                           if (local == true && isLocal == 1)
                             Padding(
                               padding: const EdgeInsets.symmetric(vertical: 10),
-                              child: Text(
-                                "Documents",
+                              child: DynText(
+                                AppLocalizations.of(context)!.documents,
+                                // <-- localized text
                                 style: GoogleFonts.inter(
                                   fontWeight: FontWeight.w500,
                                   color: CustomColor.primaryTextHintColor,
@@ -692,8 +739,10 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text(
-                                          "Account Statement",
+                                        DynText(
+                                          AppLocalizations.of(context)!
+                                              .accountStatement,
+                                          // <-- localized text
                                           style: GoogleFonts.inter(
                                             fontWeight: FontWeight.w500,
                                             color: CustomColor
@@ -711,7 +760,7 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                   )
                                 ],
                               ),
-                            ),
+                            )
                         ],
                       ),
                     ),
@@ -722,6 +771,8 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
   }
 
   Container appBarSection(BuildContext context, state) {
+    final t = AppLocalizations.of(context)!; // <-- added localization
+
     return Container(
       padding: EdgeInsets.only(bottom: 20),
       child: Row(
@@ -732,8 +783,8 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
               Navigator.pop(context);
             },
           ),
-          Text(
-            'Deposit',
+          DynText(
+            t.deposit, // <-- localized text
             style: GoogleFonts.inter(
                 color: CustomColor.black,
                 fontSize: 18,
@@ -754,7 +805,8 @@ void copyToClipboard(BuildContext context, String textToCopy) {
     // Show a SnackBar to indicate that the text was copied
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Copied to clipboard!'),
+        content: DynText(AppLocalizations.of(context)!.copiedToClipboard),
+        // <-- localized
         duration: Duration(seconds: 2), // Show for 2 seconds
       ),
     );
@@ -785,6 +837,8 @@ class BeneficiaryInfoWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // <-- added localization
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5.0),
       child: Column(
@@ -792,7 +846,7 @@ class BeneficiaryInfoWidget extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 5.0),
-            child: Text(
+            child: DynText(
               label,
               style: GoogleFonts.inter(
                 fontWeight: FontWeight.w500,

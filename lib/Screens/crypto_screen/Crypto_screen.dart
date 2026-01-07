@@ -5,8 +5,6 @@ import 'package:gptbanqbusiness/Models/Crypto_coins_model.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/Euro_screen.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/coin_details.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/custom_scroll_behavior.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -16,18 +14,27 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 import 'dart:developer' as log;
 
+import '../../keys/User.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/assets.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/buttons/secondary_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/input_fields/crypto_search_input_field.dart';
 import '../../widgets/toast/custom_toast.dart';
 
-class CryptoScreen extends StatefulWidget {
-  CryptoScreen({super.key, required this.isCryptoCall});
+// 🔹 localization
+import '../../l10n/app_localizations.dart';
 
-  bool? isCryptoCall;
+class CryptoScreen extends StatefulWidget {
+  const CryptoScreen({
+    super.key,
+    required this.isCryptoCall,
+  });
+
+  final bool? isCryptoCall;
 
   @override
   State<CryptoScreen> createState() => _CryptoScreenState();
@@ -43,10 +50,9 @@ class _CryptoScreenState extends State<CryptoScreen> {
   ];
 
   Future<void> _onRefresh() async {
-    // Clear search and refetch coins
     _search.clear();
     FocusScope.of(context).unfocus();
-    setState(() {}); // update visible text field
+    setState(() {});
     _cryptoBloc.add(GetcoinsEvent());
   }
 
@@ -76,6 +82,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
     final isKeyboardOpen = MediaQuery.of(context).viewInsets.bottom > 0;
 
     return Scaffold(
@@ -85,14 +92,12 @@ class _CryptoScreenState extends State<CryptoScreen> {
         bloc: _cryptoBloc,
         listener: (context, CryptoState state) async {
           if (state.coins?.status == 1) {
-            // maintain Eurocoin
             Eurocoin = state.coins!.curruncylist!.where((element) {
               final title = element.currencyName!.toLowerCase();
               const searc = 'euro';
               return title.contains(searc);
             }).toList();
 
-            // Reapply filter after data refresh based on current search text
             final q = _search.text.trim().toLowerCase();
             setState(() {
               if (q.isEmpty) {
@@ -109,7 +114,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
 
           if (state.statusModel?.status == 0) {
             CustomToast.showError(
-                context, "Sorry!", state.statusModel!.message!);
+                context, t.commonSorryTitle, state.statusModel!.message!);
           }
         },
         child: BlocBuilder(
@@ -129,8 +134,8 @@ class _CryptoScreenState extends State<CryptoScreen> {
                         Container(
                           padding: const EdgeInsets.only(bottom: 10),
                           alignment: Alignment.center,
-                          child: Text(
-                            'Currency',
+                          child: DynText(
+                            t.cryptoCurrencyTitle,
                             style: GoogleFonts.inter(
                               color: CustomColor.black,
                               fontSize: 18,
@@ -138,7 +143,6 @@ class _CryptoScreenState extends State<CryptoScreen> {
                             ),
                           ),
                         ),
-
                         Container(
                           margin: const EdgeInsets.only(top: 10, bottom: 10),
                           padding: const EdgeInsets.all(16),
@@ -147,12 +151,12 @@ class _CryptoScreenState extends State<CryptoScreen> {
                             borderRadius: BorderRadius.circular(16.0),
                             boxShadow: [
                               BoxShadow(
-                                color: CustomColor.black.withOpacity(0.1),
+                                color: CustomColor.black.withValues(alpha: 0.1),
                                 offset: const Offset(0, 0.25),
                                 blurRadius: 10,
                               ),
                               BoxShadow(
-                                color: CustomColor.black.withOpacity(0.2),
+                                color: CustomColor.black.withValues(alpha: 0.2),
                                 offset: const Offset(0, 0.25),
                                 blurRadius: 10,
                               ),
@@ -169,8 +173,8 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                   children: [
                                     Padding(
                                       padding: const EdgeInsets.only(bottom: 5),
-                                      child: Text(
-                                        'YOUR PORTFOLIO CRYPTO',
+                                      child: DynText(
+                                        t.cryptoYourPortfolioCrypto,
                                         style: GoogleFonts.inter(
                                           color: CustomColor
                                               .inputFieldTitleTextColor,
@@ -202,7 +206,6 @@ class _CryptoScreenState extends State<CryptoScreen> {
                             ],
                           ),
                         ),
-
                         Container(
                           margin: const EdgeInsets.symmetric(vertical: 10),
                           padding: const EdgeInsets.all(4),
@@ -229,8 +232,8 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                           : CustomColor
                                               .currencyCustomSelectorColor,
                                       boxShadow: cashPortfolio
-                                          ? [
-                                              const BoxShadow(
+                                          ? const [
+                                              BoxShadow(
                                                 color: Color(0x0D000000),
                                                 offset: Offset(0, 2),
                                                 blurRadius: 4,
@@ -238,13 +241,13 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                             ]
                                           : [],
                                     ),
-                                    child: Text(
-                                      'Cash Portfolio',
+                                    child: DynText(
+                                      t.cryptoCashPortfolio,
                                       style: GoogleFonts.inter(
                                         color: cashPortfolio
                                             ? CustomColor.black
                                             : CustomColor.black
-                                                .withOpacity(0.6),
+                                                .withValues(alpha: 0.6),
                                         fontSize: 13,
                                         fontWeight: FontWeight.w400,
                                       ),
@@ -270,19 +273,20 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                           : CustomColor.whiteColor,
                                       boxShadow: cashPortfolio
                                           ? []
-                                          : [
-                                              const BoxShadow(
+                                          : const [
+                                              BoxShadow(
                                                 color: Color(0x0D000000),
                                                 offset: Offset(0, 2),
                                                 blurRadius: 4,
                                               ),
                                             ],
                                     ),
-                                    child: Text(
-                                      'Crypto Portfolio',
+                                    child: DynText(
+                                      t.cryptoCryptoPortfolio,
                                       style: GoogleFonts.inter(
                                         color: cashPortfolio
-                                            ? CustomColor.black.withOpacity(0.6)
+                                            ? CustomColor.black
+                                                .withValues(alpha: 0.6)
                                             : CustomColor.black,
                                         fontSize: 13,
                                         fontWeight: FontWeight.w400,
@@ -294,8 +298,6 @@ class _CryptoScreenState extends State<CryptoScreen> {
                             ],
                           ),
                         ),
-
-                        // list section
                         cashPortfolio
                             ? _cashPortfolioWidget(context, state)
                             : Flexible(
@@ -306,7 +308,8 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                     borderRadius: BorderRadius.circular(16),
                                     border: Border.all(
                                       width: 1,
-                                      color: CustomColor.black.withOpacity(0.1),
+                                      color: CustomColor.black
+                                          .withValues(alpha: 0.1),
                                     ),
                                   ),
                                   child: Column(
@@ -376,7 +379,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           width: 1,
-          color: CustomColor.black.withOpacity(0.1),
+          color: CustomColor.black.withValues(alpha: 0.1),
         ),
       ),
       child: Column(
@@ -427,7 +430,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                 color: CustomColor.whiteColor,
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                  color: CustomColor.black.withOpacity(0.1),
+                  color: CustomColor.black.withValues(alpha: 0.1),
                   width: 1,
                 ),
               ),
@@ -455,7 +458,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          DynText(
                             Eurocoin![0].currencyName!,
                             style: GoogleFonts.inter(
                               color: CustomColor.black,
@@ -463,10 +466,10 @@ class _CryptoScreenState extends State<CryptoScreen> {
                               fontWeight: FontWeight.w500,
                             ),
                           ),
-                          Text(
+                          DynText(
                             Eurocoin![0].currencySymbol!.toUpperCase(),
                             style: GoogleFonts.inter(
-                              color: CustomColor.black.withOpacity(0.8),
+                              color: CustomColor.black.withValues(alpha: 0.8),
                               fontSize: 13,
                               fontWeight: FontWeight.w400,
                             ),
@@ -475,7 +478,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                       )
                     ],
                   ),
-                  Text(
+                  DynText(
                     Eurocoin![0].fiatBalance!,
                     style: GoogleFonts.inter(
                       color: CustomColor.black,
@@ -515,7 +518,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
             }
           }
         } catch (e) {
-          debugPrint(e.toString().toString());
+          debugPrint(e.toString());
         }
       }
     });
@@ -534,7 +537,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
           }
         }
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
       }
     });
 
@@ -551,13 +554,15 @@ class _CryptoScreenState extends State<CryptoScreen> {
           }
         }
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
       }
     });
   }
 
   void approveMovefromwallets(RemoteMessage message) {
     try {
+      final t = AppLocalizations.of(context)!;
+
       showGeneralDialog(
         context: context,
         pageBuilder: (BuildContext buildContext, Animation<double> animation,
@@ -581,7 +586,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                             child: ListView(
                               children: [
                                 const SizedBox(height: 20),
-                                Text(
+                                DynText(
                                   message.notification!.title!,
                                   style: GoogleFonts.inter(
                                     fontSize: 18,
@@ -616,7 +621,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       const SizedBox(height: 20),
-                                      Text(
+                                      DynText(
                                         message.notification!.body!,
                                         textAlign: TextAlign.center,
                                         style: GoogleFonts.inter(
@@ -640,20 +645,20 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                     );
                                     CustomToast.showSuccess(
                                       context,
-                                      "Thank You!",
-                                      "Transaction has been confirmed",
+                                      t.commonThankYouTitle,
+                                      t.cryptoTransactionConfirmed,
                                     );
                                     Navigator.popUntil(
                                         context, (route) => route.isFirst);
                                   },
-                                  buttonText: 'Confirm',
+                                  buttonText: t.commonConfirm,
                                 ),
                                 SecondaryButtonWidget(
                                   onPressed: () {
                                     CustomToast.showError(
                                       context,
-                                      "Sorry!!",
-                                      "Transaction has been cancelled",
+                                      t.commonSorryTitle,
+                                      t.cryptoTransactionCancelled,
                                     );
                                     Navigator.popUntil(
                                         context, (route) => route.isFirst);
@@ -664,7 +669,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                       ),
                                     );
                                   },
-                                  buttonText: "Cancel",
+                                  buttonText: t.commonCancel,
                                   apiBackgroundColor: CustomColor.whiteColor,
                                 ),
                               ],
@@ -682,16 +687,18 @@ class _CryptoScreenState extends State<CryptoScreen> {
         barrierDismissible: true,
         barrierLabel:
             MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
+        barrierColor: Colors.black.withValues(alpha: 0.1),
         transitionDuration: const Duration(milliseconds: 0),
       );
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
     }
   }
 
   void Approvecoinconvert(RemoteMessage message) {
     try {
+      final t = AppLocalizations.of(context)!;
+
       showGeneralDialog(
         context: context,
         pageBuilder: (BuildContext buildContext, Animation<double> animation,
@@ -715,7 +722,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                             child: ListView(
                               children: [
                                 const SizedBox(height: 20),
-                                Text(
+                                DynText(
                                   message.notification!.title!,
                                   style: GoogleFonts.inter(
                                     fontSize: 18,
@@ -750,7 +757,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       const SizedBox(height: 20),
-                                      Text(
+                                      DynText(
                                         message.notification!.body!,
                                         textAlign: TextAlign.center,
                                         style: GoogleFonts.inter(
@@ -774,20 +781,20 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                     );
                                     CustomToast.showSuccess(
                                       context,
-                                      "Thank You!",
-                                      "Transaction has been confirmed",
+                                      t.commonThankYouTitle,
+                                      t.cryptoTransactionConfirmed,
                                     );
                                     Navigator.popUntil(
                                         context, (route) => route.isFirst);
                                   },
-                                  buttonText: 'Confirm',
+                                  buttonText: t.commonConfirm,
                                 ),
                                 SecondaryButtonWidget(
                                   onPressed: () {
                                     CustomToast.showError(
                                       context,
-                                      "Sorry!!",
-                                      "Transaction has been cancelled",
+                                      t.commonSorryTitle,
+                                      t.cryptoTransactionCancelled,
                                     );
                                     Navigator.popUntil(
                                         context, (route) => route.isFirst);
@@ -798,7 +805,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                                       ),
                                     );
                                   },
-                                  buttonText: "Cancel",
+                                  buttonText: t.commonCancel,
                                   apiBackgroundColor: CustomColor.whiteColor,
                                 ),
                               ],
@@ -816,11 +823,11 @@ class _CryptoScreenState extends State<CryptoScreen> {
         barrierDismissible: true,
         barrierLabel:
             MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
+        barrierColor: Colors.black.withValues(alpha: 0.1),
         transitionDuration: const Duration(milliseconds: 0),
       );
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
     }
   }
 }
@@ -837,7 +844,7 @@ class CoinListView extends StatelessWidget {
       itemCount: coins.length,
       itemBuilder: (BuildContext context, int index) {
         if (coins[index].currencyName == 'EURO') {
-          return Container(); // Skip EURO coins
+          return Container();
         } else {
           return InkWell(
             onTap: () {
@@ -862,7 +869,7 @@ class CoinListView extends StatelessWidget {
                 color: CustomColor.whiteColor,
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                  color: CustomColor.black.withOpacity(0.1),
+                  color: CustomColor.black.withValues(alpha: 0.1),
                   width: 1,
                 ),
               ),
@@ -893,7 +900,7 @@ class CoinListView extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
+                              DynText(
                                 coins[index].currencyName!,
                                 style: GoogleFonts.inter(
                                   color: CustomColor.black,
@@ -901,10 +908,11 @@ class CoinListView extends StatelessWidget {
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
-                              Text(
+                              DynText(
                                 coins[index].currencySymbol!.toUpperCase(),
                                 style: GoogleFonts.inter(
-                                  color: CustomColor.black.withOpacity(0.8),
+                                  color:
+                                      CustomColor.black.withValues(alpha: 0.8),
                                   fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -919,7 +927,7 @@ class CoinListView extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text(
+                      DynText(
                         coins[index].cryptoBalance!,
                         style: GoogleFonts.inter(
                           color: CustomColor.black,
@@ -927,7 +935,7 @@ class CoinListView extends StatelessWidget {
                           fontWeight: FontWeight.w400,
                         ),
                       ),
-                      Text(
+                      DynText(
                         coins[index].fiatBalance!,
                         style: GoogleFonts.inter(
                           color: CustomColor.black,

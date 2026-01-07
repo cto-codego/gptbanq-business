@@ -2,23 +2,23 @@ part of 'transfer_bloc.dart';
 
 @immutable
 class TransferState {
-  SendmoneyModel? sendmoneyModel;
-  PushModel? pushModel;
-  bool? isloading;
-  RegulaModel? regulaModel;
+  final SendmoneyModel? sendmoneyModel;
+  final PushModel? pushModel;
+  final bool? isloading;
+  final RegulaModel? regulaModel;
 
-  BinficaryModel? binficaryModel;
-  StatusModel? statusModel;
-  IbanlistModel? ibanlistModel;
+  final BinficaryModel? binficaryModel;
+  final StatusModel? statusModel;
+  final IbanlistModel? ibanlistModel;
 
-  Sepatypesmodel? sepatypesmodel;
+  final Sepatypesmodel? sepatypesmodel;
 
-  BeneficiaryCountriesModel? beneficiaryCountriesModel;
-  SwiftAddBeneficiaryModel? swiftAddBeneficiaryModel;
-  DynamicBeneficiaryFieldModel? dynamicBeneficiaryFieldModel;
-  DynamicAddBeneficiaryModel? dynamicAddBeneficiaryModel;
-  SwiftPaymentModel? swiftPaymentModel;
-  SwiftSendMoneyUserModel? swiftSendMoneyUserModel;
+  final BeneficiaryCountriesModel? beneficiaryCountriesModel;
+  final SwiftAddBeneficiaryModel? swiftAddBeneficiaryModel;
+  final DynamicBeneficiaryFieldModel? dynamicBeneficiaryFieldModel;
+  final DynamicAddBeneficiaryModel? dynamicAddBeneficiaryModel;
+  final SwiftPaymentModel? swiftPaymentModel;
+  final SwiftSendMoneyUserModel? swiftSendMoneyUserModel;
 
   TransferState({
     this.isloading,

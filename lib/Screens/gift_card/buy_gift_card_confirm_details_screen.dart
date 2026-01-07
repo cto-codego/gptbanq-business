@@ -1,11 +1,13 @@
 import 'package:gptbanqbusiness/Screens/dashboard/bloc/dashboard_bloc.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
+import 'package:gptbanqbusiness/keys/User.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../cutom_weidget/cutom_progress_bar.dart';
+import 'package:gptbanqbusiness/l10n/app_localizations.dart'; // <-- added
+import '../../translation/dyn_text.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
@@ -37,8 +39,6 @@ class _BuyGiftCardConfirmDetailsScreenState
         .add(GiftCardGetFeeDataEvent(amount: widget.amount));
   }
 
-  // final bool _detailsScreenPushed = false; // Track if details screen is pushed
-
   @override
   void dispose() {
     super.dispose();
@@ -46,6 +46,8 @@ class _BuyGiftCardConfirmDetailsScreenState
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // <-- added
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       body: BlocListener(
@@ -54,12 +56,12 @@ class _BuyGiftCardConfirmDetailsScreenState
           if (state.buyGiftCardConfirmModel?.status == 1) {
             active = true;
             CustomToast.showSuccess(
-                context, "Hey!!", state.buyGiftCardConfirmModel!.message!);
+                context, t.toastHey, state.buyGiftCardConfirmModel!.message!); // <-- localized
             Navigator.pushNamed(context, "buyGiftCardScreen");
           } else if (state.buyGiftCardConfirmModel?.status == 0) {
             active = true;
             CustomToast.showError(
-                context, "Sorry!!", state.buyGiftCardConfirmModel!.message!);
+                context, t.toastSorry, state.buyGiftCardConfirmModel!.message!); // <-- localized
           }
         },
         child: BlocBuilder(
@@ -70,9 +72,8 @@ class _BuyGiftCardConfirmDetailsScreenState
                   inAsyncCall: state.isloading,
                   child: Container(
                     margin:
-                        const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
                     child: Column(
-                      // shrinkWrap: true,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Padding(
@@ -84,8 +85,8 @@ class _BuyGiftCardConfirmDetailsScreenState
                                 Navigator.pushNamed(
                                     context, 'buyGiftCardDetailsScreen');
                               }),
-                              Text(
-                                'Buy Gift Card',
+                              DynText(
+                                t.buyGiftCardTitle, // <-- localized
                                 style: GoogleFonts.inter(
                                     color: CustomColor.black,
                                     fontSize: 18,
@@ -97,200 +98,202 @@ class _BuyGiftCardConfirmDetailsScreenState
                             ],
                           ),
                         ),
-                      Expanded(child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 5,),
-                            child: Image.network(
-                              state.giftCardGetFeeDataModel!.image!.toString(),
-                              width: MediaQuery.of(context).size.width,
-                              loadingBuilder: (BuildContext context, Widget child,
-                                  ImageChunkEvent? loadingProgress) {
-                                if (loadingProgress == null) {
-                                  return child;
-                                } else {
-                                  return const Center(
-                                    child: CircularProgressIndicator(),
-                                  );
-                                }
-                              },
-                              errorBuilder: (BuildContext context, Object error,
-                                  StackTrace? stackTrace) {
-                                return const Center(
-                                  child: CircularProgressIndicator(),
-                                );
-                              },
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            "Fees Details",
-                            textAlign: TextAlign.left,
-                            style: GoogleFonts.inter(
-                              color: CustomColor.black,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          state.giftCardGetFeeDataModel!.plan!.isEmpty
-                              ? Container()
-                              : Container(
-                            padding: const EdgeInsets.all(16),
-                            decoration: BoxDecoration(
-                              color: CustomColor.hubContainerBgColor,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Column(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      vertical: 10),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        state.giftCardGetFeeDataModel!.plan!
-                                            .first.title
-                                            .toString() ??
-                                            "",
-                                        style: GoogleFonts.inter(
-                                          color: CustomColor.black,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                      Expanded(
-                                        child: Text(
-                                          '€${state.giftCardGetFeeDataModel!.plan!.first.fee}' ??
-                                              "",
-                                          textAlign: TextAlign.right,
-                                          style: GoogleFonts.inter(
-                                            color: CustomColor.black
-                                                .withOpacity(0.7),
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.w500,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 5,),
+                                child: Image.network(
+                                  state.giftCardGetFeeDataModel!.image!.toString(),
+                                  width: MediaQuery.of(context).size.width,
+                                  loadingBuilder: (BuildContext context, Widget child,
+                                      ImageChunkEvent? loadingProgress) {
+                                    if (loadingProgress == null) {
+                                      return child;
+                                    } else {
+                                      return const Center(
+                                        child: CircularProgressIndicator(),
+                                      );
+                                    }
+                                  },
+                                  errorBuilder: (BuildContext context, Object error,
+                                      StackTrace? stackTrace) {
+                                    return const Center(
+                                      child: CircularProgressIndicator(),
+                                    );
+                                  },
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              DynText(
+                                t.feesDetailsTitle, // <-- localized
+                                textAlign: TextAlign.left,
+                                style: GoogleFonts.inter(
+                                  color: CustomColor.black,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              state.giftCardGetFeeDataModel!.plan!.isEmpty
+                                  ? Container()
+                                  : Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  color: CustomColor.hubContainerBgColor,
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Column(
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 10),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                        children: [
+                                          DynText(
+                                            state.giftCardGetFeeDataModel!.plan!
+                                                .first.title
+                                                .toString() ??
+                                                "",
+                                            style: GoogleFonts.inter(
+                                              color: CustomColor.black,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w500,
+                                            ),
                                           ),
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      vertical: 10),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        state.giftCardGetFeeDataModel!
-                                            .plan![1].title
-                                            .toString() ??
-                                            "",
-                                        style: GoogleFonts.inter(
-                                          color: CustomColor.black,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                        ),
+                                          Expanded(
+                                            child: DynText(
+                                              '€${state.giftCardGetFeeDataModel!.plan!.first.fee}' ??
+                                                  "",
+                                              textAlign: TextAlign.right,
+                                              style: GoogleFonts.inter(
+                                                color: CustomColor.black
+                                                    .withValues(alpha:0.7),
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            ),
+                                          )
+                                        ],
                                       ),
-                                      Text(
-                                        '€${state.giftCardGetFeeDataModel!.plan![1].fee ?? ""}',
-                                        textAlign: TextAlign.right,
-                                        style: GoogleFonts.inter(
-                                          color: CustomColor.black
-                                              .withOpacity(0.7),
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      vertical: 10),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        state.giftCardGetFeeDataModel!
-                                            .plan![2].title
-                                            .toString() ??
-                                            "",
-                                        style: GoogleFonts.inter(
-                                          color: CustomColor.black,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                        ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 10),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                        children: [
+                                          DynText(
+                                            state.giftCardGetFeeDataModel!
+                                                .plan![1].title
+                                                .toString() ??
+                                                "",
+                                            style: GoogleFonts.inter(
+                                              color: CustomColor.black,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                          DynText(
+                                            '€${state.giftCardGetFeeDataModel!.plan![1].fee ?? ""}',
+                                            textAlign: TextAlign.right,
+                                            style: GoogleFonts.inter(
+                                              color: CustomColor.black
+                                                  .withValues(alpha:0.7),
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          )
+                                        ],
                                       ),
-                                      Text(
-                                        '€${state.giftCardGetFeeDataModel!.plan![2].fee ?? ""}',
-                                        textAlign: TextAlign.right,
-                                        style: GoogleFonts.inter(
-                                          color: CustomColor.black
-                                              .withOpacity(0.7),
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      vertical: 10),
-                                  child: Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                    CrossAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        state.giftCardGetFeeDataModel!
-                                            .plan![3].title
-                                            .toString() ??
-                                            "",
-                                        style: GoogleFonts.inter(
-                                          color: CustomColor.black,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                        ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 10),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                        children: [
+                                          DynText(
+                                            state.giftCardGetFeeDataModel!
+                                                .plan![2].title
+                                                .toString() ??
+                                                "",
+                                            style: GoogleFonts.inter(
+                                              color: CustomColor.black,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                          DynText(
+                                            '€${state.giftCardGetFeeDataModel!.plan![2].fee ?? ""}',
+                                            textAlign: TextAlign.right,
+                                            style: GoogleFonts.inter(
+                                              color: CustomColor.black
+                                                  .withValues(alpha:0.7),
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          )
+                                        ],
                                       ),
-                                      Text(
-                                        '€${state.giftCardGetFeeDataModel!.plan![3].fee ?? ""}',
-                                        textAlign: TextAlign.right,
-                                        style: GoogleFonts.inter(
-                                          color: CustomColor.black
-                                              .withOpacity(0.7),
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      )
-                                    ],
-                                  ),
+                                    ),
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 10),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                        children: [
+                                          DynText(
+                                            state.giftCardGetFeeDataModel!
+                                                .plan![3].title
+                                                .toString() ??
+                                                "",
+                                            style: GoogleFonts.inter(
+                                              color: CustomColor.black,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                          DynText(
+                                            '€${state.giftCardGetFeeDataModel!.plan![3].fee ?? ""}',
+                                            textAlign: TextAlign.right,
+                                            style: GoogleFonts.inter(
+                                              color: CustomColor.black
+                                                  .withValues(alpha:0.7),
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-                        ],
-                      )),
+                        ),
                         PrimaryButtonWidget(
                           onPressed: active ? () {
                             active = false;
                             _buyGiftCardConfirmDetails
                                 .add(GiftCardGetOrderConfirmEvent());
                           } : null,
-                          buttonText: 'Order Confirm',
+                          buttonText: t.orderConfirm, // <-- localized
                         ),
                       ],
                     ),
@@ -303,6 +306,7 @@ class _BuyGiftCardConfirmDetailsScreenState
   }
 
   Container _confirmButtonWidget(BuildContext context) {
+    final t = AppLocalizations.of(context)!; // <-- added
     return Container(
       height: 60,
       margin: const EdgeInsets.symmetric(horizontal: 15),
@@ -322,12 +326,11 @@ class _BuyGiftCardConfirmDetailsScreenState
             borderRadius: BorderRadius.circular(11),
           ),
         ),
-        child: const Text(
-          'Order Confirm',
-          style: TextStyle(
+        child: DynText(
+          t.orderConfirm, // <-- localized
+          style: GoogleFonts.inter(
               color: Colors.white,
               fontSize: 15,
-              fontFamily: 'pop',
               fontWeight: FontWeight.w500),
         ),
       ),

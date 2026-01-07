@@ -1,11 +1,15 @@
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
-import '../../widgets/buttons/custom_floating_action_button.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/toast/custom_toast.dart';
+
+// 🔹 localization
+import '../../l10n/app_localizations.dart';
 
 // ignore: must_be_immutable
 class StakeConfirmScreen extends StatefulWidget {
@@ -34,6 +38,8 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       body: BlocListener(
@@ -41,13 +47,13 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
           listener: (context, CryptoState state) async {
             if (state.statusModel != null && state.statusModel!.status == 0) {
               CustomToast.showError(
-                  context, "Sorry!", state.statusModel!.message!);
+                  context, t.commonSorryTitle, state.statusModel!.message!);
             }
 
             if (state.stakeConfirmModel != null &&
                 state.stakeConfirmModel!.status == 1) {
-              CustomToast.showSuccess(
-                  context, "Thank You!!", state.stakeConfirmModel!.message!);
+              CustomToast.showSuccess(context, t.stakeThankYouTitle,
+                  state.stakeConfirmModel!.message!);
 
               Navigator.pushNamedAndRemoveUntil(
                   context, 'cryptoScreen', (route) => false);
@@ -63,9 +69,7 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
                       margin: const EdgeInsets.symmetric(horizontal: 20),
                       child: ListView(
                         children: [
-                          const SizedBox(
-                            height: 30,
-                          ),
+                          const SizedBox(height: 30),
                           Padding(
                             padding: const EdgeInsets.only(bottom: 10),
                             child: Row(
@@ -80,12 +84,12 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
                                       child:
                                           Image.asset('images/backarrow.png')),
                                 ),
-                                const Text(
-                                  "Stake Details",
-                                  style: TextStyle(
+                                DynText(
+                                  t.stakeDetailsTitle,
+                                  style: GoogleFonts.inter(
                                       color: Colors.black,
                                       fontSize: 15,
-                                      fontFamily: 'pop',
+                                       
                                       fontWeight: FontWeight.bold),
                                 ),
                                 const SizedBox(width: 30),
@@ -95,18 +99,15 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
                           Padding(
                             padding: const EdgeInsets.only(bottom: 20),
                             child: Container(
-                              // height: 250,
                               margin: const EdgeInsets.symmetric(horizontal: 5),
                               decoration: BoxDecoration(
                                 borderRadius: const BorderRadius.all(
                                   Radius.circular(10),
                                 ),
                                 color:
-                                    const Color(0xFF263159).withOpacity(0.05),
+                                    const Color(0xFF263159).withValues(alpha:0.05),
                               ),
                               child: Column(
-                                // mainAxisAlignment:
-                                // MainAxisAlignment.center,
                                 children: [
                                   Padding(
                                     padding: const EdgeInsets.all(10.0),
@@ -114,20 +115,20 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        const Text(
-                                          "My Stake",
-                                          style: TextStyle(
+                                        DynText(
+                                          t.stakeMyStakeLabel,
+                                          style: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 14,
-                                              fontFamily: 'pop',
+                                               
                                               fontWeight: FontWeight.bold),
                                         ),
-                                        Text(
+                                        DynText(
                                           "${widget.amount} ${widget.coin}",
-                                          style: const TextStyle(
+                                          style: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 14,
-                                              fontFamily: 'pop',
+                                               
                                               fontWeight: FontWeight.bold),
                                         ),
                                       ],
@@ -139,20 +140,20 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        const Text(
-                                          "Commission",
-                                          style: TextStyle(
+                                        DynText(
+                                          t.stakeCommissionLabel,
+                                          style: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 14,
-                                              fontFamily: 'pop',
+                                               
                                               fontWeight: FontWeight.bold),
                                         ),
-                                        Text(
+                                        DynText(
                                           widget.commission,
-                                          style: const TextStyle(
+                                          style: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 14,
-                                              fontFamily: 'pop',
+                                               
                                               fontWeight: FontWeight.bold),
                                         ),
                                       ],
@@ -164,20 +165,20 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        const Text(
-                                          "Profit",
-                                          style: TextStyle(
+                                        DynText(
+                                          t.stakeProfitLabel,
+                                          style: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 14,
-                                              fontFamily: 'pop',
+                                               
                                               fontWeight: FontWeight.bold),
                                         ),
-                                        Text(
+                                        DynText(
                                           widget.profit,
-                                          style: const TextStyle(
+                                          style: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 14,
-                                              fontFamily: 'pop',
+                                               
                                               fontWeight: FontWeight.bold),
                                         ),
                                       ],
@@ -189,20 +190,20 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        const Text(
-                                          "Period",
-                                          style: TextStyle(
+                                        DynText(
+                                          t.stakePeriodLabel,
+                                          style: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 14,
-                                              fontFamily: 'pop',
+                                               
                                               fontWeight: FontWeight.bold),
                                         ),
-                                        Text(
+                                        DynText(
                                           widget.period,
-                                          style: const TextStyle(
+                                          style: GoogleFonts.inter(
                                               color: Colors.black,
                                               fontSize: 14,
-                                              fontFamily: 'pop',
+                                               
                                               fontWeight: FontWeight.bold),
                                         ),
                                       ],
@@ -224,32 +225,28 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
                               backgroundColor: const Color(0xffF57B3E),
                               minimumSize: const Size.fromHeight(55),
                             ),
-                            child: const Text(
-                              'Confirm',
-                              style: TextStyle(
+                            child: DynText(
+                              t.commonConfirm,
+                              style: GoogleFonts.inter(
                                   color: Colors.white,
                                   fontSize: 16,
                                   fontWeight: FontWeight.w700,
-                                  fontFamily: 'pop'),
+                                    ),
                             ),
                           ),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          const Padding(
-                            padding: EdgeInsets.all(8.0),
-                            child: Text(
-                              "About",
-                              style: TextStyle(
+                          const SizedBox(height: 20),
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: DynText(
+                              t.stakeAboutTitle,
+                              style: GoogleFonts.inter(
                                   color: Colors.black,
                                   fontSize: 15,
-                                  fontFamily: 'pop',
+                                   
                                   fontWeight: FontWeight.bold),
                             ),
                           ),
-                          const SizedBox(
-                            height: 5,
-                          ),
+                          const SizedBox(height: 5),
                           Padding(
                             padding: const EdgeInsets.only(bottom: 20),
                             child: Container(
@@ -259,21 +256,19 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
                                   Radius.circular(10),
                                 ),
                                 color:
-                                    const Color(0xFF263159).withOpacity(0.05),
+                                    const Color(0xFF263159).withValues(alpha:0.05),
                               ),
-                              child: const Column(
-                                // mainAxisAlignment:
-                                // MainAxisAlignment.center,
+                              child: Column(
                                 children: [
                                   Padding(
-                                    padding: EdgeInsets.all(10.0),
-                                    child: Text(
-                                      "When you send a staking request, the request status should be processing, our administrator will review it and activate the service, then your profit will start. When you want to unfreeze, the profit made for this month will be lost because the cancellation request arrives before the profit date.",
+                                    padding: const EdgeInsets.all(10.0),
+                                    child: DynText(
+                                      t.stakeAboutDescription,
                                       textAlign: TextAlign.justify,
-                                      style: TextStyle(
+                                      style: GoogleFonts.inter(
                                           color: Colors.black,
                                           fontSize: 14,
-                                          fontFamily: 'pop',
+                                           
                                           fontWeight: FontWeight.bold),
                                     ),
                                   ),
@@ -287,9 +282,6 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
                   ),
                 );
               })),
-        floatingActionButtonLocation:
-        FloatingActionButtonLocation.centerFloat,
-        floatingActionButton: CustomFloatingActionButton()
     );
   }
 }

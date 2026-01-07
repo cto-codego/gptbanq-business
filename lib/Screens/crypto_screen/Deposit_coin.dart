@@ -2,8 +2,6 @@ import 'dart:io';
 
 import 'package:gptbanqbusiness/Models/Crypto_coins_model.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
-import 'package:gptbanqbusiness/constant_string/User.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
@@ -14,10 +12,15 @@ import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../keys/User.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/toast/custom_toast.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
+
+// 🔹 localization
+import '../../l10n/app_localizations.dart';
 
 // ignore: must_be_immutable
 class DepositScreen extends StatefulWidget {
@@ -69,7 +72,6 @@ class _DepositScreenState extends State<DepositScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     User.Screen = 'Deposit coin';
 
@@ -80,21 +82,13 @@ class _DepositScreenState extends State<DepositScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: CustomColor.scaffoldBg,
       body: BlocListener(
           bloc: _cryptoBloc,
-          listener: (context, CryptoState state) async {
-            // if (state.tokennetworks?.status == 0) {
-            //   CustomToast.showError(
-            //       context, "Sorry!", state.tokennetworks!.message!);
-            // }
-            //
-            // if (state.coinQrcode?.status == 0) {
-            //   CustomToast.showError(
-            //       context, "Sorry!", state.coinQrcode!.message!);
-            // }
-          },
+          listener: (context, CryptoState state) async {},
           child: BlocBuilder(
               bloc: _cryptoBloc,
               builder: (context, CryptoState state) {
@@ -122,8 +116,8 @@ class _DepositScreenState extends State<DepositScreen> {
                                     DefaultBackButtonWidget(onTap: () {
                                       Navigator.pop(context);
                                     }),
-                                    Text(
-                                      'Deposit',
+                                    DynText(
+                                      t.commonDeposit,
                                       style: GoogleFonts.inter(
                                           color: CustomColor.black,
                                           fontSize: 18,
@@ -136,13 +130,12 @@ class _DepositScreenState extends State<DepositScreen> {
                                 ),
                               ),
                               Container(
-                                margin: EdgeInsets.only(bottom: 10),
-                                padding: EdgeInsets.all(16),
+                                margin: const EdgeInsets.only(bottom: 10),
+                                padding: const EdgeInsets.all(16),
                                 decoration: BoxDecoration(
                                   color: CustomColor.whiteColor,
-                                  borderRadius: BorderRadius.circular(
-                                      16.0), // Rounded corners (16.dp)
-                                  boxShadow: [
+                                  borderRadius: BorderRadius.circular(16.0),
+                                  boxShadow: const [
                                     BoxShadow(
                                       color: Color(0x14000000),
                                       offset: Offset(0, 1),
@@ -181,7 +174,7 @@ class _DepositScreenState extends State<DepositScreen> {
                                             mainAxisAlignment:
                                             MainAxisAlignment.start,
                                             children: [
-                                              Text(
+                                              DynText(
                                                 widget.coinname,
                                                 style: GoogleFonts.inter(
                                                   color: CustomColor.black,
@@ -189,7 +182,7 @@ class _DepositScreenState extends State<DepositScreen> {
                                                   fontWeight: FontWeight.w500,
                                                 ),
                                               ),
-                                              Text(
+                                              DynText(
                                                 widget.symbol.toUpperCase(),
                                                 style: GoogleFonts.inter(
                                                   color: CustomColor
@@ -202,15 +195,13 @@ class _DepositScreenState extends State<DepositScreen> {
                                           )
                                         ],
                                       ),
-                                      SizedBox(
-                                        height: 15,
-                                      ),
+                                      const SizedBox(height: 15),
                                     ]),
                               ),
                               widget.isCoin
                                   ? Container()
-                                  : Text(
-                                'Select Network',
+                                  : DynText(
+                                t.depositSelectNetwork,
                                 style: GoogleFonts.inter(
                                     color: CustomColor
                                         .inputFieldTitleTextColor,
@@ -221,8 +212,6 @@ class _DepositScreenState extends State<DepositScreen> {
                                   ? Container()
                                   : SizedBox(
                                   width: MediaQuery.of(context).size.width,
-                                  // margin:
-                                  //     EdgeInsets.symmetric(horizontal: 20),
                                   child: Wrap(
                                     direction: Axis.horizontal,
                                     children: [
@@ -241,7 +230,7 @@ class _DepositScreenState extends State<DepositScreen> {
                                               width: 100,
                                               height: 45,
                                               alignment: Alignment.center,
-                                              margin: EdgeInsets.symmetric(
+                                              margin: const EdgeInsets.symmetric(
                                                   horizontal: 7,
                                                   vertical: 10),
                                               decoration: BoxDecoration(
@@ -259,7 +248,7 @@ class _DepositScreenState extends State<DepositScreen> {
                                                       : CustomColor
                                                       .whiteColor,
                                                 ),
-                                                boxShadow: [
+                                                boxShadow: const [
                                                   BoxShadow(
                                                     color:
                                                     Color(0x0D000000),
@@ -268,7 +257,7 @@ class _DepositScreenState extends State<DepositScreen> {
                                                   ),
                                                 ],
                                               ),
-                                              child: Text(
+                                              child: DynText(
                                                 '${state.tokennetworks!.userAddresses![i].network}',
                                                 style: GoogleFonts.inter(
                                                     color: network == i
@@ -285,26 +274,24 @@ class _DepositScreenState extends State<DepositScreen> {
                               Expanded(
                                   child: ListView(
                                     children: [
-                                      Text(
-                                        'Copy Address',
+                                      DynText(
+                                        t.depositCopyAddress,
                                         style: GoogleFonts.inter(
                                             color: CustomColor
                                                 .inputFieldTitleTextColor,
                                             fontSize: 14,
                                             fontWeight: FontWeight.w500),
                                       ),
-                                      SizedBox(
-                                        height: 10,
-                                      ),
+                                      const SizedBox(height: 10),
                                       widget.isCoin
                                           ? Container(
-                                        margin: EdgeInsets.only(bottom: 10),
-                                        padding: EdgeInsets.all(16),
+                                        margin: const EdgeInsets.only(bottom: 10),
+                                        padding: const EdgeInsets.all(16),
                                         decoration: BoxDecoration(
                                           color: CustomColor.whiteColor,
                                           borderRadius: BorderRadius.circular(
-                                              16.0), // Rounded corners (16.dp)
-                                          boxShadow: [
+                                              16.0),
+                                          boxShadow: const [
                                             BoxShadow(
                                               color: Color(0x14000000),
                                               offset: Offset(0, 1),
@@ -318,7 +305,7 @@ class _DepositScreenState extends State<DepositScreen> {
                                           CrossAxisAlignment.end,
                                           children: [
                                             Expanded(
-                                              child: Text(
+                                              child: DynText(
                                                 state.coinQrcode!.address!,
                                                 style: GoogleFonts.inter(
                                                   color: CustomColor
@@ -346,13 +333,13 @@ class _DepositScreenState extends State<DepositScreen> {
                                         ),
                                       )
                                           : Container(
-                                        margin: EdgeInsets.only(bottom: 10),
-                                        padding: EdgeInsets.all(16),
+                                        margin: const EdgeInsets.only(bottom: 10),
+                                        padding: const EdgeInsets.all(16),
                                         decoration: BoxDecoration(
                                           color: CustomColor.whiteColor,
                                           borderRadius: BorderRadius.circular(
-                                              16.0), // Rounded corners (16.dp)
-                                          boxShadow: [
+                                              16.0),
+                                          boxShadow: const [
                                             BoxShadow(
                                               color: Color(0x14000000),
                                               offset: Offset(0, 1),
@@ -367,9 +354,9 @@ class _DepositScreenState extends State<DepositScreen> {
                                           children: [
                                             Expanded(
                                               child: Container(
-                                                margin: EdgeInsets.symmetric(
+                                                margin: const EdgeInsets.symmetric(
                                                     horizontal: 10),
-                                                child: Text(
+                                                child: DynText(
                                                   state
                                                       .tokennetworks!
                                                       .userAddresses![network]
@@ -403,9 +390,7 @@ class _DepositScreenState extends State<DepositScreen> {
                                           ],
                                         ),
                                       ),
-                                      SizedBox(
-                                        height: 20,
-                                      ),
+                                      const SizedBox(height: 20),
                                       widget.isCoin
                                           ? Container(
                                         alignment: Alignment.center,
@@ -431,12 +416,10 @@ class _DepositScreenState extends State<DepositScreen> {
                                             .userAddresses![network]
                                             .qrcode!),
                                       ),
-                                      SizedBox(
-                                        height: 20,
-                                      ),
+                                      const SizedBox(height: 20),
                                       Container(
                                         alignment: Alignment.center,
-                                        child: Text(
+                                        child: DynText(
                                           state.coinQrcode!.networkType!,
                                           style: GoogleFonts.inter(
                                             color: CustomColor
@@ -446,12 +429,10 @@ class _DepositScreenState extends State<DepositScreen> {
                                           ),
                                         ),
                                       ),
-                                      SizedBox(
-                                        height: 20,
-                                      ),
+                                      const SizedBox(height: 20),
                                       PrimaryButtonWidget(
                                         onPressed: takeScreenshot,
-                                        buttonText: 'Share Address',
+                                        buttonText: t.depositShareAddress,
                                       ),
                                     ],
                                   ))

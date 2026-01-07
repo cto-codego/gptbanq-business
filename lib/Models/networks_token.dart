@@ -1,13 +1,15 @@
 class Tokennetworks {
-  int ?status;
-  List<UserAddresses> ?userAddresses;
+  int? status;
+  String? message;
+  List<UserAddresses>? userAddresses;
 
-  Tokennetworks({this.status, this.userAddresses});
+  Tokennetworks({this.status, this.message, this.userAddresses});
 
   Tokennetworks.fromJson(Map<String, dynamic> json) {
     status = json['status'];
+    message = json['message'];
     if (json['user_addresses'] != null) {
-      userAddresses =   <UserAddresses> [];
+      userAddresses = <UserAddresses>[];
       json['user_addresses'].forEach((v) {
         userAddresses!.add(UserAddresses.fromJson(v));
       });
@@ -17,19 +19,19 @@ class Tokennetworks {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['status'] = status;
+    data['message'] = message;
     if (userAddresses != null) {
-      data['user_addresses'] =
-          userAddresses!.map((v) => v.toJson()).toList();
+      data['user_addresses'] = userAddresses!.map((v) => v.toJson()).toList();
     }
     return data;
   }
 }
 
 class UserAddresses {
-  String ?address;
-  String ?currencyName;
-  String ?network;
-  String ?qrcode;
+  String? address;
+  String? currencyName;
+  String? network;
+  String? qrcode;
 
   UserAddresses({this.address, this.currencyName, this.network, this.qrcode});
 

@@ -190,14 +190,14 @@ class CardLimitTypeEvent extends DashboardEvent {}
 class CardLimitDefaultTypeEvent extends DashboardEvent {}
 
 class DeleteCardLimitTypeEvent extends DashboardEvent {
-  String limitId;
+  final String limitId;
 
   DeleteCardLimitTypeEvent({required this.limitId});
 }
 
 class AddCardLimitEvent extends DashboardEvent {
-  String maxAmount, type, maxAttempts, period, currency, editType;
-  String? limitId;
+  final String maxAmount, type, maxAttempts, period, currency, editType;
+  final String? limitId;
 
   AddCardLimitEvent(
       {required this.maxAmount,
@@ -210,7 +210,7 @@ class AddCardLimitEvent extends DashboardEvent {
 }
 
 class UpdateCardLimitEvent extends DashboardEvent {
-  String maxAmount, maxAttempts, limitId;
+  final String maxAmount, maxAttempts, limitId;
 
   UpdateCardLimitEvent(
       {required this.maxAmount,
@@ -219,7 +219,7 @@ class UpdateCardLimitEvent extends DashboardEvent {
 }
 
 class CardChangePinEvent extends DashboardEvent {
-  String pin;
+  final String pin;
 
   CardChangePinEvent({required this.pin});
 }
@@ -235,19 +235,19 @@ class CardReplaceEvent extends DashboardEvent {}
 class CardIbanListEvent extends DashboardEvent {}
 
 class CardTopupConfirmEvent extends DashboardEvent {
-  String ibanId;
+  final String ibanId;
 
   CardTopupConfirmEvent({required this.ibanId});
 }
 
 class CardOrderConfirmEvent extends DashboardEvent {
-  String ibanId;
+  final String ibanId;
 
   CardOrderConfirmEvent({required this.ibanId});
 }
 
 class CardTopupAmountEvent extends DashboardEvent {
-  String ibanId;
+  final String ibanId;
 
   CardTopupAmountEvent({required this.ibanId});
 }
@@ -273,7 +273,7 @@ class DownloadTransactionStatementEvent extends DashboardEvent {}
 class DeviceInfoEvent extends DashboardEvent {}
 
 class UserLocationEvent extends DashboardEvent {
-  String screen;
+  final String screen;
 
   UserLocationEvent({required this.screen});
 }
@@ -285,7 +285,7 @@ class getibanlistEvent extends DashboardEvent {
 
 class CreateibanEvent extends DashboardEvent {
   final String? Label, currency, iban;
-  int isWallet;
+  final int isWallet;
 
   CreateibanEvent(
       {this.Label, this.currency, this.iban, required this.isWallet});
@@ -333,7 +333,7 @@ class TermsPdfEvent extends DashboardEvent {
 }
 
 class WalletTransferIbanListEvent extends DashboardEvent {
-  String ibanId;
+  final String ibanId;
 
   WalletTransferIbanListEvent({required this.ibanId});
 }
@@ -345,7 +345,7 @@ class RequestForSessionDataEvent extends DashboardEvent {
 }
 
 class UpdateNotificationEvent extends DashboardEvent {
-  String notificationId;
+  final String notificationId;
 
   UpdateNotificationEvent({required this.notificationId});
 }

@@ -1,15 +1,22 @@
 import 'package:gptbanqbusiness/utils/validator.dart';
 import 'package:dropdown_textfield/dropdown_textfield.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../Config/locale_cubit.dart';
+import '../../translation/dynamic_translator.dart';
+import '../../translation/dyn_text.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/input_fields/custom_color.dart';
 
 class DefaultDropDownFieldWithTitleWidget extends StatefulWidget {
   final SingleValueDropDownController controller;
   final String title;
+
+  /// Base (English) hint
   final String hint;
+
   final Function(DropDownValueModel?)? onChanged;
   final List<DropDownValueModel> dropDownList;
   final int dropDownItemCount;
@@ -35,16 +42,20 @@ class DefaultDropDownFieldWithTitleWidget extends StatefulWidget {
 
 class _DefaultDropDownFieldWithTitleWidgetState
     extends State<DefaultDropDownFieldWithTitleWidget> {
-  ValueNotifier<Color> titleColorNotifier =
+  final ValueNotifier<Color> titleColorNotifier =
       ValueNotifier<Color>(CustomColor.inputFieldTitleTextColor);
+
+  // ---- translated hint ----
+  String _hintTr = '';
+  String? _lastLocaleTag;
+  bool _loading = false;
 
   @override
   void initState() {
     super.initState();
-    // Listen to changes in the controller to update the title color
+
     widget.controller.addListener(() {
       setState(() {
-        // Change border visibility and title color based on the selected value
         widget.controller.dropDownValue != null
             ? titleColorNotifier.value = CustomColor.primaryColor
             : titleColorNotifier.value = CustomColor.inputFieldTitleTextColor;
@@ -53,7 +64,47 @@ class _DefaultDropDownFieldWithTitleWidgetState
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    final localeTag = context.watch<LocaleCubit>().state.toLanguageTag();
+    if (_lastLocaleTag != localeTag) {
+      _lastLocaleTag = localeTag;
+      _loadHint(localeTag);
+    }
+  }
+
+  Future<void> _loadHint(String localeTag) async {
+    if (_loading) return;
+    _loading = true;
+
+    try {
+      final translator = context.read<DynamicTranslator>();
+
+      // optional: reduce first-time lag
+      await translator.predownloadTargetModel(localeTag);
+
+      final out = await translator.translateTo(
+        widget.hint,
+        localeTag,
+        detectSource: false,
+        sourceBcp47: 'en',
+      );
+
+      if (!mounted) return;
+      setState(() => _hintTr = out);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _hintTr = widget.hint);
+    } finally {
+      _loading = false;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final hint = _hintTr.isNotEmpty ? _hintTr : widget.hint;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -62,7 +113,7 @@ class _DefaultDropDownFieldWithTitleWidgetState
           child: ValueListenableBuilder(
             valueListenable: titleColorNotifier,
             builder: (context, Color titleColor, child) {
-              return Text(
+              return DynText(
                 widget.title,
                 style: GoogleFonts.inter(
                   color: titleColor,
@@ -76,11 +127,12 @@ class _DefaultDropDownFieldWithTitleWidgetState
         DropDownTextField(
           controller: widget.controller,
           readOnly: true,
-          // Set readOnly to true to make it a dropdown-only field
           clearOption: false,
-          // Disable clear option to prevent clearing selected value
           validator: (value) {
-            return Validator.validateValues(value: value);
+            return Validator.validateValues(
+              value: value,
+              context: context,
+            );
           },
           dropDownIconProperty: IconProperty(
             icon: Icons.keyboard_arrow_down_outlined,
@@ -88,7 +140,8 @@ class _DefaultDropDownFieldWithTitleWidgetState
           ),
           textFieldDecoration: InputDecoration(
             contentPadding: const EdgeInsets.all(16),
-            hintText: widget.hint,
+            hintText: hint,
+            // ✅ dynamic
             hintStyle: CustomStyle.loginInputTextHintStyle,
             filled: true,
             fillColor: CustomColor.whiteColor,
@@ -116,21 +169,21 @@ class _DefaultDropDownFieldWithTitleWidgetState
               borderRadius: widget.borderRadius,
             ),
             focusedBorder: OutlineInputBorder(
-              borderSide:  BorderSide(
+              borderSide: BorderSide(
                 color: CustomColor.primaryColor,
                 width: 1,
               ),
               borderRadius: widget.borderRadius,
             ),
             border: OutlineInputBorder(
-              borderSide:  BorderSide(
+              borderSide: BorderSide(
                 color: CustomColor.primaryColor,
                 width: 1,
               ),
               borderRadius: widget.borderRadius,
             ),
             disabledBorder: OutlineInputBorder(
-              borderSide:  BorderSide(
+              borderSide: BorderSide(
                 color: CustomColor.primaryColor,
                 width: 1,
               ),

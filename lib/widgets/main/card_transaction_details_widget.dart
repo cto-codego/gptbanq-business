@@ -3,13 +3,14 @@ import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 
 @immutable
 class CardTransactionDetailsWidget extends StatelessWidget {
   const CardTransactionDetailsWidget({
     super.key,
-    required this.Merch_Name_DE43,
+    required this.marchNameDe43,
     required this.merchantName,
     required this.transactionId,
     required this.billingAmount,
@@ -26,15 +27,22 @@ class CardTransactionDetailsWidget extends StatelessWidget {
     required this.isShowMerchant,
   });
 
-  final String Merch_Name_DE43;
+  // NOTE: still here because you had it; remove if not needed
+  final String marchNameDe43;
+
   final String merchantName;
   final String transactionId;
   final String billingAmount;
   final String billingCurrency;
   final String? txnDesc;
   final String totalPay;
+
+  /// RAW backend status (logic should use this)
   final String status;
+
+  /// RAW backend type (logic should use this) e.g. debit/credit
   final String type;
+
   final String currency;
   final String symbol;
   final String created;
@@ -42,15 +50,17 @@ class CardTransactionDetailsWidget extends StatelessWidget {
   final String isShowMerchant;
   final VoidCallback onTap;
 
+  bool get _isDebit => type.toLowerCase() == 'debit';
+
   @override
   Widget build(BuildContext context) {
     return Container(
       height: MediaQuery.of(context).size.height * 0.85,
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: CustomColor.whiteColor,
-        borderRadius: const BorderRadius.only(
+        borderRadius: BorderRadius.only(
           topLeft: Radius.circular(16),
           topRight: Radius.circular(16),
         ),
@@ -63,16 +73,14 @@ class CardTransactionDetailsWidget extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 InkWell(
-                  onTap: () {
-                    Navigator.pop(context);
-                  },
+                  onTap: () => Navigator.pop(context),
                   child: CustomImageWidget(
                     imagePath: StaticAssets.closeBlack,
                     imageType: 'svg',
                     height: 24,
                   ),
                 ),
-                Text(
+                DynText(
                   "Details",
                   style: GoogleFonts.inter(
                     fontSize: 18,
@@ -85,34 +93,38 @@ class CardTransactionDetailsWidget extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
+
           Container(
             alignment: Alignment.center,
-            padding: EdgeInsets.only(bottom: 20),
-            child: Text(
-              (type == 'debit' ? '-' : '+') + totalPay + currency.toUpperCase(),
+            padding: const EdgeInsets.only(bottom: 20),
+            child: DynText(
+              (_isDebit ? '-' : '+') + totalPay + currency.toUpperCase(),
               style: GoogleFonts.inter(
-                  color: type == 'debit'
-                      ? CustomColor.errorColor
-                      : CustomColor.green,
-                  fontSize: 36,
-                  fontWeight: FontWeight.w600),
+                color: _isDebit ? CustomColor.errorColor : CustomColor.green,
+                fontSize: 36,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
-          if (type == 'debit')
+
+          if (_isDebit)
             TransactionSmallContainerWidget(
               child: TransactionTextRowWidget(
                 label: "Billing Amount",
                 value: "$billingAmount ${billingCurrency.toUpperCase()}",
               ),
             ),
+
           const SizedBox(height: 10),
-          if (type == 'debit')
+
+          if (_isDebit)
             TransactionSmallContainerWidget(
               child: TransactionTextRowWidget(
                 label: "Total Pay",
                 value: "$totalPay ${currency.toUpperCase()}",
               ),
             ),
+
           Padding(
             padding: const EdgeInsets.only(top: 10, bottom: 10),
             child: TransactionSmallContainerWidget(
@@ -123,9 +135,12 @@ class CardTransactionDetailsWidget extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 5),
                       child: TransactionTextRowWidget(
                         label: "Trx Type",
+                        // ✅ DynText will translate this for display
+                        // raw used for logic elsewhere
                         value: type,
                       ),
                     ),
+
                   if (transactionId.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 5),
@@ -134,14 +149,17 @@ class CardTransactionDetailsWidget extends StatelessWidget {
                         value: transactionId,
                       ),
                     ),
+
                   if (status.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 5),
                       child: TransactionTextRowWidget(
                         label: "Status",
+                        // ✅ DynText will translate this for display
                         value: status,
                       ),
                     ),
+
                   if (isShowMerchant == "1")
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 5),
@@ -154,11 +172,12 @@ class CardTransactionDetailsWidget extends StatelessWidget {
               ),
             ),
           ),
+
           if (txnDesc != null && txnDesc!.isNotEmpty)
             Container(
               alignment: Alignment.topLeft,
               padding: const EdgeInsets.only(top: 10, bottom: 6),
-              child: Text(
+              child: DynText(
                 "Description",
                 style: GoogleFonts.inter(
                   fontSize: 14,
@@ -167,6 +186,7 @@ class CardTransactionDetailsWidget extends StatelessWidget {
                 ),
               ),
             ),
+
           if (txnDesc != null && txnDesc!.isNotEmpty)
             Container(
               padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
@@ -178,21 +198,16 @@ class CardTransactionDetailsWidget extends StatelessWidget {
                 ),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      txnDesc!,
-                      style: GoogleFonts.inter(
-                        fontSize: 14,
-                        color: CustomColor.black,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                ],
+              child: DynText(
+                txnDesc!,
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  color: CustomColor.black,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ),
+
           Padding(
             padding: const EdgeInsets.only(top: 20),
             child: TransactionSmallContainerWidget(
@@ -219,25 +234,26 @@ class TransactionSmallContainerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-        decoration: BoxDecoration(
-          color: CustomColor.whiteColor,
-          borderRadius: BorderRadius.circular(10),
-          border: Border.all(
-            color: CustomColor.dashboardProfileBorderColor,
-          ),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      decoration: BoxDecoration(
+        color: CustomColor.whiteColor,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: CustomColor.dashboardProfileBorderColor,
         ),
-        child: child);
+      ),
+      child: child,
+    );
   }
 }
 
 class TransactionTextRowWidget extends StatelessWidget {
   final String label;
   final String value;
-  VoidCallback? onTap;
-  Color valueColor;
+  final VoidCallback? onTap;
+  final Color valueColor;
 
-  TransactionTextRowWidget({
+  const TransactionTextRowWidget({
     super.key,
     required this.label,
     required this.value,
@@ -251,7 +267,7 @@ class TransactionTextRowWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Text(
+        DynText(
           label,
           style: GoogleFonts.inter(
             color: CustomColor.transactionDetailsTextColor,
@@ -263,7 +279,7 @@ class TransactionTextRowWidget extends StatelessWidget {
         Expanded(
           child: InkWell(
             onTap: onTap,
-            child: Text(
+            child: DynText(
               value,
               textAlign: TextAlign.end,
               style: GoogleFonts.inter(

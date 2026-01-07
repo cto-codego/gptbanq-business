@@ -1,6 +1,5 @@
 import 'package:gptbanqbusiness/Screens/Pos_Screen/checkpos_screen.dart';
 import 'package:gptbanqbusiness/Screens/Pos_Screen/bloc/pos_bloc.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:flutter/material.dart';
@@ -8,9 +7,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
 
+import '../../translation/dyn_text.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
+import '../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../../widgets/toast/custom_toast.dart';
 
 class RequestposScreen extends StatefulWidget {
@@ -77,7 +78,7 @@ class _RequestposScreenState extends State<RequestposScreen> {
                           }),
                           Container(
                             alignment: Alignment.center,
-                            child: Text(
+                            child: DynText(
                               'POS request',
                               style: GoogleFonts.inter(
                                   color: CustomColor.black,
@@ -111,7 +112,7 @@ class _RequestposScreenState extends State<RequestposScreen> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.center,
                                       children: [
-                                        Text(
+                                        DynText(
                                           'Monthly Plan Cost',
                                           style: GoogleFonts.inter(
                                               color: CustomColor.black
@@ -122,7 +123,7 @@ class _RequestposScreenState extends State<RequestposScreen> {
                                         SizedBox(
                                           height: 20,
                                         ),
-                                        Text(
+                                        DynText(
                                           '${state.posFeesModel!.plan!.monthlyFee!} €',
                                           style: GoogleFonts.inter(
                                               color: CustomColor.black
@@ -140,7 +141,7 @@ class _RequestposScreenState extends State<RequestposScreen> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.center,
                                       children: [
-                                        Text(
+                                        DynText(
                                           'Transactions Cost',
                                           style: GoogleFonts.inter(
                                               color: CustomColor.black
@@ -151,7 +152,7 @@ class _RequestposScreenState extends State<RequestposScreen> {
                                         SizedBox(
                                           height: 20,
                                         ),
-                                        Text(
+                                        DynText(
                                           '${state.posFeesModel!.plan!.cardTrxFee!} %',
                                           style: GoogleFonts.inter(
                                               color: CustomColor.black

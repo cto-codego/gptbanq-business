@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../translation/dyn_text.dart';
+
 enum ToastType { success, error, warning }
 
 class ToastHelper {
@@ -61,11 +63,11 @@ class ToastHelper {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          DynText(
                             title,
                             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16.0),
                           ),
-                          Text(
+                          DynText(
                             message,
                             style: TextStyle(color: Colors.white, fontSize: 14.0),
                           ),

@@ -4,12 +4,13 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:gptbanqbusiness/Screens/investment/bloc/investment_bloc.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
-import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/widgets/toast/custom_toast.dart';
+import '../../../translation/dyn_text.dart';
 import '../../../utils/input_fields/custom_color.dart';
 import '../../../utils/strings.dart';
 import '../../../widgets/buttons/primary_button_widget.dart';
 import '../../../widgets/buttons/default_back_button_widget.dart';
+import '../../../widgets/custom_loading/cutom_progress_bar.dart';
 import '../models/cdg_stake_list_model.dart';
 import 'cdg_stake_overview_screen.dart';
 
@@ -95,7 +96,7 @@ class _CdgStakeScreenState extends State<CdgStakeScreen> {
                                   horizontal: 4, vertical: 6),
                               child: Row(
                                 children: [
-                                  Text("Stakeable Devices",
+                                  DynText("Stakeable Devices",
                                       style: GoogleFonts.inter(
                                         color: CustomColor.black,
                                         fontSize: 16,
@@ -110,7 +111,7 @@ class _CdgStakeScreenState extends State<CdgStakeScreen> {
                                           .dashboardProfileBorderColor,
                                       borderRadius: BorderRadius.circular(999),
                                     ),
-                                    child: Text(
+                                    child: DynText(
                                       "${devices.length}",
                                       style: GoogleFonts.inter(
                                         fontSize: 12,
@@ -121,7 +122,7 @@ class _CdgStakeScreenState extends State<CdgStakeScreen> {
                                     ),
                                   ),
                                   const Spacer(),
-                                  Text(
+                                  DynText(
                                     "Selected: ${_selectedCdgIds.length}",
                                     style: GoogleFonts.inter(
                                       color: CustomColor.black.withOpacity(0.7),
@@ -207,7 +208,7 @@ class _CdgStakeScreenState extends State<CdgStakeScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           DefaultBackButtonWidget(onTap: () => Navigator.pop(context)),
-          Text('${Strings.coinName} Stake',
+          DynText('${Strings.coinName} Stake',
               style: GoogleFonts.inter(
                 color: CustomColor.black,
                 fontSize: 18,
@@ -303,7 +304,7 @@ class CdgDeviceListItem extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  DynText(
                     "Serial Number",
                     style: GoogleFonts.inter(
                       color: CustomColor.black,
@@ -312,7 +313,7 @@ class CdgDeviceListItem extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 2),
-                  Text(
+                  DynText(
                     serialNumber ?? "--",
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -334,7 +335,7 @@ class CdgDeviceListItem extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: Colors.orange),
               ),
-              child: Text(
+              child: DynText(
                 status ?? "--",
                 textAlign: TextAlign.center,
                 style: GoogleFonts.inter(
