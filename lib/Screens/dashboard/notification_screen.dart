@@ -25,7 +25,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
   @override
   void initState() {
     super.initState();
-    _dashboardBloc.add(DashboarddataEvent());
+    _dashboardBloc.add(NotificationEvent());
     User.Screen = 'Notification Screen';
   }
 
@@ -36,9 +36,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
       body: BlocListener(
           bloc: _dashboardBloc,
           listener: (context, DashboardState state) async {
-            if (state.statusModel?.status == 0) {
-              CustomToast.showError(
-                  context, "Sorry!", state.statusModel!.message!);
+            if (state.notificationModel?.status == 0) {
+              CustomToast.showError(context, "Sorry!",
+                  state.notificationModel!.message!); // <-- localized
             }
           },
           child: BlocBuilder(
@@ -52,7 +52,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         appBarSection(context, state),
-                        state.dashboardModel!.notifications!.isEmpty
+                        state.notificationModel!.notifications!.isEmpty
                             ? Container(
                                 alignment: Alignment.center,
                                 padding: EdgeInsets.symmetric(vertical: 20),
@@ -78,12 +78,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             : Expanded(
                                 child: ListView.builder(
                                   itemCount: state
-                                      .dashboardModel!.notifications!.length,
+                                      .notificationModel!.notifications!.length,
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 16, vertical: 10),
                                   itemBuilder: (context, index) {
-                                    var notification = state
-                                        .dashboardModel!.notifications![index];
+                                    var notification = state.notificationModel!
+                                        .notifications![index];
 
                                     return InkWell(
                                       onTap: () {

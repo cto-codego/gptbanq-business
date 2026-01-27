@@ -32,6 +32,8 @@ class UserGetPinModel {
   int? tcCdg;
   int? hideshocloudmine;
   int? moduleinvestment;
+  int? termsAndCon;
+  String? termsAndConPdf;
 
   UserGetPinModel({
     this.status,
@@ -55,6 +57,8 @@ class UserGetPinModel {
     this.hideinvest,
     this.hideshocloudmine,
     this.moduleinvestment,
+    this.termsAndCon,
+    this.termsAndConPdf,
   });
 
   factory UserGetPinModel.fromJson(Map<String, dynamic> json) =>
@@ -80,29 +84,33 @@ class UserGetPinModel {
         tcCdg: json["tc_cdg"],
         hideshocloudmine: json["hideshocloudmine"],
         moduleinvestment: json["moduleinvestment"],
+        termsAndCon: json["termsAndCon"],
+        termsAndConPdf: json["termsAndConPdf"],
       );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "uname": uname,
-    "token": token,
-    "default_wallet": defaultWallet,
-    "symbol": symbol,
-    "hidepage": hidepage,
-    "risk": risk,
-    "is_iban": isIban,
-    "message": message,
-    "is_crypto_merchant": isCryptoMerchant,
-    "is_eu": isEu,
-    "showgc": showgc,
-    "tc_investment": tcInvestment,
-    "tc_crypto": tcCrypto,
-    "is_wallet": isWallet,
-    "is_card_eu": isCardEu,
-    "hidecdg": hidecdg,
-    "hideinvest": hideinvest,
-    "tc_cdg": tcCdg,
-    "hideshocloudmine": hideshocloudmine,
-    "moduleinvestment": moduleinvestment,
-  };
+        "status": status,
+        "uname": uname,
+        "token": token,
+        "default_wallet": defaultWallet,
+        "symbol": symbol,
+        "hidepage": hidepage,
+        "risk": risk,
+        "is_iban": isIban,
+        "message": message,
+        "is_crypto_merchant": isCryptoMerchant,
+        "is_eu": isEu,
+        "showgc": showgc,
+        "tc_investment": tcInvestment,
+        "tc_crypto": tcCrypto,
+        "is_wallet": isWallet,
+        "is_card_eu": isCardEu,
+        "hidecdg": hidecdg,
+        "hideinvest": hideinvest,
+        "tc_cdg": tcCdg,
+        "hideshocloudmine": hideshocloudmine,
+        "moduleinvestment": moduleinvestment,
+    "termsAndCon": termsAndCon,
+    "termsAndConPdf": termsAndConPdf,
+      };
 }

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:gptbanqbusiness/Models/Card_details_model.dart';
 import 'package:gptbanqbusiness/Models/Dashboard_model.dart';
@@ -7,6 +8,8 @@ import 'package:gptbanqbusiness/Models/beneficiary/swift_add_beneficiary_model.d
 import 'package:gptbanqbusiness/Models/card/card_active_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_beneficiary_list_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_block_unblock_model.dart';
+import 'package:gptbanqbusiness/Models/card/card_design_list_model.dart';
+import 'package:gptbanqbusiness/Models/card/card_design_order_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_details_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_iban_get_custom_account_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_iban_list_model.dart';
@@ -31,6 +34,7 @@ import 'package:gptbanqbusiness/Models/dashboard/deposit_dashboard_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/iban_currency_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/iban_kyc_check_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/no_response_model.dart';
+import 'package:gptbanqbusiness/Models/dashboard/notification_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/swift_deposit_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/terms_pdf_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/transaction_list_model.dart';
@@ -57,7 +61,47 @@ import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 
+
 class DashboardRespotary {
+  Future getTermsAndConditionsApi() async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+      String ibanId = await UserDataManager().getDashboardIban();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "type": "iban",
+        "device_type": Platform.isAndroid ? "android" : "ios"
+      };
+
+      debugPrint("allWallet bodyData");
+      debugPrint(bodyData.toString());
+
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.termsAndCon);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return StatusModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
   Future getdashboard() async {
     try {
       String userId = await UserDataManager().getUserId();
@@ -95,6 +139,8 @@ class DashboardRespotary {
       throw (e);
     }
   }
+
+
 
   Future<StatusModel> approveBrowserLogin(
       {String? uniqueId, int? loginStatus}) async {
@@ -2948,4 +2994,116 @@ class DashboardRespotary {
       throw (e);
     }
   }
+
+
+  Future getNotification() async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+      };
+
+      debugPrint("allWallet bodyData");
+      debugPrint(bodyData.toString());
+
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.notificationApi);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return NotificationModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
+
+  Future getCardDesignList() async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+      };
+
+      debugPrint("allWallet bodyData");
+      debugPrint(bodyData.toString());
+
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cardDesignListApi);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return CardDesignListModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
+  Future getCardDesignOrder({required String cardDesignOrderId}) async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "card_design_id": cardDesignOrderId,
+      };
+
+      debugPrint("allWallet bodyData");
+      debugPrint(bodyData.toString());
+
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cardDesignOrderApi);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return CardDesignOrderModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
 }

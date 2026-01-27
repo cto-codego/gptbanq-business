@@ -103,6 +103,33 @@ class _CardScreenState extends State<CardScreen> {
                     //
                     // }
                   }
+                  if (state.cardDesignListModel?.status == 1) {
+                    final designs =
+                        state.cardDesignListModel!.cardDesignList ?? [];
+
+                    if (designs.isNotEmpty) {
+                      showModalBottomSheet(
+                        useSafeArea: true,
+                        context: context,
+                        elevation: 5,
+                        builder: (context) {
+                          return const CardDesignSelectBottomSheet();
+                        },
+                      );
+                    } else {
+                      showModalBottomSheet(
+                        useSafeArea: true,
+                        context: context,
+                        elevation: 5,
+                        builder: (context) {
+                          return const BottomSheetContent();
+                        },
+                      );
+                    }
+                  } else if (state.cardDesignListModel?.status == 0) {
+                    CustomToast.showError(
+                        context, "Sorry!", state.cardDesignListModel!.message!);
+                  }
                 },
                 child: BlocBuilder(
                     bloc: _cardListBloc,
@@ -264,14 +291,8 @@ class _CardScreenState extends State<CardScreen> {
                                       } else {
                                         return GestureDetector(
                                           onTap: () {
-                                            showModalBottomSheet(
-                                              useSafeArea: true,
-                                              context: context,
-                                              elevation: 5,
-                                              builder: (context) {
-                                                return const BottomSheetContent();
-                                              },
-                                            );
+                                            _cardListBloc
+                                                .add(CardDesignListEvent());
                                           },
                                           child: Container(
                                               alignment: Alignment.center,
@@ -463,6 +484,253 @@ class DottedBorderPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(CustomPainter oldDelegate) => false;
+}
+
+class CardDesignSelectBottomSheet extends StatefulWidget {
+  const CardDesignSelectBottomSheet({super.key});
+
+  @override
+  State<CardDesignSelectBottomSheet> createState() =>
+      _CardDesignSelectBottomSheetState();
+}
+
+class _CardDesignSelectBottomSheetState
+    extends State<CardDesignSelectBottomSheet> {
+  final DashboardBloc _cardBloc = DashboardBloc();
+  String? selectedDesignId;
+
+  @override
+  void initState() {
+    super.initState();
+    _cardBloc.add(CardDesignListEvent());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener(
+      bloc: _cardBloc,
+      listener: (context, DashboardState state) {
+        if (state.cardDesignOrderModel?.status == 1) {
+          Navigator.pop(context);
+
+          showModalBottomSheet(
+            useSafeArea: true,
+            context: context,
+            elevation: 5,
+            builder: (context) {
+              return const BottomSheetContent();
+            },
+          );
+        } else if (state.cardDesignOrderModel?.status == 0) {
+          Navigator.pop(context);
+
+          CustomToast.showError(
+            context,
+            "Sorry!",
+            state.cardDesignOrderModel!.message!,
+          );
+        }
+      },
+      child: BlocBuilder(
+        bloc: _cardBloc,
+        builder: (context, DashboardState state) {
+          final designs = state.cardDesignListModel!.cardDesignList ?? [];
+
+          return Material(
+            color: CustomColor.whiteColor,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height * 0.55,
+              child: ProgressHUD(
+                inAsyncCall: state.isloading,
+                child: Column(
+                  children: [
+                    const SizedBox(height: 10),
+                    Center(
+                      child: Container(
+                        width: 44,
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: CustomColor.black.withOpacity(0.12),
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+
+                    /// Header
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          GestureDetector(
+                            onTap: () => Navigator.pop(context),
+                            child: CustomImageWidget(
+                              imagePath: StaticAssets.closeBlack,
+                              imageType: 'svg',
+                              height: 20,
+                            ),
+                          ),
+                          Text(
+                            "Choose Card Design",
+                            style: GoogleFonts.inter(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                              color: CustomColor.black,
+                            ),
+                          ),
+                          const SizedBox(width: 20),
+                        ],
+                      ),
+                    ),
+
+                    /// Grid
+                    Expanded(
+                      child: GridView.builder(
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                        itemCount: designs.length,
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                          childAspectRatio: 1.6,
+                        ),
+                        itemBuilder: (context, index) {
+                          final item = designs[index];
+                          final isSelected = selectedDesignId == item.id;
+
+                          return GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                selectedDesignId = item.id;
+                              });
+                            },
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 180),
+                              curve: Curves.easeOut,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(14),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: CustomColor.black.withOpacity(0.08),
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 6),
+                                  ),
+                                ],
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(14),
+                                child: Stack(
+                                  children: [
+                                    /// Card image
+                                    Positioned.fill(
+                                      child: Image.network(
+                                        item.image!,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) {
+                                          return Container(
+                                            color: CustomColor
+                                                .selectContainerColor,
+                                            alignment: Alignment.center,
+                                            child: Icon(
+                                              Icons.credit_card,
+                                              size: 34,
+                                              color: CustomColor.black
+                                                  .withOpacity(0.3),
+                                            ),
+                                          );
+                                        },
+                                        loadingBuilder:
+                                            (context, child, progress) {
+                                          if (progress == null) return child;
+                                          return Container(
+                                            color: CustomColor
+                                                .selectContainerColor,
+                                            alignment: Alignment.center,
+                                            child:
+                                                const MainLogoWidget(width: 34),
+                                          );
+                                        },
+                                      ),
+                                    ),
+
+                                    /// Green border when selected
+                                    Positioned.fill(
+                                      child: AnimatedContainer(
+                                        duration:
+                                            const Duration(milliseconds: 180),
+                                        decoration: BoxDecoration(
+                                          borderRadius:
+                                              BorderRadius.circular(14),
+                                          border: Border.all(
+                                            color: isSelected
+                                                ? Colors.green
+                                                : Colors.transparent,
+                                            width: 2,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+
+                                    /// Green tick
+                                    Positioned(
+                                      top: 10,
+                                      right: 10,
+                                      child: AnimatedScale(
+                                        duration:
+                                            const Duration(milliseconds: 150),
+                                        scale: isSelected ? 1 : 0,
+                                        child: Container(
+                                          padding: const EdgeInsets.all(6),
+                                          decoration: const BoxDecoration(
+                                            color: Colors.green,
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: const Icon(
+                                            Icons.check,
+                                            size: 14,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+
+                    /// Continue
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: PrimaryButtonWidget(
+                        onPressed: selectedDesignId == null
+                            ? null
+                            : () {
+                                _cardBloc.add(
+                                  CardDesignOrderEvent(
+                                    cardDesignOrderId: selectedDesignId!,
+                                  ),
+                                );
+                              },
+                        buttonText: "Continue",
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
 }
 
 class BottomSheetContent extends StatefulWidget {
@@ -1532,14 +1800,14 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
   }
 }
 
-class TrxConfirmationSreen extends StatefulWidget {
-  const TrxConfirmationSreen({super.key});
+class TrxConfirmationScreen extends StatefulWidget {
+  const TrxConfirmationScreen({super.key});
 
   @override
-  State<TrxConfirmationSreen> createState() => _TrxConfirmationSreenState();
+  State<TrxConfirmationScreen> createState() => _TrxConfirmationScreenState();
 }
 
-class _TrxConfirmationSreenState extends State<TrxConfirmationSreen> {
+class _TrxConfirmationScreenState extends State<TrxConfirmationScreen> {
   final DashboardBloc _trxBloc = DashboardBloc();
 
   @override

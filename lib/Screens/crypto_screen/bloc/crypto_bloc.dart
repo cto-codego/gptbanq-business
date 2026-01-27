@@ -50,12 +50,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is RefreshGetcoinsEvent) {
@@ -70,12 +70,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is GetcoinDetailsEvent) {
@@ -91,12 +91,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is UpdateGetcoinDetailsEvent) {
@@ -112,12 +112,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is GetnetworkEvent) {
@@ -133,12 +133,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is GenerateaddressEvent) {
@@ -154,12 +154,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is GenerateQrcodeNetworksEvent) {
@@ -175,12 +175,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ConvercoinEvent) {
@@ -199,12 +199,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is SendCoinEvent) {
@@ -225,12 +225,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ConfirmConvertevent) {
@@ -250,12 +250,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is MovetoIbanEvent) {
@@ -271,12 +271,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is MoveEurotocryptoEvent) {
@@ -293,12 +293,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ApproveEurotoCryptoEvent) {
@@ -315,12 +315,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ApproveEurotoIbanEvent) {
@@ -337,12 +337,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ApproveTransactionEvent) {
@@ -358,12 +358,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ApproveMoveWalletsEvent) {
@@ -379,12 +379,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is StakeRequestEvent) {
@@ -405,12 +405,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is StakeOverviewEvent) {
@@ -430,12 +430,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is StakeProfitLogEvent) {
@@ -455,12 +455,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is StakeStopEvent) {
@@ -480,12 +480,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is StakeFeeEvent) {
@@ -506,12 +506,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is StakeOrderEvent) {
@@ -531,12 +531,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is StakeConfirmEvent) {
@@ -557,12 +557,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is getibanlistEvent) {
@@ -580,11 +580,11 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is StakePeriodEvent) {
@@ -604,12 +604,12 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is SwiftTermsEvent) {
@@ -625,11 +625,11 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is IbanGetCustomAccountEvent) {
@@ -646,11 +646,11 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     }

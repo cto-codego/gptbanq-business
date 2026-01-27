@@ -44,7 +44,7 @@ class CryptoRespo {
       };
 
       debugPrint("set bodyData".toString());
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -58,11 +58,11 @@ class CryptoRespo {
       // await fetchSidebarMenuData();
       return dashboardModel;
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -81,7 +81,7 @@ class CryptoRespo {
         "token": token,
         "symbol": symbol
       };
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
 
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
@@ -94,11 +94,11 @@ class CryptoRespo {
 
       return statusModel;
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -118,7 +118,7 @@ class CryptoRespo {
         "symbol": symbol,
       };
 
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
 
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
@@ -131,11 +131,11 @@ class CryptoRespo {
 
       return statusModel;
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -176,11 +176,11 @@ class CryptoRespo {
 
       return statusModel;
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -242,7 +242,7 @@ class CryptoRespo {
       };
 
       debugPrint("approveBrowserLogin bodyData");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -252,11 +252,11 @@ class CryptoRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return IbanDepositEurToCryptoCancelModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -279,7 +279,7 @@ class CryptoRespo {
       };
 
       debugPrint("approveBrowserLogin bodyData");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -289,11 +289,11 @@ class CryptoRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -316,7 +316,7 @@ class CryptoRespo {
       };
 
       debugPrint("ApproveVirtualCarLoadEvent bodyData");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -326,11 +326,11 @@ class CryptoRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -353,7 +353,7 @@ class CryptoRespo {
       };
 
       debugPrint("approveBrowserLogin bodyData");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -363,11 +363,11 @@ class CryptoRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return IbanDepositEurToCryptoCancelModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -448,7 +448,7 @@ class CryptoRespo {
         "symbol": symbol,
       };
 
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
 
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
@@ -461,11 +461,11 @@ class CryptoRespo {
 
       return statusModel;
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -489,7 +489,7 @@ class CryptoRespo {
         "amount": amount
       };
 
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
 
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
@@ -522,7 +522,7 @@ class CryptoRespo {
       };
 
       debugPrint("set bodyData");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -541,11 +541,11 @@ class CryptoRespo {
       // await fetchSidebarMenuData();
       // return dashboardModel;
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -566,7 +566,7 @@ class CryptoRespo {
       };
 
       debugPrint("set bodyData");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -585,11 +585,11 @@ class CryptoRespo {
         return StakeOverviewModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -610,7 +610,7 @@ class CryptoRespo {
       };
 
       debugPrint("set bodyData");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -629,11 +629,11 @@ class CryptoRespo {
         return StakeProfitLogModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -654,7 +654,7 @@ class CryptoRespo {
       };
 
       debugPrint("set bodyData");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -673,11 +673,11 @@ class CryptoRespo {
         return StakeStopModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -698,7 +698,7 @@ class CryptoRespo {
       };
 
       debugPrint("set bodyData");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -714,11 +714,11 @@ class CryptoRespo {
         return StakeFeeBalanceModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -740,7 +740,7 @@ class CryptoRespo {
       };
 
       debugPrint("set bodyData");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -759,11 +759,11 @@ class CryptoRespo {
         return StakeOrderModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -784,7 +784,7 @@ class CryptoRespo {
       };
 
       debugPrint("set bodyData");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -804,11 +804,11 @@ class CryptoRespo {
         return StakeConfirmModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -828,7 +828,7 @@ class CryptoRespo {
       };
 
       debugPrint("allWallet bodyData");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -839,10 +839,10 @@ class CryptoRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return IbanlistModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow;
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow;
     }
   }
@@ -866,7 +866,7 @@ class CryptoRespo {
       };
 
       debugPrint("set bodyData");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -877,11 +877,11 @@ class CryptoRespo {
 
       return NewStakeRequestModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -903,7 +903,7 @@ class CryptoRespo {
       };
 
       debugPrint("set bodyData");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -918,11 +918,11 @@ class CryptoRespo {
         return StakeCustomPeriodModel.fromJson(jsonResponse);
       }
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -943,7 +943,7 @@ class CryptoRespo {
         "device_type": deviceType,
       };
 
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -954,10 +954,10 @@ class CryptoRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow;
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow;
     }
   }
@@ -977,7 +977,7 @@ class CryptoRespo {
         "coin": symbol,
       };
 
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -988,10 +988,10 @@ class CryptoRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return IbanGetCustomAccountsModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow;
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow;
     }
   }

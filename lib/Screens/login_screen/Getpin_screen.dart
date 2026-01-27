@@ -30,6 +30,7 @@ import '../../utils/strings.dart';
 import '../../widgets/success/success_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
 import '../dashboard/bloc/dashboard_bloc.dart';
+import '../dashboard/terms_and_con_screen.dart';
 
 class GetpinScreen extends StatefulWidget {
   const GetpinScreen({super.key});
@@ -93,7 +94,7 @@ class _GetpinScreenState extends State<GetpinScreen> {
 
     if (canCheckBiometrics) {
       List<BiometricType> availableBiometricTypes =
-      await _localAuthentication.getAvailableBiometrics();
+          await _localAuthentication.getAvailableBiometrics();
 
       if (Platform.isIOS) {
         debugPrint("ABABA **************** iOS");
@@ -194,7 +195,7 @@ class _GetpinScreenState extends State<GetpinScreen> {
     String fingerprint;
     try {
       fingerprint = await _seonSdkFlutterPlugin
-          .getFingerprint("${Strings.appName}-$seonSessionId") ??
+              .getFingerprint("${Strings.appName}-$seonSessionId") ??
           'Error getting fingerprint';
     } catch (e) {
       fingerprint = 'Failed to get fingerprint $e';
@@ -238,19 +239,32 @@ class _GetpinScreenState extends State<GetpinScreen> {
                 User.hideinvest = state.userGetPinModel!.hideinvest!;
                 User.tcCdg = state.userGetPinModel!.tcCdg!;
                 User.hideshocloudmine =
-                state.userGetPinModel!.hideshocloudmine!;
+                    state.userGetPinModel!.hideshocloudmine!;
                 User.moduleinvestment =
-                state.userGetPinModel!.moduleinvestment!;
-                var username =  state.userGetPinModel!.uname!;
+                    state.userGetPinModel!.moduleinvestment!;
+                User.termsAndCon = state.userGetPinModel!.termsAndCon!;
+                String termsAndConPdf = state.userGetPinModel!.termsAndConPdf!;
+                var username = state.userGetPinModel!.uname!;
                 UserDataManager().setUserNameSave(username);
+                UserDataManager().setTermsAndConSave(termsAndConPdf);
 
                 debugPrint(
                     "------------------------------------testing ap-------------------");
                 // debugPrint(_userstates.user.toString());
                 debugPrint(
                     "------------------------------------testing ap-------------------");
-                Navigator.pushNamedAndRemoveUntil(
-                    context, 'dashboard', (route) => false);
+
+                if (User.termsAndCon == 1) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => TermsAndConScreen(pdfUrl: termsAndConPdf),
+                    ),
+                  );
+                } else {
+                  Navigator.pushNamedAndRemoveUntil(
+                      context, 'dashboard', (route) => false);
+                }
               } else if (state.userGetPinModel?.status == 0) {
                 // UserDataManager().saveToken(state.userGetPinModel!.token!);
                 CustomToast.showError(
@@ -271,7 +285,7 @@ class _GetpinScreenState extends State<GetpinScreen> {
                         },
                       ),
                     ),
-                        (route) => false);
+                    (route) => false);
               } else if (state.userGetPinModel?.status == 20) {
                 //for id proof
                 User.updateDocStatus = state.userGetPinModel!.status!;
@@ -302,7 +316,7 @@ class _GetpinScreenState extends State<GetpinScreen> {
                         width: double.maxFinite,
                         height: double.maxFinite,
                         padding:
-                        const EdgeInsets.only(left: 25, right: 25, top: 40),
+                            const EdgeInsets.only(left: 25, right: 25, top: 40),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -328,11 +342,11 @@ class _GetpinScreenState extends State<GetpinScreen> {
                                   onCompleted: (v) async {
                                     debugPrint("Completed");
                                     PackageInfo packageInfo =
-                                    await PackageInfo.fromPlatform();
+                                        await PackageInfo.fromPlatform();
 
                                     String orderConfirm =
-                                    await UserDataManager()
-                                        .getGiftCardOrderConfirm();
+                                        await UserDataManager()
+                                            .getGiftCardOrderConfirm();
 
                                     UserDataManager()
                                         .cardNumberShowSave("true");
@@ -340,8 +354,8 @@ class _GetpinScreenState extends State<GetpinScreen> {
                                     if (orderConfirm == "Yes") {
                                       debugPrint("order Confirmed");
                                       final DashboardBloc
-                                      buyGiftCardConfirmDetails =
-                                      DashboardBloc();
+                                          buyGiftCardConfirmDetails =
+                                          DashboardBloc();
 
                                       buyGiftCardConfirmDetails
                                           .add(GiftCardGetOrderConfirmEvent());
@@ -358,7 +372,7 @@ class _GetpinScreenState extends State<GetpinScreen> {
                                   validator: (value) {
                                     return Validator.validateValues(
                                         value:
-                                        value!); // Replace with your validation logic
+                                            value!); // Replace with your validation logic
                                   },
                                 )),
                             const SizedBox(
@@ -366,46 +380,46 @@ class _GetpinScreenState extends State<GetpinScreen> {
                             ),
                             Application.isBiometricsSupported
                                 ? InkWell(
-                              onTap: () {
-                                Application.isBioMetric == '1'
-                                    ? getIsUsingBiometricAuth()
-                                    : UserDataManager()
-                                    .getPin()
-                                    .then((pin) => Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        TouchidScreen(
-                                          userPin: pin,
-                                        ),
-                                  ),
-                                ));
-                              },
-                              child: Container(
-                                alignment: Alignment.center,
-                                child: SvgPicture.asset(
-                                  StaticAssets.fingerprint,
-                                  width: 100,
-                                  height: 100,
-                                ),
-                              ),
-                            )
+                                    onTap: () {
+                                      Application.isBioMetric == '1'
+                                          ? getIsUsingBiometricAuth()
+                                          : UserDataManager()
+                                              .getPin()
+                                              .then((pin) => Navigator.push(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          TouchidScreen(
+                                                        userPin: pin,
+                                                      ),
+                                                    ),
+                                                  ));
+                                    },
+                                    child: Container(
+                                      alignment: Alignment.center,
+                                      child: SvgPicture.asset(
+                                        StaticAssets.fingerprint,
+                                        width: 100,
+                                        height: 100,
+                                      ),
+                                    ),
+                                  )
                                 : Container(),
                             const SizedBox(
                               height: 24,
                             ),
                             Application.isBiometricsSupported
                                 ? Container(
-                              alignment: Alignment.center,
-                              padding:
-                              EdgeInsets.symmetric(horizontal: 30),
-                              child: Text(
-                                Strings.setOtpSubTitle,
-                                textAlign: TextAlign.center,
-                                style:
-                                CustomStyle.setPinSubTitleTextStyle,
-                              ),
-                            )
+                                    alignment: Alignment.center,
+                                    padding:
+                                        EdgeInsets.symmetric(horizontal: 30),
+                                    child: Text(
+                                      Strings.setOtpSubTitle,
+                                      textAlign: TextAlign.center,
+                                      style:
+                                          CustomStyle.setPinSubTitleTextStyle,
+                                    ),
+                                  )
                                 : Container()
                           ],
                         ),

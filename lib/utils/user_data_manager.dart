@@ -57,7 +57,7 @@ class UserDataManager {
 
   Future<String> getToken() async {
     String? token =
-    await SecureSt().getInstance().read(key: ConstantStrings.USER_ID_TOKEN);
+        await SecureSt().getInstance().read(key: ConstantStrings.USER_ID_TOKEN);
     return token!;
   }
 
@@ -77,7 +77,7 @@ class UserDataManager {
 
   Future<String> getPin() async {
     String? pin =
-    await SecureSt().getInstance().read(key: ConstantStrings.PINK_KEY);
+        await SecureSt().getInstance().read(key: ConstantStrings.PINK_KEY);
     return pin!;
   }
 
@@ -88,8 +88,8 @@ class UserDataManager {
 
   Future<String> getIsUsingBiometricAuth() async {
     String usingBiometricAuth = await SecureSt()
-        .getInstance()
-        .read(key: ConstantStrings.USING_BIOMETRIC_AUTH) ??
+            .getInstance()
+            .read(key: ConstantStrings.USING_BIOMETRIC_AUTH) ??
         '';
     return usingBiometricAuth;
   }
@@ -841,6 +841,16 @@ class UserDataManager {
     String username =
         await SecureSt().getInstance().read(key: 'username') ?? '';
     return username;
+  }
+
+  void setTermsAndConSave(String termsAndCon) async {
+    SecureSt().getInstance().write(key: 'termsAndCon', value: termsAndCon);
+  }
+
+  Future<String> getTermsAndConData() async {
+    String termsAndCon =
+        await SecureSt().getInstance().read(key: 'termsAndCon') ?? '';
+    return termsAndCon;
   }
 
 

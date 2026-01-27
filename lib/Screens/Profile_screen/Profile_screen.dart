@@ -81,6 +81,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         _buildHeader(),
                         _buildProfileCard(context, profileModel),
                         _buildMyAddressSection(context, profileModel),
+                        _buildTransactionLimitCard(
+                          maxPerTrx: profileModel.maxPerTrx,
+                          maxPerDay: profileModel.maxPerDay,
+                        ),
                         if (profileModel.sof?.sourceOfWealth == 1)
                           _buildSofCard(profileModel.sof!.label!,
                               profileModel.sof!.sourceOfWealthMsg!, 'Step4'),
@@ -295,6 +299,84 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
+  Widget _buildTransactionLimitCard({
+    required String? maxPerTrx,
+    required String? maxPerDay,
+  }) {
+    final perTrx = (maxPerTrx?.isNotEmpty ?? false) ? maxPerTrx! : '0';
+    final perDay = (maxPerDay?.isNotEmpty ?? false) ? maxPerDay! : '0';
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      decoration: BoxDecoration(
+        color: CustomColor.whiteColor,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x0D000000),
+            offset: Offset(0, 2),
+            blurRadius: 4,
+            spreadRadius: -2,
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Transaction Limits',
+            style: GoogleFonts.inter(
+              color: CustomColor.black,
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 12),
+          _buildLimitRow(
+            title: 'Max per transaction',
+            value: '€ $perTrx',
+          ),
+          const SizedBox(height: 8),
+          _buildLimitRow(
+            title: 'Max per day',
+            value: '€ $perDay',
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLimitRow({
+    required String title,
+    required String value,
+  }) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          child: Text(
+            title,
+            style: GoogleFonts.inter(
+              color: CustomColor.black.withValues(alpha: 0.7),
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Text(
+          value,
+          style: GoogleFonts.inter(
+            color: CustomColor.black,
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildMyAddressSection(
       BuildContext context, ProfileModel profileModel) {
     return Column(
@@ -497,8 +579,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
         ),
-        Container
-          (
+        Container(
           width: MediaQuery.of(context).size.width,
           margin: const EdgeInsets.only(bottom: 16),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),

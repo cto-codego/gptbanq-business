@@ -5,6 +5,8 @@ import 'package:gptbanqbusiness/Models/card/add_card_beneficiary_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_active_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_beneficiary_list_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_block_unblock_model.dart';
+import 'package:gptbanqbusiness/Models/card/card_design_list_model.dart';
+import 'package:gptbanqbusiness/Models/card/card_design_order_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_details_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_iban_get_custom_account_model.dart';
 import 'package:gptbanqbusiness/Models/card/card_iban_list_model.dart';
@@ -30,6 +32,7 @@ import 'package:gptbanqbusiness/Models/dashboard/deposit_dashboard_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/iban_currency_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/iban_kyc_check_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/no_response_model.dart';
+import 'package:gptbanqbusiness/Models/dashboard/notification_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/swift_deposit_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/terms_pdf_model.dart';
 import 'package:gptbanqbusiness/Models/dashboard/transaction_list_model.dart';
@@ -1741,6 +1744,101 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
           emit(state.update(
             isloading: false,
             noResponseModel: dataModel,
+          ));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        // ignore: use_rethrow_when_possible
+        throw (e);
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is TermsAndConditionEvent) {
+      emit(state.update(isloading: false));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic dataModel =
+              await _dashboardRespotary.getTermsAndConditionsApi();
+
+          emit(state.update(
+            isloading: false,
+            statusModel: dataModel,
+          ));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        // ignore: use_rethrow_when_possible
+        throw (e);
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is NotificationEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic dataModel = await _dashboardRespotary.getNotification();
+
+          emit(state.update(
+            isloading: false,
+            notificationModel: dataModel,
+          ));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        // ignore: use_rethrow_when_possible
+        throw (e);
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CardDesignListEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic dataModel = await _dashboardRespotary.getCardDesignList();
+
+          emit(state.update(
+            isloading: false,
+            cardDesignListModel: dataModel,
+          ));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        // ignore: use_rethrow_when_possible
+        throw (e);
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CardDesignOrderEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic dataModel = await _dashboardRespotary.getCardDesignOrder(
+            cardDesignOrderId: event.cardDesignOrderId,
+          );
+
+          emit(state.update(
+            isloading: false,
+            cardDesignOrderModel: dataModel,
           ));
         } else {
           emit(state.update(isloading: false));

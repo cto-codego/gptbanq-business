@@ -3,6 +3,8 @@ part of 'dashboard_bloc.dart';
 @immutable
 class DashboardEvent {}
 
+class TermsAndConditionEvent extends DashboardEvent {}
+
 class DashboarddataEvent extends DashboardEvent {}
 
 class opendialog extends DashboardEvent {
@@ -349,3 +351,18 @@ class UpdateNotificationEvent extends DashboardEvent {
 
   UpdateNotificationEvent({required this.notificationId});
 }
+
+class NotificationEvent extends DashboardEvent {
+  NotificationEvent();
+}
+
+class CardDesignListEvent extends DashboardEvent {
+  CardDesignListEvent();
+}
+
+class CardDesignOrderEvent extends DashboardEvent {
+  String cardDesignOrderId;
+
+  CardDesignOrderEvent({required this.cardDesignOrderId});
+}
+

@@ -306,7 +306,8 @@ class _WithdrawEuroState extends State<WithdrawEuro> {
                                 ? () {
                                     active = false;
                                     if (_formKey.currentState!.validate()) {
-                                      showModalBottomSheet(useSafeArea: true,
+                                      showModalBottomSheet(
+                          useSafeArea: true,
                                           context: context,
                                           isDismissible: true,
                                           enableDrag: true,

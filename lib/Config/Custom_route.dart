@@ -7,7 +7,6 @@ import 'package:gptbanqbusiness/Screens/investment/investment_screen.dart';
 
 import '../Screens/dashboard/dashboard_screen.dart';
 import '../Screens/dashboard/create_iban_screen.dart';
-import '../Screens/dashboard/iban_kyc_screen.dart';
 import '../Screens/dashboard/transaction_screen.dart';
 import '../Screens/Pos_Screen/crypto_gateway/merchant_store_screen.dart';
 import '../Screens/Pos_Screen/crypto_gateway/pos_dashboard_screen.dart';
@@ -439,6 +438,7 @@ Route generatroutecustomRoute(
         duration: const Duration(milliseconds: 300),
         reverseDuration: const Duration(milliseconds: 200),
       );
+
     // case 'ibanKycScreen':
     //   return PageTransition(
     //     child: const IbanKycScreen(),

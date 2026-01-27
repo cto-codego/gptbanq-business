@@ -210,7 +210,7 @@ class NetworkManager {
           data: data,
           statusCode: resp?.statusCode ?? 0,
           requestOptions:
-          resp?.requestOptions ?? RequestOptions(path: requestURL),
+              resp?.requestOptions ?? RequestOptions(path: requestURL),
         );
 
         final code = fallback.statusCode ?? 0;
@@ -297,9 +297,9 @@ class NetworkManager {
     if (data is Map) {
       final status = data['status'];
       final message =
-      (data['message'] ?? data['text'] ?? 'Your session has expired.')
-          .toString()
-          .trim();
+          (data['message'] ?? data['text'] ?? 'Your session has expired.')
+              .toString()
+              .trim();
 
       if (status == 450) {
         _reloadFromSplash(message: message);

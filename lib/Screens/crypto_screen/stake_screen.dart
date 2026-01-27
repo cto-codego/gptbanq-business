@@ -1,7 +1,7 @@
+
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/stake_confirm_screen.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
-import 'package:gptbanqbusiness/widgets/buttons/default_back_button_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:page_transition/page_transition.dart';
@@ -21,6 +21,8 @@ class StakingScreen extends StatefulWidget {
 class _StakingScreenState extends State<StakingScreen> {
   final CryptoBloc _cryptoBloc = CryptoBloc();
   final TextEditingController _amountController = TextEditingController();
+
+
 
   @override
   void initState() {
@@ -93,8 +95,15 @@ class _StakingScreenState extends State<StakingScreen> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                DefaultBackButtonWidget(
-                                    onTap: () => Navigator.pop(context)),
+                                InkWell(
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                  },
+                                  child: SizedBox(
+                                      width: 30,
+                                      child:
+                                          Image.asset('images/backarrow.png')),
+                                ),
                                 const Text(
                                   "Staking",
                                   style: TextStyle(
@@ -380,6 +389,7 @@ class _StakingScreenState extends State<StakingScreen> {
                   ),
                 );
               })),
+      // bottomNavigationBar: CustomBottomBar(index: 1),
     );
   }
 }

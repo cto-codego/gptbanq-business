@@ -355,7 +355,8 @@ class _CoinDetailsState extends State<EuroScreen> {
                                               int index) {
                                             return InkWell(
                                               onTap: () {
-                                                showModalBottomSheet(useSafeArea: true,
+                                                showModalBottomSheet(
+                          useSafeArea: true,
                                                     context: context,
                                                     isDismissible: true,
                                                     enableDrag: true,

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../utils/input_fields/custom_color.dart';
-import '../../widgets/buttons/custom_floating_action_button.dart';
 import '../../widgets/toast/custom_toast.dart';
 
 // ignore: must_be_immutable
@@ -287,9 +286,7 @@ class _StakeConfirmScreenState extends State<StakeConfirmScreen> {
                   ),
                 );
               })),
-        floatingActionButtonLocation:
-        FloatingActionButtonLocation.centerFloat,
-        floatingActionButton: CustomFloatingActionButton()
+      // bottomNavigationBar: CustomBottomBar(index: 1),
     );
   }
 }
