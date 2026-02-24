@@ -9,8 +9,7 @@ plugins {
 def localProperties = new Properties()
 def localPropertiesFile = rootProject.file('local.properties')
 if (localPropertiesFile.exists()) {
-    localPropertiesFile.withReader('UTF-8') { reader ->
-        localProperties.load(reader)
+    localPropertiesFile.withReader('UTF-8') { reader -> localProperties.load(reader)
     }
 }
 
@@ -88,8 +87,7 @@ flutter {
 }
 
 dependencies {
-    implementation 'com.google.firebase:firebase-messaging:20.1.0'
-    implementation 'com.android.support:appcompat-v7:22.2.0'
     implementation platform("com.google.firebase:firebase-bom:32.7.3")
     implementation "com.google.firebase:firebase-analytics"
+    implementation "com.google.firebase:firebase-messaging"
 }

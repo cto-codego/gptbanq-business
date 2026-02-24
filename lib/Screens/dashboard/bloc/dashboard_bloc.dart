@@ -1827,32 +1827,33 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
         debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
-    } else if (event is CardDesignOrderEvent) {
-      emit(state.update(isloading: true));
-
-      try {
-        if (ConnectivityManager.isNetworkAvailable) {
-          dynamic dataModel = await _dashboardRespotary.getCardDesignOrder(
-            cardDesignOrderId: event.cardDesignOrderId,
-          );
-
-          emit(state.update(
-            isloading: false,
-            cardDesignOrderModel: dataModel,
-          ));
-        } else {
-          emit(state.update(isloading: false));
-        }
-      } on ApiException catch (e) {
-        debugPrint(e.toString());
-        emit(state.update(isloading: false));
-        // ignore: use_rethrow_when_possible
-        throw (e);
-      } catch (e) {
-        debugPrint(e.toString());
-        emit(state.update(isloading: false));
-      }
     }
+    // else if (event is CardDesignOrderEvent) {
+    //   emit(state.update(isloading: true));
+    //
+    //   try {
+    //     if (ConnectivityManager.isNetworkAvailable) {
+    //       dynamic dataModel = await _dashboardRespotary.getCardDesignOrder(
+    //         cardDesignOrderId: event.cardDesignOrderId,
+    //       );
+    //
+    //       emit(state.update(
+    //         isloading: false,
+    //         cardDesignOrderModel: dataModel,
+    //       ));
+    //     } else {
+    //       emit(state.update(isloading: false));
+    //     }
+    //   } on ApiException catch (e) {
+    //     debugPrint(e.toString());
+    //     emit(state.update(isloading: false));
+    //     // ignore: use_rethrow_when_possible
+    //     throw (e);
+    //   } catch (e) {
+    //     debugPrint(e.toString());
+    //     emit(state.update(isloading: false));
+    //   }
+    // }
 
     if (event is opendialog) {
       if (event.open == false) {

@@ -362,6 +362,7 @@ class AppConfig {
   static const String userSignupEmailVerification = 'sdkkyc_verifyemail';
   static const String refreshSumSubToken = 'sdkkyc_sumsubRefreshToken';
   static const String userLoginAccount = 'iban_appsignin';
+
   // static const String userLoginVerify = 'iban_verifyaccount';
   static const String userLoginVerify = 'iban_verifylogin';
 
@@ -469,8 +470,8 @@ class AppConfig {
   static const String userCurrentLocation = 'sendLocation';
 
   //notification
-  static const String updateNotificationStatus = 'iban_updateNotificationStatus';
-
+  static const String updateNotificationStatus =
+      'iban_updateNotificationStatus';
 
   //terms and con
   static const String termsAndCon = 'iban_updatetc';
@@ -480,8 +481,16 @@ class AppConfig {
 
   //card design list
   static const String cardDesignListApi = 'trcard_cardDesign';
-  static const String cardDesignOrderApi = 'trcard_orderCard';
+  // static const String cardDesignOrderApi = 'trcard_orderCard';
 
-
+  //ticket section
+  static const String userGetTicketTokenApi = 'iban_getTicketAuthtoken';
+  static const String getUserMetaDataApi = 'iban_getMetadata';
+  static const String ticketCategoriesApi = 'tickets/categories';
+  static const String createTicketApi = 'tickets';
+  static const String ticketListApi = 'tickets/my';
+  static const String ticketDetailsApi = 'tickets';
+  static const String ticketMessageList = 'tickets';
+  static const String ticketSendMessageApi = "tickets";
 
 }

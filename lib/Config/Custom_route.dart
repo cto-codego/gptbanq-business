@@ -4,6 +4,8 @@ import 'package:gptbanqbusiness/Screens/Profile_screen/change_password_screen.da
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/kyc/address_proof/address_proof_screen.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/kyc/face_verify/face_proof_screen.dart';
 import 'package:gptbanqbusiness/Screens/investment/investment_screen.dart';
+import 'package:gptbanqbusiness/Screens/support_ticket/user_ticket/open_ticket_list_screen.dart';
+import 'package:gptbanqbusiness/Screens/support_ticket/user_ticket/user_ticket_check_screen.dart';
 
 import '../Screens/dashboard/dashboard_screen.dart';
 import '../Screens/dashboard/create_iban_screen.dart';
@@ -685,6 +687,22 @@ Route generatroutecustomRoute(
       return PageTransition(
         child: const UpdateAppScreen(),
         type: PageTransitionType.fade,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+    case 'openTicketListScreen':
+      return PageTransition(
+        child: OpenTicketListScreen(),
+        type: PageTransitionType.rightToLeft,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+    case 'userTicketCheckScreen':
+      return PageTransition(
+        child: UserTicketCheckScreen(),
+        type: PageTransitionType.rightToLeft,
         alignment: Alignment.center,
         duration: const Duration(milliseconds: 300),
         reverseDuration: const Duration(milliseconds: 200),

@@ -1358,6 +1358,8 @@ class DashboardRespotary {
       String postalCode = await UserDataManager().getUserPostalCode();
       String shippingCost = await UserDataManager().getCardShippingCost();
       String cardHolder = await UserDataManager().getCardHolder();
+      String cardDesignOrderId = await UserDataManager().getCArdDesignOrderId();
+
 
       Map<String, dynamic> bodyData = {
         "authkey": AppConfig.authKey,
@@ -1375,6 +1377,7 @@ class DashboardRespotary {
         "city": city,
         "country": country,
         "zipcode": postalCode,
+        "card_design_id": cardDesignOrderId,
       };
 
       debugPrint(bodyData.toString());
@@ -3069,41 +3072,41 @@ class DashboardRespotary {
     }
   }
 
-  Future getCardDesignOrder({required String cardDesignOrderId}) async {
-    try {
-      String userId = await UserDataManager().getUserId();
-      String token = await UserDataManager().getToken();
-
-      Map<String, dynamic> bodyData = {
-        "authkey": AppConfig.authKey,
-        "secretkey": AppConfig.secretKey,
-        "whitelablel": AppConfig.whiteLabel,
-        "user_id": userId,
-        "token": token,
-        "card_design_id": cardDesignOrderId,
-      };
-
-      debugPrint("allWallet bodyData");
-      debugPrint(bodyData.toString());
-
-      Response? response = await NetworkManager().callApi(
-          method: HttpMethod.Post,
-          body: bodyData,
-          urlEndPoint: AppConfig.cardDesignOrderApi);
-
-      debugPrint("response : $response");
-
-      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
-      return CardDesignOrderModel.fromJson(jsonResponse);
-    } on ApiException catch (e) {
-      debugPrint(e.toString());
-      // ignore: use_rethrow_when_possible
-      throw (e);
-    } catch (e) {
-      debugPrint(e.toString());
-      // ignore: use_rethrow_when_possible
-      throw (e);
-    }
-  }
+  // Future getCardDesignOrder({required String cardDesignOrderId}) async {
+  //   try {
+  //     String userId = await UserDataManager().getUserId();
+  //     String token = await UserDataManager().getToken();
+  //
+  //     Map<String, dynamic> bodyData = {
+  //       "authkey": AppConfig.authKey,
+  //       "secretkey": AppConfig.secretKey,
+  //       "whitelablel": AppConfig.whiteLabel,
+  //       "user_id": userId,
+  //       "token": token,
+  //       "card_design_id": cardDesignOrderId,
+  //     };
+  //
+  //     debugPrint("allWallet bodyData");
+  //     debugPrint(bodyData.toString());
+  //
+  //     Response? response = await NetworkManager().callApi(
+  //         method: HttpMethod.Post,
+  //         body: bodyData,
+  //         urlEndPoint: AppConfig.cardDesignOrderApi);
+  //
+  //     debugPrint("response : $response");
+  //
+  //     Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+  //     return CardDesignOrderModel.fromJson(jsonResponse);
+  //   } on ApiException catch (e) {
+  //     debugPrint(e.toString());
+  //     // ignore: use_rethrow_when_possible
+  //     throw (e);
+  //   } catch (e) {
+  //     debugPrint(e.toString());
+  //     // ignore: use_rethrow_when_possible
+  //     throw (e);
+  //   }
+  // }
 
 }

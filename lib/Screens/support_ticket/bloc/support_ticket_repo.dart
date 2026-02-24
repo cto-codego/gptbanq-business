@@ -2,9 +2,16 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:gptbanqbusiness/Models/status_model.dart';
+import 'package:gptbanqbusiness/Screens/support_ticket/model/create_ticket_model.dart';
 import 'package:gptbanqbusiness/Screens/support_ticket/model/support_ticket_chat_model.dart';
 import 'package:gptbanqbusiness/Screens/support_ticket/model/support_ticket_list_model.dart';
+import 'package:gptbanqbusiness/Screens/support_ticket/model/ticket_categories_model.dart';
+import 'package:gptbanqbusiness/Screens/support_ticket/model/ticket_message_list_model.dart';
+import 'package:gptbanqbusiness/Screens/support_ticket/model/ticket_message_send_model.dart';
+import 'package:gptbanqbusiness/Screens/support_ticket/model/user_get_ticket_token_model.dart';
+import 'package:gptbanqbusiness/Screens/support_ticket/model/user_metadata_model.dart';
 import 'package:gptbanqbusiness/networking/network_manager.dart';
+import 'package:gptbanqbusiness/networking/network_manager_ticket_section.dart';
 import 'package:gptbanqbusiness/utils/api_exception.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:dio/dio.dart';
@@ -14,6 +21,8 @@ import 'package:http_parser/http_parser.dart';
 import 'package:mime/mime.dart';
 
 import '../../../networking/app_config.dart';
+import '../model/ticket_details_model.dart';
+import '../model/ticket_list_model.dart';
 
 class SupportTicketRepo {
   Future supportTicketListApi() async {
@@ -192,5 +201,315 @@ class SupportTicketRepo {
       debugPrint(e.toString());
       rethrow;
     }
+  }
+
+  //user open ticket section
+
+  Future userTicketGetTokenApi() async {
+    String userId = await UserDataManager().getUserId();
+    String token = await UserDataManager().getToken();
+
+    try {
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+      };
+
+      debugPrint("Support ticket list: $bodyData");
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.userGetTicketTokenApi);
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      debugPrint("support ticket: $response");
+
+      return UserGetTicketTokenModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
+  Future userMetaDataApi() async {
+    String userId = await UserDataManager().getUserId();
+    String token = await UserDataManager().getToken();
+
+    try {
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+      };
+
+      debugPrint("Support ticket list: $bodyData");
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.getUserMetaDataApi);
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      debugPrint("support ticket: $response");
+
+      final metdata = jsonResponse["metdata"];
+      if (metdata != null) {
+        await UserDataManager().userMetaDataSave(jsonEncode(metdata));
+      }
+
+      return UserMetaDataModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
+    }
+  }
+
+  Future<dynamic> getTicketCategoriesApi() async {
+    try {
+      Response? response = await NetworkManager().callTicketApi(
+        method: HttpMethod.Get,
+        urlEndPoint: AppConfig.ticketCategoriesApi, // 'tickets/categories'
+      );
+
+      final data = response?.data;
+
+      // ✅ Dio response data sometimes already Map, sometimes String
+      final jsonResponse = (data is String)
+          ? jsonDecode(data)
+          : (data is Map ? data : {'raw': data});
+
+      debugPrint("ticket categories: $jsonResponse");
+      return TicketCategoriesModel.fromJson(jsonResponse);
+    } catch (e) {
+      debugPrint("getTicketCategoriesApi error: $e");
+      rethrow;
+    }
+  }
+
+  Future<dynamic> getTicketListApi() async {
+    try {
+      Response? response = await NetworkManager().callTicketApi(
+        method: HttpMethod.Get,
+        urlEndPoint: AppConfig.ticketListApi, // 'tickets/categories'
+      );
+
+      final data = response?.data;
+
+      // ✅ Dio response data sometimes already Map, sometimes String
+      final jsonResponse = (data is String)
+          ? jsonDecode(data)
+          : (data is Map ? data : {'raw': data});
+
+      debugPrint("ticket categories: $jsonResponse");
+      return TicketListModel.fromJson(jsonResponse);
+    } catch (e) {
+      debugPrint("getTicketCategoriesApi error: $e");
+      rethrow;
+    }
+  }
+
+  Future<dynamic> ticketDetailsApi({required String ticketId}) async {
+    try {
+      Response? response = await NetworkManager().callTicketApi(
+        method: HttpMethod.Get,
+        urlEndPoint: "${AppConfig.ticketDetailsApi}/$ticketId", // 'tickerId",
+      );
+
+      final data = response?.data;
+
+      // ✅ Dio response data sometimes already Map, sometimes String
+      final jsonResponse = (data is String)
+          ? jsonDecode(data)
+          : (data is Map ? data : {'raw': data});
+
+      debugPrint("ticket categories: $jsonResponse");
+      return TicketDetailsModel.fromJson(jsonResponse);
+    } catch (e) {
+      debugPrint("getTicketCategoriesApi error: $e");
+      rethrow;
+    }
+  }
+
+  Future<dynamic> ticketMessageApi({required String ticketId}) async {
+    try {
+      Response? response = await NetworkManager().callTicketApi(
+        method: HttpMethod.Get,
+        urlEndPoint:
+            "${AppConfig.ticketMessageList}/$ticketId/messages", // 'tickerId",
+      );
+
+      final data = response?.data;
+
+      // ✅ Dio response data sometimes already Map, sometimes String
+      final jsonResponse = (data is String)
+          ? jsonDecode(data)
+          : (data is Map ? data : {'raw': data});
+
+      debugPrint("ticket categories: $jsonResponse");
+      return TicketMessageListModel.fromJson(jsonResponse);
+    } catch (e) {
+      debugPrint("getTicketCategoriesApi error: $e");
+      rethrow;
+    }
+  }
+
+  Future<dynamic> userTicketSendMessageApi({
+    required String ticketId,
+    required String message,
+    List<File> files = const [],
+  }) async {
+    try {
+      final formData = FormData();
+
+      formData.fields.add(MapEntry('message', message));
+
+      for (final f in files) {
+        if (!await f.exists()) continue;
+        final fileName = f.path.split('/').last;
+
+        formData.files.add(
+          MapEntry(
+            'files', // ✅ Postman: key = files
+            await MultipartFile.fromFile(f.path, filename: fileName),
+          ),
+        );
+      }
+
+      // ✅ debug print like createTicket
+      await debugPrintCreateTicketFormData(formData, originalFiles: files);
+
+      final Response? response = await NetworkManager().callTicketApi(
+        method: HttpMethod.Post,
+        urlEndPoint: "${AppConfig.ticketSendMessageApi}/$ticketId/message",
+        formData: formData,
+        isMedia: true,
+      );
+
+      final data = response?.data;
+      final jsonResponse = (data is String)
+          ? jsonDecode(data)
+          : (data is Map ? data : {'raw': data});
+
+      debugPrint("send message: $jsonResponse");
+      return TicketMessageSendModel.fromJson(jsonResponse);
+    } catch (e) {
+      debugPrint("userTicketSendMessageApi error: $e");
+      rethrow;
+    }
+  }
+
+
+  Future<dynamic> createTicketApi({
+    required String subject,
+    required String categoryId,
+    required String priority,
+    required String message,
+    List<File> files = const [],
+  }) async {
+    try {
+      // ✅ metadata string from secure storage (already JSON string)
+      final metaDataStr =
+          await UserDataManager().getUserMetaData(); // "" or "{...}"
+
+      final formData = FormData();
+
+      formData.fields.addAll([
+        MapEntry('subject', subject),
+        MapEntry('category_id', categoryId.toString()),
+        MapEntry('priority', priority),
+        MapEntry('message', message),
+
+        // ✅ Postman: metadata is TEXT (JSON string)
+        if (metaDataStr.trim().isNotEmpty)
+          MapEntry('metadata', metaDataStr.trim()),
+      ]);
+
+      // ✅ files (multiple)
+      for (final f in files) {
+        if (!await f.exists()) continue;
+
+        final fileName = f.path.split('/').last;
+        formData.files.add(
+          MapEntry(
+            'files', // if backend needs files[] then change to 'files[]'
+            await MultipartFile.fromFile(
+              f.path,
+              filename: fileName,
+            ),
+          ),
+        );
+      }
+      await debugPrintCreateTicketFormData(formData, originalFiles: files);
+
+      Response? response = await NetworkManager().callTicketApi(
+        method: HttpMethod.Post,
+        urlEndPoint: AppConfig.createTicketApi, // e.g. 'tickets'
+        formData: formData,
+        isMedia: true,
+      );
+
+      final data = response?.data;
+
+      final jsonResponse = (data is String)
+          ? jsonDecode(data)
+          : (data is Map ? data : {'raw': data});
+
+      debugPrint("create ticket: $jsonResponse");
+      return CreateTicketModel.fromJson(jsonResponse);
+    } catch (e) {
+      debugPrint("createTicketApi error: $e");
+      rethrow;
+    }
+  }
+
+  Future<void> debugPrintCreateTicketFormData(
+    FormData fd, {
+    List<File> originalFiles = const [],
+  }) async {
+    debugPrint("━━━━━━━━━━━━ CREATE TICKET FormData ━━━━━━━━━━━━");
+
+    // Fields
+    for (final f in fd.fields) {
+      final v = f.value;
+      // metadata বড় হলে truncate করে দেখাবে
+      final shown = (v.length > 250) ? "${v.substring(0, 250)}..." : v;
+      debugPrint("🧾 FIELD ${f.key} = $shown");
+    }
+
+    // Files (FormData side)
+    for (final entry in fd.files) {
+      final mf = entry.value; // MultipartFile
+      debugPrint(
+        "📎 FILE field=${entry.key}, filename=${mf.filename}, contentType=${mf.contentType}",
+      );
+    }
+
+    // Files (real file size)
+    for (final file in originalFiles) {
+      try {
+        final exists = await file.exists();
+        final size = exists ? await file.length() : 0;
+        debugPrint(
+            "📦 LOCAL FILE: ${file.path} | exists=$exists | size=$size bytes");
+      } catch (e) {
+        debugPrint("❌ LOCAL FILE read error: ${file.path} -> $e");
+      }
+    }
+
+    debugPrint("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
   }
 }
