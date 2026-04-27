@@ -12,11 +12,13 @@ class DashboardModel {
   int? showDeposit;
   int? isShowConversion;
   int? isShowMoveBalance;
-  String? cdgText;
-  String? accountLabel;
   int? ticketopen;
+  int? isCustomMsg;
+  String? customMsg;
   String? ticketopenlabel;
+  String? accountLabel;
   String? provider;
+  String? cdgText;
   String? name;
   String? surname;
   String? risk;
@@ -40,12 +42,12 @@ class DashboardModel {
   String? bankAddress;
   The3Dsconf? the3Dsconf;
   Sof? sof;
-  int? isCustomMsg;
-  String? customMsg;
 
   DashboardModel({
     this.status,
     this.showDeposit,
+    this.isCustomMsg,
+    this.customMsg,
     this.isShowConversion,
     this.isShowMoveBalance,
     this.ticketopen,
@@ -76,16 +78,14 @@ class DashboardModel {
     this.bankName,
     this.bankAddress,
     this.sof,
-    this.customMsg,
-    this.isCustomMsg,
   });
 
   factory DashboardModel.fromJson(Map<String, dynamic> json) => DashboardModel(
         status: json["status"],
+        provider: json["provider"],
         name: json["name"],
         isCustomMsg: json["is_custom_msg"],
         customMsg: json["custom_msg"],
-        provider: json["provider"],
         accountLabel: json["account_label"],
         showDeposit: json["show_deposit"],
         isShowConversion: json["is_show_converion"],

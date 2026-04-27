@@ -197,7 +197,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                             "No Transaction",
                                             style: GoogleFonts.inter(
                                               color: CustomColor.black
-                                                  .withOpacity(0.6),
+                                                  .withValues(alpha: 0.6),
                                               fontWeight: FontWeight.w500,
                                               fontSize: 14,
                                             ),
@@ -341,7 +341,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                           //                             'Card Number',
                           //                             style: GoogleFonts.inter(
                           //                               color: CustomColor.black
-                          //                                   .withOpacity(0.7),
+                          //                                   .withValues(alpha: 0.7),
                           //                               fontSize: 15,
                           //                               fontWeight:
                           //                                   FontWeight.w500,
@@ -416,7 +416,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                           //                             'Expiry',
                           //                             style: GoogleFonts.inter(
                           //                               color: CustomColor.black
-                          //                                   .withOpacity(0.7),
+                          //                                   .withValues(alpha: 0.7),
                           //                               fontSize: 16,
                           //                               fontWeight:
                           //                                   FontWeight.w500,
@@ -455,7 +455,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                           //                             'CVV',
                           //                             style: GoogleFonts.inter(
                           //                               color: CustomColor.black
-                          //                                   .withOpacity(0.7),
+                          //                                   .withValues(alpha: 0.7),
                           //                               fontSize: 16,
                           //                               fontWeight:
                           //                                   FontWeight.w500,
@@ -570,7 +570,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                           style: GoogleFonts.inter(
                                             fontSize: 13,
                                             color: CustomColor.black
-                                                .withOpacity(0.6),
+                                                .withValues(alpha: 0.6),
                                           ),
                                         ),
                                         const SizedBox(height: 20),
@@ -586,7 +586,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                             boxShadow: [
                                               BoxShadow(
                                                 color: Colors.black
-                                                    .withOpacity(0.09),
+                                                    .withValues(alpha: 0.09),
                                                 blurRadius: 12,
                                                 offset: const Offset(0, 4),
                                               ),
@@ -602,7 +602,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                     'Card Number',
                                                     style: GoogleFonts.inter(
                                                       color: CustomColor.black
-                                                          .withOpacity(0.6),
+                                                          .withValues(alpha: 0.6),
                                                       fontSize: 12,
                                                       fontWeight:
                                                           FontWeight.w500,
@@ -627,13 +627,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                     ClipboardData(
                                                         text: cardNumber),
                                                   );
-                                                  // ScaffoldMessenger.of(context)
-                                                  //     .showSnackBar(
-                                                  //   const SnackBar(
-                                                  //     content: Text(
-                                                  //         'Card number copied'),
-                                                  //   ),
-                                                  // );
+
                                                   CustomToast.showSuccess(
                                                       context,
                                                       "Hey!",
@@ -694,7 +688,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                 Icons.shield_outlined,
                                                 size: 18,
                                                 color: CustomColor.black
-                                                    .withOpacity(0.6),
+                                                    .withValues(alpha: 0.6),
                                               ),
                                               const SizedBox(width: 8),
                                               Expanded(
@@ -703,7 +697,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                   style: GoogleFonts.inter(
                                                     fontSize: 12,
                                                     color: CustomColor.black
-                                                        .withOpacity(0.7),
+                                                        .withValues(alpha: 0.7),
                                                   ),
                                                 ),
                                               ),
@@ -1168,7 +1162,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                     'Current Balance',
                     textAlign: TextAlign.right,
                     style: GoogleFonts.inter(
-                        color: CustomColor.black.withOpacity(0.7),
+                        color: CustomColor.black.withValues(alpha: 0.7),
                         fontSize: 14,
                         fontWeight: FontWeight.w500),
                   ),
@@ -1538,7 +1532,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                     'Card Number',
                     textAlign: TextAlign.left,
                     style: GoogleFonts.inter(
-                      color: CustomColor.black.withOpacity(0.7),
+                      color: CustomColor.black.withValues(alpha: 0.7),
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       height: 1,
@@ -1661,7 +1655,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                               GoogleFonts.inter(
                                                             color: CustomColor
                                                                 .black
-                                                                .withOpacity(
+                                                                .withValues(alpha: 
                                                                     0.7),
                                                             fontSize: 15,
                                                             fontWeight:
@@ -1745,7 +1739,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                               GoogleFonts.inter(
                                                             color: CustomColor
                                                                 .black
-                                                                .withOpacity(
+                                                                .withValues(alpha: 
                                                                     0.7),
                                                             fontSize: 16,
                                                             fontWeight:
@@ -1789,7 +1783,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                                                               GoogleFonts.inter(
                                                             color: CustomColor
                                                                 .black
-                                                                .withOpacity(
+                                                                .withValues(alpha: 
                                                                     0.7),
                                                             fontSize: 16,
                                                             fontWeight:
@@ -1993,7 +1987,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                       'Expiry',
                       textAlign: TextAlign.left,
                       style: GoogleFonts.inter(
-                        color: CustomColor.black.withOpacity(0.7),
+                        color: CustomColor.black.withValues(alpha: 0.7),
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                         height: 1,
@@ -2024,7 +2018,7 @@ class _DebitCardScreenState extends State<DebitCardScreen> {
                       'CVV',
                       textAlign: TextAlign.left,
                       style: GoogleFonts.inter(
-                        color: CustomColor.black.withOpacity(0.7),
+                        color: CustomColor.black.withValues(alpha: 0.7),
                         fontSize: 14,
                         fontWeight: FontWeight.w500,
                         height: 1,
@@ -2489,7 +2483,6 @@ class _PrepaidCardTopUpScreenState extends State<PrepaidCardTopUpScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   final TextEditingController _amountController = TextEditingController();
-  final TextEditingController _ibanController = TextEditingController();
 
   final SingleValueDropDownController _ibanAccountDropDownController =
       SingleValueDropDownController();
@@ -2669,7 +2662,7 @@ class _PrepaidCardTopUpScreenState extends State<PrepaidCardTopUpScreen> {
 //         "Select IBAN",
 //         style: GoogleFonts.inter(
 //           fontSize: 12,
-//           color: CustomColor.black.withOpacity(0.7),
+//           color: CustomColor.black.withValues(alpha: 0.7),
 //           fontWeight: FontWeight.w500,
 //         ),
 //       ),
@@ -2967,7 +2960,7 @@ class InfoChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.09),
+            color: Colors.black.withValues(alpha: 0.09),
             blurRadius: 8,
             offset: const Offset(0, 3),
           ),
@@ -2980,7 +2973,7 @@ class InfoChip extends StatelessWidget {
             label,
             style: GoogleFonts.inter(
               fontSize: 12,
-              color: CustomColor.black.withOpacity(0.6),
+              color: CustomColor.black.withValues(alpha: 0.6),
               fontWeight: FontWeight.w500,
             ),
           ),

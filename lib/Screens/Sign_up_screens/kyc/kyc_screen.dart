@@ -210,7 +210,7 @@ class _KycScreenState extends State<KycScreen> {
                                               BorderRadius.circular(10.0),
                                           border: Border.all(
                                             color: CustomColor.black
-                                                .withOpacity(0.4),
+                                                .withValues(alpha: 0.4),
                                           )),
                                       child: Row(
                                         mainAxisAlignment:

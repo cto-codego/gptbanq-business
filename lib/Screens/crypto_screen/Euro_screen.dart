@@ -364,7 +364,7 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                     backgroundColor:
                                                         CustomColor.whiteColor,
                                                     barrierColor: Colors.black
-                                                        .withOpacity(0.7),
+                                                        .withValues(alpha: 0.7),
                                                     useRootNavigator: true,
                                                     builder: (context) {
                                                       return Stack(
@@ -492,7 +492,7 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                                                     state.coindetailsModel!.trx![index].fees!,
                                                                                     textAlign: TextAlign.center,
                                                                                     style: GoogleFonts.inter(
-                                                                                      color: CustomColor.black.withOpacity(0.6),
+                                                                                      color: CustomColor.black.withValues(alpha: 0.6),
                                                                                       fontWeight: FontWeight.w400,
                                                                                       fontSize: 14,
                                                                                     ),                                                                                  ),
@@ -515,7 +515,7 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                                                     state.coindetailsModel!.trx![index].amount!,
                                                                                     textAlign: TextAlign.center,
                                                                                     style: GoogleFonts.inter(
-                                                                                      color: CustomColor.black.withOpacity(0.6),
+                                                                                      color: CustomColor.black.withValues(alpha: 0.6),
                                                                                       fontWeight: FontWeight.w400,
                                                                                       fontSize: 14,
                                                                                     ),                                                                                   ),
@@ -702,7 +702,7 @@ class _CoinDetailsState extends State<EuroScreen> {
                                                 "No Transaction",
                                                 style: GoogleFonts.inter(
                                                   color: CustomColor.black
-                                                      .withOpacity(0.6),
+                                                      .withValues(alpha: 0.6),
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 14,
                                                 ),

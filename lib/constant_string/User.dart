@@ -52,6 +52,7 @@ class User {
   static int updateDocStatus = 0;
   static int termsAndCon = 0;
   static int supportTicket = 0;
+  static int hideMasternode = 0;
 
 
   static String EuroBlamce = '';

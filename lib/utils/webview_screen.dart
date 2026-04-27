@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -16,7 +17,6 @@ class WebViewScreen extends StatefulWidget {
 
 class _WebViewScreenState extends State<WebViewScreen> {
   late final WebViewController controller;
-
   // bool _isLoading = true;true
   // String _htmlContent = '';
 
@@ -60,8 +60,9 @@ class _WebViewScreenState extends State<WebViewScreen> {
             child: DefaultBackButtonWidget(
                 iconSize: 24,
                 onTap: () {
-                  Navigator.pop(context);
-                }),
+              Navigator.pop(context);
+
+            }),
           ),
         ),
         body: WebViewWidget(controller: controller),

@@ -7,6 +7,6 @@ class AssetsRes {
   AssetsRes._();
 
   static const String PROJECT_NAME = 'gptbanqbusiness';
-  static const String PROJECT_VERSION = '1.0.13+14';
+  static const String PROJECT_VERSION = '1.0.15+16';
   static const String PAYMENT = 'assets/profile/payment.png';
 }

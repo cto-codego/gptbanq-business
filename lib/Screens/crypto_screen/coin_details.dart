@@ -16,7 +16,6 @@ import '../../utils/assets.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/custom_image_widget.dart';
-import '../../widgets/toast/custom_toast.dart';
 
 // ignore: must_be_immutable
 class CoinDetails extends StatefulWidget {
@@ -618,7 +617,7 @@ class _CoinDetailsState extends State<CoinDetails> {
                                                     backgroundColor:
                                                         CustomColor.whiteColor,
                                                     barrierColor: Colors.black
-                                                        .withOpacity(0.7),
+                                                        .withValues(alpha: 0.7),
                                                     useRootNavigator: true,
                                                     builder: (context) {
                                                       return Stack(
@@ -746,7 +745,7 @@ class _CoinDetailsState extends State<CoinDetails> {
                                                                                     state.coindetailsModel!.trx![index].fees!,
                                                                                     textAlign: TextAlign.center,
                                                                                     style: GoogleFonts.inter(
-                                                                                      color: CustomColor.black.withOpacity(0.6),
+                                                                                      color: CustomColor.black.withValues(alpha: 0.6),
                                                                                       fontWeight: FontWeight.w400,
                                                                                       fontSize: 14,
                                                                                     ),
@@ -771,7 +770,7 @@ class _CoinDetailsState extends State<CoinDetails> {
                                                                                     state.coindetailsModel!.trx![index].amount!,
                                                                                     textAlign: TextAlign.center,
                                                                                     style: GoogleFonts.inter(
-                                                                                      color: CustomColor.black.withOpacity(0.6),
+                                                                                      color: CustomColor.black.withValues(alpha: 0.6),
                                                                                       fontWeight: FontWeight.w400,
                                                                                       fontSize: 14,
                                                                                     ),
@@ -964,7 +963,7 @@ class _CoinDetailsState extends State<CoinDetails> {
                                                 textAlign: TextAlign.center,
                                                 style: GoogleFonts.inter(
                                                   color: CustomColor.black
-                                                      .withOpacity(0.6),
+                                                      .withValues(alpha: 0.6),
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 14,
                                                 ),

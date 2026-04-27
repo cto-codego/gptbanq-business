@@ -28,7 +28,7 @@ class LocationService with WidgetsBindingObserver {
   }
 
   /// Foreground location tracking (using location package)
-  getCurrentLocation() async {
+   Future<void> getCurrentLocation() async {
     final ok = await _ensurePermissionAndService();
     if (!ok) return;
 
@@ -135,7 +135,7 @@ class LocationService with WidgetsBindingObserver {
     if (nav == null) return;
     nav.pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => const SplashScreen()),
-          (route) => false,
+      (route) => false,
     );
   }
 

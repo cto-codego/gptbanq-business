@@ -122,7 +122,7 @@ class _MasterNodeDashboardScreenState extends State<MasterNodeDashboardScreen> {
                                     boxShadow: [
                                       BoxShadow(
                                         color:
-                                            CustomColor.black.withOpacity(0.4),
+                                            CustomColor.black.withValues(alpha: 0.4),
                                         offset: Offset(0, 1), // 0px 1px
                                         blurRadius: 8, // 8px
                                         spreadRadius: -2, // -2px
@@ -198,7 +198,7 @@ class _MasterNodeDashboardScreenState extends State<MasterNodeDashboardScreen> {
                                     boxShadow: [
                                       BoxShadow(
                                         color:
-                                            CustomColor.black.withOpacity(0.4),
+                                            CustomColor.black.withValues(alpha: 0.4),
                                         offset: Offset(0, 1), // 0px 1px
                                         blurRadius: 8, // 8px
                                         spreadRadius: -2, // -2px
@@ -820,7 +820,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                     '${masternodePrice.toStringAsFixed(2)} ${state.buyMasterNodeModel!.coin!.toUpperCase()}',
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black.withValues(alpha: 0.7),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -847,7 +847,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                     '${perDayProfit.toStringAsFixed(2)} ${state.buyMasterNodeModel!.coin!.toUpperCase()}',
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black.withValues(alpha: 0.7),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -874,7 +874,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                     '${totalPaymentDays.toStringAsFixed(2)} Days',
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black.withValues(alpha: 0.7),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -901,7 +901,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                     '${totalCostMasternode.toStringAsFixed(2)} ${state.buyMasterNodeModel!.coin!.toUpperCase()}',
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black.withValues(alpha: 0.7),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -967,7 +967,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                             style: GoogleFonts.inter(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
-                                color: CustomColor.black.withOpacity(0.4)),
+                                color: CustomColor.black.withValues(alpha: 0.4)),
                           ),
                         ),
                         Row(
@@ -1012,7 +1012,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                 text: TextSpan(
                                   text: 'I have read the ',
                                   style: GoogleFonts.inter(
-                                    color: CustomColor.black.withOpacity(0.6),
+                                    color: CustomColor.black.withValues(alpha: 0.6),
                                     fontSize: 14,
                                     fontWeight: FontWeight.normal,
                                     height: 1,
@@ -1022,7 +1022,7 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
                                       text: 'terms and agreement',
                                       style: GoogleFonts.inter(
                                         color:
-                                            CustomColor.black.withOpacity(0.6),
+                                            CustomColor.black.withValues(alpha: 0.6),
                                         fontSize: 14,
                                         fontWeight: FontWeight.normal,
                                         height: 1,

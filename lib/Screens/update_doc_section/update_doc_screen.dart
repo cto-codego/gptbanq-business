@@ -27,8 +27,6 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
   // SNSMobileSDK? snsMobileSDK;
   bool completed = false;
 
-  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-
   final UpdateDocBloc _updateDocBloc = UpdateDocBloc();
   UpdateDocRepo updateDocRepo = UpdateDocRepo();
 
@@ -156,11 +154,10 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                             child: Text(
                                               state.updateDocCheckModel!
                                                   .updateDocData!.message!,
-                                              maxLines: 2,
+                                              maxLines: 5,
                                               textAlign: TextAlign.center,
-                                              style: const TextStyle(
+                                              style: GoogleFonts.inter(
                                                   color: Colors.black,
-                                                  fontFamily: 'pop',
                                                   fontSize: 14,
                                                   fontWeight: FontWeight.w500),
                                             ),
@@ -172,11 +169,10 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                 ),
                               )
                             : Expanded(
-                                child: SingleChildScrollView(
-                                  child: Column(
+                              child: SingleChildScrollView(
+                                child: Column(
                                     mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       SizedBox(
                                         height: 50,
@@ -221,8 +217,7 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                               horizontal: 10, vertical: 10),
                                           decoration: BoxDecoration(
                                             color: idProofIconColor,
-                                            borderRadius:
-                                                BorderRadius.circular(12),
+                                            borderRadius: BorderRadius.circular(12),
                                             border: Border.all(
                                               color: CustomColor
                                                   .primaryInputHintBorderColor,
@@ -241,21 +236,17 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                                   children: [
                                                     Row(
                                                       mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .start,
+                                                          MainAxisAlignment.start,
                                                       crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
+                                                          CrossAxisAlignment.start,
                                                       children: [
                                                         CustomImageWidget(
                                                           imagePath:
-                                                              StaticAssets
-                                                                  .icDoc,
+                                                              StaticAssets.icDoc,
                                                           imageType: 'svg',
                                                           height: 25,
                                                         ),
-                                                        const SizedBox(
-                                                            width: 5),
+                                                        const SizedBox(width: 5),
                                                         Expanded(
                                                           child: Column(
                                                             crossAxisAlignment:
@@ -266,12 +257,10 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                                                 Strings
                                                                     .identityDocuments,
                                                                 maxLines: 1,
-                                                                style:
-                                                                    GoogleFonts
-                                                                        .inter(
-                                                                  color:
-                                                                      CustomColor
-                                                                          .black,
+                                                                style: GoogleFonts
+                                                                    .inter(
+                                                                  color: CustomColor
+                                                                      .black,
                                                                   fontSize: 16,
                                                                   fontWeight:
                                                                       FontWeight
@@ -284,9 +273,8 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                                                 overflow:
                                                                     TextOverflow
                                                                         .ellipsis,
-                                                                style:
-                                                                    GoogleFonts
-                                                                        .inter(
+                                                                style: GoogleFonts
+                                                                    .inter(
                                                                   color: CustomColor
                                                                       .primaryInputHintBorderColor,
                                                                   fontSize: 13,
@@ -332,8 +320,7 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                                 )),
                                             child: Row(
                                               mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
+                                                  MainAxisAlignment.spaceBetween,
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.center,
                                               children: [
@@ -342,21 +329,18 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                                     mainAxisAlignment:
                                                         MainAxisAlignment.start,
                                                     crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
+                                                        CrossAxisAlignment.start,
                                                     children: [
                                                       Row(
                                                         mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .start,
+                                                            MainAxisAlignment.start,
                                                         crossAxisAlignment:
                                                             CrossAxisAlignment
                                                                 .start,
                                                         children: [
                                                           CustomImageWidget(
-                                                            imagePath:
-                                                                StaticAssets
-                                                                    .addressProof,
+                                                            imagePath: StaticAssets
+                                                                .addressProof,
                                                             imageType: 'svg',
                                                             height: 25,
                                                           ),
@@ -374,10 +358,10 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                                                       .addressProof,
                                                                   maxLines: 1,
                                                                   style: GoogleFonts.inter(
-                                                                      color: CustomColor
-                                                                          .black,
-                                                                      fontSize:
-                                                                          16,
+                                                                      color:
+                                                                          CustomColor
+                                                                              .black,
+                                                                      fontSize: 16,
                                                                       fontWeight:
                                                                           FontWeight
                                                                               .w500),
@@ -391,8 +375,7 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                                                   style: GoogleFonts.inter(
                                                                       color: CustomColor
                                                                           .primaryInputHintBorderColor,
-                                                                      fontSize:
-                                                                          13,
+                                                                      fontSize: 13,
                                                                       fontWeight:
                                                                           FontWeight
                                                                               .w400),
@@ -434,8 +417,7 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                                 )),
                                             child: Row(
                                               mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
+                                                  MainAxisAlignment.spaceBetween,
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.center,
                                               children: [
@@ -444,21 +426,18 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                                     mainAxisAlignment:
                                                         MainAxisAlignment.start,
                                                     crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
+                                                        CrossAxisAlignment.start,
                                                     children: [
                                                       Row(
                                                         mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .start,
+                                                            MainAxisAlignment.start,
                                                         crossAxisAlignment:
                                                             CrossAxisAlignment
                                                                 .start,
                                                         children: [
                                                           CustomImageWidget(
                                                             imagePath:
-                                                                StaticAssets
-                                                                    .selfie,
+                                                                StaticAssets.selfie,
                                                             imageType: 'svg',
                                                             height: 25,
                                                           ),
@@ -472,14 +451,13 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                                                       .start,
                                                               children: [
                                                                 Text(
-                                                                  Strings
-                                                                      .selfies,
+                                                                  Strings.selfies,
                                                                   maxLines: 1,
                                                                   style: GoogleFonts.inter(
-                                                                      color: CustomColor
-                                                                          .black,
-                                                                      fontSize:
-                                                                          16,
+                                                                      color:
+                                                                          CustomColor
+                                                                              .black,
+                                                                      fontSize: 16,
                                                                       fontWeight:
                                                                           FontWeight
                                                                               .w500),
@@ -493,8 +471,7 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                                                   style: GoogleFonts.inter(
                                                                       color: CustomColor
                                                                           .primaryInputHintBorderColor,
-                                                                      fontSize:
-                                                                          13,
+                                                                      fontSize: 13,
                                                                       fontWeight:
                                                                           FontWeight
                                                                               .w400),
@@ -515,11 +492,8 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                               ],
                                             )),
 
-                                      if (state
-                                              .updateDocCheckModel!
-                                              .updateDocData!
-                                              .message!
-                                              .isNotEmpty &&
+                                      if (state.updateDocCheckModel!.updateDocData!
+                                              .message!.isNotEmpty &&
                                           docStatusCheck != 2)
                                         Row(
                                           mainAxisAlignment:
@@ -527,21 +501,17 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
-                                            if (state
-                                                .updateDocCheckModel!
-                                                .updateDocData!
-                                                .message!
-                                                .isNotEmpty)
+                                            if (state.updateDocCheckModel!
+                                                .updateDocData!.message!.isNotEmpty)
                                               SizedBox(
                                                 width: 30,
                                                 child: Padding(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                      vertical: 4,
-                                                      horizontal: 5),
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                          vertical: 4,
+                                                          horizontal: 5),
                                                   child: CustomImageWidget(
-                                                    imagePath:
-                                                        StaticAssets.info,
+                                                    imagePath: StaticAssets.info,
                                                     imageType: 'svg',
                                                     height: 13,
                                                   ),
@@ -555,8 +525,7 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                                 style: GoogleFonts.inter(
                                                     color: Color(0xff393939),
                                                     fontSize: 13,
-                                                    fontWeight:
-                                                        FontWeight.w500),
+                                                    fontWeight: FontWeight.w500),
                                               ),
                                             ),
                                           ],
@@ -570,7 +539,7 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                               borderRadius:
                                                   BorderRadius.circular(52.58),
                                               color: CustomColor.errorColor
-                                                  .withOpacity(0.2),
+                                                  .withValues(alpha: 0.2),
                                               border: Border.all(
                                                   color: CustomColor.whiteColor,
                                                   width: 2)),
@@ -583,24 +552,22 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                               if (docStatusCheck == 2)
                                                 Container(
                                                   margin: EdgeInsets.symmetric(
-                                                      horizontal: 10,
-                                                      vertical: 10),
+                                                      horizontal: 10, vertical: 10),
                                                   padding: EdgeInsets.all(8),
                                                   decoration: BoxDecoration(
                                                     shape: BoxShape.circle,
-                                                    color:
-                                                        CustomColor.errorColor,
+                                                    color: CustomColor.errorColor,
                                                   ),
                                                   child: CustomImageWidget(
-                                                    imagePath:
-                                                        StaticAssets.warning,
+                                                    imagePath: StaticAssets.warning,
                                                     imageType: 'svg',
                                                     height: 16,
                                                   ),
                                                 ),
                                               Expanded(
                                                 child: Padding(
-                                                  padding: EdgeInsets.all(12),
+                                                  padding:
+                                                      EdgeInsets.all(12),
                                                   child: Text(
                                                     state
                                                         .updateDocCheckModel!
@@ -609,8 +576,8 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                                     // maxLines: 2,
                                                     textAlign: TextAlign.left,
                                                     style: GoogleFonts.inter(
-                                                        color: CustomColor
-                                                            .errorColor,
+                                                        color:
+                                                            CustomColor.errorColor,
                                                         fontSize: 14,
                                                         fontWeight:
                                                             FontWeight.w600),
@@ -622,8 +589,8 @@ class _UpdateDocScreenState extends State<UpdateDocScreen> {
                                         ),
                                     ],
                                   ),
-                                ),
                               ),
+                            ),
                         if (docStatusCheck == 0 || docStatusCheck == 2)
                           PrimaryButtonWidget(
                             onPressed: () {

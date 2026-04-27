@@ -100,7 +100,7 @@ class _FrontPreviewScreenState extends State<FrontPreviewScreen> {
                                 border: Border.all(
                                     width: 3,
                                     color: CustomColor.primaryColor
-                                        .withOpacity(0.4)),
+                                        .withValues(alpha: 0.4)),
                                 image: DecorationImage(
                                   fit: BoxFit.contain,
                                   image: FileImage(widget.idCapture!),

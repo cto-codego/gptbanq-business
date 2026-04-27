@@ -68,13 +68,14 @@ class _NationalitySelectorWidgetState extends State<NationalitySelectorWidget> {
           focusNode: myFocusNode,
           readOnly: true,
           onTap: () {
-            showModalBottomSheet(useSafeArea: true,
+            showModalBottomSheet(
+                          useSafeArea: true,
                 context: context,
                 isDismissible: true,
                 enableDrag: true,
                 isScrollControlled: true,
                 backgroundColor: Colors.transparent,
-                barrierColor: Colors.black.withOpacity(0.7),
+                barrierColor: Colors.black.withValues(alpha: 0.7),
                 useRootNavigator: true,
                 builder: (context) {
                   return StatefulBuilder(builder: (buildContext,
@@ -130,7 +131,7 @@ class _NationalitySelectorWidgetState extends State<NationalitySelectorWidget> {
                                     Navigator.pop(context);
 
                                     widget.controller.text =
-                                        widget.listitems[index].countryName;
+                                        widget.listitems[index].itemDescription;
 
                                     widget.nationality == true
                                         ? User.Nationality =
@@ -151,7 +152,7 @@ class _NationalitySelectorWidgetState extends State<NationalitySelectorWidget> {
                                                 color: Colors.white,
                                                 width: 1))),
                                     child: Text(
-                                      widget.listitems[index].countryName,
+                                      widget.listitems[index].itemDescription,
                                       style: const TextStyle(
                                           color: Colors.white,
                                           fontFamily: 'pop',

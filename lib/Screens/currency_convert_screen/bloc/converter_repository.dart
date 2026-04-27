@@ -26,7 +26,7 @@ class ConverterRepository {
         "buy_currency": buyCurrency,
       };
 
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -37,10 +37,10 @@ class ConverterRepository {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return ConvertCurrencyListModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow;
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow;
     }
   }
@@ -61,7 +61,7 @@ class ConverterRepository {
         "sell_iban_id": sellCurrency,
       };
 
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -72,10 +72,10 @@ class ConverterRepository {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CurrencyRateModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow;
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow;
     }
   }
@@ -99,7 +99,7 @@ class ConverterRepository {
         "amount": amount,
       };
 
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -110,10 +110,10 @@ class ConverterRepository {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return ConvertConfirmModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow;
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       rethrow;
     }
   }

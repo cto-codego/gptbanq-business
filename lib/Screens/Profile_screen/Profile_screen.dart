@@ -4,7 +4,6 @@ import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -165,7 +164,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 child: imageUrl == null
                     ? Icon(Icons.person,
-                    size: 48, color: CustomColor.black.withOpacity(0.3))
+                        size: 48, color: CustomColor.black.withValues(alpha: 0.3))
                     : null,
               ),
               Positioned(
@@ -217,7 +216,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: const Color(0xffE3FFEA).withOpacity(0.1),
+                        color: const Color(0xffE3FFEA).withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(color: const Color(0xffAEEBBD)),
                       ),
@@ -244,7 +243,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       Text(
                         'My Balance',
                         style: GoogleFonts.inter(
-                          color: CustomColor.black.withOpacity(0.5),
+                          color: CustomColor.black.withValues(alpha: 0.5),
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                         ),
@@ -463,7 +462,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF0A52E1).withOpacity(0.1),
+                              color: const Color(0xFF0A52E1).withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
@@ -483,7 +482,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.inter(
-                          color: CustomColor.black.withOpacity(0.7),
+                          color: CustomColor.black.withValues(alpha: 0.7),
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
                         ),
@@ -550,7 +549,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.inter(
-                      color: CustomColor.black.withOpacity(0.7),
+                      color: CustomColor.black.withValues(alpha: 0.7),
                       fontSize: 13,
                       fontWeight: FontWeight.w400,
                     ),
@@ -608,11 +607,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
               // NEW: Support Ticket (kept commented exactly as provided)
               // CustomActionButton(
-              //   icon: StaticAssets.supportTicketIcon,
-              //   label: 'Support Ticket',
-              //   onTap: () => Navigator.pushNamedAndRemoveUntil(
-              //       context, 'supportTicketDashboardScreen', (route) => true),
+              //   icon: StaticAssets.supportTicketIcon, // keep your icon
+              //   label: 'Support Tickets',
+              //   onTap: () => Navigator.push(
+              //     context,
+              //     PageTransition(
+              //       child: const OpenTicketListScreen(),
+              //       type: PageTransitionType.rightToLeft,
+              //       alignment: Alignment.center,
+              //       duration: const Duration(milliseconds: 300),
+              //       reverseDuration: const Duration(milliseconds: 200),
+              //     ),
+              //   ),
               // ),
+
               // Divider(color: CustomColor.black.withValues(alpha: 0.2)),
 
               CustomActionButton(
@@ -784,14 +792,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               context,
                               'EUR',
                               profile.paywith == '0',
-                                  () => _updatePayWith(context, 0),
+                              () => _updatePayWith(context, 0),
                             ),
                             const SizedBox(width: 4),
                             _buildPayWithButton(
                               context,
                               Strings.coinName,
                               profile.paywith == '1',
-                                  () => _updatePayWith(context, 1),
+                              () => _updatePayWith(context, 1),
                             ),
                           ],
                         ),
@@ -807,11 +815,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildPayWithButton(
-      BuildContext context,
-      String text,
-      bool isSelected,
-      VoidCallback onTap,
-      ) {
+    BuildContext context,
+    String text,
+    bool isSelected,
+    VoidCallback onTap,
+  ) {
     return GestureDetector(
       onTap: onTap,
       child: Padding(

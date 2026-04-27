@@ -11,6 +11,7 @@ import 'package:gptbanqbusiness/utils/connectivity_manager.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
 
+import '../../../Models/crypto/crypto_withdraw_model.dart';
 import '../../../Models/crypto/eur_withdraw_model.dart';
 import '../../../Models/crypto/iban_deposit_eur_to_crypto_cancel_model.dart';
 import '../../../Models/crypto/iban_deposit_eur_to_crypto_model.dart';
@@ -24,6 +25,7 @@ import '../../../Models/crypto/stake_period_model.dart';
 import '../../../Models/crypto/stake_profit_log.dart';
 import '../../../Models/crypto/stake_stop_model.dart';
 import '../../../Models/iban_list/iban_list.dart';
+import '../../../Models/login_section/face_bio_model.dart';
 import '../../../Models/stake/iban_get_custom_account_model.dart';
 
 part 'crypto_event.dart';
@@ -212,7 +214,7 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
 
       try {
         if (ConnectivityManager.isNetworkAvailable) {
-          StatusModel statusModel = await cryptoRespo.sendCoin(
+          dynamic data = await cryptoRespo.sendCoin(
             amount: event.amount,
             address: event.address,
             currencyId: event.currencyId,
@@ -220,7 +222,7 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
             memo: event.memo,
           );
 
-          emit(state.update(isloading: false, statusModel: statusModel));
+          emit(state.update(isloading: false, cryptoWithdrawModel: data));
         } else {
           emit(state.update(isloading: false));
         }
@@ -642,6 +644,30 @@ class CryptoBloc extends Bloc<CryptoEvent, CryptoState> {
 
           emit(state.update(
               isloading: false, ibanGetCustomAccountsModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CryptoWithdrawVerifyFaceBioEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await cryptoRespo.cryptoWithdrawVerifyFaceBio(
+            userImage: event.userImage,
+            similarity: event.similarity,
+            uniqueId: event.uniqueId,
+          );
+
+          emit(state.update(
+              isloading: false, faceBioModel: response));
         } else {
           emit(state.update(isloading: false));
         }

@@ -33,23 +33,23 @@ class IbanCurrencyModel {
         currency: json["currency"] == null
             ? []
             : List<Currency>.from(
-            json["currency"]!.map((x) => Currency.fromJson(x))),
+                json["currency"]!.map((x) => Currency.fromJson(x))),
         iban: json["iban"] == null
             ? []
             : List<Iban>.from(json["iban"]!.map((x) => Iban.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "message": message,
-    "iswallet": iswallet,
-    "currency": currency == null
-        ? []
-        : List<dynamic>.from(currency!.map((x) => x.toJson())),
-    "iban": iban == null
-        ? []
-        : List<dynamic>.from(iban!.map((x) => x.toJson())),
-  };
+        "status": status,
+        "message": message,
+        "iswallet": iswallet,
+        "currency": currency == null
+            ? []
+            : List<dynamic>.from(currency!.map((x) => x.toJson())),
+        "iban": iban == null
+            ? []
+            : List<dynamic>.from(iban!.map((x) => x.toJson())),
+      };
 }
 
 class Currency {
@@ -62,14 +62,14 @@ class Currency {
   });
 
   factory Currency.fromJson(Map<String, dynamic> json) => Currency(
-    flag: json["flag"],
-    currency: json["currency"],
-  );
+        flag: json["flag"],
+        currency: json["currency"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "flag": flag,
-    "currency": currency,
-  };
+        "flag": flag,
+        "currency": currency,
+      };
 }
 
 class Iban {
@@ -82,12 +82,12 @@ class Iban {
   });
 
   factory Iban.fromJson(Map<String, dynamic> json) => Iban(
-    name: json["name"],
-    flag: json["flag"],
-  );
+        name: json["name"],
+        flag: json["flag"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "name": name,
-    "flag": flag,
-  };
+        "name": name,
+        "flag": flag,
+      };
 }

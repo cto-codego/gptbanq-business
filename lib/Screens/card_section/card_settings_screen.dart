@@ -34,10 +34,8 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
   int? _recurringPayments;
   int? _contactless;
   int? _pinBlockUnblock;
-  String? _blockCardMessage;
   String symbol = "";
 
-  String? _isVirtual;
   String? _provider;
 
   List<CardLimit> _limits = [];
@@ -85,14 +83,6 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                 _contactless = int.parse(state.userCardDetailsModel!
                     .userCardDetails!.cardSetting!.contactless
                     .toString());
-
-                _blockCardMessage = state.userCardDetailsModel!.userCardDetails!
-                    .cardSetting!.blockCardMessage
-                    .toString();
-
-                _isVirtual = state
-                    .userCardDetailsModel!.userCardDetails!.cardMaterial
-                    .toString();
                 _provider = state
                     .userCardDetailsModel!.userCardDetails!.provider!
                     .toString();
@@ -258,7 +248,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                   padding: EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(1000),
-                    color: CustomColor.green.withOpacity(0.1),
+                    color: CustomColor.green.withValues(alpha: 0.1),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -313,7 +303,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                 padding: EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(1000),
-                  color: CustomColor.errorColor.withOpacity(0.1),
+                  color: CustomColor.errorColor.withValues(alpha: 0.1),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -353,7 +343,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: CustomColor.black.withOpacity(0.1)),
+            border: Border.all(color: CustomColor.black.withValues(alpha: 0.1)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -395,7 +385,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(1000),
-                    color: CustomColor.green.withOpacity(0.1),
+                    color: CustomColor.green.withValues(alpha: 0.1),
                   ),
                   child: Text(
                     'Add',
@@ -430,7 +420,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: CustomColor.black.withOpacity(0.1)),
+                border: Border.all(color: CustomColor.black.withValues(alpha: 0.1)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -476,7 +466,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(1000),
-                            color: CustomColor.green.withOpacity(0.1),
+                            color: CustomColor.green.withValues(alpha: 0.1),
                           ),
                           child: Text(
                             'Edit',
@@ -551,7 +541,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                         height: 44,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(1000),
-                          color: CustomColor.errorColor.withOpacity(0.1),
+                          color: CustomColor.errorColor.withValues(alpha: 0.1),
                         ),
                         child: Text(
                           'Delete',

@@ -104,7 +104,7 @@ class _UpdateBackPreviewScreenState extends State<UpdateBackPreviewScreen> {
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
               width: 3,
-              color: CustomColor.primaryColor.withOpacity(0.4),
+              color: CustomColor.primaryColor.withValues(alpha: 0.4),
             ),
             image: imageFile != null
                 ? DecorationImage(

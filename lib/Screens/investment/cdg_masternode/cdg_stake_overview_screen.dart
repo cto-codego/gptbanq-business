@@ -26,7 +26,7 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
   final InvestmentBloc _investmentBloc = InvestmentBloc();
 
   int? _boostPctSel; // selected percentage (e.g., 6 for 6%)
-  bool _isBoostMenuActive = false; // NEW: track dropdown active state
+  bool _isBoostMenuActive = false;
 
   @override
   void initState() {
@@ -120,12 +120,12 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
                       "${_fmt(total)} ${state.cdgStakeOverviewModel?.coin ?? ""}")
                   : rawBtnTitle;
 
-              // NEW: gate the button
-              // Fix: don’t gate on dropdown focus
+                // NEW: gate the button
               final canSubmit = selectedCount > 0 &&
                   m?.status == 1 &&
                   _boostPctSel != null &&
-                  hasEnoughBalance; // removed !_isBoostMenuActive
+                  hasEnoughBalance &&
+                  !_isBoostMenuActive;
 
               return ProgressHUD(
                 inAsyncCall: state.isloading,
@@ -318,7 +318,7 @@ class _CdgStakeDetailsScreenState extends State<CdgStakeDetailsScreen> {
                               textAlign: TextAlign.center,
                               style: GoogleFonts.inter(
                                 fontSize: 12,
-                                color: CustomColor.black.withOpacity(0.7),
+                                color: CustomColor.black.withValues(alpha: 0.7),
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
@@ -385,7 +385,7 @@ class _SummaryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final txtStyle = GoogleFonts.inter(
-      color: CustomColor.black.withOpacity(isBold ? 1 : 0.88),
+      color: CustomColor.black.withValues(alpha: isBold ? 1 : 0.88),
       fontSize: isBold ? 16 : 14,
       fontWeight: isBold ? FontWeight.w700 : FontWeight.w600,
     );

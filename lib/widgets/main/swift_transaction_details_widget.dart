@@ -9,35 +9,35 @@ import '../../utils/input_fields/custom_color.dart';
 class SwiftTransactionDetailsWidget extends StatelessWidget {
   SwiftTransactionDetailsWidget(
       {super.key,
-        required this.trxDataMode,
-        required this.amount,
-        required this.beneficiaryName,
-        required this.transactionDate,
-        required this.fee,
-        required this.accountHolder,
-        required this.afterBalance,
-        required this.beforeBalance,
-        required this.currency,
-        required this.label,
-        required this.receiverBic,
-        required this.receiverIban,
-        required this.beneficiaryCurrency,
-        required this.reference,
-        required this.exchangeAmount,
-        required this.exchangeRate,
-        required this.yourTotal,
-        required this.status,
-        required this.recipientGets,
-        required this.exchangeFee,
-        required this.internationFee,
-        required this.paymentMode,
-        required this.receiverAccountHolder,
-        required this.transactionType,
-        required this.transactionId,
-        required this.convertAmount,
-        required this.trxMode,
-        required this.note,
-        required this.onTap});
+      required this.trxDataMode,
+      required this.amount,
+      required this.beneficiaryName,
+      required this.transactionDate,
+      required this.fee,
+      required this.accountHolder,
+      required this.afterBalance,
+      required this.beforeBalance,
+      required this.currency,
+      required this.label,
+      required this.receiverBic,
+      required this.receiverIban,
+      required this.beneficiaryCurrency,
+      required this.reference,
+      required this.exchangeAmount,
+      required this.exchangeRate,
+      required this.yourTotal,
+      required this.status,
+      required this.recipientGets,
+      required this.exchangeFee,
+      required this.internationFee,
+      required this.paymentMode,
+      required this.receiverAccountHolder,
+      required this.transactionType,
+      required this.transactionId,
+      required this.convertAmount,
+      required this.trxMode,
+      required this.note,
+      required this.onTap});
 
   String trxDataMode;
   String amount;
@@ -147,18 +147,18 @@ class SwiftTransactionDetailsWidget extends StatelessWidget {
                 color: CustomColor.whiteColor,
                 borderRadius: BorderRadius.circular(10),
                 border:
-                Border.all(color: CustomColor.dashboardProfileBorderColor),
+                    Border.all(color: CustomColor.dashboardProfileBorderColor),
               ),
               child: Column(
                 children: [
                   if(recipientGets.isNotEmpty && trxMode != "sell")
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: TransactionTextRowWidget(
-                        label: 'Recipient Gets',
-                        value: recipientGets,
-                      ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: TransactionTextRowWidget(
+                      label: 'Recipient Gets',
+                      value: recipientGets,
                     ),
+                  ),
                   if(convertAmount.isNotEmpty && trxMode == "sell")
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 5),
@@ -168,165 +168,165 @@ class SwiftTransactionDetailsWidget extends StatelessWidget {
                       ),
                     ),
                   if(exchangeRate.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: TransactionTextRowWidget(
-                        label: 'Exchange Rate',
-                        value: exchangeRate,
-                      ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: TransactionTextRowWidget(
+                      label: 'Exchange Rate',
+                      value: exchangeRate,
                     ),
+                  ),
                   if(exchangeAmount.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: TransactionTextRowWidget(
-                        label: 'Exchange Amount',
-                        value: exchangeAmount,
-                      ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: TransactionTextRowWidget(
+                      label: 'Exchange Amount',
+                      value: exchangeAmount,
                     ),
+                  ),
                   if(fee.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: TransactionTextRowWidget(
-                        label: 'Fees',
-                        value: fee,
-                        feeDataShow: true,
-                        feeOnTap: () {
-                          showDialog(
-                            context: context,
-                            builder: (BuildContext context) {
-                              return AlertDialog(
-                                backgroundColor: CustomColor.scaffoldBg,
-                                insetPadding: EdgeInsets.zero,
-                                // Removes default inset margin
-                                contentPadding: EdgeInsets.all(16),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10.0),
-                                ),
-                                content: Stack(
-                                  alignment: Alignment.center,
-                                  children: [
-                                    Container(
-                                      padding:
-                                      EdgeInsets.only(top: 40, bottom: 10),
-                                      decoration: BoxDecoration(
-                                        color: CustomColor.whiteColor,
-                                      ),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        // Adjusts size to content
-                                        crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                        children: [
-                                          if(exchangeFee.isNotEmpty)
-                                            Padding(
-                                              padding: const EdgeInsets.symmetric(
-                                                  vertical: 5),
-                                              child: TransactionTextRowWidget(
-                                                label: 'Exchange Fee',
-                                                value: exchangeFee,
-                                              ),
-                                            ),
-                                          if(internationFee.isNotEmpty)
-                                            Padding(
-                                              padding: const EdgeInsets.symmetric(
-                                                  vertical: 5),
-                                              child: TransactionTextRowWidget(
-                                                label: 'Txs Fee',
-                                                value: internationFee,
-                                              ),
-                                            ),
-                                        ],
-                                      ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: TransactionTextRowWidget(
+                      label: 'Fees',
+                      value: fee,
+                      feeDataShow: true,
+                      feeOnTap: () {
+                        showDialog(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return AlertDialog(
+                              backgroundColor: CustomColor.scaffoldBg,
+                              insetPadding: EdgeInsets.zero,
+                              // Removes default inset margin
+                              contentPadding: EdgeInsets.all(16),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10.0),
+                              ),
+                              content: Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  Container(
+                                    padding:
+                                        EdgeInsets.only(top: 40, bottom: 10),
+                                    decoration: BoxDecoration(
+                                      color: CustomColor.whiteColor,
                                     ),
-                                    Positioned(
-                                        top: 0,
-                                        child: Text(
-                                          "Fees Details",
-                                          style: GoogleFonts.inter(
-                                            fontWeight: FontWeight.w500,
-                                            fontSize: 14,
-                                            color: CustomColor.black,
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      // Adjusts size to content
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        if(exchangeFee.isNotEmpty)
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              vertical: 5),
+                                          child: TransactionTextRowWidget(
+                                            label: 'Exchange Fee',
+                                            value: exchangeFee,
                                           ),
-                                        )),
-                                    Positioned(
-                                        top: 0,
-                                        right: 1,
-                                        child: InkWell(
-                                          onTap: () {
-                                            Navigator.pop(context);
-                                          },
-                                          child: CustomImageWidget(
-                                            imagePath: StaticAssets.xClose,
-                                            imageType: 'svg',
-                                            height: 20,
+                                        ),
+                                        if(internationFee.isNotEmpty)
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              vertical: 5),
+                                          child: TransactionTextRowWidget(
+                                            label: 'Txs Fee',
+                                            value: internationFee,
                                           ),
-                                        )),
-                                  ],
-                                ),
-                              );
-                            },
-                          );
-                        },
-                      ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Positioned(
+                                      top: 0,
+                                      child: Text(
+                                        "Fees Details",
+                                        style: GoogleFonts.inter(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 14,
+                                          color: CustomColor.black,
+                                        ),
+                                      )),
+                                  Positioned(
+                                      top: 0,
+                                      right: 1,
+                                      child: InkWell(
+                                        onTap: () {
+                                          Navigator.pop(context);
+                                        },
+                                        child: CustomImageWidget(
+                                          imagePath: StaticAssets.xClose,
+                                          imageType: 'svg',
+                                          height: 20,
+                                        ),
+                                      )),
+                                ],
+                              ),
+                            );
+                          },
+                        );
+                      },
                     ),
+                  ),
                   if(yourTotal.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: TransactionTextRowWidget(
-                        label: 'Your Total',
-                        value: yourTotal,
-                      ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: TransactionTextRowWidget(
+                      label: 'Your Total',
+                      value: yourTotal,
                     ),
+                  ),
                 ],
               )),
 
           if(reference.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 10, bottom: 10),
-              child: TransactionSmallContainerWidget(
-                child: TransactionTextRowWidget(
-                  label: "Reference",
-                  value: reference,
-                ),
+          Padding(
+            padding: const EdgeInsets.only(top: 10, bottom: 10),
+            child: TransactionSmallContainerWidget(
+              child: TransactionTextRowWidget(
+                label: "Reference",
+                value: reference,
               ),
             ),
+          ),
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: TransactionSmallContainerWidget(
               child: Column(
                 children: [
                   if(transactionId.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: TransactionTextRowWidget(
-                        label: "Transaction Id",
-                        value: transactionId,
-                      ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: TransactionTextRowWidget(
+                      label: "Transaction Id",
+                      value: transactionId,
                     ),
+                  ),
                   if(paymentMode.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: TransactionTextRowWidget(
-                        label: "Payment Mode",
-                        value: paymentMode,
-                      ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: TransactionTextRowWidget(
+                      label: "Payment Mode",
+                      value: paymentMode,
                     ),
+                  ),
                   if(transactionType.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: TransactionTextRowWidget(
-                        label: "Transaction Type",
-                        value: transactionType,
-                      ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: TransactionTextRowWidget(
+                      label: "Transaction Type",
+                      value: transactionType,
                     ),
+                  ),
                   if(status.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: TransactionTextRowWidget(
-                        label: "Status",
-                        value: status,
-                      ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: TransactionTextRowWidget(
+                      label: "Status",
+                      value: status,
                     ),
+                  ),
                   Padding(
                     padding: const EdgeInsets.only(top: 10),
                     child: TransactionTextRowWidget(
@@ -412,13 +412,13 @@ class SwiftTransactionDetailsWidget extends StatelessWidget {
                                   fontWeight: FontWeight.w500),
                             ),
                             if(reference.isNotEmpty)
-                              Text(
-                                reference,
-                                style: GoogleFonts.inter(
-                                    fontSize: 12,
-                                    color: CustomColor.touchIdSubtitleTextColor,
-                                    fontWeight: FontWeight.w500),
-                              ),
+                            Text(
+                              reference,
+                              style: GoogleFonts.inter(
+                                  fontSize: 12,
+                                  color: CustomColor.touchIdSubtitleTextColor,
+                                  fontWeight: FontWeight.w500),
+                            ),
                           ],
                         ),
                       )
@@ -426,13 +426,13 @@ class SwiftTransactionDetailsWidget extends StatelessWidget {
                   ),
                 ),
                 if(amount.isNotEmpty)
-                  Text(
-                    "$amount $beneficiaryCurrency",
-                    style: GoogleFonts.inter(
-                        fontSize: 14,
-                        color: CustomColor.black,
-                        fontWeight: FontWeight.w500),
-                  ),
+                Text(
+                  "$amount $beneficiaryCurrency",
+                  style: GoogleFonts.inter(
+                      fontSize: 14,
+                      color: CustomColor.black,
+                      fontWeight: FontWeight.w500),
+                ),
               ],
             ),
           ),
@@ -454,50 +454,50 @@ class SwiftTransactionDetailsWidget extends StatelessWidget {
                 color: CustomColor.whiteColor,
                 borderRadius: BorderRadius.circular(10),
                 border:
-                Border.all(color: CustomColor.dashboardProfileBorderColor),
+                    Border.all(color: CustomColor.dashboardProfileBorderColor),
               ),
               child: trxDataMode == 'credit'
                   ? Column(
-                children: [
-                  if(label.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: TransactionTextRowWidget(
-                        label: 'Destination account',
-                        value: '$label . ${currency.toUpperCase()}',
-                      ),
-                    ),
-                  // ),
-                ],
-              )
-                  : Column(
-                children: [
-                  if(receiverAccountHolder.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: TransactionTextRowWidget(
-                        label: 'Account Holder',
-                        value: receiverAccountHolder,
-                      ),
-                    ),
-                  if(receiverIban.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: TransactionTextRowWidget(
-                        label: 'A/C',
-                        value: receiverIban,
-                      ),
-                    ),
-                  if(receiverBic.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: TransactionTextRowWidget(
-                        label: 'Bic/Swift',
-                        value: receiverBic,
-                      ),
+                      children: [
+                        if(label.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 5),
+                          child: TransactionTextRowWidget(
+                            label: 'Destination account',
+                            value: '$label . ${currency.toUpperCase()}',
+                          ),
+                        ),
+                        // ),
+                      ],
                     )
-                ],
-              )),
+                  : Column(
+                      children: [
+                        if(receiverAccountHolder.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 5),
+                          child: TransactionTextRowWidget(
+                            label: 'Account Holder',
+                            value: receiverAccountHolder,
+                          ),
+                        ),
+                        if(receiverIban.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 5),
+                          child: TransactionTextRowWidget(
+                            label: 'A/C',
+                            value: receiverIban,
+                          ),
+                        ),
+                        if(receiverBic.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 5),
+                          child: TransactionTextRowWidget(
+                            label: 'Bic/Swift',
+                            value: receiverBic,
+                          ),
+                        )
+                      ],
+                    )),
         ],
       ),
     );

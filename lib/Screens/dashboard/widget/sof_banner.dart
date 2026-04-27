@@ -21,7 +21,7 @@ class SofBanner extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(52.58),
-          color: CustomColor.errorColor.withOpacity(0.2),
+          color: CustomColor.errorColor.withValues(alpha: 0.2),
           border: Border.all(color: CustomColor.whiteColor, width: 2),
         ),
         child: Row(

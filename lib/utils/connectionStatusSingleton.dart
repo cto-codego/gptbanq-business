@@ -7,7 +7,7 @@ import 'package:flutter/cupertino.dart';
 class ConnectionStatusSingleton {
   //This creates the single instance by calling the `_internal` constructor specified below
   static final ConnectionStatusSingleton _singleton =
-      ConnectionStatusSingleton._internal();
+  ConnectionStatusSingleton._internal();
 
   ConnectionStatusSingleton._internal();
 
@@ -27,13 +27,13 @@ class ConnectionStatusSingleton {
   //And check the connection status out of the gate
   void initialize() async {
     _connectivity.onConnectivityChanged.listen(_connectionChange);
-    var connectivityResult = await (Connectivity().checkConnectivity());
-    checkConnection(connectivityResult, isFromSync: true);
+    final connectivityResults = await Connectivity().checkConnectivity();
+    checkConnection(connectivityResults, isFromSync: true);
   }
 
   Future<bool> isConnectedToInternet({bool isFromSync = false}) async {
-    var connectivityResult = await (Connectivity().checkConnectivity());
-    return await checkConnection(connectivityResult, isFromSync: isFromSync);
+    final connectivityResults = await Connectivity().checkConnectivity();
+    return await checkConnection(connectivityResults, isFromSync: isFromSync);
   }
 
   Stream get connectionChange => connectionChangeController.stream;
@@ -46,21 +46,19 @@ class ConnectionStatusSingleton {
   }
 
   //flutter_connectivity's listener
-  void _connectionChange(ConnectivityResult result) {
-    checkConnection(result);
+  void _connectionChange(List<ConnectivityResult> results) {
+    checkConnection(results);
   }
 
-  Future<bool> checkConnection(ConnectivityResult connectivityResult,
+  Future<bool> checkConnection(List<ConnectivityResult> connectivityResults,
       {bool? isFromSync}) async {
-    if (connectivityResult == ConnectivityResult.mobile) {
-      hasConnection = true;
-    } else if (connectivityResult == ConnectivityResult.wifi) {
-      hasConnection = true;
-    } else if (connectivityResult == ConnectivityResult.vpn) {
-      hasConnection = true;
-    } else {
-      hasConnection = false;
-    }
+    hasConnection = connectivityResults.any(
+      (result) =>
+          result == ConnectivityResult.mobile ||
+          result == ConnectivityResult.wifi ||
+          result == ConnectivityResult.vpn ||
+          result == ConnectivityResult.ethernet,
+    );
     debugPrint('hasConnection: $hasConnection');
     return hasConnection;
   }
@@ -90,29 +88,29 @@ class ConnectionStatusSingleton {
       hasConnection = false;
       connectionChangeController.add(false);
     }
-    // debugPrint(hasConnection);
+    // print(hasConnection);
     return hasConnection;
   }
 
   Future<bool> _ifConnectionHaveEnoughSpeed(bool isFromSync) async {
     try {
       final result =
-          await InternetAddress.lookup('www.google.com').timeout(const Duration(
+      await InternetAddress.lookup('www.google.com').timeout(const Duration(
         milliseconds: 100,
       ));
       if (result.isNotEmpty && result[0].rawAddress.isNotEmpty) {
-        // debugPrint('Has Connection');
+        // print('Has Connection');
         hasConnection = true;
       } else {
-        //  debugPrint('No Connection');
+        //  print('No Connection');
         hasConnection = false;
       }
     } on SocketException catch (_) {
-      // debugPrint('No Connection');
+      // print('No Connection');
       if (!isFromSync) {} //Get.dialog(internetNotAvailableDialoge());
       return false;
     } on TimeoutException catch (_) {
-      // debugPrint('No Connection');
+      // print('No Connection');
       if (!isFromSync) {} // Get.dialog(internetNotAvailableDialoge());
       return false;
     }

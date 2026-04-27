@@ -4,9 +4,11 @@
 
 import 'dart:convert';
 
-UserKycCheckStatusModel userKycCheckStatusModelFromJson(String str) => UserKycCheckStatusModel.fromJson(json.decode(str));
+UserKycCheckStatusModel userKycCheckStatusModelFromJson(String str) =>
+    UserKycCheckStatusModel.fromJson(json.decode(str));
 
-String userKycCheckStatusModelToJson(UserKycCheckStatusModel data) => json.encode(data.toJson());
+String userKycCheckStatusModelToJson(UserKycCheckStatusModel data) =>
+    json.encode(data.toJson());
 
 class UserKycCheckStatusModel {
   int? status;
@@ -16,6 +18,7 @@ class UserKycCheckStatusModel {
   int? selfie;
   int? isSubmit;
   int? isWallet;
+
 
   UserKycCheckStatusModel({
     this.status,
@@ -27,15 +30,16 @@ class UserKycCheckStatusModel {
     this.isWallet,
   });
 
-  factory UserKycCheckStatusModel.fromJson(Map<String, dynamic> json) => UserKycCheckStatusModel(
-    status: json["status"],
-    message: json["message"],
-    idproof: json["idproof"],
-    addressproof: json["addressproof"],
-    selfie: json["selfie"],
-    isSubmit: json["is_submit"],
-    isWallet: json["is_wallet"],
-  );
+  factory UserKycCheckStatusModel.fromJson(Map<String, dynamic> json) =>
+      UserKycCheckStatusModel(
+        status: json["status"],
+        message: json["message"],
+        idproof: json["idproof"],
+        addressproof: json["addressproof"],
+        selfie: json["selfie"],
+        isSubmit: json["is_submit"],
+        isWallet: json["is_wallet"],
+      );
 
   Map<String, dynamic> toJson() => {
     "status": status,

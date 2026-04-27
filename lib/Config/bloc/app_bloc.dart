@@ -2,7 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:gptbanqbusiness/Models/user_status/user_app_status_model.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart'; // kDebugMode
-import 'package:flutter/material.dart'; // debugPrint
+// debugPrint
 import 'package:local_auth/local_auth.dart';
 import 'package:location/location.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -68,24 +68,17 @@ class AppBloc extends Bloc<AppEvent, AppState> {
   }
 
   /// Network policy:
-  /// - Release: ONLY wifi or mobile are online.
-  /// - Debug: any non-none transport is online; log which one.
+  /// - Treat any non-none transport as online (connectivity_plus v7 returns a list).
+  /// - Log raw transports in debug builds.
   Future<bool> _hasNetwork() async {
-    final result = await Connectivity().checkConnectivity();
+    final results = await Connectivity().checkConnectivity();
 
     // Log the raw transport in debug builds
     if (kDebugMode) {
-      debugPrint('[NET] Connectivity result: $result');
+      debugPrint('[NET] Connectivity results: $results');
     }
 
-    // Accept all in debug except none
-    if (kDebugMode) {
-      return result != ConnectivityResult.none;
-    }
-
-    // Stricter in release
-    return result == ConnectivityResult.mobile ||
-        result == ConnectivityResult.wifi;
+    return results.any((result) => result != ConnectivityResult.none);
   }
 
   /// Save dynamic theme colors from server, if provided.

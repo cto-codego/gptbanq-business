@@ -115,7 +115,7 @@ class _CdgStakeScreenState extends State<CdgStakeScreen> {
                                       style: GoogleFonts.inter(
                                         fontSize: 12,
                                         color:
-                                            CustomColor.black.withOpacity(0.6),
+                                            CustomColor.black.withValues(alpha: 0.6),
                                         fontWeight: FontWeight.w600,
                                       ),
                                     ),
@@ -124,7 +124,7 @@ class _CdgStakeScreenState extends State<CdgStakeScreen> {
                                   Text(
                                     "Selected: ${_selectedCdgIds.length}",
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black.withValues(alpha: 0.7),
                                       fontSize: 12,
                                       fontWeight: FontWeight.w600,
                                     ),

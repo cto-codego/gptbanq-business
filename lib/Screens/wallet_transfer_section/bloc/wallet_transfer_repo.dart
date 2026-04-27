@@ -27,7 +27,7 @@ class WalletTransferRepo {
       };
 
       debugPrint(" 📒📒📒 bodyData 📒📒📒");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -37,11 +37,11 @@ class WalletTransferRepo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return WalletTransferIbanListModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -62,7 +62,7 @@ class WalletTransferRepo {
       };
 
       debugPrint(" 📒📒📒 bodyData 📒📒📒");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -72,11 +72,11 @@ class WalletTransferRepo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return StatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }

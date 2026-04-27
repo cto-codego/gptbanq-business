@@ -195,7 +195,7 @@ class _OpenTicketListScreenState extends State<OpenTicketListScreen> {
                             style: GoogleFonts.inter(
                               fontSize: 14,
                               fontWeight: FontWeight.w700,
-                              color: CustomColor.black.withOpacity(0.6),
+                              color: CustomColor.black.withValues(alpha: 0.6),
                             ),
                           ),
                         ),
@@ -276,7 +276,7 @@ class _TicketCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: Colors.black.withOpacity(0.05)),
+          border: Border.all(color: Colors.black.withValues(alpha: 0.05)),
           boxShadow: const [
             BoxShadow(
               color: Color(0x12000000),
@@ -368,7 +368,7 @@ class _TicketCard extends StatelessWidget {
                   Icon(
                     Icons.calendar_month_rounded,
                     size: 16,
-                    color: CustomColor.black.withOpacity(0.45),
+                    color: CustomColor.black.withValues(alpha: 0.45),
                   ),
                   const SizedBox(width: 6),
                   Expanded(
@@ -379,7 +379,7 @@ class _TicketCard extends StatelessWidget {
                       style: GoogleFonts.inter(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
-                        color: CustomColor.black.withOpacity(0.55),
+                        color: CustomColor.black.withValues(alpha: 0.55),
                       ),
                     ),
                   ),
@@ -387,7 +387,7 @@ class _TicketCard extends StatelessWidget {
                   Icon(
                     Icons.chevron_right_rounded,
                     size: 22,
-                    color: CustomColor.black.withOpacity(0.35),
+                    color: CustomColor.black.withValues(alpha: 0.35),
                   ),
                 ],
               ),
@@ -400,7 +400,7 @@ class _TicketCard extends StatelessWidget {
                   Icon(
                     Icons.chevron_right_rounded,
                     size: 22,
-                    color: CustomColor.black.withOpacity(0.35),
+                    color: CustomColor.black.withValues(alpha: 0.35),
                   ),
                 ],
               ),
@@ -422,7 +422,7 @@ class _InfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 16, color: CustomColor.black.withOpacity(0.45)),
+        Icon(icon, size: 16, color: CustomColor.black.withValues(alpha: 0.45)),
         const SizedBox(width: 6),
         Expanded(
           child: Text(
@@ -432,7 +432,7 @@ class _InfoRow extends StatelessWidget {
             style: GoogleFonts.inter(
               fontSize: 12.5,
               fontWeight: FontWeight.w600,
-              color: CustomColor.black.withOpacity(0.6),
+              color: CustomColor.black.withValues(alpha: 0.6),
             ),
           ),
         ),
@@ -479,7 +479,7 @@ class _StatusChip extends StatelessWidget {
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: fg.withOpacity(0.12)),
+        border: Border.all(color: fg.withValues(alpha: 0.12)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

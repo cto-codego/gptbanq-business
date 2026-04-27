@@ -189,8 +189,6 @@ class _SourceOfWealthScreenState extends State<SourceOfWealthScreen> {
           child: BlocBuilder<SignupBloc, SignupState>(
             bloc: _signupBloc,
             builder: (context, state) {
-              final funds = state.sourceFund?.soruceFund ?? const <String>[];
-
               return Container(
                 width: double.infinity,
                 height: double.infinity,
@@ -280,7 +278,7 @@ class _SourceOfWealthScreenState extends State<SourceOfWealthScreen> {
                                           borderRadius:
                                               BorderRadius.circular(10),
                                           color: CustomColor.black
-                                              .withOpacity(0.1),
+                                              .withValues(alpha: 0.1),
                                         ),
                                         padding: const EdgeInsets.symmetric(
                                             horizontal: 12, vertical: 8),

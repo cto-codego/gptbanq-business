@@ -149,7 +149,7 @@ class _BuyGiftCardScreenState extends State<BuyGiftCardScreen> {
                                                         TextOverflow.ellipsis,
                                                     style: GoogleFonts.inter(
                                                         color: CustomColor.black
-                                                            .withOpacity(0.7),
+                                                            .withValues(alpha: 0.7),
                                                         fontSize: 12,
                                                         fontWeight:
                                                             FontWeight.w400),
@@ -396,7 +396,7 @@ class _BuyGiftCardScreenState extends State<BuyGiftCardScreen> {
                                               "Card not purchased yet",
                                               style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.6),
+                                                    .withValues(alpha: 0.6),
                                                 fontWeight: FontWeight.w500,
                                                 fontSize: 14,
                                               ),

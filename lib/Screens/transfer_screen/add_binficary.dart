@@ -37,8 +37,6 @@ class _AddBeneficiaryScreenState extends State<AddBeneficiaryScreen> {
 
   final TextEditingController _image = TextEditingController(text: '');
   final TextEditingController _companyname = TextEditingController(text: '');
-  final TextEditingController _nationalityController = TextEditingController();
-  final TextEditingController _currencyController = TextEditingController();
 
   XFile? image;
 
@@ -46,7 +44,6 @@ class _AddBeneficiaryScreenState extends State<AddBeneficiaryScreen> {
 
   final ImagePicker picker = ImagePicker();
   AppRespo appRepo = AppRespo();
-
   List<CountryInfoModel> _countryList = [];
 
   Future<void> _loadCountries() async {
@@ -60,7 +57,7 @@ class _AddBeneficiaryScreenState extends State<AddBeneficiaryScreen> {
   @override
   void initState() {
     super.initState();
-    // _loadCountries();
+    _loadCountries();
   }
 
   @override
@@ -81,6 +78,7 @@ class _AddBeneficiaryScreenState extends State<AddBeneficiaryScreen> {
         child: BlocBuilder(
           bloc: _transferBloc,
           builder: (context, TransferState state) {
+            final hasCountries = _countryList.isNotEmpty;
             return ProgressHUD(
               inAsyncCall: state.isloading,
               child: SafeArea(
@@ -113,6 +111,7 @@ class _AddBeneficiaryScreenState extends State<AddBeneficiaryScreen> {
                             ],
                           ),
                         ),
+                        if (hasCountries) const SizedBox.shrink(),
                         Container(
                           height: 50,
                           padding: EdgeInsets.all(4),
@@ -144,7 +143,7 @@ class _AddBeneficiaryScreenState extends State<AddBeneficiaryScreen> {
                                           color: indvidual
                                               ? CustomColor.black
                                               : CustomColor.black
-                                                  .withOpacity(0.6),
+                                                  .withValues(alpha: 0.6),
                                           fontSize: 13,
                                           fontWeight: FontWeight.w400),
                                     ),
@@ -172,7 +171,7 @@ class _AddBeneficiaryScreenState extends State<AddBeneficiaryScreen> {
                                       style: GoogleFonts.inter(
                                           color: indvidual
                                               ? CustomColor.black
-                                                  .withOpacity(0.6)
+                                                  .withValues(alpha: 0.6)
                                               : CustomColor.black,
                                           fontSize: 13,
                                           fontWeight: FontWeight.w400),

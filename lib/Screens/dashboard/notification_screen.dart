@@ -67,7 +67,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                       "No Notification",
                                       style: GoogleFonts.inter(
                                         color:
-                                            CustomColor.black.withOpacity(0.6),
+                                            CustomColor.black.withValues(alpha: 0.6),
                                         fontWeight: FontWeight.w500,
                                         fontSize: 14,
                                       ),
@@ -137,7 +137,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                                           boxShadow: [
                                             BoxShadow(
                                               color: Colors.black
-                                                  .withOpacity(0.08),
+                                                  .withValues(alpha: 0.08),
                                               offset: const Offset(0, 1),
                                               blurRadius: 8,
                                               spreadRadius: -2,

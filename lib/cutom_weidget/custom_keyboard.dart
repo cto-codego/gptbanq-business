@@ -46,8 +46,8 @@ class KeyPad2 extends StatelessWidget {
             foregroundColor: Colors.transparent,
             backgroundColor: Colors.transparent,
             elevation: 0,
-            disabledForegroundColor: Colors.transparent.withOpacity(0.38),
-            disabledBackgroundColor: Colors.transparent.withOpacity(0.12),
+            disabledForegroundColor: Colors.transparent.withValues(alpha: 0.38),
+            disabledBackgroundColor: Colors.transparent.withValues(alpha: 0.12),
             shadowColor: Colors.transparent,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(100),
@@ -112,8 +112,8 @@ class KeyPad2 extends StatelessWidget {
                     foregroundColor: Colors.transparent,
                     backgroundColor: Colors.transparent,
                     elevation: 0,
-                    disabledForegroundColor: Colors.transparent.withOpacity(0.38),
-                    disabledBackgroundColor: Colors.transparent.withOpacity(0.12),
+                    disabledForegroundColor: Colors.transparent.withValues(alpha: 0.38),
+                    disabledBackgroundColor: Colors.transparent.withValues(alpha: 0.12),
                     shadowColor: Colors.transparent,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(100),

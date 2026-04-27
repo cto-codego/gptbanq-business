@@ -35,11 +35,11 @@ class AppRespo {
 
       return UserAppStatusModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }
@@ -49,11 +49,14 @@ class AppRespo {
     try {
       String imei = await UserDataManager().getImei();
 
-      if (imei == '') {
+      // Check if imei is an empty string
+      if (imei.isEmpty) {
         final Random random = Random.secure();
 
+        // Generate random values and encode them
         var values = List<int>.generate(32, (i) => random.nextInt(256));
 
+        // Save the generated IMEI
         UserDataManager().saveImei(base64Url.encode(values));
 
         return base64Url.encode(values);
@@ -73,7 +76,7 @@ class AppRespo {
         "whitelablel": AppConfig.whiteLabel,
       };
       debugPrint("bodyData : ");
-      debugPrint(bodyData.toString().toString());
+      debugPrint(bodyData.toString());
       Response? response = await NetworkManager().callApi(
           method: HttpMethod.Post,
           body: bodyData,
@@ -83,11 +86,11 @@ class AppRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return BaseModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
       throw (e);
     }

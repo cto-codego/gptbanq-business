@@ -5,29 +5,23 @@ import 'package:gptbanqbusiness/Models/Crypto_coins_model.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/Euro_screen.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/coin_details.dart';
+import 'package:gptbanqbusiness/Screens/crypto_screen/push/crypto_push_notification_section.dart';
 import 'package:gptbanqbusiness/constant_string/User.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
-import 'package:gptbanqbusiness/utils/custom_scroll_behavior.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:page_transition/page_transition.dart';
-import 'dart:developer' as log;
 
-import '../../utils/assets.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
-import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/buttons/secondary_button_widget.dart';
-import '../../widgets/custom_image_widget.dart';
 import '../../widgets/input_fields/crypto_search_input_field.dart';
 import '../../widgets/toast/custom_toast.dart';
 
 class CryptoScreen extends StatefulWidget {
-  CryptoScreen({super.key, required this.isCryptoCall});
+  const CryptoScreen({super.key, required this.isCryptoCall});
 
-  bool? isCryptoCall;
+  final bool? isCryptoCall;
 
   @override
   State<CryptoScreen> createState() => _CryptoScreenState();
@@ -37,6 +31,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
   final CryptoBloc _cryptoBloc = CryptoBloc();
   final TextEditingController _search = TextEditingController();
   bool cashPortfolio = true;
+  CryptoPushNotificationSection? _cryptoPushNotificationSection;
 
   List<Coin>? Eurocoin = [
     Coin(image: '', currencyName: '', currencySymbol: '', fiatBalance: '')
@@ -50,8 +45,6 @@ class _CryptoScreenState extends State<CryptoScreen> {
     _cryptoBloc.add(GetcoinsEvent());
   }
 
-  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-
   @override
   void initState() {
     super.initState();
@@ -63,12 +56,19 @@ class _CryptoScreenState extends State<CryptoScreen> {
           type: "crypto", deviceType: Platform.isAndroid ? "android" : "ios"));
     }
 
-    firebaseCloudMessaging_Listeners(context);
+    _cryptoPushNotificationSection = CryptoPushNotificationSection(
+      context: context,
+      cryptoBloc: _cryptoBloc,
+      isMounted: () => mounted,
+    );
+    _cryptoPushNotificationSection!.initialize();
+
     _cryptoBloc.add(GetcoinsEvent());
   }
 
   @override
   void dispose() {
+    _cryptoPushNotificationSection?.dispose();
     _search.dispose();
     _cryptoBloc.close();
     super.dispose();
@@ -378,7 +378,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           width: 1,
-          color: CustomColor.black.withOpacity(0.1),
+          color: CustomColor.black.withValues(alpha: 0.1),
         ),
       ),
       child: Column(
@@ -429,7 +429,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                 color: CustomColor.whiteColor,
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                  color: CustomColor.black.withOpacity(0.1),
+                  color: CustomColor.black.withValues(alpha: 0.1),
                   width: 1,
                 ),
               ),
@@ -468,7 +468,7 @@ class _CryptoScreenState extends State<CryptoScreen> {
                           Text(
                             Eurocoin![0].currencySymbol!.toUpperCase(),
                             style: GoogleFonts.inter(
-                              color: CustomColor.black.withOpacity(0.8),
+                              color: CustomColor.black.withValues(alpha: 0.8),
                               fontSize: 13,
                               fontWeight: FontWeight.w400,
                             ),
@@ -494,337 +494,6 @@ class _CryptoScreenState extends State<CryptoScreen> {
     );
   }
 
-  void iOS_Permission() async {
-    NotificationSettings settings = await _firebaseMessaging.requestPermission(
-        alert: true, badge: true, sound: true);
-
-    debugPrint("123Settings registered: ${settings.authorizationStatus}");
-  }
-
-  void firebaseCloudMessaging_Listeners(BuildContext context) {
-    FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-        alert: true, badge: true, sound: true);
-
-    FirebaseMessaging.instance.getInitialMessage().then((message) {
-      if (message != null) {
-        debugPrint(' dashboard terminated');
-        try {
-          if (message.notification != null) {
-            if (message.data['category'] == 'iban_confirm_transaction') {
-              approveMovefromwallets(message);
-            } else if (message.data['category'] == 'confirm_transaction') {
-              Approvecoinconvert(message);
-            }
-          }
-        } catch (e) {
-          debugPrint(e.toString());
-        }
-      }
-    });
-
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      debugPrint('A new onmessage event was published!');
-      debugPrint('message *** ${message.data}');
-      try {
-        if (message.notification != null) {
-          debugPrint(message.data['category']);
-          if (message.data['category'] == 'iban_confirm_transaction') {
-            approveMovefromwallets(message);
-          } else if (message.data['category'] == 'confirm_transaction') {
-            log.log(' Message data: ${message.toMap()}', name: "onMessage");
-            Approvecoinconvert(message);
-          }
-        }
-      } catch (e) {
-        debugPrint(e.toString());
-      }
-    });
-
-    FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
-
-    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      debugPrint('A new onMessageOpenedApp event was published!');
-      try {
-        if (message.notification != null) {
-          if (message.data['category'] == 'iban_confirm_transaction') {
-            approveMovefromwallets(message);
-          } else if (message.data['category'] == 'confirm_transaction') {
-            Approvecoinconvert(message);
-          }
-        }
-      } catch (e) {
-        debugPrint(e.toString());
-      }
-    });
-  }
-
-  void approveMovefromwallets(RemoteMessage message) {
-    try {
-      showGeneralDialog(
-        context: context,
-        pageBuilder: (BuildContext buildContext, Animation<double> animation,
-            Animation<double> secondaryAnimation) {
-          return Container(
-            color: CustomColor.scaffoldBg,
-            height: MediaQuery.of(context).size.height,
-            width: MediaQuery.of(context).size.width,
-            child: Center(
-              child: SizedBox(
-                width: MediaQuery.of(context).size.width,
-                child: Material(
-                  color: Colors.transparent,
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: ScrollConfiguration(
-                          behavior: CustomScrollBehavior(),
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 16, right: 16),
-                            child: ListView(
-                              children: [
-                                const SizedBox(height: 20),
-                                Text(
-                                  message.notification!.title!,
-                                  style: GoogleFonts.inter(
-                                    fontSize: 18,
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                                const SizedBox(height: 40),
-                                Container(
-                                  padding: const EdgeInsets.all(16),
-                                  margin: const EdgeInsets.only(right: 10),
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: CustomColor.notificationBellBgColor,
-                                  ),
-                                  child: CustomImageWidget(
-                                    imagePath: StaticAssets.notificationBell,
-                                    imageType: 'svg',
-                                    height: 100,
-                                  ),
-                                ),
-                                const SizedBox(height: 40),
-                                Container(
-                                  padding: const EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(10)),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      const SizedBox(height: 20),
-                                      Text(
-                                        message.notification!.body!,
-                                        textAlign: TextAlign.center,
-                                        style: GoogleFonts.inter(
-                                          fontSize: 14,
-                                          color: Colors.black,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 20),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(height: 100),
-                                PrimaryButtonWidget(
-                                  onPressed: () {
-                                    _cryptoBloc.add(
-                                      ApproveMoveWalletsEvent(
-                                        uniqueId: message.data['unique_id'],
-                                        completed: 'Completed',
-                                      ),
-                                    );
-                                    CustomToast.showSuccess(
-                                      context,
-                                      "Thank You!",
-                                      "Transaction has been confirmed",
-                                    );
-                                    Navigator.popUntil(
-                                        context, (route) => route.isFirst);
-                                  },
-                                  buttonText: 'Confirm',
-                                ),
-                                SecondaryButtonWidget(
-                                  onPressed: () {
-                                    CustomToast.showError(
-                                      context,
-                                      "Sorry!!",
-                                      "Transaction has been cancelled",
-                                    );
-                                    Navigator.popUntil(
-                                        context, (route) => route.isFirst);
-                                    _cryptoBloc.add(
-                                      ApproveMoveWalletsEvent(
-                                        uniqueId: message.data['unique_id'],
-                                        completed: 'Canceled',
-                                      ),
-                                    );
-                                  },
-                                  buttonText: "Cancel",
-                                  apiBackgroundColor: CustomColor.whiteColor,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-        barrierDismissible: true,
-        barrierLabel:
-            MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
-        transitionDuration: const Duration(milliseconds: 0),
-      );
-    } catch (e) {
-      debugPrint(e.toString());
-    }
-  }
-
-  void Approvecoinconvert(RemoteMessage message) {
-    try {
-      showGeneralDialog(
-        context: context,
-        pageBuilder: (BuildContext buildContext, Animation<double> animation,
-            Animation<double> secondaryAnimation) {
-          return Container(
-            color: CustomColor.scaffoldBg,
-            height: MediaQuery.of(context).size.height,
-            width: MediaQuery.of(context).size.width,
-            child: Center(
-              child: SizedBox(
-                width: MediaQuery.of(context).size.width,
-                child: Material(
-                  color: Colors.transparent,
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: ScrollConfiguration(
-                          behavior: CustomScrollBehavior(),
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 16, right: 16),
-                            child: ListView(
-                              children: [
-                                const SizedBox(height: 20),
-                                Text(
-                                  message.notification!.title!,
-                                  style: GoogleFonts.inter(
-                                    fontSize: 18,
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                                const SizedBox(height: 40),
-                                Container(
-                                  padding: const EdgeInsets.all(16),
-                                  margin: const EdgeInsets.only(right: 10),
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: CustomColor.notificationBellBgColor,
-                                  ),
-                                  child: CustomImageWidget(
-                                    imagePath: StaticAssets.notificationBell,
-                                    imageType: 'svg',
-                                    height: 100,
-                                  ),
-                                ),
-                                const SizedBox(height: 40),
-                                Container(
-                                  padding: const EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(10)),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      const SizedBox(height: 20),
-                                      Text(
-                                        message.notification!.body!,
-                                        textAlign: TextAlign.center,
-                                        style: GoogleFonts.inter(
-                                          fontSize: 14,
-                                          color: Colors.black,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 20),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(height: 100),
-                                PrimaryButtonWidget(
-                                  onPressed: () {
-                                    _cryptoBloc.add(
-                                      ApproveTransactionEvent(
-                                        uniqueId: message.data['unique_id'],
-                                        completed: 'Completed',
-                                      ),
-                                    );
-                                    CustomToast.showSuccess(
-                                      context,
-                                      "Thank You!",
-                                      "Transaction has been confirmed",
-                                    );
-                                    Navigator.popUntil(
-                                        context, (route) => route.isFirst);
-                                  },
-                                  buttonText: 'Confirm',
-                                ),
-                                SecondaryButtonWidget(
-                                  onPressed: () {
-                                    CustomToast.showError(
-                                      context,
-                                      "Sorry!!",
-                                      "Transaction has been cancelled",
-                                    );
-                                    Navigator.popUntil(
-                                        context, (route) => route.isFirst);
-                                    _cryptoBloc.add(
-                                      ApproveTransactionEvent(
-                                        uniqueId: message.data['unique_id'],
-                                        completed: 'Canceled',
-                                      ),
-                                    );
-                                  },
-                                  buttonText: "Cancel",
-                                  apiBackgroundColor: CustomColor.whiteColor,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-        barrierDismissible: true,
-        barrierLabel:
-            MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
-        transitionDuration: const Duration(milliseconds: 0),
-      );
-    } catch (e) {
-      debugPrint(e.toString());
-    }
-  }
 }
 
 class CoinListView extends StatelessWidget {
@@ -864,7 +533,7 @@ class CoinListView extends StatelessWidget {
                 color: CustomColor.whiteColor,
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                  color: CustomColor.black.withOpacity(0.1),
+                  color: CustomColor.black.withValues(alpha: 0.1),
                   width: 1,
                 ),
               ),
@@ -906,7 +575,7 @@ class CoinListView extends StatelessWidget {
                               Text(
                                 coins[index].currencySymbol!.toUpperCase(),
                                 style: GoogleFonts.inter(
-                                  color: CustomColor.black.withOpacity(0.8),
+                                  color: CustomColor.black.withValues(alpha: 0.8),
                                   fontSize: 13,
                                   fontWeight: FontWeight.w400,
                                 ),
@@ -949,14 +618,3 @@ class CoinListView extends StatelessWidget {
   }
 }
 
-Future myBackgroundMessageHandler(RemoteMessage message) async {
-  if (message.data.isNotEmpty) {
-    debugPrint(
-        'dashboard screen on myBackgroundMessageHandler dashboed $message');
-  }
-
-  if (message.notification != null) {
-    debugPrint(
-        'dashboard screen on myBackgroundMessageHandler dashbord $message');
-  }
-}

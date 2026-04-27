@@ -1179,7 +1179,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                     "${baseMasternodePrice.toString()} $baseCurrency",
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black.withValues(alpha: 0.7),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -1204,7 +1204,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                     "${perDayProfit.toString()} $masternodeCurrency",
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black.withValues(alpha: 0.7),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -1229,7 +1229,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                     "${baseShippingCost.toString()} $baseCurrency",
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black.withValues(alpha: 0.7),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -1254,7 +1254,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                     "${totalCostMasternode.toString()} $baseCurrency",
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black.withValues(alpha: 0.7),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w500,
                                     ),
@@ -1331,7 +1331,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                             style: GoogleFonts.inter(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
-                                color: CustomColor.black.withOpacity(0.4)),
+                                color: CustomColor.black.withValues(alpha: 0.4)),
                           ),
                         ),
                         Row(
@@ -1373,7 +1373,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                 text: TextSpan(
                                   text: 'I have read the ',
                                   style: GoogleFonts.inter(
-                                    color: CustomColor.black.withOpacity(0.6),
+                                    color: CustomColor.black.withValues(alpha: 0.6),
                                     fontSize: 14,
                                     fontWeight: FontWeight.normal,
                                     height: 1,
@@ -1383,7 +1383,7 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
                                       text: 'terms and agreement',
                                       style: GoogleFonts.inter(
                                         color:
-                                            CustomColor.black.withOpacity(0.6),
+                                            CustomColor.black.withValues(alpha: 0.6),
                                         fontSize: 14,
                                         fontWeight: FontWeight.normal,
                                         height: 1,
@@ -1482,9 +1482,9 @@ class _OrderCdgMasternodeSheetState extends State<OrderCdgMasternodeSheet> {
 }
 
 class ShareMasternodeSheet extends StatefulWidget {
-  ShareMasternodeSheet({super.key, required this.description});
+  const ShareMasternodeSheet({super.key, required this.description});
 
-  String description;
+  final String description;
 
   @override
   State<ShareMasternodeSheet> createState() => _ShareMasternodeSheetState();
@@ -1643,10 +1643,11 @@ class _ShareMasternodeSheetState extends State<ShareMasternodeSheet> {
 }
 
 class CdgCurrencyExchangeScreen extends StatefulWidget {
-  CdgCurrencyExchangeScreen(
+  const CdgCurrencyExchangeScreen(
       {super.key, required this.balance, required this.price});
 
-  String balance, price;
+  final String balance;
+  final String price;
 
   @override
   State<CdgCurrencyExchangeScreen> createState() =>
@@ -1818,7 +1819,7 @@ class _CdgCurrencyExchangeScreenState extends State<CdgCurrencyExchangeScreen> {
                                               textAlign: TextAlign.right,
                                               style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.6),
+                                                    .withValues(alpha: 0.6),
                                                 fontWeight: FontWeight.w400,
                                                 fontSize: 14,
                                               ),
@@ -1850,7 +1851,7 @@ class _CdgCurrencyExchangeScreenState extends State<CdgCurrencyExchangeScreen> {
                                               textAlign: TextAlign.right,
                                               style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.6),
+                                                    .withValues(alpha: 0.6),
                                                 fontWeight: FontWeight.w400,
                                                 fontSize: 14,
                                               ),
@@ -1882,7 +1883,7 @@ class _CdgCurrencyExchangeScreenState extends State<CdgCurrencyExchangeScreen> {
                                               textAlign: TextAlign.right,
                                               style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.6),
+                                                    .withValues(alpha: 0.6),
                                                 fontWeight: FontWeight.w400,
                                                 fontSize: 14,
                                               ),

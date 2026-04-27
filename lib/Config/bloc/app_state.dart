@@ -1,13 +1,25 @@
 part of 'app_bloc.dart';
 
 @immutable
-class AppState {
-  bool? isloading;
+// class AppState {
+//   bool? isloading;
+//
+//   AppState({this.isloading});
+//
+//   factory AppState.init() {
+//     return AppState(isloading: false);
+//   }
+// }
 
-  AppState({this.isloading});
+
+
+class AppState {
+  final bool isloading;
+
+  const AppState({this.isloading = false});
 
   factory AppState.init() {
-    return AppState(isloading: false);
+    return const AppState(isloading: false);
   }
 }
 
@@ -176,6 +188,7 @@ class SignUpUserInfoPage1ScreenState extends AppState {
   @override
   String toString() => 'signUpUserInfoPage1Screen';
 }
+
 
 class UnderMaintenanceState extends AppState {
   @override

@@ -171,7 +171,7 @@ class _BuyGiftCardConfirmDetailsScreenState
                                           textAlign: TextAlign.right,
                                           style: GoogleFonts.inter(
                                             color: CustomColor.black
-                                                .withOpacity(0.7),
+                                                .withValues(alpha: 0.7),
                                             fontSize: 14,
                                             fontWeight: FontWeight.w500,
                                           ),
@@ -205,7 +205,7 @@ class _BuyGiftCardConfirmDetailsScreenState
                                         textAlign: TextAlign.right,
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black
-                                              .withOpacity(0.7),
+                                              .withValues(alpha: 0.7),
                                           fontSize: 14,
                                           fontWeight: FontWeight.w500,
                                         ),
@@ -238,7 +238,7 @@ class _BuyGiftCardConfirmDetailsScreenState
                                         textAlign: TextAlign.right,
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black
-                                              .withOpacity(0.7),
+                                              .withValues(alpha: 0.7),
                                           fontSize: 14,
                                           fontWeight: FontWeight.w500,
                                         ),
@@ -271,7 +271,7 @@ class _BuyGiftCardConfirmDetailsScreenState
                                         textAlign: TextAlign.right,
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black
-                                              .withOpacity(0.7),
+                                              .withValues(alpha: 0.7),
                                           fontSize: 14,
                                           fontWeight: FontWeight.w500,
                                         ),

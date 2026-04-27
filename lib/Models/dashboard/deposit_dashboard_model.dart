@@ -46,15 +46,15 @@ class DepositDashboardModel {
       );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "message": message,
-    "account_balance": accountBalance,
-    "currency": currency,
-    "is_local": isLocal,
-    "is_swift": isSwift,
-    "currencyflag": currencyflag,
-    "account": account?.toJson(),
-  };
+        "status": status,
+        "message": message,
+        "account_balance": accountBalance,
+        "currency": currency,
+        "is_local": isLocal,
+        "is_swift": isSwift,
+        "currencyflag": currencyflag,
+        "account": account?.toJson(),
+      };
 }
 
 class AccountDetails {
@@ -67,14 +67,14 @@ class AccountDetails {
   });
 
   factory AccountDetails.fromJson(Map<String, dynamic> json) => AccountDetails(
-    local: json["local"] == null ? null : Local.fromJson(json["local"]),
-    swift: json["swift"] == null ? null : Local.fromJson(json["swift"]),
-  );
+        local: json["local"] == null ? null : Local.fromJson(json["local"]),
+        swift: json["swift"] == null ? null : Local.fromJson(json["swift"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "local": local?.toJson(),
-    "swift": swift?.toJson(),
-  };
+        "local": local?.toJson(),
+        "swift": swift?.toJson(),
+      };
 }
 
 class Local {
@@ -101,26 +101,26 @@ class Local {
   });
 
   factory Local.fromJson(Map<String, dynamic> json) => Local(
-    accountLabel: json["account_label"],
-    routeLabel: json["route_label"],
-    beneficiary: json["beneficiary"],
-    iban: json["iban"],
-    bicSwift: json["bic_swift"],
-    reference: json["reference"],
-    note: json["note"],
-    bankName: json["bank_name"],
-    bankAddress: json["bank_address"],
-  );
+        accountLabel: json["account_label"],
+        routeLabel: json["route_label"],
+        beneficiary: json["beneficiary"],
+        iban: json["iban"],
+        bicSwift: json["bic_swift"],
+        reference: json["reference"],
+        note: json["note"],
+        bankName: json["bank_name"],
+        bankAddress: json["bank_address"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "account_label": accountLabel,
-    "route_label": routeLabel,
-    "beneficiary": beneficiary,
-    "iban": iban,
-    "bic_swift": bicSwift,
-    "reference": reference,
-    "note": note,
-    "bank_name": bankName,
-    "bank_address": bankAddress,
-  };
+        "account_label": accountLabel,
+        "route_label": routeLabel,
+        "beneficiary": beneficiary,
+        "iban": iban,
+        "bic_swift": bicSwift,
+        "reference": reference,
+        "note": note,
+        "bank_name": bankName,
+        "bank_address": bankAddress,
+      };
 }

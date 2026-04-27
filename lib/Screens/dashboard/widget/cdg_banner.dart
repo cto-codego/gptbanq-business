@@ -23,7 +23,7 @@ class CdgBanner extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(52.58),
-          color: CustomColor.green.withOpacity(0.2),
+          color: CustomColor.green.withValues(alpha: 0.2),
           border: Border.all(color: CustomColor.whiteColor, width: 2),
         ),
         child: Row(
@@ -34,7 +34,7 @@ class CdgBanner extends StatelessWidget {
               padding: const EdgeInsets.all(5),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: CustomColor.green.withOpacity(0.2),
+                color: CustomColor.green.withValues(alpha: 0.2),
               ),
               child: const CustomImageWidget(
                 imagePath: StaticAssets.cdgDevice,

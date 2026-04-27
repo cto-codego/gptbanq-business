@@ -91,7 +91,7 @@ class _UpdateAddressPreviewScreenState
                                 border: Border.all(
                                     width: 3,
                                     color: CustomColor.primaryColor
-                                        .withOpacity(0.4)),
+                                        .withValues(alpha: 0.4)),
                                 image: DecorationImage(
                                     image: FileImage(widget.imageFile),
                                     fit: BoxFit.cover)),

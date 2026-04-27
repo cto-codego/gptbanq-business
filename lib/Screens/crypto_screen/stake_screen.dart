@@ -1,6 +1,7 @@
 
 import 'package:gptbanqbusiness/Screens/crypto_screen/bloc/crypto_bloc.dart';
 import 'package:gptbanqbusiness/Screens/crypto_screen/stake_confirm_screen.dart';
+import 'package:gptbanqbusiness/cutom_weidget/custom_navigationBar.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -126,7 +127,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                   Radius.circular(10),
                                 ),
                                 color:
-                                    const Color(0xFF263159).withOpacity(0.05),
+                                    const Color(0xFF263159).withValues(alpha: 0.05),
                               ),
                               child: Column(
                                 // mainAxisAlignment:
@@ -242,7 +243,7 @@ class _StakingScreenState extends State<StakingScreen> {
                                   Radius.circular(10),
                                 ),
                                 color:
-                                    const Color(0xFF263159).withOpacity(0.05),
+                                    const Color(0xFF263159).withValues(alpha: 0.05),
                               ),
                               child: Column(
                                 children: [
@@ -389,7 +390,7 @@ class _StakingScreenState extends State<StakingScreen> {
                   ),
                 );
               })),
-      // bottomNavigationBar: CustomBottomBar(index: 1),
+      bottomNavigationBar: CustomBottomBar(index: 1),
     );
   }
 }

@@ -3,15 +3,23 @@ import 'package:gptbanqbusiness/Screens/Profile_screen/Profile_screen.dart';
 import 'package:gptbanqbusiness/Screens/Profile_screen/change_password_screen.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/kyc/address_proof/address_proof_screen.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/kyc/face_verify/face_proof_screen.dart';
+import 'package:gptbanqbusiness/Screens/currency_convert_screen/currency_exchange_dashboard_screen.dart';
+import 'package:gptbanqbusiness/Screens/investment/cdg_masternode/cdg_investment_dashboard_screen.dart';
+import 'package:gptbanqbusiness/Screens/investment/cdg_usdc/cdgu_investment_dashboard_screen.dart';
+import 'package:gptbanqbusiness/Screens/investment/cdg_usdc/cdgu_masternode_dashboard_screen.dart';
 import 'package:gptbanqbusiness/Screens/investment/investment_screen.dart';
 import 'package:gptbanqbusiness/Screens/support_ticket/user_ticket/open_ticket_list_screen.dart';
 import 'package:gptbanqbusiness/Screens/support_ticket/user_ticket/user_ticket_check_screen.dart';
+import 'package:gptbanqbusiness/Screens/transfer_screen/dynamic_add_binficary.dart';
+import 'package:gptbanqbusiness/Screens/update_doc_section/update_doc_screen.dart';
 
+import '../Screens/Pos_Screen/crypto_gateway/merchant_store_screen.dart';
+import '../Screens/Pos_Screen/crypto_gateway/pos_dashboard_screen.dart';
+import '../Screens/Splash_screen/loader_screen.dart';
+import '../Screens/card_section/card_change_pin_screen.dart';
 import '../Screens/dashboard/dashboard_screen.dart';
 import '../Screens/dashboard/create_iban_screen.dart';
 import '../Screens/dashboard/transaction_screen.dart';
-import '../Screens/Pos_Screen/crypto_gateway/merchant_store_screen.dart';
-import '../Screens/Pos_Screen/crypto_gateway/pos_dashboard_screen.dart';
 import '../Screens/Profile_screen/source_of_wealth_screen.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/Setpin_screen.dart';
 import 'package:gptbanqbusiness/Screens/Sign_up_screens/kyc/kyc_screen.dart';
@@ -37,7 +45,6 @@ import '../Screens/Sign_up_screens/signup_section/signup_screen.dart';
 import '../Screens/Sign_up_screens/signup_section/signup_userinfo_page1_screen.dart';
 import '../Screens/Sign_up_screens/signup_section/signup_userinfo_page2_screen.dart';
 import '../Screens/Sign_up_screens/signup_section/signup_userinfo_page3_screen.dart';
-import '../Screens/card_section/card_change_pin_screen.dart';
 import '../Screens/card_section/card_request_screen.dart';
 import '../Screens/card_section/card_screen.dart';
 import '../Screens/card_section/card_settings_screen.dart';
@@ -46,9 +53,7 @@ import '../Screens/card_section/debit_card_screen.dart';
 import '../Screens/card_section/perpaid_card_beneficiary_screen.dart';
 import '../Screens/card_section/prepaid_card_activated_screen.dart';
 import '../Screens/crypto_screen/Crypto_screen.dart';
-import '../Screens/currency_convert_screen/currency_exchange_dashboard_screen.dart';
 import '../Screens/gift_card/show_gift_card_screen.dart';
-import '../Screens/investment/cdg_masternode/cdg_investment_dashboard_screen.dart';
 import '../Screens/investment/cdg_masternode/cdg_masternode_dashboard_screen.dart';
 import '../Screens/investment/cdg_masternode/cdg_stake_screen.dart';
 import '../Screens/investment/cloud_mining/cloud_mining_dashboard_screen.dart';
@@ -58,15 +63,12 @@ import '../Screens/investment_menu/investment_menu_screen.dart';
 import '../Screens/login_screen/forgot_password_screen.dart';
 import '../Screens/maintenance/under_maintenance_screen.dart';
 import '../Screens/no_network_connection/updateapp_screen.dart';
-import '../Screens/splash_screen/loader_screen.dart';
 import '../Screens/support_ticket/support_ticket_dashboard_screen.dart';
 import '../Screens/transfer_screen/add_binficary.dart';
 import '../Screens/transfer_screen/binficiary_screen.dart';
-import '../Screens/transfer_screen/dynamic_add_binficary.dart';
 import '../Screens/update_doc_section/address_proof/update_address_proof_screen.dart';
 import '../Screens/update_doc_section/face_verify/update_face_proof_screen.dart';
 import '../Screens/update_doc_section/id_verify/update_id_proof_screen.dart';
-import '../Screens/update_doc_section/update_doc_screen.dart';
 import '../Screens/wallet_transfer_section/wallet_transfer_dashboard_screen.dart';
 
 Route generatroutecustomRoute(
@@ -86,6 +88,24 @@ Route generatroutecustomRoute(
       return PageTransition(
         child: const LoaderScreen(),
         type: PageTransitionType.rightToLeft,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+
+    case 'underMaintenanceScreen':
+      return PageTransition(
+        child: const UnderMaintenanceScreen(),
+        type: PageTransitionType.fade,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+
+    case 'updateAppScreen':
+      return PageTransition(
+        child: const UpdateAppScreen(),
+        type: PageTransitionType.fade,
         alignment: Alignment.center,
         duration: const Duration(milliseconds: 300),
         reverseDuration: const Duration(milliseconds: 200),
@@ -493,6 +513,14 @@ Route generatroutecustomRoute(
         duration: const Duration(milliseconds: 300),
         reverseDuration: const Duration(milliseconds: 200),
       );
+    case 'dynamicAddBeneficiaryScreen':
+      return PageTransition(
+        child: const DynamicAddBeneficiaryScreen(),
+        type: PageTransitionType.bottomToTop,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
     case 'cryptoScreen':
       return PageTransition(
         child: CryptoScreen(
@@ -588,6 +616,24 @@ Route generatroutecustomRoute(
     case 'cdgInvestmentDashboardScreen':
       return PageTransition(
         child: CdgInvestmentDashboardScreen(),
+        type: PageTransitionType.rightToLeft,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+
+    case 'cdgUsdcInvestmentDashboardScreen':
+      return PageTransition(
+        child: CdgUsdcInvestmentDashboardScreen(),
+        type: PageTransitionType.rightToLeft,
+        alignment: Alignment.center,
+        duration: const Duration(milliseconds: 300),
+        reverseDuration: const Duration(milliseconds: 200),
+      );
+
+    case 'cdgUsdcMasternodeDashboardScreen':
+      return PageTransition(
+        child: CdgUsdcMasternodeDashboardScreen(),
         type: PageTransitionType.rightToLeft,
         alignment: Alignment.center,
         duration: const Duration(milliseconds: 300),
@@ -691,6 +737,7 @@ Route generatroutecustomRoute(
         duration: const Duration(milliseconds: 300),
         reverseDuration: const Duration(milliseconds: 200),
       );
+
     case 'openTicketListScreen':
       return PageTransition(
         child: OpenTicketListScreen(),

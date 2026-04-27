@@ -11,7 +11,7 @@ class TransactionDetailsWidget extends StatelessWidget {
       {super.key,
       required this.trxDataMode,
       required this.amount,
-      this.beneficiaryName = "",
+      required this.beneficiaryName,
       required this.transactionDate,
       required this.fee,
       required this.accountHolder,
@@ -109,23 +109,23 @@ class TransactionDetailsWidget extends StatelessWidget {
                   fontWeight: FontWeight.w600),
             ),
           ),
-          if (fee.isNotEmpty)
-            TransactionSmallContainerWidget(
+          if(fee.isNotEmpty)
+          TransactionSmallContainerWidget(
+            child: TransactionTextRowWidget(
+              label: "Transaction Fees",
+              value: "$fee ${currency.toUpperCase()}",
+            ),
+          ),
+          if(reference.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 10, bottom: 10),
+            child: TransactionSmallContainerWidget(
               child: TransactionTextRowWidget(
-                label: "Transaction Fees",
-                value: "$fee ${currency.toUpperCase()}",
+                label: "Reference",
+                value: reference,
               ),
             ),
-          if (reference.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 10, bottom: 10),
-              child: TransactionSmallContainerWidget(
-                child: TransactionTextRowWidget(
-                  label: "Reference",
-                  value: reference,
-                ),
-              ),
-            ),
+          ),
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: TransactionSmallContainerWidget(

@@ -33,6 +33,7 @@ class SearchInputWidget extends StatelessWidget {
             )),
         hintText: hintText,
         hintStyle: CustomStyle.loginInputTextHintStyle,
+
         filled: true,
         fillColor: CustomColor.transactionFromContainerColor,
         border: OutlineInputBorder(

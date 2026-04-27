@@ -24,6 +24,9 @@ class CryptoState {
   EurWithdrawModel? eurWithdrawModel;
   IbanGetCustomAccountsModel? ibanGetCustomAccountsModel;
 
+  FaceBioModel? faceBioModel;
+  CryptoWithdrawModel? cryptoWithdrawModel;
+
   CryptoState({
     this.isloading,
     this.coins,
@@ -47,12 +50,15 @@ class CryptoState {
     this.ibanDepositEurToCryptoCancelModel,
     this.eurWithdrawModel,
     this.ibanGetCustomAccountsModel,
+    this.faceBioModel,
+    this.cryptoWithdrawModel,
   });
 
   factory CryptoState.init() {
     return CryptoState(
       isloading: false,
       statusModel: StatusModel(message: '', status: 222),
+      faceBioModel: FaceBioModel(message: '', status: 222),
       ibanlistModel: IbanlistModel(ibaninfo: [], status: 222),
       tokennetworks: Tokennetworks(
         status: 0,
@@ -117,6 +123,8 @@ class CryptoState {
           status: 222, message: "", title: "", body: "", uniqueId: ""),
       ibanGetCustomAccountsModel:
           IbanGetCustomAccountsModel(status: 222, message: "", ibaninfo: []),
+      cryptoWithdrawModel: CryptoWithdrawModel(
+          status: 222, message: "", facebiometric: 0, uniqueId: ""),
     );
   }
 
@@ -143,6 +151,8 @@ class CryptoState {
     IbanDepositEurToCryptoCancelModel? ibanDepositEurToCryptoCancelModel,
     EurWithdrawModel? eurWithdrawModel,
     IbanGetCustomAccountsModel? ibanGetCustomAccountsModel,
+    FaceBioModel? faceBioModel,
+    CryptoWithdrawModel? cryptoWithdrawModel,
   }) {
     return CryptoState(
       isloading: isloading,
@@ -171,6 +181,8 @@ class CryptoState {
       eurWithdrawModel: eurWithdrawModel ?? this.eurWithdrawModel,
       ibanGetCustomAccountsModel:
           ibanGetCustomAccountsModel ?? this.ibanGetCustomAccountsModel,
+      faceBioModel: faceBioModel ?? this.faceBioModel,
+      cryptoWithdrawModel: cryptoWithdrawModel ?? this.cryptoWithdrawModel,
     );
   }
 }

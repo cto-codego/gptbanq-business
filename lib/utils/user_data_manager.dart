@@ -466,6 +466,16 @@ class UserDataManager {
     return cardId;
   }
 
+  void cardDesignOrderId(String cardId) async {
+    SecureSt().getInstance().write(key: 'cardDesignOrderId', value: cardId);
+  }
+
+  Future<String> getCArdDesignOrderId() async {
+    String cardId =
+        await SecureSt().getInstance().read(key: 'cardDesignOrderId') ?? '';
+    return cardId;
+  }
+
   void cardDailyLimitSave(String dailyLimit) async {
     SecureSt().getInstance().write(key: 'dailyLimit', value: dailyLimit);
   }
@@ -817,19 +827,16 @@ class UserDataManager {
   }
 
   Future<String> getLongData() async {
-    String data =
-        await SecureSt().getInstance().read(key: 'long') ?? '';
+    String data = await SecureSt().getInstance().read(key: 'long') ?? '';
     return data;
   }
-
 
   void setLetDataSave(String let) async {
     SecureSt().getInstance().write(key: 'let', value: let);
   }
 
   Future<String> getLetData() async {
-    String data =
-        await SecureSt().getInstance().read(key: 'let') ?? '';
+    String data = await SecureSt().getInstance().read(key: 'let') ?? '';
     return data;
   }
 
@@ -851,16 +858,6 @@ class UserDataManager {
     String termsAndCon =
         await SecureSt().getInstance().read(key: 'termsAndCon') ?? '';
     return termsAndCon;
-  }
-
-  void cardDesignOrderId(String cardId) async {
-    SecureSt().getInstance().write(key: 'cardDesignOrderId', value: cardId);
-  }
-
-  Future<String> getCArdDesignOrderId() async {
-    String cardId =
-        await SecureSt().getInstance().read(key: 'cardDesignOrderId') ?? '';
-    return cardId;
   }
 
   //create ticket section
@@ -914,48 +911,10 @@ class UserDataManager {
     return ticketId;
   }
 
-
-
   Future<void> clearUserSessionData() async {
     final storage = SecureSt().getInstance();
 
-    final keysToDelete = [
-      ConstantStrings.USER_ID_KEY,
-      ConstantStrings.USER_ID_TOKEN,
-      ConstantStrings.MOBILE_NUMBER_KEY,
-      ConstantStrings.PINK_KEY,
-      'chatid',
-      'fixedImei',
-      'username',
-      'long',
-      'let',
-      'userImage',
-      'similarityUserImage',
-      'similarity',
-      'similarityImage',
-      'idCardFrontsPath',
-      'idCardBackPath',
-      'passportImagePath',
-      'addressImagePath',
-      'userIban',
-      'ibanData',
-      'sumSubToken',
-      'statusMessage',
-      'statusTitle',
-      'email',
-      'uniqueId',
-      'userId',
-      'card',
-      'cardId',
-      'cardNumber',
-      'cardIban',
-      'amount',
-      // ... add more keys if needed
-    ];
-
-    for (final key in keysToDelete) {
-      await storage.delete(key: key);
-    }
+    await storage.deleteAll();
 
     debugPrint("✅ User session data cleared.");
   }

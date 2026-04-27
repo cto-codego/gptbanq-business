@@ -21,11 +21,11 @@ class CdgQrCodeModel {
   });
 
   factory CdgQrCodeModel.fromJson(Map<String, dynamic> json) => CdgQrCodeModel(
-        status: json["status"],
-        message: json["message"],
-        cdgId: json["cdg_id"],
-        coin: json["coin"],
-        activateFee: json["activate_fee"],
+        status: _toInt(json["status"]),
+        message: json["message"]?.toString() ?? '',
+        cdgId: json["cdg_id"]?.toString() ?? '',
+        coin: json["coin"]?.toString() ?? '',
+        activateFee: json["activate_fee"]?.toString() ?? '0.00',
       );
 
   Map<String, dynamic> toJson() => {
@@ -35,4 +35,10 @@ class CdgQrCodeModel {
         "coin": coin,
         "activate_fee": activateFee,
       };
+}
+
+int? _toInt(dynamic value) {
+  if (value == null) return null;
+  if (value is int) return value;
+  return int.tryParse(value.toString());
 }

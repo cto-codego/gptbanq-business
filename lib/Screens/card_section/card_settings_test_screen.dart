@@ -32,10 +32,8 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
   int? _recurringPayments;
   int? _contactless;
   int? _pinBlockUnblock;
-  String? _blockCardMessage;
   String symbol = "";
 
-  String? _isVirtual;
   String? _provider;
 
   // NEW state for rules
@@ -45,7 +43,6 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
   String _currency = "";
   String _maxAmount = "";
   String _maxAttempts = "";
-  String _cardLimitId = "";
 
   final DashboardBloc _cardSettingBloc = DashboardBloc();
 
@@ -89,14 +86,6 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
               _contactless = int.parse(state.userCardDetailsModel!
                   .userCardDetails!.cardSetting!.contactless
                   .toString());
-
-              _blockCardMessage = state.userCardDetailsModel!.userCardDetails!
-                  .cardSetting!.blockCardMessage
-                  .toString();
-
-              _isVirtual = state
-                  .userCardDetailsModel!.userCardDetails!.cardMaterial
-                  .toString();
               _provider = state.userCardDetailsModel!.userCardDetails!.provider!
                   .toString();
 
@@ -134,7 +123,6 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                   _currency = cardLimitList.first.currency.toString();
                   _maxAmount = cardLimitList.first.maxAmount.toString();
                   _maxAttempts = cardLimitList.first.maxAttempts.toString();
-                  _cardLimitId = cardLimitList.first.limitId ?? "";
                 });
               }
             } else if (state.cardLimitDefaultTypeModel?.status == 0) {
@@ -314,7 +302,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                 padding: EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(1000),
-                  color: CustomColor.green.withOpacity(0.1),
+                  color: CustomColor.green.withValues(alpha: 0.1),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -372,7 +360,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                 padding: EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(1000),
-                  color: CustomColor.errorColor.withOpacity(0.1),
+                  color: CustomColor.errorColor.withValues(alpha: 0.1),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -471,7 +459,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
             ),
           ),*/
         /*     Divider(
-          color: CustomColor.black.withOpacity(0.3),
+          color: CustomColor.black.withValues(alpha: 0.3),
         ),
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
@@ -507,7 +495,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
           ),
         ),
         Divider(
-          color: CustomColor.black.withOpacity(0.3),
+          color: CustomColor.black.withValues(alpha: 0.3),
         ),*/
         /*    if (_isVirtual != "virtual")
          Container(
@@ -544,7 +532,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
               ),
         if( _isVirtual != "virtual")
         Divider(
-          color: CustomColor.black.withOpacity(0.3),
+          color: CustomColor.black.withValues(alpha: 0.3),
         ),*/
         /* Container(
           margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
@@ -579,7 +567,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
           ),
         ),
         Divider(
-          color: CustomColor.black.withOpacity(0.3),
+          color: CustomColor.black.withValues(alpha: 0.3),
         ),*/
         /*  Container(
           margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
@@ -614,7 +602,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
           ),
         ),
         Divider(
-          color: CustomColor.black.withOpacity(0.3),
+          color: CustomColor.black.withValues(alpha: 0.3),
         ),*/
         /*  Container(
           margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
@@ -687,7 +675,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: CustomColor.black.withOpacity(0.1)),
+            border: Border.all(color: CustomColor.black.withValues(alpha: 0.1)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -734,7 +722,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                       padding: EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(1000),
-                        color: CustomColor.green.withOpacity(0.1),
+                        color: CustomColor.green.withValues(alpha: 0.1),
                       ),
                       child: Text('Add',
                           style: GoogleFonts.inter(
@@ -762,7 +750,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: CustomColor.black.withOpacity(0.1)),
+            border: Border.all(color: CustomColor.black.withValues(alpha: 0.1)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -809,7 +797,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                       padding: EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(1000),
-                        color: CustomColor.green.withOpacity(0.1),
+                        color: CustomColor.green.withValues(alpha: 0.1),
                       ),
                       child: Text('Edit',
                           style: GoogleFonts.inter(
@@ -830,7 +818,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
               const SizedBox(height: 8),
               TransactionTextRowWidget(
                 label: 'Max Amount',
-                value: '${_maxAmount ?? 0} ${_currency!.toUpperCase()}',
+                value: '${_maxAmount ?? 0} ${_currency.toUpperCase()}',
               ),
               const SizedBox(height: 8),
               TransactionTextRowWidget(
@@ -845,7 +833,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
               const SizedBox(height: 8),
               TransactionTextRowWidget(
                 label: 'Currency',
-                value: _currency!.toUpperCase() ?? "Not selected yet",
+                value: _currency.toUpperCase() ?? "Not selected yet",
               ),
 
               if (_trxType.isNotEmpty)
@@ -871,7 +859,7 @@ class _CardSettingsScreenState extends State<CardSettingsScreen> {
                       padding: EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(1000),
-                        color: CustomColor.errorColor.withOpacity(0.1),
+                        color: CustomColor.errorColor.withValues(alpha: 0.1),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,

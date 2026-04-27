@@ -44,12 +44,12 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is AddExternalbenficaryEvent) {
@@ -75,12 +75,12 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is ApproveibanTransactionEvent) {
@@ -105,12 +105,12 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
 
         emit(state.update(isloading: false));
       }
@@ -136,12 +136,12 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
 
         emit(state.update(isloading: false));
       }
@@ -166,12 +166,12 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
 
         emit(state.update(isloading: false));
       }
@@ -193,12 +193,12 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
 
         emit(state.update(isloading: false));
       }
@@ -220,12 +220,12 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is SendmoneyEvent) {
@@ -246,12 +246,12 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is SwiftSendmoneyEvent) {
@@ -277,12 +277,12 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is AddExternalbenficaryEvent) {
@@ -308,12 +308,12 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is SwipconfirmEvent) {
@@ -331,12 +331,12 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         // ignore: use_rethrow_when_possible
         throw (e);
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is getibanlistEvent) {
@@ -355,11 +355,11 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is GetSwiftCountryListEvent) {
@@ -378,11 +378,11 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is GetDynamicBeneficiaryFieldListEvent) {
@@ -404,11 +404,11 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is AddDynamicBeneficiaryEvent) {
@@ -437,11 +437,11 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is GetSwiftPaymentCodeEvent) {
@@ -461,11 +461,11 @@ class TransferBloc extends Bloc<TransferEvent, TransferState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     }

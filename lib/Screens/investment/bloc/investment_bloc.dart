@@ -1,6 +1,10 @@
 import 'package:gptbanqbusiness/Models/cdg/cdg_accounts_model.dart';
+import 'package:gptbanqbusiness/Models/cdg/cdgu_accounts_model.dart';
 import 'package:gptbanqbusiness/Models/cdg/cdg_dashboard_model.dart';
 import 'package:gptbanqbusiness/Models/cdg/cdg_device_list_model.dart';
+import 'package:gptbanqbusiness/Models/cdg/cdgu_device_list_model.dart';
+import 'package:gptbanqbusiness/Models/cdg/cdgu_profit_log_model.dart';
+import 'package:gptbanqbusiness/Models/cdg/cdgu_qr_code_model.dart';
 import 'package:gptbanqbusiness/Models/cdg/cdg_profit_log_model.dart';
 import 'package:gptbanqbusiness/Models/investment/buy_master_node_model.dart';
 import 'package:gptbanqbusiness/Models/investment/node_check_module_model.dart';
@@ -235,6 +239,110 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
         debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
+    } else if (event is CdgUsdcDeviceListEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await investmentRepo.cdguDeviceList();
+
+          emit(state.update(isloading: false, cdguDeviceListModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CdgUsdcAccountsEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await investmentRepo.cdguAccounts();
+
+          emit(state.update(isloading: false, cdguAccountsModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CdgUsdcDashboardEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await investmentRepo.cdguDashboard();
+
+          emit(state.update(isloading: false, cdgDashboardModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CdgUsdcQrCodeEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await investmentRepo.cdguCheckQrCode(
+            serialNumber: event.serialNumber,
+          );
+
+          if (response is CdguQrCodeModel) {
+            emit(state.update(isloading: false, cdguQrCodeModel: response));
+          } else {
+            emit(state.update(isloading: false));
+          }
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CdgUsdcDeviceActiveEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await investmentRepo.cdguDeviceActive(
+            serialNumber: event.serialNumber,
+            cdguId: event.cdguId,
+          );
+
+          emit(state.update(isloading: false, statusModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
     } else if (event is CdgActiveEvent) {
       emit(state.update(isloading: true));
 
@@ -260,6 +368,36 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
       try {
         if (ConnectivityManager.isNetworkAvailable) {
           dynamic response = await investmentRepo.cdgMasternodeOrder(
+            deviceId: event.deviceId,
+            numberOfNode: event.numberOfNode,
+            ibanId: event.ibanId,
+            country: event.country,
+            address: event.address,
+            city: event.city,
+            state: event.state,
+            zipCode: event.zipCode,
+            surnameOrCompany: event.surnameOrCompany,
+            phone: event.phone,
+          );
+
+          emit(state.update(isloading: false, statusModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CdgUsdcMasternodeOrderEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response = await investmentRepo.cdguMasternodeOrder(
             deviceId: event.deviceId,
             numberOfNode: event.numberOfNode,
             ibanId: event.ibanId,
@@ -312,6 +450,30 @@ class InvestmentBloc extends Bloc<InvestmentEvent, InvestmentState> {
               await investmentRepo.cdgProfitLog(orderId: event.orderId);
 
           emit(state.update(isloading: false, cdgProfitLogModel: response));
+        } else {
+          emit(state.update(isloading: false));
+        }
+      } on ApiException catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+        rethrow;
+      } catch (e) {
+        debugPrint(e.toString());
+        emit(state.update(isloading: false));
+      }
+    } else if (event is CdgUsdcProfitLogEvent) {
+      emit(state.update(isloading: true));
+
+      try {
+        if (ConnectivityManager.isNetworkAvailable) {
+          dynamic response =
+              await investmentRepo.cdguProfitLog(orderId: event.orderId);
+
+          if (response is CdguProfitLogModel) {
+            emit(state.update(isloading: false, cdguProfitLogModel: response));
+          } else {
+            emit(state.update(isloading: false));
+          }
         } else {
           emit(state.update(isloading: false));
         }

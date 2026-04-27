@@ -8,6 +8,9 @@ class AppConfig {
 
   static String baseUrl2 = "https://api7645348654.codegotech.com/new_cardapi/";
 
+  static String analyticsBaseUrl =
+      "https://api7645348654.codegotech.com/analytics/";
+
   static const String version = "/api/v1/";
   static const String authKey =
       "thebank20201234567891011121crypto07a932dd17adc59b49561f";
@@ -492,5 +495,21 @@ class AppConfig {
   static const String ticketDetailsApi = 'tickets';
   static const String ticketMessageList = 'tickets';
   static const String ticketSendMessageApi = "tickets";
+
+
+  static const String endPointSendTransactionBiometric = 'crypto_withdraw_bio_metric';
+
+  /*cdg usdc section*/
+  static const String cdguDeviceList = 'cdgu_listdevice';
+  static const String cdguAccounts = 'cdgu_accounts';
+  static const String cdguDashboard = 'cdgu_dashboard';
+  static const String cdguCheckQrCode = 'cdgu_checkqrcode';
+  static const String cdguDeviceActive = 'cdgu_activate';
+  static const String cdguOrder = 'cdgu_order';
+  static const String cdguProfitLog = 'cdgu_profitLogs';
+  static const String cdguConvert = 'cdgu_convert';
+
+  static const String analyticsTrack = 'track';
+
 
 }

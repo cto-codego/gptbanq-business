@@ -118,17 +118,15 @@ class _LoaderScreenState extends State<LoaderScreen> {
       if (body != null) debugPrint('onMessage: $body');
     });
 
-    FirebaseMessaging.onMessageOpenedApp.listen((m) {
-      final body = m.notification?.body;
-      if (body != null) debugPrint('onMessageOpenedApp: $body');
-      // handle deep links via m.data if required
-    });
+    // FirebaseMessaging.onMessageOpenedApp.listen((m) {
+    //   final body = m.notification?.body;
+    //   if (body != null) debugPrint('onMessageOpenedApp: $body');
+    //   // handle deep links via m.data if required
+    // });
 
-    _firebaseMessaging.getInitialMessage().then((m) {
-      final category = m?.data['category'] as String?;
-      if (category == 'current-location') {
-        // handle cold-start deep link if needed
-      }
+    FirebaseMessaging.onMessage.listen((m) {
+      final body = m.notification?.body;
+      if (body != null) debugPrint('onMessage: $body');
     });
 
     FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);

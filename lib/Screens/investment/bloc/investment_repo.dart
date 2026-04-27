@@ -1,8 +1,12 @@
 import 'dart:convert';
 
 import 'package:gptbanqbusiness/Models/cdg/cdg_accounts_model.dart';
+import 'package:gptbanqbusiness/Models/cdg/cdgu_accounts_model.dart';
 import 'package:gptbanqbusiness/Models/cdg/cdg_dashboard_model.dart';
 import 'package:gptbanqbusiness/Models/cdg/cdg_device_list_model.dart';
+import 'package:gptbanqbusiness/Models/cdg/cdgu_device_list_model.dart';
+import 'package:gptbanqbusiness/Models/cdg/cdgu_profit_log_model.dart';
+import 'package:gptbanqbusiness/Models/cdg/cdgu_qr_code_model.dart';
 import 'package:gptbanqbusiness/Models/cdg/cdg_profit_log_model.dart';
 import 'package:gptbanqbusiness/Models/cdg/cdg_qr_code_model.dart';
 import 'package:gptbanqbusiness/Models/investment/buy_master_node_model.dart';
@@ -351,6 +355,70 @@ class InvestmentRepo {
     }
   }
 
+  Future cdguDeviceList() async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cdguDeviceList);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return CdguDeviceListModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    } catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    }
+  }
+
+  Future cdguAccounts() async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cdguAccounts);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return CdguAccountsModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    } catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    }
+  }
+
   Future cdgActive({required String type}) async {
     try {
       String userId = await UserDataManager().getUserId();
@@ -437,6 +505,59 @@ class InvestmentRepo {
     }
   }
 
+  Future cdguMasternodeOrder({
+    required String deviceId,
+    required String numberOfNode,
+    required String ibanId,
+    required String country,
+    required String address,
+    required String city,
+    required String state,
+    required String zipCode,
+    required String surnameOrCompany,
+    required String phone,
+  }) async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "device_id": deviceId,
+        "number_of_node": numberOfNode,
+        "iban_id": ibanId,
+        "address": address,
+        "city": city,
+        "zipcode": zipCode,
+        "country": country,
+        "state": state,
+        "name": surnameOrCompany,
+        "mobile": phone,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cdguOrder);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return StatusModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    } catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    }
+  }
+
   Future cdgDashboard() async {
     try {
       String userId = await UserDataManager().getUserId();
@@ -455,6 +576,38 @@ class InvestmentRepo {
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgDashboard);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return CdgDashboardModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    } catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    }
+  }
+
+  Future cdguDashboard() async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cdguDashboard);
 
       debugPrint("response : $response");
 
@@ -493,6 +646,39 @@ class InvestmentRepo {
 
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       return CdgProfitLogModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    } catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    }
+  }
+
+  Future cdguProfitLog({required String orderId}) async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "order_id": orderId,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cdguProfitLog);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return CdguProfitLogModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
       debugPrint(e.toString());
       rethrow;
@@ -569,6 +755,39 @@ class InvestmentRepo {
     }
   }
 
+  Future cdguCheckQrCode({required String serialNumber}) async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "serial_number": serialNumber,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cdguCheckQrCode);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return CdguQrCodeModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    } catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    }
+  }
+
   Future cdgDeviceActive(
       {required String cdgId,
       required String iban,
@@ -593,6 +812,41 @@ class InvestmentRepo {
           method: HttpMethod.Post,
           body: bodyData,
           urlEndPoint: AppConfig.cdgDeviceActive);
+
+      debugPrint("response : $response");
+
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return StatusModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    } catch (e) {
+      debugPrint(e.toString());
+      rethrow;
+    }
+  }
+
+  Future cdguDeviceActive(
+      {required String cdguId, required String serialNumber}) async {
+    try {
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "serial_number": serialNumber,
+        "cdgu_id": cdguId,
+      };
+
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.cdguDeviceActive);
 
       debugPrint("response : $response");
 

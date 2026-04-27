@@ -83,7 +83,7 @@ class CustomStyle {
 //   static var welComeSubTitle = TextStyle(
 //       fontSize: Dimensions.smallTextSize * 1.5,
 //       fontWeight: FontWeight.w500,
-//       color: CustomColor.secondaryColor.withOpacity(0.7)
+//       color: CustomColor.secondaryColor.withValues(alpha: 0.7)
 //   );
 //
 //
@@ -133,7 +133,7 @@ class CustomStyle {
 //     color: CustomColor.primaryColor,
 //   );
 //   static var orTextStyle =  TextStyle(
-//     color: CustomColor.secondaryColor.withOpacity(0.30),
+//     color: CustomColor.secondaryColor.withValues(alpha: 0.30),
 //   );
 //   static var servicesTextStyle = TextStyle(
 //     fontSize: Dimensions.extraLargeTextSize - 4,
@@ -142,7 +142,7 @@ class CustomStyle {
 //   );
 //   static var servicesSubTitleStyle = TextStyle(
 //     fontSize: Dimensions.extraSmallTextSize,
-//     color: CustomColor.whiteColor.withOpacity(0.6),
+//     color: CustomColor.whiteColor.withValues(alpha: 0.6),
 //     fontWeight: FontWeight.w600,
 //   );
 //

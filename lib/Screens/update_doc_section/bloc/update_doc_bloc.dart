@@ -44,11 +44,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycDocumentTypeEvent) {
@@ -64,11 +64,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycIdVerifyEvent) {
@@ -85,11 +85,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycAddressVerifyEvent) {
@@ -106,11 +106,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycGetUserImageEvent) {
@@ -127,11 +127,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycFaceVerifyEvent) {
@@ -150,11 +150,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycSubmitEvent) {
@@ -170,11 +170,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycSubmitIsWalletEvent) {
@@ -190,11 +190,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycStatusCheckEvent) {
@@ -210,11 +210,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is KycCreateEvent) {
@@ -230,11 +230,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is UserKycCheckStatusEvent) {
@@ -254,11 +254,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     } else if (event is UpdateDocCheckStatusEvent) {
@@ -274,11 +274,11 @@ class UpdateDocBloc extends Bloc<UpdateDocEvent, UpdateDocState> {
           emit(state.update(isloading: false));
         }
       } on ApiException catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
         rethrow;
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
         emit(state.update(isloading: false));
       }
     }

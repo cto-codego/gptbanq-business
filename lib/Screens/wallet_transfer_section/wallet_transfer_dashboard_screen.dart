@@ -52,8 +52,6 @@ class _WalletTransferDashboardScreenState
   String message = "";
   double fromIbanBalance = 0.00;
   double toIbanBalance = 0.00;
-
-  final FocusNode _amountFocusNode = FocusNode();
   final FocusNode _receiverAmountFocusNode = FocusNode();
   final TextEditingController _amountController = TextEditingController();
   final TextEditingController _receiverAmountController =
@@ -359,7 +357,7 @@ class _WalletTransferDashboardScreenState
                                 : null,
                             apiBackgroundColor: CustomColor.primaryColor,
                             disabledColor:
-                                CustomColor.primaryColor.withOpacity(0.3),
+                                CustomColor.primaryColor.withValues(alpha: 0.3),
                             buttonText: 'Confirm Transfer',
                           ),
                         ),
@@ -583,7 +581,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                       style: GoogleFonts.inter(
                         fontWeight: FontWeight.w500,
                         fontSize: 10,
-                        color: CustomColor.black.withOpacity(0.6),
+                        color: CustomColor.black.withValues(alpha: 0.6),
                       ),
                     ),
                   ),
@@ -602,7 +600,8 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
 
   void _showCurrencyPicker(BuildContext context,
       Function(String, String, String, String)? onChanged, String currencyId) {
-    showModalBottomSheet(useSafeArea: true,
+    showModalBottomSheet(
+                          useSafeArea: true,
       context: context,
       backgroundColor: CustomColor.whiteColor,
       shape: RoundedRectangleBorder(

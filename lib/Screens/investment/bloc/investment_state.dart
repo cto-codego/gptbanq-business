@@ -11,9 +11,13 @@ class InvestmentState {
   IbanGetCustomAccountsModel? ibanGetCustomAccountsModel;
   CdgDeviceListModel? cdgDeviceListModel;
   CdgAccountsModel? cdgAccountsModel;
+  CdguDeviceListModel? cdguDeviceListModel;
+  CdguAccountsModel? cdguAccountsModel;
   CdgDashboardModel? cdgDashboardModel;
   CdgProfitLogModel? cdgProfitLogModel;
+  CdguProfitLogModel? cdguProfitLogModel;
   CdgQrCodeModel? cdgQrCodeModel;
+  CdguQrCodeModel? cdguQrCodeModel;
   CdgStakeListModel? cdgStakeListModel;
   CdgStakeOverviewModel? cdgStakeOverviewModel;
   CloudMiningDashboardModel? cloudMiningDashboardModel;
@@ -30,9 +34,13 @@ class InvestmentState {
       this.ibanGetCustomAccountsModel,
       this.cdgDeviceListModel,
       this.cdgAccountsModel,
+      this.cdguDeviceListModel,
+      this.cdguAccountsModel,
       this.cdgDashboardModel,
       this.cdgProfitLogModel,
+      this.cdguProfitLogModel,
       this.cdgQrCodeModel,
+      this.cdguQrCodeModel,
       this.cdgStakeListModel,
       this.cdgStakeOverviewModel,
       this.cloudMiningDashboardModel,
@@ -80,6 +88,10 @@ class InvestmentState {
             status: 222, message: "", isCdg: 0, data: [], quantity: []),
         cdgAccountsModel:
             CdgAccountsModel(status: 222, message: "", cdgIbanInfo: []),
+        cdguDeviceListModel: CdguDeviceListModel(
+          status: 222, message: "", isCdg: 0, data: [], quantity: []),
+        cdguAccountsModel:
+            CdguAccountsModel(status: 222, message: "", accounts: []),
         cdgDashboardModel: CdgDashboardModel(
           status: 222,
           message: "",
@@ -106,10 +118,26 @@ class InvestmentState {
           onlinehour: [],
           rewards: [],
         ),
+        cdguProfitLogModel: CdguProfitLogModel(
+          status: 222,
+          message: "",
+          year: "",
+          serialNumber: "",
+          deviceStatus: "",
+          totalEnduserProfit: "",
+          logs: [],
+        ),
         cdgQrCodeModel: CdgQrCodeModel(
           status: 222,
           message: "",
           cdgId: "",
+          coin: "",
+          activateFee: "",
+        ),
+        cdguQrCodeModel: CdguQrCodeModel(
+          status: 222,
+          message: "",
+          cdguId: "",
           coin: "",
           activateFee: "",
         ),
@@ -190,9 +218,13 @@ class InvestmentState {
     IbanGetCustomAccountsModel? ibanGetCustomAccountsModel,
     CdgDeviceListModel? cdgDeviceListModel,
     CdgAccountsModel? cdgAccountsModel,
+    CdguDeviceListModel? cdguDeviceListModel,
+    CdguAccountsModel? cdguAccountsModel,
     CdgDashboardModel? cdgDashboardModel,
     CdgProfitLogModel? cdgProfitLogModel,
+    CdguProfitLogModel? cdguProfitLogModel,
     CdgQrCodeModel? cdgQrCodeModel,
+    CdguQrCodeModel? cdguQrCodeModel,
     CdgStakeListModel? cdgStakeListModel,
     CdgStakeOverviewModel? cdgStakeOverviewModel,
     UnStakeModel? unStakeModel,
@@ -211,9 +243,13 @@ class InvestmentState {
           ibanGetCustomAccountsModel ?? this.ibanGetCustomAccountsModel,
       cdgDeviceListModel: cdgDeviceListModel ?? this.cdgDeviceListModel,
       cdgAccountsModel: cdgAccountsModel ?? this.cdgAccountsModel,
+      cdguDeviceListModel: cdguDeviceListModel ?? this.cdguDeviceListModel,
+      cdguAccountsModel: cdguAccountsModel ?? this.cdguAccountsModel,
       cdgDashboardModel: cdgDashboardModel ?? this.cdgDashboardModel,
       cdgProfitLogModel: cdgProfitLogModel ?? this.cdgProfitLogModel,
+      cdguProfitLogModel: cdguProfitLogModel ?? this.cdguProfitLogModel,
       cdgQrCodeModel: cdgQrCodeModel ?? this.cdgQrCodeModel,
+      cdguQrCodeModel: cdguQrCodeModel ?? this.cdguQrCodeModel,
       cdgStakeListModel: cdgStakeListModel ?? this.cdgStakeListModel,
       cdgStakeOverviewModel:
           cdgStakeOverviewModel ?? this.cdgStakeOverviewModel,

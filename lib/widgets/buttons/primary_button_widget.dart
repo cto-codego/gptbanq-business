@@ -61,10 +61,12 @@ class PrimaryButtonWidget extends StatelessWidget {
         ),
         child: Text(
           buttonText,
+          textAlign: TextAlign.center,
           style: textStyle?.copyWith(
                   color: textStyle?.color ?? defaultTextColor) ??
               GoogleFonts.inter(
                 color: defaultTextColor,
+
                 // Use defaultTextColor if no textStyle is provided
                 fontSize: 15,
                 fontWeight: FontWeight.w500,

@@ -333,9 +333,9 @@ class _ActiveCdgDeviceScreenState extends State<ActiveCdgDeviceScreen> {
 }
 
 class ActiveMasternodeSheet extends StatefulWidget {
-  ActiveMasternodeSheet({super.key, required this.qrCodeData});
+  const ActiveMasternodeSheet({super.key, required this.qrCodeData});
 
-  String qrCodeData;
+  final String qrCodeData;
 
   @override
   State<ActiveMasternodeSheet> createState() => _ActiveMasternodeSheetState();
@@ -343,22 +343,15 @@ class ActiveMasternodeSheet extends StatefulWidget {
 
 class _ActiveMasternodeSheetState extends State<ActiveMasternodeSheet> {
   final InvestmentBloc _investmentBloc = InvestmentBloc();
-  final GlobalKey<FormState> _activeNFormKey = GlobalKey<FormState>();
-  final TextEditingController _activeNumberController = TextEditingController();
-  bool isButtonEnabled = false;
   bool isAccepted = false;
 
   final SingleValueDropDownController _ibanAccountDropDownController =
-  SingleValueDropDownController();
-  String selectedIban = '';
-  String selectedIbanCurrency = '';
-  dynamic ratePrince;
-  double payableAmount = 0.00;
+      SingleValueDropDownController();
   String? ibanId;
 
   String activationFee = "";
   String coin = "";
-  String cdgId = "";
+  String activationId = "";
 
   @override
   void initState() {
@@ -366,18 +359,10 @@ class _ActiveMasternodeSheetState extends State<ActiveMasternodeSheet> {
     _investmentBloc.add(CdgQrCodeEvent(serialNumber: widget.qrCodeData));
     _investmentBloc.add(CdgActiveEvent(type: 'cdg-activate'));
 
-    _activeNumberController.addListener(_checkFormValidity);
-  }
-
-  void _checkFormValidity() {
-    setState(() {
-      isButtonEnabled = _activeNumberController.text.isNotEmpty;
-    });
   }
 
   @override
   void dispose() {
-    _activeNumberController.dispose();
     _ibanAccountDropDownController.dispose();
     _investmentBloc.close();
     super.dispose();
@@ -391,7 +376,7 @@ class _ActiveMasternodeSheetState extends State<ActiveMasternodeSheet> {
         if (state.cdgQrCodeModel?.status == 1) {
           activationFee = state.cdgQrCodeModel!.activateFee ?? "";
           coin = state.cdgQrCodeModel!.coin ?? "";
-          cdgId = state.cdgQrCodeModel!.cdgId ?? "";
+          activationId = state.cdgQrCodeModel!.cdgId ?? "";
         } else if (state.cdgQrCodeModel?.status == 0) {
           CustomToast.showError(
             context,
@@ -486,74 +471,65 @@ class _ActiveMasternodeSheetState extends State<ActiveMasternodeSheet> {
                         const SizedBox(width: 20),
                       ],
                     ),
-                    Form(
-                      key: _activeNFormKey,
-                      child: Column(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(16.0),
-                            decoration: BoxDecoration(
-                              color: CustomColor.hubContainerBgColor,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  'Activation Fee',
-                                  style: GoogleFonts.inter(
-                                    color: CustomColor.black,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 14,
-                                  ),
+                    Column(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(16.0),
+                          decoration: BoxDecoration(
+                            color: CustomColor.hubContainerBgColor,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                'Activation Fee',
+                                style: GoogleFonts.inter(
+                                  color: CustomColor.black,
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 14,
                                 ),
-                                Text(
-                                  "$activationFee $coin",
-                                  style: GoogleFonts.inter(
-                                    color: CustomColor.black.withOpacity(0.6),
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 14,
-                                  ),
+                              ),
+                              Text(
+                                "$activationFee $coin",
+                                style: GoogleFonts.inter(
+                                  color: CustomColor.black.withValues(alpha: 0.6),
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14,
                                 ),
-                              ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        if ((state.cdgAccountsModel?.cdgIbanInfo
+                            ?.isNotEmpty ??
+                          false))
+                          Padding(
+                            padding: const EdgeInsets.only(top: 0),
+                            child: DefaultDropDownFieldWithTitleWidget(
+                              controller: _ibanAccountDropDownController,
+                              title: "Pay with",
+                              hint: "Select",
+                              dropDownItemCount:
+                                  state.cdgAccountsModel?.cdgIbanInfo?.length ??
+                                      0,
+                              dropDownList:
+                                  (state.cdgAccountsModel?.cdgIbanInfo ?? [])
+                                      .map<DropDownValueModel>((CdgIbaninfo iban) {
+                                return DropDownValueModel(
+                                  name: "${iban.showlabel}",
+                                  value: iban,
+                                );
+                              }).toList(),
+                              onChanged: (val) {
+                                setState(() {
+                                  ibanId =
+                                      (val as DropDownValueModel).value?.ibanId;
+                                });
+                              },
                             ),
                           ),
-                          if ((state.cdgAccountsModel?.cdgIbanInfo
-                              ?.isNotEmpty ??
-                              false) ==
-                              true)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 0),
-                              child: DefaultDropDownFieldWithTitleWidget(
-                                controller: _ibanAccountDropDownController,
-                                title: "Pay with",
-                                hint: "Select",
-                                dropDownItemCount: state.cdgAccountsModel
-                                    ?.cdgIbanInfo?.length ??
-                                    0,
-                                dropDownList:
-                                (state.cdgAccountsModel?.cdgIbanInfo ?? [])
-                                    .map<DropDownValueModel>(
-                                        (CdgIbaninfo iban) {
-                                      return DropDownValueModel(
-                                        name: "${iban.showlabel}",
-                                        value: iban,
-                                      );
-                                    }).toList(),
-                                onChanged: (val) {
-                                  setState(() {
-                                    selectedIban = (val as DropDownValueModel)
-                                        .value
-                                        ?.ibanId;
-                                    ibanId = val.value.ibanId;
-                                    selectedIbanCurrency =
-                                        val.value.currency ?? '';
-                                  });
-                                },
-                              ),
-                            ),
-                        ],
-                      ),
+                      ],
                     ),
                     const SizedBox(height: 20),
                     Padding(
@@ -580,7 +556,7 @@ class _ActiveMasternodeSheetState extends State<ActiveMasternodeSheet> {
                               ),
                               child: isAccepted
                                   ? const Icon(Icons.check,
-                                  color: Colors.white, size: 18)
+                                      color: Colors.white, size: 18)
                                   : null,
                             ),
                           ),
@@ -604,25 +580,21 @@ class _ActiveMasternodeSheetState extends State<ActiveMasternodeSheet> {
                     PrimaryButtonWidget(
                       onPressed: isAccepted
                           ? () {
-                        if (_activeNFormKey.currentState?.validate() ??
-                            false) {
-                          if (ibanId != null &&
-                              (state.cdgQrCodeModel?.cdgId?.isNotEmpty ??
-                                  false)) {
-                            _investmentBloc.add(CdgDeviceActiveEvent(
-                              ibanId: ibanId!,
-                              cdgId: state.cdgQrCodeModel!.cdgId!,
-                              serialNumber: widget.qrCodeData,
-                            ));
-                          } else {
-                            CustomToast.showError(
-                              context,
-                              "Sorry!",
-                              "Please select an account first.",
-                            );
-                          }
-                        }
-                      }
+                              if (ibanId != null &&
+                                  activationId.isNotEmpty) {
+                                _investmentBloc.add(CdgDeviceActiveEvent(
+                                  ibanId: ibanId!,
+                                  cdgId: activationId,
+                                  serialNumber: widget.qrCodeData,
+                                ));
+                              } else {
+                                CustomToast.showError(
+                                  context,
+                                  "Sorry!",
+                                  "Please select an account first.",
+                                );
+                              }
+                            }
                           : null,
                       buttonText: 'Pay',
                     ),
@@ -706,7 +678,7 @@ class _TermsContentState extends State<TermsContent> {
                         style: GoogleFonts.inter(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
-                          color: Colors.black.withOpacity(0.8),
+                          color: Colors.black.withValues(alpha: 0.8),
                         ),
                       ),
                     ),

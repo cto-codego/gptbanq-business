@@ -23,7 +23,6 @@ import '../../cutom_weidget/notification_pop.dart';
 import '../../cutom_weidget/trx_biometric_confirmation_popup.dart';
 import '../../utils/custom_scroll_behavior.dart';
 import '../../utils/input_fields/custom_color.dart';
-import '../../utils/location_serveci.dart';
 import '../../utils/permissions/permission_manager.dart';
 import '../../utils/user_data_manager.dart';
 import '../../utils/webview_screen.dart';
@@ -57,15 +56,12 @@ class DashboardScreen extends StatefulWidget {
 
 class _DashboardScreenState extends State<DashboardScreen>
     with SingleTickerProviderStateMixin {
-  final CarouselSliderController _controller = CarouselSliderController();
-
   // final ScrollController _scrollController = ScrollController();
   bool active = false;
 
   final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
 
   // int _current = 0;
-  final int _currentIndex = 0;
   int the3dsconf = 0;
 
   String trxUniqueId = '';
@@ -259,7 +255,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                             enableDrag: true,
                             isScrollControlled: true,
                             backgroundColor: Colors.transparent,
-                            barrierColor: Colors.black.withOpacity(0.7),
+                            barrierColor: Colors.black.withValues(alpha: 0.7),
                             useRootNavigator: true,
                             builder: (context) {
                               var data =
@@ -299,7 +295,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                             enableDrag: true,
                             isScrollControlled: true,
                             backgroundColor: Colors.transparent,
-                            barrierColor: Colors.black.withOpacity(0.7),
+                            barrierColor: Colors.black.withValues(alpha: 0.7),
                             useRootNavigator: true,
                             builder: (context) {
                               var data =
@@ -373,7 +369,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                           enableDrag: true,
                           isScrollControlled: true,
                           backgroundColor: Colors.transparent,
-                          barrierColor: Colors.black.withOpacity(0.7),
+                          barrierColor: Colors.black.withValues(alpha: 0.7),
                           useRootNavigator: true,
                           builder: (context) {
                             return Container(
@@ -742,7 +738,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                     "No Transaction",
                                                     style: GoogleFonts.inter(
                                                       color: CustomColor.black
-                                                          .withOpacity(0.6),
+                                                          .withValues(alpha: 0.6),
                                                       fontWeight:
                                                           FontWeight.w500,
                                                       fontSize: 14,
@@ -987,7 +983,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.07),
+                        color: Colors.black.withValues(alpha: 0.07),
                         // Shadow color with 7% opacity
                         blurRadius: 6.0,
                         // Blur radius for the shadow
@@ -1125,7 +1121,7 @@ class _DashboardScreenState extends State<DashboardScreen>
 
           case 'current-location':
             if (await Permission.location.isGranted) {
-              LocationService().getCurrentLocation();
+              // LocationService().getCurrentLocation();
             }
             break;
 
@@ -1285,7 +1281,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                     child: Text(
                                       'Cancel',
                                       style: TextStyle(
-                                        color: Colors.black.withOpacity(0.7),
+                                        color: Colors.black.withValues(alpha: 0.7),
                                         fontSize: 16,
                                         decoration: TextDecoration.underline,
                                         fontFamily: 'pop',
@@ -1308,7 +1304,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         barrierDismissible: true,
         barrierLabel:
             MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
+        barrierColor: Colors.black.withValues(alpha: 0.1),
         transitionDuration: const Duration(milliseconds: 0),
       );
     } catch (e) {
@@ -1442,7 +1438,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                     child: Text(
                                       'Cancel',
                                       style: TextStyle(
-                                        color: Colors.black.withOpacity(0.7),
+                                        color: Colors.black.withValues(alpha: 0.7),
                                         fontSize: 16,
                                         decoration: TextDecoration.underline,
                                         fontFamily: 'pop',
@@ -1465,7 +1461,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         barrierDismissible: true,
         barrierLabel:
             MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
+        barrierColor: Colors.black.withValues(alpha: 0.1),
         transitionDuration: const Duration(milliseconds: 0),
       );
     } catch (e) {
@@ -1598,7 +1594,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                     child: Text(
                                       'Cancel',
                                       style: TextStyle(
-                                        color: Colors.black.withOpacity(0.7),
+                                        color: Colors.black.withValues(alpha: 0.7),
                                         fontSize: 16,
                                         decoration: TextDecoration.underline,
                                         fontFamily: 'pop',
@@ -1621,7 +1617,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         barrierDismissible: true,
         barrierLabel:
             MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
+        barrierColor: Colors.black.withValues(alpha: 0.1),
         transitionDuration: const Duration(milliseconds: 0),
       );
     } catch (e) {
@@ -1790,7 +1786,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                     child: Text(
                                       'Cancel',
                                       style: TextStyle(
-                                        color: Colors.black.withOpacity(0.7),
+                                        color: Colors.black.withValues(alpha: 0.7),
                                         fontSize: 16,
                                         decoration: TextDecoration.underline,
                                         fontFamily: 'pop',
@@ -1813,7 +1809,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         barrierDismissible: true,
         barrierLabel:
             MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
+        barrierColor: Colors.black.withValues(alpha: 0.1),
         transitionDuration: const Duration(milliseconds: 0),
       );
     } catch (e) {
@@ -1853,7 +1849,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         enableDrag: true,
         isScrollControlled: true,
         backgroundColor: Colors.white,
-        barrierColor: Colors.black.withOpacity(0.7),
+        barrierColor: Colors.black.withValues(alpha: 0.7),
         useRootNavigator: true,
         builder: (context) {
           return Container(
@@ -1891,7 +1887,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                       date!,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                          color: const Color(0xff10245C).withOpacity(0.6),
+                          color: const Color(0xff10245C).withValues(alpha: 0.6),
                           fontSize: 14,
                           fontFamily: 'pop'),
                     ),
@@ -1942,7 +1938,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                           fee!,
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                              color: const Color(0xff10245C).withOpacity(0.8),
+                              color: const Color(0xff10245C).withValues(alpha: 0.8),
                               fontSize: 14,
                               fontFamily: 'pop'),
                         ),
@@ -1966,7 +1962,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                           amount!,
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                              color: const Color(0xff10245C).withOpacity(0.8),
+                              color: const Color(0xff10245C).withValues(alpha: 0.8),
                               fontSize: 14,
                               fontFamily: 'pop'),
                         ),

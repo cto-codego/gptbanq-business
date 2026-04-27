@@ -1,4 +1,3 @@
-
 import 'package:gptbanqbusiness/Screens/dashboard/dashboard_screen.dart';
 import 'package:gptbanqbusiness/Screens/Profile_screen/Profile_screen.dart';
 import 'package:gptbanqbusiness/Screens/card_section/card_screen.dart';
@@ -97,7 +96,9 @@ class _CustomBottomBarState extends State<CustomBottomBar> {
                           alignment: Alignment.center,
                           isIos: true,
                           duration: const Duration(milliseconds: 200),
-                          child:  CryptoScreen(isCryptoCall: false,),
+                          child: CryptoScreen(
+                            isCryptoCall: false,
+                          ),
                         ),
                       );
                     }
@@ -150,7 +151,9 @@ class _CustomBottomBarState extends State<CustomBottomBar> {
                           alignment: Alignment.center,
                           isIos: true,
                           duration: const Duration(microseconds: 500),
-                          child:  InvestmentScreen(isTcInvestmentCall: false,),
+                          child: InvestmentScreen(
+                            isTcInvestmentCall: false,
+                          ),
                         ),
                       );
                     }

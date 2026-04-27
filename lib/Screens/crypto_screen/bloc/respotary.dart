@@ -16,6 +16,7 @@ import 'package:gptbanqbusiness/utils/user_data_manager.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 
+import '../../../Models/crypto/crypto_withdraw_model.dart';
 import '../../../Models/crypto/eur_withdraw_model.dart';
 import '../../../Models/crypto/iban_deposit_eur_to_crypto_cancel_model.dart';
 import '../../../Models/crypto/iban_deposit_eur_to_crypto_model.dart';
@@ -26,7 +27,9 @@ import '../../../Models/crypto/stake_fee_balance_model.dart';
 import '../../../Models/crypto/stake_order_model.dart';
 import '../../../Models/crypto/stake_overview_model.dart';
 import '../../../Models/iban_list/iban_list.dart';
+import '../../../Models/login_section/face_bio_model.dart';
 import '../../../networking/app_config.dart';
+import '../../../utils/get_imei.dart';
 
 class CryptoRespo {
   Future fetchcoins() async {
@@ -141,7 +144,7 @@ class CryptoRespo {
     }
   }
 
-  Future<StatusModel> sendCoin(
+  Future<dynamic> sendCoin(
       {String? currencyId,
       String? amount,
       String? address,
@@ -172,9 +175,7 @@ class CryptoRespo {
 
       debugPrint("sendCoin response : $response");
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
-      StatusModel statusModel = StatusModel.fromJson(jsonResponse);
-
-      return statusModel;
+      return CryptoWithdrawModel.fromJson(jsonResponse);
     } on ApiException catch (e) {
       debugPrint(e.toString());
       // ignore: use_rethrow_when_possible
@@ -225,8 +226,7 @@ class CryptoRespo {
     }
   }
 
-  Future approveEurotocrypto(
-      {String? uniqueId, String? completed}) async {
+  Future approveEurotocrypto({String? uniqueId, String? completed}) async {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
@@ -336,8 +336,7 @@ class CryptoRespo {
     }
   }
 
-  Future approveEurotoiban(
-      {String? uniqueId, String? completed}) async {
+  Future approveEurotoiban({String? uniqueId, String? completed}) async {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
@@ -707,7 +706,6 @@ class CryptoRespo {
       Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
       debugPrint("response2 : $response");
 
-
       if (jsonResponse["status"] == 0) {
         return StatusModel.fromJson(jsonResponse);
       } else {
@@ -847,7 +845,8 @@ class CryptoRespo {
     }
   }
 
-  Future newStakeRequest({String? symbol, amount, period, isCustom, ibanId}) async {
+  Future newStakeRequest(
+      {String? symbol, amount, period, isCustom, ibanId}) async {
     String userId = await UserDataManager().getUserId();
     String token = await UserDataManager().getToken();
 
@@ -887,7 +886,6 @@ class CryptoRespo {
     }
   }
 
-
   Future getStakePeriod() async {
     String userId = await UserDataManager().getUserId();
     String token = await UserDataManager().getToken();
@@ -899,7 +897,6 @@ class CryptoRespo {
         "whitelablel": AppConfig.whiteLabel,
         "user_id": userId,
         "token": token,
-
       };
 
       debugPrint("set bodyData");
@@ -928,7 +925,8 @@ class CryptoRespo {
     }
   }
 
-  Future swiftTermsData({required String type, required String deviceType}) async {
+  Future swiftTermsData(
+      {required String type, required String deviceType}) async {
     try {
       String userId = await UserDataManager().getUserId();
       String token = await UserDataManager().getToken();
@@ -993,6 +991,51 @@ class CryptoRespo {
     } catch (e) {
       debugPrint(e.toString());
       rethrow;
+    }
+  }
+
+  Future cryptoWithdrawVerifyFaceBio(
+      {required String userImage,
+      required String similarity,
+      required String uniqueId}) async {
+    try {
+      String imei = (await UserDataManager().getImei()).trim();
+      if (imei.isEmpty) {
+        imei = await DeviceIMEI().creatrandom();
+      }
+      String userId = await UserDataManager().getUserId();
+      String token = await UserDataManager().getToken();
+
+      Map<String, dynamic> bodyData = {
+        "authkey": AppConfig.authKey,
+        "secretkey": AppConfig.secretKey,
+        "whitelablel": AppConfig.whiteLabel,
+        "user_id": userId,
+        "token": token,
+        "imei": imei,
+        "unique_id": uniqueId,
+        "userimage": userImage,
+      };
+
+      debugPrint("loginRequest bodyData");
+      debugPrint(bodyData.toString());
+      Response? response = await NetworkManager().callApi(
+          method: HttpMethod.Post,
+          body: bodyData,
+          urlEndPoint: AppConfig.endPointSendTransactionBiometric);
+
+      debugPrint("response : $response");
+      Map<String, dynamic> jsonResponse = jsonDecode(response!.data);
+      return FaceBioModel.fromJson(jsonResponse);
+    } on ApiException catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+
+      rethrow;
+    } catch (e) {
+      debugPrint(e.toString());
+      // ignore: use_rethrow_when_possible
+      throw (e);
     }
   }
 }

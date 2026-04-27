@@ -23,7 +23,7 @@ class IdWidget extends StatelessWidget {
         //     Icon(
         //       Icons.person_outline,
         //       size: 140,
-        //       color: Colors.white.withOpacity(0.3),
+        //       color: Colors.white.withValues(alpha: 0.3),
         //     ),
         //     Expanded(
         //       child: Column(
@@ -37,7 +37,7 @@ class IdWidget extends StatelessWidget {
         //             width: 80,
         //             height: 8,
         //             decoration: BoxDecoration(
-        //               color: Colors.white.withOpacity(0.3),
+        //               color: Colors.white.withValues(alpha: 0.3),
         //               borderRadius: BorderRadius.circular(4),
         //             ),
         //           ),
@@ -49,7 +49,7 @@ class IdWidget extends StatelessWidget {
         //             width: 170,
         //             height: 8,
         //             decoration: BoxDecoration(
-        //               color: Colors.white.withOpacity(0.3),
+        //               color: Colors.white.withValues(alpha: 0.3),
         //               borderRadius: BorderRadius.circular(4),
         //             ),
         //           ),
@@ -63,7 +63,7 @@ class IdWidget extends StatelessWidget {
         //                 width: 60,
         //                 height: 8,
         //                 decoration: BoxDecoration(
-        //                   color: Colors.white.withOpacity(0.3),
+        //                   color: Colors.white.withValues(alpha: 0.3),
         //                   borderRadius: BorderRadius.circular(4),
         //                 ),
         //               ),
@@ -74,7 +74,7 @@ class IdWidget extends StatelessWidget {
         //                 width: 60,
         //                 height: 8,
         //                 decoration: BoxDecoration(
-        //                   color: Colors.white.withOpacity(0.3),
+        //                   color: Colors.white.withValues(alpha: 0.3),
         //                   borderRadius: BorderRadius.circular(4),
         //                 ),
         //               ),
@@ -88,7 +88,7 @@ class IdWidget extends StatelessWidget {
         //             width: 150,
         //             height: 8,
         //             decoration: BoxDecoration(
-        //               color: Colors.white.withOpacity(0.3),
+        //               color: Colors.white.withValues(alpha: 0.3),
         //               borderRadius: BorderRadius.circular(4),
         //             ),
         //           ),
@@ -103,7 +103,7 @@ class IdWidget extends StatelessWidget {
         //   height: 8,
         //   margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         //   decoration: BoxDecoration(
-        //     color: Colors.white.withOpacity(0.3),
+        //     color: Colors.white.withValues(alpha: 0.3),
         //     borderRadius: BorderRadius.circular(4),
         //   ),
         // ),
@@ -111,7 +111,7 @@ class IdWidget extends StatelessWidget {
         //   height: 8,
         //   margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         //   decoration: BoxDecoration(
-        //     color: Colors.white.withOpacity(0.3),
+        //     color: Colors.white.withValues(alpha: 0.3),
         //     borderRadius: BorderRadius.circular(4),
         //   ),
         // ),

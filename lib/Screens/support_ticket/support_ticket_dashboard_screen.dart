@@ -60,15 +60,15 @@ class _SupportTicketDashboardScreenState
               final filtered = query.isEmpty
                   ? all
                   : all.where((t) {
-                final code = (t.ticketId ?? t.tid ?? '').toLowerCase();
-                final title = (t.title ?? '').toLowerCase();
-                final type = (t.type ?? '').toLowerCase();
-                final status = (t.status ?? '').toLowerCase();
-                return code.contains(query) ||
-                    title.contains(query) ||
-                    type.contains(query) ||
-                    status.contains(query);
-              }).toList();
+                      final code = (t.ticketId ?? t.tid ?? '').toLowerCase();
+                      final title = (t.title ?? '').toLowerCase();
+                      final type = (t.type ?? '').toLowerCase();
+                      final status = (t.status ?? '').toLowerCase();
+                      return code.contains(query) ||
+                          title.contains(query) ||
+                          type.contains(query) ||
+                          status.contains(query);
+                    }).toList();
 
               return ProgressHUD(
                 inAsyncCall: state.isLoading,
@@ -87,33 +87,33 @@ class _SupportTicketDashboardScreenState
                           child: (state.supportTicketListModel!.tikets!.isEmpty
                               ? _Empty(text: 'No tickets available right now')
                               : ListView.separated(
-                            itemCount: filtered.length,
-                            separatorBuilder: (_, __) =>
-                            const SizedBox(height: 12),
-                            itemBuilder: (context, i) {
-                              final tickets = filtered[i];
-                              return _TicketCard(
-                                id: tickets.ticketId ?? 'UNKNOWN',
-                                title: tickets.type ?? 'Untitled',
-                                subtitle: tickets.title ?? '',
-                                statusText: tickets.status ?? 'pending',
-                                timeAgo: tickets.timeAgo ?? '',
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) =>
-                                          SupportTicketChatScreen(
-                                            ticketTitle:
-                                            tickets.ticketId ?? "",
-                                            ticketCode: tickets.tid ?? '',
+                                  itemCount: filtered.length,
+                                  separatorBuilder: (_, __) =>
+                                      const SizedBox(height: 12),
+                                  itemBuilder: (context, i) {
+                                    final tickets = filtered[i];
+                                    return _TicketCard(
+                                      id: tickets.ticketId ?? 'UNKNOWN',
+                                      title: tickets.type ?? 'Untitled',
+                                      subtitle: tickets.title ?? '',
+                                      statusText: tickets.status ?? 'pending',
+                                      timeAgo: tickets.timeAgo ?? '',
+                                      onTap: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) =>
+                                                SupportTicketChatScreen(
+                                              ticketTitle:
+                                                  tickets.ticketId ?? "",
+                                              ticketCode: tickets.tid ?? '',
+                                            ),
                                           ),
-                                    ),
-                                  );
-                                },
-                              );
-                            },
-                          )))
+                                        );
+                                      },
+                                    );
+                                  },
+                                )))
                     ],
                   ),
                 ),

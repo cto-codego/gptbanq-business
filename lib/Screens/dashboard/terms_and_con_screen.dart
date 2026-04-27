@@ -49,7 +49,7 @@ class _TermsAndConScreenState extends State<TermsAndConScreen> {
       // If widget.pdfUrl is empty => fetch from UserDataManager (async)
       final fallbackUrl = await UserDataManager().getTermsAndConData();
 
-      final url = (widget.pdfUrl != null && widget.pdfUrl.trim().isNotEmpty)
+      final url = (widget.pdfUrl.trim().isNotEmpty)
           ? widget.pdfUrl.trim()
           : (fallbackUrl ?? "").trim();
 

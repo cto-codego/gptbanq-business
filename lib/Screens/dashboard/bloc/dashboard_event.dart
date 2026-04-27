@@ -1,7 +1,7 @@
 part of 'dashboard_bloc.dart';
 
 @immutable
-class DashboardEvent {}
+abstract class DashboardEvent {}
 
 class TermsAndConditionEvent extends DashboardEvent {}
 
@@ -359,10 +359,4 @@ class NotificationEvent extends DashboardEvent {
 class CardDesignListEvent extends DashboardEvent {
   CardDesignListEvent();
 }
-
-// class CardDesignOrderEvent extends DashboardEvent {
-//   String cardDesignOrderId;
-//
-//   CardDesignOrderEvent({required this.cardDesignOrderId});
-// }
 

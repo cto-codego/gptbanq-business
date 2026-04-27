@@ -776,7 +776,7 @@ class _SendMoneyDetailsBottomSheetState
                                   Text(
                                     "$currency $totalPay",
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black.withValues(alpha: 0.7),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w400,
                                     ),

@@ -134,10 +134,9 @@ class ForgotPassVerifyFaceBioEvent extends SignupEvent {
 
   ForgotPassVerifyFaceBioEvent(
       {required this.userImage,
-        required this.similarity,
-        required this.userId});
+      required this.similarity,
+      required this.userId});
 }
-
 
 //kyc section
 

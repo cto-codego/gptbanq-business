@@ -1,6 +1,5 @@
 import 'dart:io';
 
-
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
 import 'package:gptbanqbusiness/utils/input_fields/custom_color.dart';
 import 'package:gptbanqbusiness/utils/user_data_manager.dart';
@@ -13,7 +12,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../bloc/support_ticket_bloc.dart'; // ✅ add
-import 'open_ticket_models.dart';
 
 class CreateTicketScreen extends StatefulWidget {
   const CreateTicketScreen({super.key});
@@ -197,7 +195,7 @@ class _CreateTicketScreenState extends State<CreateTicketScreen> {
 
   Future<void> _pickPdfFromFiles() async {
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['pdf'],
         allowMultiple: false,
@@ -434,7 +432,7 @@ class _CreateTicketScreenState extends State<CreateTicketScreen> {
                       style: GoogleFonts.inter(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
-                        color: CustomColor.black.withOpacity(0.55),
+                        color: CustomColor.black.withValues(alpha: 0.55),
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -564,7 +562,7 @@ class _CreateTicketScreenState extends State<CreateTicketScreen> {
                         style: GoogleFonts.inter(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
-                          color: CustomColor.black.withOpacity(0.5),
+                          color: CustomColor.black.withValues(alpha: 0.5),
                         ),
                       ),
                     ],
@@ -601,7 +599,7 @@ class _FieldLabel extends StatelessWidget {
       style: GoogleFonts.inter(
         fontSize: 12.5,
         fontWeight: FontWeight.w800,
-        color: CustomColor.black.withOpacity(0.75),
+        color: CustomColor.black.withValues(alpha: 0.75),
       ),
     );
   }
@@ -620,7 +618,7 @@ class _Box extends StatelessWidget {
       decoration: BoxDecoration(
         color: CustomColor.profileImageContainerColor,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: Colors.black.withOpacity(0.06)),
+        border: Border.all(color: Colors.black.withValues(alpha: 0.06)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -630,7 +628,7 @@ class _Box extends StatelessWidget {
             style: GoogleFonts.inter(
               fontSize: 11.5,
               fontWeight: FontWeight.w800,
-              color: CustomColor.black.withOpacity(0.55),
+              color: CustomColor.black.withValues(alpha: 0.55),
             ),
           ),
           const SizedBox(height: 6),
@@ -664,11 +662,11 @@ class _SelectTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: CustomColor.profileImageContainerColor,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Colors.black.withOpacity(0.06)),
+          border: Border.all(color: Colors.black.withValues(alpha: 0.06)),
         ),
         child: Row(
           children: [
-            Icon(icon, size: 22, color: CustomColor.black.withOpacity(0.7)),
+            Icon(icon, size: 22, color: CustomColor.black.withValues(alpha: 0.7)),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
@@ -689,7 +687,7 @@ class _SelectTile extends StatelessWidget {
                       style: GoogleFonts.inter(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: CustomColor.black.withOpacity(0.55),
+                        color: CustomColor.black.withValues(alpha: 0.55),
                       ),
                     ),
                   ],
@@ -697,7 +695,7 @@ class _SelectTile extends StatelessWidget {
               ),
             ),
             Icon(Icons.chevron_right_rounded,
-                color: CustomColor.black.withOpacity(0.4)),
+                color: CustomColor.black.withValues(alpha: 0.4)),
           ],
         ),
       ),
@@ -723,14 +721,14 @@ class _AttachmentRow extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.black.withOpacity(0.06)),
+        border: Border.all(color: Colors.black.withValues(alpha: 0.06)),
       ),
       child: Row(
         children: [
           Icon(
             isPdf ? Icons.picture_as_pdf_rounded : Icons.image_rounded,
             size: 20,
-            color: CustomColor.black.withOpacity(0.7),
+            color: CustomColor.black.withValues(alpha: 0.7),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -744,7 +742,7 @@ class _AttachmentRow extends StatelessWidget {
                   style: GoogleFonts.inter(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w800,
-                    color: CustomColor.black.withOpacity(0.8),
+                    color: CustomColor.black.withValues(alpha: 0.8),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -753,7 +751,7 @@ class _AttachmentRow extends StatelessWidget {
                   style: GoogleFonts.inter(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w600,
-                    color: CustomColor.black.withOpacity(0.55),
+                    color: CustomColor.black.withValues(alpha: 0.55),
                   ),
                 ),
               ],
@@ -775,7 +773,7 @@ InputDecoration _inputDecoration(String hint) {
     hintStyle: GoogleFonts.inter(
       fontSize: 13.5,
       fontWeight: FontWeight.w600,
-      color: CustomColor.black.withOpacity(0.4),
+      color: CustomColor.black.withValues(alpha: 0.4),
     ),
     filled: true,
     fillColor: CustomColor.profileImageContainerColor,
@@ -786,11 +784,11 @@ InputDecoration _inputDecoration(String hint) {
     ),
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(14),
-      borderSide: BorderSide(color: Colors.black.withOpacity(0.06)),
+      borderSide: BorderSide(color: Colors.black.withValues(alpha: 0.06)),
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(14),
-      borderSide: BorderSide(color: CustomColor.primaryColor.withOpacity(0.6)),
+      borderSide: BorderSide(color: CustomColor.primaryColor.withValues(alpha: 0.6)),
     ),
   );
 }

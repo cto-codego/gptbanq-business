@@ -172,7 +172,7 @@ class _CaptureViewBackScreenState extends State<CaptureViewBackScreen> {
                         XFile file = await controller.takePicture();
 
                         File? savedImage =
-                        await CaptureController.saveImage(File(file.path));
+                            await CaptureController.saveImage(File(file.path));
 
                         widget.fileCallback(savedImage!);
 
@@ -182,7 +182,7 @@ class _CaptureViewBackScreenState extends State<CaptureViewBackScreen> {
                             builder: (context) => BackPreviewScreen(
                               idCapture: savedImage,
                               title:
-                              "Back page of your\nID card/driving license",
+                                  "Back page of your\nID card/driving license",
                             ),
                           ),
                         );

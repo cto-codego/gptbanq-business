@@ -115,18 +115,18 @@ class _InputTextCustomState extends State<InputTextCustom> {
                 : CustomColor.primaryInputHintColor,
             // Fill color based on focus state
             suffixIcon: widget.suffixIconPath !=
-                null // Check if suffixIconPath is provided
+                    null // Check if suffixIconPath is provided
                 ? Padding(
-              padding: const EdgeInsets.all(12.0),
-              child: SvgPicture.asset(
-                widget.suffixIconPath!,
-                height: 20, // Adjust height as needed
-                width: 20, // Adjust width as needed
-              ),
-            )
+                    padding: const EdgeInsets.all(12.0),
+                    child: SvgPicture.asset(
+                      widget.suffixIconPath!,
+                      height: 20, // Adjust height as needed
+                      width: 20, // Adjust width as needed
+                    ),
+                  )
                 : null,
             enabledBorder:
-            _buildBorder(CustomColor.primaryInputHintBorderColor),
+                _buildBorder(CustomColor.primaryInputHintBorderColor),
             errorBorder: _buildErrorBorder(),
             focusedErrorBorder: _buildErrorBorder(),
             focusedBorder: _buildBorder(CustomColor.primaryColor),

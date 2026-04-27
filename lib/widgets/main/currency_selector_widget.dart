@@ -101,15 +101,15 @@ class _CurrencySelectorState extends State<CurrencySelector> {
             ),
             prefixIcon: flag != null
                 ? Padding(
-                    padding:
-                        const EdgeInsets.all(12.0), // Adjust padding as needed
-                    child: Image.network(
-                      flag!, // Use the flag of the selected currency
-                      width: 24,
-                      height: 24,
-                      fit: BoxFit.contain,
-                    ),
-                  )
+              padding:
+              const EdgeInsets.all(12.0), // Adjust padding as needed
+              child: Image.network(
+                flag!, // Use the flag of the selected currency
+                width: 24,
+                height: 24,
+                fit: BoxFit.contain,
+              ),
+            )
                 : null,
             suffixIcon: Padding(
               padding: const EdgeInsets.all(15.0),
@@ -129,19 +129,20 @@ class _CurrencySelectorState extends State<CurrencySelector> {
   }
 
   void _showCurrencySelectionSheet(BuildContext context) {
-    showModalBottomSheet(useSafeArea: true,
+    showModalBottomSheet(
+                          useSafeArea: true,
       context: context,
       isScrollControlled: true,
       backgroundColor: CustomColor.whiteColor,
-      barrierColor: Colors.black.withOpacity(0.2),
+      barrierColor: Colors.black.withValues(alpha: 0.2),
       builder: (context) {
         return StatefulBuilder(
           builder: (buildContext, setState) {
             // Filtered currency list based on search query
             final filteredCurrencies = widget.currencies
                 .where((currency) => currency.currency!
-                    .toLowerCase()
-                    .contains(searchQuery.toLowerCase()))
+                .toLowerCase()
+                .contains(searchQuery.toLowerCase()))
                 .toList();
 
             return Container(

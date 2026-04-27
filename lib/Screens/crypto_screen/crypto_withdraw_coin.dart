@@ -11,6 +11,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:page_transition/page_transition.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -18,6 +19,7 @@ import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/input_fields/defult_input_field_with_title_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
+import 'crypto_withdraw_face_verify_screen.dart';
 
 // ignore: must_be_immutable
 class SendCoinScreen extends StatefulWidget {
@@ -90,11 +92,27 @@ class _DepositScreenState extends State<SendCoinScreen> {
       body: BlocListener(
         bloc: _cryptoBloc,
         listener: (context, CryptoState state) async {
-          if (state.statusModel?.status == 0) {
+          if (state.cryptoWithdrawModel?.status == 0) {
             CustomToast.showError(
               context,
               "Sorry!",
-              state.statusModel?.message ?? "Something went wrong",
+              state.cryptoWithdrawModel?.message ?? "Something went wrong",
+            );
+          }
+
+          if (state.cryptoWithdrawModel?.facebiometric == 1) {
+            Navigator.push(
+              context,
+              PageTransition(
+                child: CryptoWithdrawFaceVerifyScreen(
+                  uniqueId: state.cryptoWithdrawModel?.uniqueId ?? "",
+                  message: state.faceBioModel!.message!,
+                ),
+                type: PageTransitionType.fade,
+                alignment: Alignment.center,
+                duration: const Duration(milliseconds: 300),
+                reverseDuration: const Duration(milliseconds: 200),
+              ),
             );
           }
         },

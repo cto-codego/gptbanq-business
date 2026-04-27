@@ -36,18 +36,18 @@ class CardOrderTypeModel {
             ? null
             : Cardtype.fromJson(json["cardtype"]),
         prepaid:
-        json["prepaid"] == null ? null : Prepaid.fromJson(json["prepaid"]),
+            json["prepaid"] == null ? null : Prepaid.fromJson(json["prepaid"]),
         debit: json["debit"] == null ? null : Debit.fromJson(json["debit"]),
       );
 
   Map<String, dynamic> toJson() => {
-    "status": status,
-    "tagLineForDebit": tagLineForDebit,
-    "tagLineForPrepaid": tagLineForPrepaid,
-    "cardtype": cardtype?.toJson(),
-    "prepaid": prepaid?.toJson(),
-    "debit": debit?.toJson(),
-  };
+        "status": status,
+        "tagLineForDebit": tagLineForDebit,
+        "tagLineForPrepaid": tagLineForPrepaid,
+        "cardtype": cardtype?.toJson(),
+        "prepaid": prepaid?.toJson(),
+        "debit": debit?.toJson(),
+      };
 }
 
 class Cardtype {
@@ -60,14 +60,14 @@ class Cardtype {
   });
 
   factory Cardtype.fromJson(Map<String, dynamic> json) => Cardtype(
-    isPhysical: json["is_physical"],
-    isVirtual: json["is_virtual"],
-  );
+        isPhysical: json["is_physical"],
+        isVirtual: json["is_virtual"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "is_physical": isPhysical,
-    "is_virtual": isVirtual,
-  };
+        "is_physical": isPhysical,
+        "is_virtual": isVirtual,
+      };
 }
 
 class Debit {
@@ -80,14 +80,14 @@ class Debit {
   });
 
   factory Debit.fromJson(Map<String, dynamic> json) => Debit(
-    isDebitcard: json["is_debitcard"].toString(),
-    image: json["image"],
-  );
+        isDebitcard: json["is_debitcard"].toString(),
+        image: json["image"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "is_debitcard": isDebitcard,
-    "image": image,
-  };
+        "is_debitcard": isDebitcard,
+        "image": image,
+      };
 }
 
 class Prepaid {
@@ -100,12 +100,12 @@ class Prepaid {
   });
 
   factory Prepaid.fromJson(Map<String, dynamic> json) => Prepaid(
-    isPrepaid: json["is_prepaid"].toString(),
-    image: json["image"],
-  );
+        isPrepaid: json["is_prepaid"].toString(),
+        image: json["image"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "is_prepaid": isPrepaid,
-    "image": image,
-  };
+        "is_prepaid": isPrepaid,
+        "image": image,
+      };
 }

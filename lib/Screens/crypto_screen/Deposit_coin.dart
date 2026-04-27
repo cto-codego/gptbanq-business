@@ -17,7 +17,6 @@ import 'package:share_plus/share_plus.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
-import '../../widgets/toast/custom_toast.dart';
 
 // ignore: must_be_immutable
 class DepositScreen extends StatefulWidget {

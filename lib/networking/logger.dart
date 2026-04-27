@@ -1,5 +1,25 @@
 import 'package:logger/logger.dart';
 
+class ChunkedConsoleOutput extends LogOutput {
+  static const int _chunkSize = 800;
+
+  @override
+  void output(OutputEvent event) {
+    for (final line in event.lines) {
+      if (line.length <= _chunkSize) {
+        print(line);
+        continue;
+      }
+
+      // Split very long lines so platform log sinks do not trim the middle.
+      for (var i = 0; i < line.length; i += _chunkSize) {
+        final end = (i + _chunkSize < line.length) ? i + _chunkSize : line.length;
+        print(line.substring(i, end));
+      }
+    }
+  }
+}
+
 class AppLogger {
   AppLogger._();
   static final AppLogger instance = AppLogger._();
@@ -8,10 +28,11 @@ class AppLogger {
     printer: PrettyPrinter(
       methodCount: 1,
       errorMethodCount: 5,
-      lineLength: 90,
+      lineLength: 140,
       dateTimeFormat: DateTimeFormat.onlyTimeAndSinceStart,
       colors: true,
     ),
+    output: ChunkedConsoleOutput(),
   );
 
   void v(dynamic message) => _log.t(message);

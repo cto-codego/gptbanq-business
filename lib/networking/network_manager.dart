@@ -1,13 +1,12 @@
 import 'dart:convert';
-
 import 'package:gptbanqbusiness/Models/application.dart';
 import 'package:gptbanqbusiness/Screens/no_network_connection/no_network_connection.dart';
 import 'package:gptbanqbusiness/utils/connectionStatusSingleton.dart';
+import 'package:gptbanqbusiness/utils/user_data_manager.dart';
+import 'package:gptbanqbusiness/widgets/toast/custom_server_toast.dart'; // ✅ Updated import
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
-import '../utils/user_data_manager.dart';
-import '../widgets/toast/custom_server_toast.dart';
 import 'app_config.dart';
 import 'logger.dart';
 
@@ -141,6 +140,7 @@ class NetworkManager {
     bool isMedia = false,
     String? customUserAgent,
     bool userBaseUrl2 = false,
+    String? fullUrl,
   }) async {
     setDioOptions();
 
@@ -148,9 +148,9 @@ class NetworkManager {
       dio.options.headers['User-Agent'] = customUserAgent;
     }
 
-    var requestURL =
-        (userBaseUrl2 == false ? AppConfig.baseUrl : AppConfig.subBaseUrl2) +
-            urlEndPoint;
+    var requestURL = fullUrl ??
+      ((userBaseUrl2 == false ? AppConfig.baseUrl : AppConfig.subBaseUrl2) +
+        urlEndPoint);
     debugPrint("Request URL: $requestURL");
 
     if (await ConnectionStatusSingleton.getInstance().isConnectedToInternet()) {

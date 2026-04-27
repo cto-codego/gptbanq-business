@@ -1,3 +1,4 @@
+import 'package:gptbanqbusiness/Screens/dashboard/dashboard_screen.dart';
 import 'package:gptbanqbusiness/Screens/transfer_screen/binficiary_screen.dart';
 import 'package:gptbanqbusiness/Screens/transfer_screen/bloc/transfer_bloc.dart';
 import 'package:gptbanqbusiness/cutom_weidget/cutom_progress_bar.dart';
@@ -8,7 +9,6 @@ import 'package:page_transition/page_transition.dart';
 
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
-import '../dashboard/dashboard_screen.dart';
 
 class DoneScreen extends StatefulWidget {
   const DoneScreen({super.key});

@@ -42,12 +42,10 @@ class _CustomPhoneInputFieldWidgetState
   late CountryInfoModel
       _selectedCountry; // Stores the selected country information
   final FocusNode _focusNode = FocusNode(); // Focus node for TextField
-  final bool _showBorder = false; // Indicates if border should be shown
-  bool _isCountryListLoaded =
-      false; // Indicates if country list has been loaded
   List<CountryInfoModel> _countryList =
       []; // Country list to display in selector
   List<CountryInfoModel> filteredItems = []; // Filtered list based on search
+    bool _isCountryListLoaded = false;
   TextEditingController searchController =
       TextEditingController(); // Controller for search input
 
@@ -89,13 +87,14 @@ class _CustomPhoneInputFieldWidgetState
   }
 
   void _showCountrySelector(BuildContext context) {
-    showModalBottomSheet(useSafeArea: true,
+    showModalBottomSheet(
+                          useSafeArea: true,
       context: context,
       isDismissible: true,
       enableDrag: true,
       isScrollControlled: true,
       backgroundColor: CustomColor.whiteColor,
-      barrierColor: Colors.black.withOpacity(0.2),
+      barrierColor: Colors.black.withValues(alpha: 0.2),
       useRootNavigator: true,
       builder: (context) {
         return StatefulBuilder(
@@ -251,8 +250,8 @@ class _CustomPhoneInputFieldWidgetState
                                   ),
                                 ),
                                 const Spacer(),
-                                Text(
-                                  "+${country.countryCode}" ?? '',
+                                  Text(
+                                    "+${country.countryCode}",
                                   style: GoogleFonts.inter(
                                     color: CustomColor.black,
                                     fontSize: 14,
@@ -324,7 +323,10 @@ class _CustomPhoneInputFieldWidgetState
             prefixIcon: Container(
               padding: const EdgeInsets.only(left: 8),
               child: InkWell(
-                onTap: () => _showCountrySelector(context),
+                onTap: () {
+                  if (!_isCountryListLoaded) return;
+                  _showCountrySelector(context);
+                },
                 // Open country selector on tap
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -368,7 +370,7 @@ class _CustomPhoneInputFieldWidgetState
                       },
                     ),
                     const SizedBox(width: 6),
-                    Text("+${_selectedCountry.countryCode}" ?? '',
+                    Text("+${_selectedCountry.countryCode}",
                         style: GoogleFonts.inter(
                           fontSize: 12,
                           fontWeight: FontWeight.w500,

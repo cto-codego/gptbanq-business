@@ -1,9 +1,9 @@
+import 'package:gptbanqbusiness/utils/validator.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../utils/custom_style.dart';
 import '../../utils/input_fields/custom_color.dart';
-import '../../utils/validator.dart';
 
 class DefaultInputFieldWithTitleWidget extends StatefulWidget {
   final TextEditingController controller;

@@ -138,7 +138,7 @@ class _BeneficiaryUserDetailsScreenState
                                                 color: details
                                                     ? CustomColor.black
                                                     : CustomColor.black
-                                                        .withOpacity(0.6),
+                                                        .withValues(alpha: 0.6),
                                                 fontSize: 13,
                                                 fontWeight: FontWeight.w400),
                                           ),
@@ -182,7 +182,7 @@ class _BeneficiaryUserDetailsScreenState
                                             style: GoogleFonts.inter(
                                                 color: details
                                                     ? CustomColor.black
-                                                        .withOpacity(0.6)
+                                                        .withValues(alpha: 0.6)
                                                     : CustomColor.black,
                                                 fontSize: 13,
                                                 fontWeight: FontWeight.w400),
@@ -271,7 +271,7 @@ class _BeneficiaryUserDetailsScreenState
                                                 style: GoogleFonts.inter(
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 15,
-                                                  color: CustomColor.transactionDetailsTextColor.withOpacity(0.7),
+                                                  color: CustomColor.transactionDetailsTextColor.withValues(alpha: 0.7),
                                                 ),
                                               ),
                                             ],
@@ -555,7 +555,7 @@ class BeneficiaryInfoWidget extends StatelessWidget {
             style: GoogleFonts.inter(
               fontWeight: FontWeight.w500,
               fontSize: 15,
-              color: CustomColor.transactionDetailsTextColor.withOpacity(0.7),
+              color: CustomColor.transactionDetailsTextColor.withValues(alpha: 0.7),
             ),
           ),
         ],

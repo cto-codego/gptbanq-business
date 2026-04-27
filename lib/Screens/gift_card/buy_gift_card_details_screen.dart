@@ -279,7 +279,6 @@ class _BuyGiftCardDetailsScreenState extends State<BuyGiftCardDetailsScreen> {
 
   Column _selectIBANWidget(BuildContext context, List<Iban> ibanList,
       TextEditingController controller) {
-    String? selectedLabel;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

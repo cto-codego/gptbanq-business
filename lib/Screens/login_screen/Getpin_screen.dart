@@ -245,6 +245,8 @@ class _GetpinScreenState extends State<GetpinScreen> {
                 User.termsAndCon = state.userGetPinModel!.termsAndCon!;
                 String termsAndConPdf = state.userGetPinModel!.termsAndConPdf!;
                 User.supportTicket = state.userGetPinModel!.supportTicket!;
+                User.hideMasternode = state.userGetPinModel!.hideMasternode!;
+
                 var username = state.userGetPinModel!.uname!;
                 UserDataManager().setUserNameSave(username);
                 UserDataManager().setTermsAndConSave(termsAndConPdf);

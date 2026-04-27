@@ -303,7 +303,7 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
                                 style: GoogleFonts.inter(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w500,
-                                    color: CustomColor.black.withOpacity(0.4)),
+                                    color: CustomColor.black.withValues(alpha: 0.4)),
                               ),
                             ),
                             Padding(
@@ -313,7 +313,7 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
                                 style: GoogleFonts.inter(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w500,
-                                    color: CustomColor.black.withOpacity(0.4)),
+                                    color: CustomColor.black.withValues(alpha: 0.4)),
                               ),
                             ),
                             const SizedBox(height: 10),
@@ -347,7 +347,7 @@ class _NewStakingScreenState extends State<NewStakingScreen> {
                                           fontSize: 13,
                                           fontWeight: FontWeight.w500,
                                           color: CustomColor.black
-                                              .withOpacity(0.4),
+                                              .withValues(alpha: 0.4),
                                         ),
                                       ),
                                     ),

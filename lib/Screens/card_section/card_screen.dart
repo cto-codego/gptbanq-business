@@ -149,176 +149,176 @@ class _CardScreenState extends State<CardScreen> {
                                   appBarSection(context, state),
                                   Expanded(
                                       child: GridView.builder(
-                                        shrinkWrap: true,
-                                        physics: const ScrollPhysics(),
-                                        gridDelegate:
+                                    shrinkWrap: true,
+                                    physics: const ScrollPhysics(),
+                                    gridDelegate:
                                         const SliverGridDelegateWithFixedCrossAxisCount(
-                                          crossAxisCount: 2,
-                                          crossAxisSpacing: 8.0,
-                                          mainAxisSpacing: 8.0,
-                                          childAspectRatio: 1.5,
-                                        ),
-                                        itemCount:
+                                      crossAxisCount: 2,
+                                      crossAxisSpacing: 8.0,
+                                      mainAxisSpacing: 8.0,
+                                      childAspectRatio: 1.5,
+                                    ),
+                                    itemCount:
                                         state.cardListModel!.card!.length + 1,
-                                        itemBuilder: (context, index) {
-                                          if (index <
-                                              state.cardListModel!.card!.length) {
-                                            return GestureDetector(
-                                                onTap: () {
-                                                  UserDataManager().cardIdSave(state
-                                                      .cardListModel!
-                                                      .card![index]
-                                                      .cid
-                                                      .toString());
+                                    itemBuilder: (context, index) {
+                                      if (index <
+                                          state.cardListModel!.card!.length) {
+                                        return GestureDetector(
+                                            onTap: () {
+                                              UserDataManager().cardIdSave(state
+                                                  .cardListModel!
+                                                  .card![index]
+                                                  .cid
+                                                  .toString());
 
-                                                  if (["0", "1"].contains(state
-                                                      .cardListModel!
-                                                      .card![index]
-                                                      .status)) {
-                                                    // CustomToast.showError(context, "Sorry!",
-                                                    //     'Your card is currently in "Requested" status. We’ll notify you as soon as it’s approved and ready to use.');
-                                                    //
-                                                  } else {
-                                                    _cardListBloc
-                                                        .add(CardDetailsEvent());
-                                                  }
-                                                },
-                                                child: Container(
-                                                  alignment: Alignment.bottomLeft,
-                                                  decoration: BoxDecoration(
-                                                      color: Colors.transparent,
-                                                      borderRadius:
+                                              if (["0", "1"].contains(state
+                                                  .cardListModel!
+                                                  .card![index]
+                                                  .status)) {
+                                                // CustomToast.showError(context, "Sorry!",
+                                                //     'Your card is currently in "Requested" status. We’ll notify you as soon as it’s approved and ready to use.');
+                                                //
+                                              } else {
+                                                _cardListBloc
+                                                    .add(CardDetailsEvent());
+                                              }
+                                            },
+                                            child: Container(
+                                              alignment: Alignment.bottomLeft,
+                                              decoration: BoxDecoration(
+                                                  color: Colors.transparent,
+                                                  borderRadius:
                                                       BorderRadius.circular(10),
-                                                      image: DecorationImage(
-                                                          image: NetworkImage(state
-                                                              .cardListModel!
-                                                              .card![index]
-                                                              .cardImage
-                                                              .toString()),
-                                                          fit: BoxFit.cover)),
-                                                  child: Container(
-                                                    // alignment: Alignment.bottomLeft,
-                                                    padding:
+                                                  image: DecorationImage(
+                                                      image: NetworkImage(state
+                                                          .cardListModel!
+                                                          .card![index]
+                                                          .cardImage
+                                                          .toString()),
+                                                      fit: BoxFit.cover)),
+                                              child: Container(
+                                                // alignment: Alignment.bottomLeft,
+                                                padding:
                                                     const EdgeInsets.symmetric(
                                                         horizontal: 15,
                                                         vertical: 12),
-                                                    child: Column(
-                                                      mainAxisAlignment:
+                                                child: Column(
+                                                  mainAxisAlignment:
                                                       MainAxisAlignment
                                                           .spaceBetween,
-                                                      // crossAxisAlignment: CrossAxisAlignment.start,
-                                                      children: [
-                                                        Row(
-                                                          mainAxisAlignment:
+                                                  // crossAxisAlignment: CrossAxisAlignment.start,
+                                                  children: [
+                                                    Row(
+                                                      mainAxisAlignment:
                                                           MainAxisAlignment
                                                               .start,
-                                                          children: [
-                                                            Text(
-                                                              state
+                                                      children: [
+                                                        Text(
+                                                          state
+                                                              .cardListModel!
+                                                              .card![index]
+                                                              .balance
+                                                              .toString(),
+                                                          textAlign:
+                                                              TextAlign.left,
+                                                          style: TextStyle(
+                                                              fontSize: 16.0,
+                                                              color: _parseColor(state
                                                                   .cardListModel!
                                                                   .card![index]
-                                                                  .balance
-                                                                  .toString(),
-                                                              textAlign:
-                                                              TextAlign.left,
-                                                              style: TextStyle(
-                                                                  fontSize: 16.0,
-                                                                  color: _parseColor(state
-                                                                      .cardListModel!
-                                                                      .card![index]
-                                                                      .textcolor)),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                        Row(
-                                                          mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .start,
-                                                          children: [
-                                                            Padding(
-                                                              padding:
-                                                              const EdgeInsets
-                                                                  .only(
-                                                                  right: 5),
-                                                              child: Text(
-                                                                state
-                                                                    .cardListModel!
-                                                                    .card![index]
-                                                                    .pan
-                                                                    .toString(),
-                                                                textAlign:
-                                                                TextAlign.left,
-                                                                style: TextStyle(
-                                                                  fontSize: 12.0,
-                                                                  color: _parseColor(state
-                                                                      .cardListModel!
-                                                                      .card![index]
-                                                                      .textcolor),
-                                                                ),
-                                                              ),
-                                                            ),
-                                                            // Virtual card
-                                                            state
-                                                                .cardListModel!
-                                                                .card![
-                                                            index]
-                                                                .cardType
-                                                                .toString() ==
-                                                                "virtual card"
-                                                                ? Text(
-                                                              state
-                                                                  .cardListModel!
-                                                                  .card![
-                                                              index]
-                                                                  .cardType
-                                                                  .toString(),
-                                                              textAlign:
-                                                              TextAlign
-                                                                  .left,
-                                                              style: GoogleFonts.inter(
-                                                                  fontSize:
-                                                                  12.0,
-                                                                  color: Colors
-                                                                      .white),
-                                                            )
-                                                                : const Text(""),
-                                                          ],
+                                                                  .textcolor)),
                                                         ),
                                                       ],
                                                     ),
-                                                  ),
-                                                ));
-                                          } else {
-                                            return GestureDetector(
-                                              onTap: () {
-                                                _cardListBloc
-                                                    .add(CardDesignListEvent());
-                                              },
-                                              child: Container(
-                                                  alignment: Alignment.center,
-                                                  margin:
+                                                    Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        Padding(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .only(
+                                                                  right: 5),
+                                                          child: Text(
+                                                            state
+                                                                .cardListModel!
+                                                                .card![index]
+                                                                .pan
+                                                                .toString(),
+                                                            textAlign:
+                                                                TextAlign.left,
+                                                            style: TextStyle(
+                                                              fontSize: 12.0,
+                                                              color: _parseColor(state
+                                                                  .cardListModel!
+                                                                  .card![index]
+                                                                  .textcolor),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                        // Virtual card
+                                                        state
+                                                                    .cardListModel!
+                                                                    .card![
+                                                                        index]
+                                                                    .cardType
+                                                                    .toString() ==
+                                                                "virtual card"
+                                                            ? Text(
+                                                                state
+                                                                    .cardListModel!
+                                                                    .card![
+                                                                        index]
+                                                                    .cardType
+                                                                    .toString(),
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .left,
+                                                                style: GoogleFonts.inter(
+                                                                    fontSize:
+                                                                        12.0,
+                                                                    color: Colors
+                                                                        .white),
+                                                              )
+                                                            : const Text(""),
+                                                      ],
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ));
+                                      } else {
+                                        return GestureDetector(
+                                          onTap: () {
+                                            _cardListBloc
+                                                .add(CardDesignListEvent());
+                                          },
+                                          child: Container(
+                                              alignment: Alignment.center,
+                                              margin:
                                                   const EdgeInsets.symmetric(
                                                       horizontal: 5,
                                                       vertical: 8),
-                                                  child: CustomPaint(
-                                                      painter:
+                                              child: CustomPaint(
+                                                  painter:
                                                       DottedBorderPainter(),
-                                                      child: Container(
-                                                        alignment: Alignment.center,
-                                                        padding:
+                                                  child: Container(
+                                                    alignment: Alignment.center,
+                                                    padding:
                                                         const EdgeInsets.all(
                                                             10),
-                                                        child: CustomImageWidget(
-                                                          imagePath:
+                                                    child: CustomImageWidget(
+                                                      imagePath:
                                                           StaticAssets.cardAdd,
-                                                          imageType: 'svg',
-                                                          height: 20,
-                                                        ),
-                                                      ))),
-                                            );
-                                          }
-                                        },
-                                      ))
+                                                      imageType: 'svg',
+                                                      height: 20,
+                                                    ),
+                                                  ))),
+                                        );
+                                      }
+                                    },
+                                  ))
                                 ],
                               ),
                             ),
@@ -383,7 +383,7 @@ class _CardScreenState extends State<CardScreen> {
                 child: Container(
                   // alignment: Alignment.bottomLeft,
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                      const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -551,7 +551,7 @@ class _CardDesignSelectBottomSheetState
                         width: 44,
                         height: 5,
                         decoration: BoxDecoration(
-                          color: CustomColor.black.withOpacity(0.12),
+                          color: CustomColor.black.withValues(alpha: 0.12),
                           borderRadius: BorderRadius.circular(99),
                         ),
                       ),
@@ -592,7 +592,7 @@ class _CardDesignSelectBottomSheetState
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                         itemCount: designs.length,
                         gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
+                            const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                           crossAxisSpacing: 12,
                           mainAxisSpacing: 12,
@@ -615,7 +615,7 @@ class _CardDesignSelectBottomSheetState
                                 borderRadius: BorderRadius.circular(14),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: CustomColor.black.withOpacity(0.08),
+                                    color: CustomColor.black.withValues(alpha: 0.08),
                                     blurRadius: 10,
                                     offset: const Offset(0, 6),
                                   ),
@@ -639,7 +639,7 @@ class _CardDesignSelectBottomSheetState
                                               Icons.credit_card,
                                               size: 34,
                                               color: CustomColor.black
-                                                  .withOpacity(0.3),
+                                                  .withValues(alpha: 0.3),
                                             ),
                                           );
                                         },
@@ -651,7 +651,7 @@ class _CardDesignSelectBottomSheetState
                                                 .selectContainerColor,
                                             alignment: Alignment.center,
                                             child:
-                                            const MainLogoWidget(width: 34),
+                                                const MainLogoWidget(width: 34),
                                           );
                                         },
                                       ),
@@ -661,10 +661,10 @@ class _CardDesignSelectBottomSheetState
                                     Positioned.fill(
                                       child: AnimatedContainer(
                                         duration:
-                                        const Duration(milliseconds: 180),
+                                            const Duration(milliseconds: 180),
                                         decoration: BoxDecoration(
                                           borderRadius:
-                                          BorderRadius.circular(14),
+                                              BorderRadius.circular(14),
                                           border: Border.all(
                                             color: isSelected
                                                 ? Colors.green
@@ -681,7 +681,7 @@ class _CardDesignSelectBottomSheetState
                                       right: 10,
                                       child: AnimatedScale(
                                         duration:
-                                        const Duration(milliseconds: 150),
+                                            const Duration(milliseconds: 150),
                                         scale: isSelected ? 1 : 0,
                                         child: Container(
                                           padding: const EdgeInsets.all(6),
@@ -713,24 +713,24 @@ class _CardDesignSelectBottomSheetState
                         onPressed: selectedDesignId == null
                             ? null
                             : () {
-                          // _cardBloc.add(
-                          //   CardDesignOrderEvent(
-                          //     cardDesignOrderId: selectedDesignId!,
-                          //   ),
-                          // );
+                                // _cardBloc.add(
+                                //   CardDesignOrderEvent(
+                                //     cardDesignOrderId: selectedDesignId!,
+                                //   ),
+                                // );
 
-                          UserDataManager()
-                              .cardDesignOrderId(selectedDesignId!);
+                                UserDataManager()
+                                    .cardDesignOrderId(selectedDesignId!);
 
-                          showModalBottomSheet(
-                            useSafeArea: true,
-                            context: context,
-                            elevation: 5,
-                            builder: (context) {
-                              return const BottomSheetContent();
-                            },
-                          );
-                        },
+                                showModalBottomSheet(
+                                  useSafeArea: true,
+                                  context: context,
+                                  elevation: 5,
+                                  builder: (context) {
+                                    return const BottomSheetContent();
+                                  },
+                                );
+                              },
                         buttonText: "Continue",
                       ),
                     ),
@@ -791,11 +791,11 @@ class _BottomSheetContentState extends State<BottomSheetContent> {
             return Material(
               color: CustomColor.whiteColor,
               borderRadius:
-              const BorderRadius.vertical(top: Radius.circular(16)),
+                  const BorderRadius.vertical(top: Radius.circular(16)),
               child: Container(
                 height: MediaQuery.of(context).size.height * 0.5,
                 padding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
                 width: MediaQuery.of(context).size.width,
                 child: ProgressHUD(
                   inAsyncCall: state.isloading,
@@ -861,7 +861,7 @@ class _BottomSheetContentState extends State<BottomSheetContent> {
                                           color: isInstant
                                               ? CustomColor.black
                                               : CustomColor.black
-                                              .withOpacity(0.4),
+                                                  .withValues(alpha: 0.4),
                                           fontSize: 12,
                                           fontWeight: FontWeight.w500),
                                     ),
@@ -891,7 +891,7 @@ class _BottomSheetContentState extends State<BottomSheetContent> {
                                       style: GoogleFonts.inter(
                                           color: isInstant
                                               ? CustomColor.black
-                                              .withOpacity(0.4)
+                                                  .withValues(alpha: 0.4)
                                               : CustomColor.black,
                                           fontSize: 12,
                                           fontWeight: FontWeight.w500),
@@ -904,233 +904,233 @@ class _BottomSheetContentState extends State<BottomSheetContent> {
                       ),
                       //debit card
                       state.cardOrderTypeModel!.debit!.isDebitcard.toString() ==
-                          "0"
+                              "0"
                           ? Container()
                           : GestureDetector(
-                        onTap: () async {
-                          UserDataManager().cardSave("debit");
-                          UserDataManager().cardholderSave("0");
-                          UserDataManager().userAddressSave("");
-                          UserDataManager().userCitySave("");
-                          UserDataManager().userPostalCodeSave("");
-                          UserDataManager().userCountySave("");
-                          String isVirtualCard =
-                          await UserDataManager().getCardType();
+                              onTap: () async {
+                                UserDataManager().cardSave("debit");
+                                UserDataManager().cardholderSave("0");
+                                UserDataManager().userAddressSave("");
+                                UserDataManager().userCitySave("");
+                                UserDataManager().userPostalCodeSave("");
+                                UserDataManager().userCountySave("");
+                                String isVirtualCard =
+                                    await UserDataManager().getCardType();
 
-                          showModalBottomSheet(
-                            useSafeArea: true,
-                            context: context,
-                            elevation: 5,
-                            builder: (context) {
-                              if (isVirtualCard == "virtual") {
-                                return const BottomSheetContentStep4(); // Show step 4 bottom sheet
-                              } else {
-                                return const BottomSheetContentStep2(); // Show step 2 bottom sheet
-                              }
-                            },
-                          );
-                        },
-                        child: Container(
-                          height: 96,
-                          margin: const EdgeInsets.only(top: 30),
-                          decoration: BoxDecoration(
-                            color: CustomColor.whiteColor,
-                            borderRadius: BorderRadius.circular(9),
-                            boxShadow: [
-                              BoxShadow(
-                                color: CustomColor.black.withOpacity(0.4),
-                                offset: Offset(0, 2),
-                                blurRadius: 4,
-                                spreadRadius: -2,
-                              ),
-                            ],
-                          ),
-                          child: Row(
-                            // crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Image.network(
-                                  state.cardOrderTypeModel!.debit!.image
-                                      .toString(),
-                                  loadingBuilder: (BuildContext context,
-                                      Widget child,
-                                      ImageChunkEvent? loadingProgress) {
-                                    if (loadingProgress == null) {
-                                      return child;
+                                showModalBottomSheet(
+                                  useSafeArea: true,
+                                  context: context,
+                                  elevation: 5,
+                                  builder: (context) {
+                                    if (isVirtualCard == "virtual") {
+                                      return const BottomSheetContentStep4(); // Show step 4 bottom sheet
                                     } else {
-                                      return const Center(
-                                          child: MainLogoWidget(
-                                            width: 40,
-                                          ));
+                                      return const BottomSheetContentStep2(); // Show step 2 bottom sheet
                                     }
                                   },
-                                  errorBuilder: (BuildContext context,
-                                      Object error,
-                                      StackTrace? stackTrace) {
-                                    debugPrint(
-                                        'Error loading image: $error');
-                                    return const Center(
-                                        child: MainLogoWidget(
-                                          width: 40,
-                                        ) // Show a loading indicator in case of an error
-                                    );
-                                  },
-                                  height: 40,
-                                  width: 64,
+                                );
+                              },
+                              child: Container(
+                                height: 96,
+                                margin: const EdgeInsets.only(top: 30),
+                                decoration: BoxDecoration(
+                                  color: CustomColor.whiteColor,
+                                  borderRadius: BorderRadius.circular(9),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: CustomColor.black.withValues(alpha: 0.4),
+                                      offset: Offset(0, 2),
+                                      blurRadius: 4,
+                                      spreadRadius: -2,
+                                    ),
+                                  ],
+                                ),
+                                child: Row(
+                                  // crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Image.network(
+                                        state.cardOrderTypeModel!.debit!.image
+                                            .toString(),
+                                        loadingBuilder: (BuildContext context,
+                                            Widget child,
+                                            ImageChunkEvent? loadingProgress) {
+                                          if (loadingProgress == null) {
+                                            return child;
+                                          } else {
+                                            return const Center(
+                                                child: MainLogoWidget(
+                                              width: 40,
+                                            ));
+                                          }
+                                        },
+                                        errorBuilder: (BuildContext context,
+                                            Object error,
+                                            StackTrace? stackTrace) {
+                                          debugPrint(
+                                              'Error loading image: $error');
+                                          return const Center(
+                                              child: MainLogoWidget(
+                                            width: 40,
+                                          ) // Show a loading indicator in case of an error
+                                              );
+                                        },
+                                        height: 40,
+                                        width: 64,
+                                      ),
+                                    ),
+                                    Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'Debit Card',
+                                          textAlign: TextAlign.left,
+                                          style: GoogleFonts.inter(
+                                              color: CustomColor.black,
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w500),
+                                        ),
+                                        SizedBox(
+                                          width: 230,
+                                          child: Text(
+                                            state.cardOrderTypeModel!
+                                                    .tagLineForDebit ??
+                                                " ",
+                                            textAlign: TextAlign.left,
+                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 3,
+                                            style: GoogleFonts.inter(
+                                                color: CustomColor.black,
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.w500),
+                                          ),
+                                        )
+                                      ],
+                                    )
+                                  ],
                                 ),
                               ),
-                              Column(
-                                mainAxisAlignment:
-                                MainAxisAlignment.center,
-                                crossAxisAlignment:
-                                CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Debit Card',
-                                    textAlign: TextAlign.left,
-                                    style: GoogleFonts.inter(
-                                        color: CustomColor.black,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w500),
-                                  ),
-                                  SizedBox(
-                                    width: 230,
-                                    child: Text(
-                                      state.cardOrderTypeModel!
-                                          .tagLineForDebit ??
-                                          " ",
-                                      textAlign: TextAlign.left,
-                                      overflow: TextOverflow.ellipsis,
-                                      maxLines: 3,
-                                      style: GoogleFonts.inter(
-                                          color: CustomColor.black,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w500),
-                                    ),
-                                  )
-                                ],
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
+                            ),
 
                       //prepaid card
                       state.cardOrderTypeModel!.prepaid!.isPrepaid.toString() ==
-                          "0"
+                              "0"
                           ? Container()
                           : GestureDetector(
-                        onTap: () async {
-                          UserDataManager().cardSave("prepaid");
-                          UserDataManager().cardholderSave("0");
-                          UserDataManager().userAddressSave("");
-                          UserDataManager().userCitySave("");
-                          UserDataManager().userPostalCodeSave("");
-                          UserDataManager().userCountySave("");
-                          String isVirtualCard =
-                          await UserDataManager().getCardType();
+                              onTap: () async {
+                                UserDataManager().cardSave("prepaid");
+                                UserDataManager().cardholderSave("0");
+                                UserDataManager().userAddressSave("");
+                                UserDataManager().userCitySave("");
+                                UserDataManager().userPostalCodeSave("");
+                                UserDataManager().userCountySave("");
+                                String isVirtualCard =
+                                    await UserDataManager().getCardType();
 
-                          showModalBottomSheet(
-                            useSafeArea: true,
-                            context: context,
-                            elevation: 5,
-                            builder: (context) {
-                              if (isVirtualCard == "virtual") {
-                                return const BottomSheetContentStep4(); // Show step 4 bottom sheet
-                              } else {
-                                return const BottomSheetContentStep2(); // Show step 2 bottom sheet
-                              }
-                            },
-                          );
-                        },
-                        child: Container(
-                          height: 96,
-                          margin: const EdgeInsets.only(top: 10),
-                          decoration: BoxDecoration(
-                            color: CustomColor.whiteColor,
-                            borderRadius: BorderRadius.circular(9),
-                            boxShadow: [
-                              BoxShadow(
-                                color: CustomColor.black.withOpacity(0.4),
-                                // Equivalent to #0000000D (rgba(0, 0, 0, 0.05))
-                                offset: Offset(0, 2),
-                                // X: 0, Y: 2
-                                blurRadius: 4,
-                                // The blur effect of the shadow
-                                spreadRadius:
-                                -2, // The spread of the shadow
-                              ),
-                            ],
-                          ),
-                          child: Row(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Image.network(
-                                  state.cardOrderTypeModel!.prepaid!.image
-                                      .toString(),
-                                  loadingBuilder: (BuildContext context,
-                                      Widget child,
-                                      ImageChunkEvent? loadingProgress) {
-                                    if (loadingProgress == null) {
-                                      return child;
+                                showModalBottomSheet(
+                                  useSafeArea: true,
+                                  context: context,
+                                  elevation: 5,
+                                  builder: (context) {
+                                    if (isVirtualCard == "virtual") {
+                                      return const BottomSheetContentStep4(); // Show step 4 bottom sheet
                                     } else {
-                                      return const Center(
-                                          child: MainLogoWidget(
-                                            width: 40,
-                                          ));
+                                      return const BottomSheetContentStep2(); // Show step 2 bottom sheet
                                     }
                                   },
-                                  errorBuilder: (BuildContext context,
-                                      Object error,
-                                      StackTrace? stackTrace) {
-                                    debugPrint(
-                                        'Error loading image: $error');
-                                    return const Center(
-                                        child: MainLogoWidget(
-                                          width: 40,
-                                        ));
-                                  },
-                                  height: 40,
-                                  width: 64,
+                                );
+                              },
+                              child: Container(
+                                height: 96,
+                                margin: const EdgeInsets.only(top: 10),
+                                decoration: BoxDecoration(
+                                  color: CustomColor.whiteColor,
+                                  borderRadius: BorderRadius.circular(9),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: CustomColor.black.withValues(alpha: 0.4),
+                                      // Equivalent to #0000000D (rgba(0, 0, 0, 0.05))
+                                      offset: Offset(0, 2),
+                                      // X: 0, Y: 2
+                                      blurRadius: 4,
+                                      // The blur effect of the shadow
+                                      spreadRadius:
+                                          -2, // The spread of the shadow
+                                    ),
+                                  ],
+                                ),
+                                child: Row(
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Image.network(
+                                        state.cardOrderTypeModel!.prepaid!.image
+                                            .toString(),
+                                        loadingBuilder: (BuildContext context,
+                                            Widget child,
+                                            ImageChunkEvent? loadingProgress) {
+                                          if (loadingProgress == null) {
+                                            return child;
+                                          } else {
+                                            return const Center(
+                                                child: MainLogoWidget(
+                                              width: 40,
+                                            ));
+                                          }
+                                        },
+                                        errorBuilder: (BuildContext context,
+                                            Object error,
+                                            StackTrace? stackTrace) {
+                                          debugPrint(
+                                              'Error loading image: $error');
+                                          return const Center(
+                                              child: MainLogoWidget(
+                                            width: 40,
+                                          ));
+                                        },
+                                        height: 40,
+                                        width: 64,
+                                      ),
+                                    ),
+                                    Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          'Prepaid Card',
+                                          textAlign: TextAlign.left,
+                                          style: GoogleFonts.inter(
+                                              color: CustomColor.black,
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w500),
+                                        ),
+                                        SizedBox(
+                                          width: 220,
+                                          child: Text(
+                                            state.cardOrderTypeModel!
+                                                    .tagLineForPrepaid ??
+                                                " ",
+                                            textAlign: TextAlign.left,
+                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 3,
+                                            style: GoogleFonts.inter(
+                                                color: CustomColor.black,
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.w500),
+                                          ),
+                                        )
+                                      ],
+                                    )
+                                  ],
                                 ),
                               ),
-                              Column(
-                                mainAxisAlignment:
-                                MainAxisAlignment.center,
-                                crossAxisAlignment:
-                                CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'Prepaid Card',
-                                    textAlign: TextAlign.left,
-                                    style: GoogleFonts.inter(
-                                        color: CustomColor.black,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w500),
-                                  ),
-                                  SizedBox(
-                                    width: 220,
-                                    child: Text(
-                                      state.cardOrderTypeModel!
-                                          .tagLineForPrepaid ??
-                                          " ",
-                                      textAlign: TextAlign.left,
-                                      overflow: TextOverflow.ellipsis,
-                                      maxLines: 3,
-                                      style: GoogleFonts.inter(
-                                          color: CustomColor.black,
-                                          fontSize: 10,
-                                          fontWeight: FontWeight.w500),
-                                    ),
-                                  )
-                                ],
-                              )
-                            ],
-                          ),
-                        ),
-                      ),
+                            ),
                     ],
                   ),
                 ),
@@ -1179,7 +1179,7 @@ class _BottomSheetContentStep2State extends State<BottomSheetContentStep2> {
               child: Container(
                 height: MediaQuery.of(context).size.height * 0.48,
                 padding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
                 width: MediaQuery.of(context).size.width,
                 child: ProgressHUD(
                   inAsyncCall: state.isloading,
@@ -1213,7 +1213,7 @@ class _BottomSheetContentStep2State extends State<BottomSheetContentStep2> {
                         height: 10,
                       ),
                       if (state.cardTypeModel!.cardWithoutCardHolder
-                          .toString() ==
+                              .toString() ==
                           "2")
                         GestureDetector(
                           onTap: () {
@@ -1237,7 +1237,7 @@ class _BottomSheetContentStep2State extends State<BottomSheetContentStep2> {
                               borderRadius: BorderRadius.circular(9),
                               boxShadow: [
                                 BoxShadow(
-                                  color: CustomColor.black.withOpacity(0.4),
+                                  color: CustomColor.black.withValues(alpha: 0.4),
                                   // Equivalent to #0000000D (rgba(0, 0, 0, 0.05))
                                   offset: Offset(0, 2),
                                   // X: 0, Y: 2
@@ -1261,8 +1261,8 @@ class _BottomSheetContentStep2State extends State<BottomSheetContentStep2> {
                                       } else {
                                         return Center(
                                             child: Image.asset(
-                                              'images/card/card_demo.png',
-                                            ));
+                                          'images/card/card_demo.png',
+                                        ));
                                       }
                                     },
                                     errorBuilder: (BuildContext context,
@@ -1329,7 +1329,7 @@ class _BottomSheetContentStep2State extends State<BottomSheetContentStep2> {
                               borderRadius: BorderRadius.circular(9),
                               boxShadow: [
                                 BoxShadow(
-                                  color: CustomColor.black.withOpacity(0.4),
+                                  color: CustomColor.black.withValues(alpha: 0.4),
                                   // Equivalent to #0000000D (rgba(0, 0, 0, 0.05))
                                   offset: Offset(0, 2),
                                   // X: 0, Y: 2
@@ -1468,11 +1468,11 @@ class _BottomSheetContentStep3State extends State<BottomSheetContentStep3> {
               backgroundColor: CustomColor.transparent,
               body: Container(
                 padding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
                 decoration: BoxDecoration(
                   color: CustomColor.whiteColor,
                   borderRadius:
-                  const BorderRadius.vertical(top: Radius.circular(16)),
+                      const BorderRadius.vertical(top: Radius.circular(16)),
                 ),
                 // width: MediaQuery.of(context).size.width,
                 child: ProgressHUD(
@@ -1586,7 +1586,7 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
   final DashboardBloc _cardOrderDetailsBloc = DashboardBloc();
 
   final SingleValueDropDownController _ibanAccountDropDownController =
-  SingleValueDropDownController();
+      SingleValueDropDownController();
 
   bool bordershoww = false;
   String selectedIban = '';
@@ -1619,9 +1619,9 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
           builder: (context, DashboardState state) {
             String cardFee = state.cardOderDetailsModel!.card!.fee.toString();
             String shippingFee =
-            state.cardOderDetailsModel!.card!.shippingCost.toString();
+                state.cardOderDetailsModel!.card!.shippingCost.toString();
             String totalFee =
-            state.cardOderDetailsModel!.card!.total.toString();
+                state.cardOderDetailsModel!.card!.total.toString();
 
             return Material(
               color: CustomColor.whiteColor,
@@ -1630,7 +1630,7 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
               child: Container(
                 height: MediaQuery.of(context).size.height * 0.48,
                 padding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
                 width: MediaQuery.of(context).size.width,
                 child: ProgressHUD(
                   inAsyncCall: state.isloading,
@@ -1676,14 +1676,14 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
                                 .ibaninfo!
                                 .length,
                             dropDownList: state
-                                .cardIbanGetCustomAccountsModel!.ibaninfo!
-                                .map<DropDownValueModel>((Ibaninfo iban) {
-                              return DropDownValueModel(
-                                name:
-                                "${iban.label} (${iban.balance} ${iban.currency})",
-                                value: iban,
-                              );
-                            }).toList() ??
+                                    .cardIbanGetCustomAccountsModel!.ibaninfo!
+                                    .map<DropDownValueModel>((Ibaninfo iban) {
+                                  return DropDownValueModel(
+                                    name:
+                                        "${iban.label} (${iban.balance} ${iban.currency})",
+                                    value: iban,
+                                  );
+                                }).toList() ??
                                 [],
                             onChanged: (val) {
                               setState(() {
@@ -1719,7 +1719,7 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
                                 Text(
                                   "${state.cardOderDetailsModel!.symbol} $cardFee",
                                   style: GoogleFonts.inter(
-                                    color: CustomColor.black.withOpacity(0.7),
+                                    color: CustomColor.black.withValues(alpha: 0.7),
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
                                   ),
@@ -1737,7 +1737,7 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
                                 shippingFee != "")
                               Row(
                                 mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                   Text(
@@ -1753,7 +1753,7 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
                                     "${state.cardOderDetailsModel!.symbol} $shippingFee",
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black.withValues(alpha: 0.7),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w400,
                                     ),
@@ -1781,7 +1781,7 @@ class _BottomSheetContentStep4State extends State<BottomSheetContentStep4> {
                                     "${state.cardOderDetailsModel!.symbol} ${totalFee.toString()}",
                                     textAlign: TextAlign.left,
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.7),
+                                      color: CustomColor.black.withValues(alpha: 0.7),
                                       fontSize: 14,
                                       fontWeight: FontWeight.w400,
                                     ),
@@ -1911,12 +1911,12 @@ class _TrxConfirmationScreenState extends State<TrxConfirmationScreen> {
                                       decoration: BoxDecoration(
                                           color: Colors.white,
                                           borderRadius:
-                                          BorderRadius.circular(10)),
+                                              BorderRadius.circular(10)),
                                       child: Column(
                                         crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                            CrossAxisAlignment.center,
                                         mainAxisAlignment:
-                                        MainAxisAlignment.center,
+                                            MainAxisAlignment.center,
                                         children: [
                                           const SizedBox(height: 20),
                                           Text(
@@ -1955,7 +1955,7 @@ class _TrxConfirmationScreenState extends State<TrxConfirmationScreen> {
                                       alignment: Alignment.center,
                                       decoration: BoxDecoration(
                                           borderRadius:
-                                          BorderRadius.circular(100),
+                                              BorderRadius.circular(100),
                                           gradient: const LinearGradient(
                                               colors: [
                                                 Color(0xff090B78),
@@ -1964,7 +1964,7 @@ class _TrxConfirmationScreenState extends State<TrxConfirmationScreen> {
                                       child: ElevatedButton(
                                         onPressed: () {
                                           Navigator.popUntil(context,
-                                                  (route) => route.isFirst);
+                                              (route) => route.isFirst);
                                           _trxBloc.add(
                                               TrxBiometricConfirmOrCancelEvent(
                                                   uniqueId: "123456789",
@@ -1973,13 +1973,13 @@ class _TrxConfirmationScreenState extends State<TrxConfirmationScreen> {
                                         style: ElevatedButton.styleFrom(
                                             shape: RoundedRectangleBorder(
                                                 borderRadius:
-                                                BorderRadius.circular(
-                                                    15.0)),
+                                                    BorderRadius.circular(
+                                                        15.0)),
                                             backgroundColor: Colors.transparent,
                                             elevation: 0,
                                             shadowColor: Colors.transparent,
                                             minimumSize:
-                                            const Size.fromHeight(50)),
+                                                const Size.fromHeight(50)),
                                         child: const Text(
                                           "Approve",
                                           style: TextStyle(
@@ -2007,10 +2007,10 @@ class _TrxConfirmationScreenState extends State<TrxConfirmationScreen> {
                                           'Decline',
                                           style: TextStyle(
                                             color:
-                                            Colors.black.withOpacity(0.7),
+                                                Colors.black.withValues(alpha: 0.7),
                                             fontSize: 16,
                                             decoration:
-                                            TextDecoration.underline,
+                                                TextDecoration.underline,
                                           ),
                                         ),
                                       ),

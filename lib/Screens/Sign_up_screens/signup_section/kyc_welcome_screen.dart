@@ -162,7 +162,7 @@ class _KycWelcomeScreenState extends State<KycWelcomeScreen> {
             }
           }
         } catch (e) {
-          debugPrint(e.toString().toString());
+          debugPrint(e.toString());
         }
       }
     });
@@ -184,7 +184,7 @@ class _KycWelcomeScreenState extends State<KycWelcomeScreen> {
           }
         }
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
       }
     });
 
@@ -203,7 +203,7 @@ class _KycWelcomeScreenState extends State<KycWelcomeScreen> {
           }
         }
       } catch (e) {
-        debugPrint(e.toString().toString());
+        debugPrint(e.toString());
       }
     });
   }

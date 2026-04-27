@@ -201,7 +201,7 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                               color: local
                                                   ? CustomColor.black
                                                   : CustomColor.black
-                                                      .withOpacity(0.6),
+                                                      .withValues(alpha: 0.6),
                                               fontSize: 13,
                                               fontWeight: FontWeight.w400),
                                         ),
@@ -245,7 +245,7 @@ class _DashboardDepositScreenState extends State<DashboardDepositScreen>
                                           style: GoogleFonts.inter(
                                               color: local
                                                   ? CustomColor.black
-                                                      .withOpacity(0.6)
+                                                      .withValues(alpha: 0.6)
                                                   : CustomColor.black,
                                               fontSize: 13,
                                               fontWeight: FontWeight.w400),

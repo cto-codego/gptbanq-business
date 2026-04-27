@@ -98,9 +98,9 @@ class _TransferConfirmationScreenState
   String similarityStatus = "nil";
   String livenessStatus = "nil";
   String _similarity = "nil";
+  String? _kycId;
   double lat = 0, long = 0;
   bool buttonActive = true;
-  String? _kycId;
 
   MatchFacesImage? image1; // profile
   MatchFacesImage? image2; // live
@@ -226,12 +226,13 @@ class _TransferConfirmationScreenState
       status = "Ready";
     });
 
-    final facematch = simPct >= 90.0 ? 'yes' : 'no';
+    final parsedSimilarity = double.tryParse(_similarity) ?? simPct;
+    final facematch = parsedSimilarity >= 90.0 ? 'yes' : 'no';
     final selfieB64 = image2 != null ? base64Encode(image2!.image) : '';
 
     _transferBloc.add(RegulaupdateBiometric(
       facematch: facematch,
-      kycid: null, // fill if required by backend
+      kycid: _kycId,
       userimage: facematch == 'yes' ? selfieB64 : '',
     ));
   }

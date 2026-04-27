@@ -87,13 +87,13 @@ class _HubPopupContentState extends State<HubPopupContent>
             context, 'beneficiaryListScreen', (r) => false),
       ),
 
-      _MenuItem(
-        title: "Pos",
-        iconPath: StaticAssets.posIcon,
-        visible: true,
-        onTap: () => Navigator.pushNamedAndRemoveUntil(
-            context, 'posDashboardScreen', (r) => false),
-      ),
+      // _MenuItem(
+      //   title: "Pos",
+      //   iconPath: StaticAssets.posIcon,
+      //   visible: true,
+      //   onTap: () => Navigator.pushNamedAndRemoveUntil(
+      //       context, 'posDashboardScreen', (r) => false),
+      // ),
 
       // Cards visible if isCardEu==1 OR debug
       _MenuItem(
@@ -124,7 +124,9 @@ class _HubPopupContentState extends State<HubPopupContent>
       _MenuItem(
         title: "Investment",
         iconPath: StaticAssets.mianInvestmentIcon,
-        visible: (User.moduleinvestment == 0) || kDebugMode,
+        // visible: (User.moduleinvestment == 0) || kDebugMode,
+        visible: (User.hidepage == 0) || kDebugMode,
+
         onTap: () => Navigator.pushNamedAndRemoveUntil(
             context, 'investmentMenuScreen', (r) => false),
       ),
@@ -143,8 +145,6 @@ class _HubPopupContentState extends State<HubPopupContent>
             context, 'userTicketCheckScreen', (r) => false),
       ),
     ].where((m) => m.visible).toList();
-
-
 
     return SlideTransition(
       position: Tween<Offset>(begin: const Offset(0, 0.12), end: Offset.zero)

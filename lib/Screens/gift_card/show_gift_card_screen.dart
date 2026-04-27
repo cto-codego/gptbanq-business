@@ -123,7 +123,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                               Text(
                                 "Current balance",
                                 style: GoogleFonts.inter(
-                                    color: CustomColor.black.withOpacity(0.7),
+                                    color: CustomColor.black.withValues(alpha: 0.7),
                                     fontSize: 14,
                                     fontWeight: FontWeight.w500),
                               ),
@@ -166,7 +166,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                         "No Transactions",
                                         style: GoogleFonts.inter(
                                           color: CustomColor.black
-                                              .withOpacity(0.6),
+                                              .withValues(alpha: 0.6),
                                           fontWeight: FontWeight.w500,
                                           fontSize: 14,
                                         ),
@@ -187,13 +187,14 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                                     }
                                     return InkWell(
                                       onTap: () {
-                                        showModalBottomSheet(useSafeArea: true,
+                                        showModalBottomSheet(
+                          useSafeArea: true,
                                           context: context,
                                           isScrollControlled: true,
                                           backgroundColor:
                                               CustomColor.whiteColor,
                                           barrierColor:
-                                              Colors.black.withOpacity(0.2),
+                                              Colors.black.withValues(alpha: 0.2),
                                           builder: (context) {
                                             return Container(
                                               height: MediaQuery.of(context)
@@ -1046,11 +1047,12 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                 ],
               ),
               onPressed: () {
-                showModalBottomSheet(useSafeArea: true,
+                showModalBottomSheet(
+                          useSafeArea: true,
                   context: context,
                   isScrollControlled: true,
                   backgroundColor: CustomColor.whiteColor,
-                  barrierColor: Colors.black.withOpacity(0.2),
+                  barrierColor: Colors.black.withValues(alpha: 0.2),
                   builder: (context) {
                     return Container(
                       height: MediaQuery.of(context).size.height * 0.5,
@@ -1229,11 +1231,12 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                 final TextEditingController nameController =
                     TextEditingController();
 
-                showModalBottomSheet(useSafeArea: true,
+                showModalBottomSheet(
+                          useSafeArea: true,
                   context: context,
                   isScrollControlled: true,
                   backgroundColor: CustomColor.whiteColor,
-                  barrierColor: Colors.black.withOpacity(0.2),
+                  barrierColor: Colors.black.withValues(alpha: 0.2),
                   builder: (context) {
                     return Container(
                       height: MediaQuery.of(context).size.height * 0.8,
@@ -1357,7 +1360,7 @@ class _ShowGiftCardScreenState extends State<ShowGiftCardScreen> {
                     descTextStyle: GoogleFonts.inter(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
-                        color: CustomColor.black.withOpacity(0.7)),
+                        color: CustomColor.black.withValues(alpha: 0.7)),
                     btnCancelColor: CustomColor.green,
                     dialogBackgroundColor: Colors.white,
                     animType: AnimType.scale,

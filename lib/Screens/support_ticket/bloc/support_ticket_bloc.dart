@@ -293,7 +293,7 @@ class SupportTicketBloc extends Bloc<SupportTicketEvent, SupportTicketState> {
       } on ApiException catch (e) {
         debugPrint(e.toString());
         emit(state.update(isloading: false));
-        throw (e);
+        rethrow;
       } catch (e) {
         debugPrint(e.toString());
         emit(state.update(isloading: false));

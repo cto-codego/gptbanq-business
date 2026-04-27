@@ -35,16 +35,7 @@ class _DynamicAddBeneficiaryScreenState
 
   bool indvidual = true;
 
-  final TextEditingController _ibnan = TextEditingController();
-  final TextEditingController _swift = TextEditingController();
-
-  final TextEditingController _firstname = TextEditingController();
-
-  final TextEditingController _lastname = TextEditingController();
-  final TextEditingController _email = TextEditingController(text: '');
-
   final TextEditingController _image = TextEditingController(text: '');
-  final TextEditingController _companyname = TextEditingController(text: '');
   final TextEditingController _ibanController = TextEditingController();
   final TextEditingController _currencyController = TextEditingController();
   final TextEditingController _countryController = TextEditingController();
@@ -224,7 +215,7 @@ class _DynamicAddBeneficiaryScreenState
                                         color: indvidual
                                             ? CustomColor.black
                                             : CustomColor.black
-                                                .withOpacity(0.6),
+                                                .withValues(alpha: 0.6),
                                         fontSize: 13,
                                         fontWeight: FontWeight.w400),
                                   ),
@@ -262,7 +253,7 @@ class _DynamicAddBeneficiaryScreenState
                                     'Business',
                                     style: GoogleFonts.inter(
                                         color: indvidual
-                                            ? CustomColor.black.withOpacity(0.6)
+                                            ? CustomColor.black.withValues(alpha: 0.6)
                                             : CustomColor.black,
                                         fontSize: 13,
                                         fontWeight: FontWeight.w400),
@@ -339,14 +330,15 @@ class _DynamicAddBeneficiaryScreenState
                                               Expanded(
                                                 child: InkWell(
                                                   onTap: () {
-                                                    showModalBottomSheet(useSafeArea: true,
+                                                    showModalBottomSheet(
+                          useSafeArea: true,
                                                       context: context,
                                                       isScrollControlled: true,
                                                       backgroundColor:
                                                           CustomColor
                                                               .whiteColor,
                                                       barrierColor: Colors.black
-                                                          .withOpacity(0.2),
+                                                          .withValues(alpha: 0.2),
                                                       builder: (BuildContext
                                                           context) {
                                                         return Container(
@@ -463,7 +455,7 @@ class _DynamicAddBeneficiaryScreenState
                                                                           children: [
                                                                             Icon(
                                                                               Icons.check_circle,
-                                                                              color: isSelected ? CustomColor.primaryColor : CustomColor.primaryColor.withOpacity(0.4), // Show check icon for selected
+                                                                              color: isSelected ? CustomColor.primaryColor : CustomColor.primaryColor.withValues(alpha: 0.4), // Show check icon for selected
                                                                             ),
                                                                             SizedBox(width: 8),
                                                                             Text(

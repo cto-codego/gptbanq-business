@@ -1,11 +1,5 @@
 class CountryInfoModel {
-  String? countryId,
-      phoneNameCode,
-      countryName,
-      countryCode,
-      status,
-      isIban,
-      image;
+  String ? countryId, phoneNameCode, countryName, countryCode, status, isIban, image;
 
   CountryInfoModel({
     this.countryId,

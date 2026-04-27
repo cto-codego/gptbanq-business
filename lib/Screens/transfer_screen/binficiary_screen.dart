@@ -197,7 +197,7 @@ class _BeneficiaryListScreenState extends State<BeneficiaryListScreen> {
                                                 boxShadow: [
                                                   BoxShadow(
                                                     color: CustomColor.black
-                                                        .withOpacity(0.3),
+                                                        .withValues(alpha: 0.3),
                                                     offset: Offset(0, 2),
                                                     blurRadius: 8,
                                                     spreadRadius: -4,
@@ -256,7 +256,7 @@ class _BeneficiaryListScreenState extends State<BeneficiaryListScreen> {
                                                                         .black
                                                                     : CustomColor
                                                                         .black
-                                                                        .withOpacity(
+                                                                        .withValues(alpha: 
                                                                             0.2),
                                                                 fontSize: 15,
                                                                 fontWeight:
@@ -273,11 +273,11 @@ class _BeneficiaryListScreenState extends State<BeneficiaryListScreen> {
                                                                         1
                                                                     ? CustomColor
                                                                         .black
-                                                                        .withOpacity(
+                                                                        .withValues(alpha: 
                                                                             0.6)
                                                                     : CustomColor
                                                                         .black
-                                                                        .withOpacity(
+                                                                        .withValues(alpha: 
                                                                             0.2),
                                                                 // Faded transparent black
                                                                 fontSize: 11,
@@ -352,7 +352,7 @@ class _BeneficiaryListScreenState extends State<BeneficiaryListScreen> {
                                           'No Beneficiary',
                                           style: GoogleFonts.inter(
                                             color: CustomColor.black
-                                                .withOpacity(0.6),
+                                                .withValues(alpha: 0.6),
                                             fontWeight: FontWeight.w500,
                                             fontSize: 14,
                                           ),

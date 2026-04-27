@@ -100,7 +100,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                 width: 120,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: CustomColor.black.withOpacity(0.1),
+                                  color: CustomColor.black.withValues(alpha: 0.1),
                                 ),
                                 child: Container(
                                   height: 96,
@@ -121,7 +121,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                   color: CustomColor.whiteColor,
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: CustomColor.black.withOpacity(0.1),
+                                    color: CustomColor.black.withValues(alpha: 0.1),
                                   ),
                                 ),
                                 child: Column(
@@ -147,7 +147,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                             '${widget.symbol.toUpperCase()} price',
                                             style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.5),
+                                                    .withValues(alpha: 0.5),
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500),
                                           ),
@@ -177,7 +177,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                             'Amount',
                                             style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.5),
+                                                    .withValues(alpha: 0.5),
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500),
                                           ),
@@ -207,7 +207,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                             'Fees',
                                             style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.5),
+                                                    .withValues(alpha: 0.5),
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500),
                                           ),
@@ -237,7 +237,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                             'Order type',
                                             style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.5),
+                                                    .withValues(alpha: 0.5),
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500),
                                           ),
@@ -255,7 +255,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                       ),
                                     ),
                                     Divider(
-                                      color: CustomColor.black.withOpacity(0.5),
+                                      color: CustomColor.black.withValues(alpha: 0.5),
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
@@ -270,7 +270,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                             'Total',
                                             style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.3),
+                                                    .withValues(alpha: 0.3),
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w500),
                                           ),
@@ -337,7 +337,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                   color: value == true
                                       ? CustomColor.primaryColor
                                       : CustomColor.primaryColor
-                                          .withOpacity(0.1),
+                                          .withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(100),
                                   buttonColor: CustomColor.whiteColor,
                                   initialPosition: SlidableButtonPosition.start,

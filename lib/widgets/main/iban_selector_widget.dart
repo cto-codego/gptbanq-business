@@ -1,10 +1,10 @@
 // ignore_for_file: camel_case_types, must_be_immutable
 
-import 'package:gptbanqbusiness/Models/dashboard/create_iban_list_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../Models/dashboard/create_iban_list_model.dart';
 import '../../utils/assets.dart';
 import '../../utils/custom_style.dart';
 import '../../utils/input_fields/custom_color.dart';
@@ -93,14 +93,14 @@ class _IbanSelectorState extends State<IbanSelector> {
         focusedBorder: _buildBorder(CustomColor.primaryColor),
         prefixIcon: flag != null
             ? Padding(
-                padding: const EdgeInsets.all(12.0), // Adjust padding as needed
-                child: Image.network(
-                  flag!, // Use the flag of the selected currency
-                  width: 24,
-                  height: 24,
-                  fit: BoxFit.contain,
-                ),
-              )
+          padding: const EdgeInsets.all(12.0), // Adjust padding as needed
+          child: Image.network(
+            flag!, // Use the flag of the selected currency
+            width: 24,
+            height: 24,
+            fit: BoxFit.contain,
+          ),
+        )
             : null,
         suffixIcon: _buildSuffixIcon(),
       ),
@@ -125,13 +125,14 @@ class _IbanSelectorState extends State<IbanSelector> {
   }
 
   void _showIbanSelection(BuildContext context) {
-    showModalBottomSheet(useSafeArea: true,
+    showModalBottomSheet(
+                          useSafeArea: true,
       context: context,
       isDismissible: true,
       enableDrag: true,
       isScrollControlled: true,
       backgroundColor: CustomColor.whiteColor,
-      barrierColor: Colors.black.withOpacity(0.2),
+      barrierColor: Colors.black.withValues(alpha: 0.2),
       useRootNavigator: true,
       builder: (context) {
         return _IbanSelectionModal(
@@ -209,46 +210,46 @@ class _IbanSelectionModalState extends State<_IbanSelectionModal> {
           const SizedBox(height: 20),
           Expanded(
               child: ListView.builder(
-            itemCount: filteredIbans.length,
-            itemBuilder: (context, index) {
-              final iban = filteredIbans[index];
-              return InkWell(
-                onTap: () {
-                  widget.onSelectIban(iban);
-                },
-                child: Container(
-                  padding:
+                itemCount: filteredIbans.length,
+                itemBuilder: (context, index) {
+                  final iban = filteredIbans[index];
+                  return InkWell(
+                    onTap: () {
+                      widget.onSelectIban(iban);
+                    },
+                    child: Container(
+                      padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-                  decoration: const BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(
-                        color: CustomColor.primaryInputHintBorderColor,
-                        width: 1,
-                      ),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Image.network(
-                        iban.flag ?? '',
-                        height: 24,
-                        width: 24,
-                      ),
-                      const SizedBox(width: 10),
-                      Text(
-                        iban.name ?? '',
-                        style: GoogleFonts.inter(
-                          color: CustomColor.black,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
+                      decoration: const BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            color: CustomColor.primaryInputHintBorderColor,
+                            width: 1,
+                          ),
                         ),
                       ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          )),
+                      child: Row(
+                        children: [
+                          Image.network(
+                            iban.flag ?? '',
+                            height: 24,
+                            width: 24,
+                          ),
+                          const SizedBox(width: 10),
+                          Text(
+                            iban.name ?? '',
+                            style: GoogleFonts.inter(
+                              color: CustomColor.black,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              )),
         ],
       ),
     );

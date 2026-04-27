@@ -119,7 +119,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
                     enableDrag: true,
                     isScrollControlled: true,
                     backgroundColor: Colors.transparent,
-                    barrierColor: Colors.black.withOpacity(0.7),
+                    barrierColor: Colors.black.withValues(alpha: 0.7),
                     useRootNavigator: true,
                     builder: (context) {
                       var data = state.transactiondetailsmodel!.trxdata!;
@@ -158,7 +158,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
                     enableDrag: true,
                     isScrollControlled: true,
                     backgroundColor: Colors.transparent,
-                    barrierColor: Colors.black.withOpacity(0.7),
+                    barrierColor: Colors.black.withValues(alpha: 0.7),
                     useRootNavigator: true,
                     builder: (context) {
                       var data = state.transactiondetailsmodel!.trxdata!;
@@ -365,7 +365,7 @@ class _TransactionScreenState extends State<TransactionScreen> {
                                   Text(
                                     "No Transaction",
                                     style: GoogleFonts.inter(
-                                      color: CustomColor.black.withOpacity(0.6),
+                                      color: CustomColor.black.withValues(alpha: 0.6),
                                       fontWeight: FontWeight.w500,
                                       fontSize: 14,
                                     ),

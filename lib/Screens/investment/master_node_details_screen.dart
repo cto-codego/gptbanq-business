@@ -338,10 +338,6 @@ class _BottomSheetContentStep1State extends State<BottomSheetContentStep1> {
       child: BlocBuilder(
           bloc: _cardOrderDetailsBloc,
           builder: (context, DashboardState state) {
-            String cardFee = "00.00";
-            String shippingFee = "00.00";
-            String totalFee = "00.00";
-
             return Material(
               color: Colors.white,
 

@@ -75,60 +75,59 @@ class IbanCardWidget extends StatelessWidget {
                     ),
                   ),
                   if(iban.isNotEmpty)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          InkWell(
-                            onTap: onTapIbanCopy,
-                            child: CustomImageWidget(
-                              imagePath: StaticAssets.copy,
-                              imageType: 'svg',
-                              height: 12,
-                            ),
-                          ),
-                          const SizedBox(width: 3),
-                          Expanded(
-                            child: Text(
-                              iban,
-                              overflow: TextOverflow.ellipsis, // Optional: avoid multi-line overflow
-                              style: GoogleFonts.inter(
-                                color: CustomColor.primaryTextHintColor,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ),
-                        ],
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      InkWell(
+                        onTap: onTapIbanCopy,
+                        child: CustomImageWidget(
+                          imagePath: StaticAssets.copy,
+                          imageType: 'svg',
+                          height: 12,
+                        ),
                       ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 3),
+                        child: Text(
+                          iban,
+                          style: GoogleFonts.inter(
+                            color: CustomColor.primaryTextHintColor,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                   if(bic.isNotEmpty)
-                    SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          InkWell(
-                            onTap: onTapBicCopy,
-                            child: CustomImageWidget(
-                              imagePath: StaticAssets.copy,
-                              imageType: 'svg',
-                              height: 12,
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        InkWell(
+                          onTap: onTapBicCopy,
+                          child: CustomImageWidget(
+                            imagePath: StaticAssets.copy,
+                            imageType: 'svg',
+                            height: 12,
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 3),
+                          child: Text(
+                            bic,
+                            maxLines: 2,
+                            style: GoogleFonts.inter(
+                              color: CustomColor.primaryTextHintColor,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 3),
-                            child: Text(
-                              bic,
-                              maxLines: 2,
-                              style: GoogleFonts.inter(
-                                color: CustomColor.primaryTextHintColor,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
+                  ),
                 ],
               ),
             ),

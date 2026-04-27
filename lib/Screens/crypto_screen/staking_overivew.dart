@@ -455,7 +455,7 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                             BoxDecoration(
                                                           color: const Color(
                                                                   0xFF263159)
-                                                              .withOpacity(
+                                                              .withValues(alpha: 
                                                                   0.05),
                                                           shape:
                                                               BoxShape.circle,
@@ -620,7 +620,7 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                                               .w500,
                                                                       color: CustomColor
                                                                           .black
-                                                                          .withOpacity(
+                                                                          .withValues(alpha: 
                                                                               0.7)),
                                                                   btnCancelText:
                                                                       'cancel',
@@ -657,7 +657,7 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                                           40),
                                                               splashColor: Colors
                                                                   .grey
-                                                                  .withOpacity(
+                                                                  .withValues(alpha: 
                                                                       0.2),
                                                               child: Container(
                                                                 width: 110,
@@ -735,7 +735,7 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                                             BorderRadius
                                                                 .circular(40),
                                                         splashColor: Colors.grey
-                                                            .withOpacity(0.2),
+                                                            .withValues(alpha: 0.2),
                                                         // Optional: Customize splash color
                                                         child: Container(
                                                           width: 110,
@@ -796,7 +796,7 @@ class _StakingOverviewScreenState extends State<StakingOverviewScreen> {
                                               textAlign: TextAlign.center,
                                               style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.6),
+                                                    .withValues(alpha: 0.6),
                                                 fontWeight: FontWeight.w500,
                                                 fontSize: 14,
                                               ),

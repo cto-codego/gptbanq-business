@@ -27,7 +27,7 @@ import 'cutom_progress_bar.dart';
 //       },
 //       barrierDismissible: true,
 //       barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-//       barrierColor: Colors.black.withOpacity(0.1),
+//       barrierColor: Colors.black.withValues(alpha: 0.1),
 //       transitionDuration: const Duration(milliseconds: 0),
 //     );
 //   }
@@ -265,7 +265,7 @@ class _TrxConfirmationScreenState extends State<TrxConfirmationScreen> {
                                       child: Text(
                                         'Decline',
                                         style: TextStyle(
-                                          color: Colors.black.withOpacity(0.7),
+                                          color: Colors.black.withValues(alpha: 0.7),
                                           fontSize: 16,
                                           decoration: TextDecoration.underline,
                                           fontFamily: 'pop',

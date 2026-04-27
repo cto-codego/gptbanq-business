@@ -42,6 +42,24 @@ class CdgDeviceListEvent extends InvestmentEvent {}
 
 class CdgAccountsEvent extends InvestmentEvent {}
 
+class CdgUsdcDeviceListEvent extends InvestmentEvent {}
+
+class CdgUsdcAccountsEvent extends InvestmentEvent {}
+
+class CdgUsdcDashboardEvent extends InvestmentEvent {}
+
+class CdgUsdcQrCodeEvent extends InvestmentEvent {
+  final String serialNumber;
+
+  CdgUsdcQrCodeEvent({required this.serialNumber});
+}
+
+class CdgUsdcDeviceActiveEvent extends InvestmentEvent {
+  final String cdguId, serialNumber;
+
+  CdgUsdcDeviceActiveEvent({required this.cdguId, required this.serialNumber});
+}
+
 class CdgActiveEvent extends InvestmentEvent {
   final String type;
 
@@ -74,10 +92,42 @@ class CdgMasternodeOrderEvent extends InvestmentEvent {
   });
 }
 
+class CdgUsdcMasternodeOrderEvent extends InvestmentEvent {
+  final String deviceId,
+      numberOfNode,
+      ibanId,
+      country,
+      address,
+      city,
+      state,
+      zipCode,
+      surnameOrCompany,
+      phone;
+
+  CdgUsdcMasternodeOrderEvent({
+    required this.deviceId,
+    required this.numberOfNode,
+    required this.ibanId,
+    required this.country,
+    required this.address,
+    required this.city,
+    required this.state,
+    required this.zipCode,
+    required this.surnameOrCompany,
+    required this.phone,
+  });
+}
+
 class CdgProfitLogEvent extends InvestmentEvent {
   final String orderId;
 
   CdgProfitLogEvent({required this.orderId});
+}
+
+class CdgUsdcProfitLogEvent extends InvestmentEvent {
+  final String orderId;
+
+  CdgUsdcProfitLogEvent({required this.orderId});
 }
 
 class CdgInviteEvent extends InvestmentEvent {

@@ -32,8 +32,8 @@ class CustomContainerButton extends StatelessWidget {
           boxShadow: [
             BoxShadow(
               color: transferButton!
-                  ? CustomColor.transferButtonColor.withOpacity(0.3)
-                  : CustomColor.depositButtonColor.withOpacity(0.3),
+                  ? CustomColor.transferButtonColor.withValues(alpha: 0.3)
+                  : CustomColor.depositButtonColor.withValues(alpha: 0.3),
               offset: Offset(0, 0), // No offset
               spreadRadius: 2,
               blurRadius: 0,

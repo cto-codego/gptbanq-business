@@ -184,7 +184,7 @@ class _UpdateAddressProofScreenState extends State<UpdateAddressProofScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.0),
-            border: Border.all(color: CustomColor.black.withOpacity(0.4)),
+            border: Border.all(color: CustomColor.black.withValues(alpha: 0.4)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -242,7 +242,7 @@ class _UpdateAddressProofScreenState extends State<UpdateAddressProofScreen> {
 
     try {
       // PDF only
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['pdf'],
       );

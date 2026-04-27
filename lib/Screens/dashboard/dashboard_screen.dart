@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:gptbanqbusiness/Screens/currency_convert_screen/currency_exchange_dashboard_screen.dart';
+import 'package:gptbanqbusiness/Screens/dashboard/push/dashboard_push_notification_section.dart';
 import 'package:gptbanqbusiness/Screens/dashboard/widget/note_banner.dart';
 import 'package:gptbanqbusiness/utils/assets.dart';
 import 'package:gptbanqbusiness/widgets/custom_image_widget.dart';
 import 'package:gptbanqbusiness/widgets/main_logo_widget.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -22,9 +22,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../constant_string/User.dart';
 import '../../cutom_weidget/cutom_progress_bar.dart';
-import '../../cutom_weidget/notification_pop.dart';
 import '../../cutom_weidget/trx_biometric_confirmation_popup.dart';
-import '../../utils/custom_scroll_behavior.dart';
 import '../../utils/input_fields/custom_color.dart';
 import '../../utils/location_serveci.dart';
 import '../../utils/permissions/permission_manager.dart';
@@ -32,14 +30,12 @@ import '../../utils/user_data_manager.dart';
 import '../../utils/webview_screen.dart';
 import '../../widgets/buttons/custom_circle_button_widget.dart';
 import '../../widgets/buttons/custom_floating_action_button.dart';
-import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/main/hub_popup_content.dart';
 import '../../widgets/main/iban_container_widget.dart';
 import '../../widgets/main/swift_transaction_details_widget.dart';
 import '../../widgets/main/transaction_card_widget.dart';
 import '../../widgets/main/transaction_details_widget.dart';
 import '../../widgets/toast/custom_dialog_widget.dart';
-import '../../widgets/toast/default_custom_dialog_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
 import '../Profile_screen/Profile_screen.dart';
 import '../Profile_screen/bloc/profile_bloc.dart';
@@ -47,14 +43,8 @@ import '../investment/cdg_masternode/cdg_investment_dashboard_screen.dart';
 import '../no_network_connection/updateapp_screen.dart';
 import 'bloc/dashboard_bloc.dart';
 import 'deposit_screen.dart';
-import 'widget/balance_card.dart';
-import 'widget/cdg_banner.dart';
-import 'widget/dashboard_appbar.dart';
 import 'widget/iban_status_checking_screen.dart';
 import 'widget/notification_carousel_section_widget.dart';
-import 'widget/quick_actions_row.dart';
-import 'widget/sof_banner.dart';
-import 'widget/three_ds_banner.dart';
 import 'widget/ticket_banner.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -67,17 +57,13 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen>
     with SingleTickerProviderStateMixin {
   final CarouselSliderController _controller = CarouselSliderController();
-  final ScrollController _scrollController = ScrollController();
   List notificationList = [];
   int _current = 0;
 
   // final ScrollController _scrollController = ScrollController();
   bool active = false;
 
-  final FirebaseMessaging _firebaseMessaging = FirebaseMessaging.instance;
-
   // int _current = 0;
-  final int _currentIndex = 0;
   int the3dsconf = 0;
 
   String trxUniqueId = '';
@@ -86,7 +72,6 @@ class _DashboardScreenState extends State<DashboardScreen>
   late TargetPlatform? platform;
 
   final DashboardBloc _dashboardBloc = DashboardBloc();
-  final ProfileBloc _profileBloc = ProfileBloc();
 
   String? label = "";
   int? sof = 0;
@@ -94,6 +79,7 @@ class _DashboardScreenState extends State<DashboardScreen>
   bool isAccepted = false;
   String? pageName;
   Timer? _locTimer;
+  DashboardPushNotificationSection? _dashboardPushNotificationSection;
 
   Future<void> _onRefresh() async {
     debugPrint('_onRefresh');
@@ -124,7 +110,13 @@ class _DashboardScreenState extends State<DashboardScreen>
       platform = TargetPlatform.iOS;
     }
 
-    firebaseCloudMessaging_Listeners(context);
+    _dashboardPushNotificationSection = DashboardPushNotificationSection(
+      context: context,
+      dashboardBloc: _dashboardBloc,
+      isMounted: () => mounted,
+    );
+    _dashboardPushNotificationSection!.initialize();
+
     _dashboardBloc.add(DashboarddataEvent());
 
     _dashboardBloc.add(checkcardEvent());
@@ -180,6 +172,7 @@ class _DashboardScreenState extends State<DashboardScreen>
   @override
   void dispose() {
     streamController.close();
+    _dashboardPushNotificationSection?.dispose();
     _locTimer?.cancel();
     super.dispose();
   }
@@ -274,7 +267,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                             enableDrag: true,
                             isScrollControlled: true,
                             backgroundColor: Colors.transparent,
-                            barrierColor: Colors.black.withOpacity(0.7),
+                            barrierColor: Colors.black.withValues(alpha: 0.7),
                             useRootNavigator: true,
                             builder: (context) {
                               var data =
@@ -314,7 +307,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                             enableDrag: true,
                             isScrollControlled: true,
                             backgroundColor: Colors.transparent,
-                            barrierColor: Colors.black.withOpacity(0.7),
+                            barrierColor: Colors.black.withValues(alpha: 0.7),
                             useRootNavigator: true,
                             builder: (context) {
                               var data =
@@ -388,7 +381,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                           enableDrag: true,
                           isScrollControlled: true,
                           backgroundColor: Colors.transparent,
-                          barrierColor: Colors.black.withOpacity(0.7),
+                          barrierColor: Colors.black.withValues(alpha: 0.7),
                           useRootNavigator: true,
                           builder: (context) {
                             return Container(
@@ -605,7 +598,6 @@ class _DashboardScreenState extends State<DashboardScreen>
                       bloc: _dashboardBloc,
                       builder: (context, DashboardState state) {
                         final dm = state.dashboardModel;
-                        final cdgText = state.dashboardModel?.cdgText;
                         final notifications =
                             state.dashboardModel!.notifications!;
 
@@ -806,7 +798,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                               ),
                                               if (state.dashboardModel
                                                       ?.showDeposit ==
-                                                  1)
+                                                  1 || kDebugMode)
                                                 CustomCircleButtonWidget(
                                                   transferButton: false,
                                                   icon: StaticAssets
@@ -839,7 +831,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                 ),
                                               if (state.dashboardModel
                                                       ?.isShowConversion ==
-                                                  1)
+                                                  1 || kDebugMode)
                                                 CustomCircleButtonWidget(
                                                   icon:
                                                       StaticAssets.exchangeIcon,
@@ -854,7 +846,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                 ),
                                               if (state.dashboardModel
                                                       ?.isShowMoveBalance ==
-                                                  1)
+                                                  1 || kDebugMode)
                                                 CustomCircleButtonWidget(
                                                   icon: StaticAssets
                                                       .walletTransferIcon,
@@ -893,7 +885,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                   //       borderRadius:
                                   //           BorderRadius.circular(52.58),
                                   //       color: const Color(0xFF007BFF)
-                                  //           .withOpacity(0.1),
+                                  //           .withValues(alpha: 0.1),
                                   //       // Blue tint background
                                   //       border: Border.all(
                                   //           color: CustomColor.whiteColor,
@@ -954,7 +946,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                                       onCloseNotification: (notifId) {
                                         _dashboardBloc.add(
                                           UpdateNotificationEvent(
-                                              notificationId: notifId.toString()),
+                                              notificationId:
+                                                  notifId.toString()),
                                         );
                                       },
                                       btnOkOnPressed: () {
@@ -991,7 +984,9 @@ class _DashboardScreenState extends State<DashboardScreen>
                                       onTap: () {},
                                     ),
                                   if (dm?.ticketopen == 1)
-                                    TicketBanner(label: dm?.ticketopenlabel),
+                                    TicketBanner(
+                                        label: dm?.ticketopenlabel ??
+                                            "Support ticket"),
                                   if ((dm?.ticketopen ?? 0) == 0 &&
                                           User.hidecdg == 0 ||
                                       kDebugMode)
@@ -1027,7 +1022,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                             borderRadius:
                                                 BorderRadius.circular(52.58),
                                             color: CustomColor.green
-                                                .withOpacity(0.2),
+                                                .withValues(alpha: 0.2),
                                             border: Border.all(
                                                 color: CustomColor.whiteColor,
                                                 width: 2)),
@@ -1104,7 +1099,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                             borderRadius:
                                                 BorderRadius.circular(52.58),
                                             color: CustomColor.errorColor
-                                                .withOpacity(0.2),
+                                                .withValues(alpha: 0.2),
                                             border: Border.all(
                                                 color: CustomColor.whiteColor,
                                                 width: 2)),
@@ -1269,7 +1264,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                                                     "No Transaction",
                                                     style: GoogleFonts.inter(
                                                       color: CustomColor.black
-                                                          .withOpacity(0.6),
+                                                          .withValues(alpha: 0.6),
                                                       fontWeight:
                                                           FontWeight.w500,
                                                       fontSize: 14,
@@ -1478,9 +1473,9 @@ class _DashboardScreenState extends State<DashboardScreen>
                 ),
               ),
               child: ClipOval(
-                child: profileImage != null && profileImage!.isNotEmpty
+                child: profileImage != null && profileImage.isNotEmpty
                     ? Image.network(
-                        profileImage!,
+                        profileImage,
                         fit: BoxFit.cover,
                         height: 48,
                         width: 48,
@@ -1540,7 +1535,7 @@ class _DashboardScreenState extends State<DashboardScreen>
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.07),
+                        color: Colors.black.withValues(alpha: 0.07),
                         // Shadow color with 7% opacity
                         blurRadius: 6.0,
                         // Blur radius for the shadow
@@ -1581,1080 +1576,5 @@ class _DashboardScreenState extends State<DashboardScreen>
         ],
       ),
     );
-  }
-
-  void iosPermission() async {
-    NotificationSettings settings = await _firebaseMessaging.requestPermission(
-        alert: true, badge: true, sound: true);
-
-    debugPrint("123Settings registered: ${settings.authorizationStatus}");
-  }
-
-  void firebaseCloudMessaging_Listeners(BuildContext context) {
-    FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
-
-    void handleFirebaseMessage(RemoteMessage message) async {
-      try {
-        final data = message.data;
-        final category = data['category'];
-
-        if (message.notification == null || category == null) return;
-
-        switch (category) {
-          case 'deposit_iban':
-            _dashboardBloc.add(DashboarddataEvent());
-            break;
-
-          case 'iban_confirm_transaction':
-            approveMovefromwallets(message);
-            break;
-
-          case 'confirm_transaction':
-            Approvecoinconvert(message);
-            break;
-
-          case 'move_cryptoeur_to_iban':
-            ApprovetransferEurotoiban(message);
-            break;
-
-          case 'iban_confirm_transaction_crypto':
-            ApproveEurotocrypto(message);
-            break;
-
-          case 'web_login_verified':
-            approveBrowserLogin(message);
-            break;
-
-          case 'trx_biometric_confirmation':
-            trxBiometricConfirmationWidget(message);
-            break;
-
-          case 'request_for_sessiondata':
-            final uniqueId = data['unique_id'];
-            if (uniqueId != null) {
-              _dashboardBloc
-                  .add(RequestForSessionDataEvent(uniqueId: uniqueId));
-            }
-            break;
-
-          case 'custom_open_link':
-            final uniqueId = data['unique_id'];
-            final url = (data['url'] ?? '').toString();
-            final title = (data['title'] ?? '').toString();
-            final body = (data['body'] ?? '').toString();
-            if (uniqueId != null) {
-              DefaultCustomDialogWidget.showWarningDialog(
-                context: context,
-                title: title,
-                subTitle: body,
-                btnCancelText: "Cancel",
-                btnOkText: url.isNotEmpty ? "View" : 'Ok',
-                btnOkOnPress: url.isNotEmpty
-                    ? () {
-                        WidgetsBinding.instance.addPostFrameCallback((_) {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => WebViewScreen(url: url),
-                            ),
-                          );
-                        });
-                      }
-                    : null,
-              );
-            }
-            break;
-          case 'ticket_chat':
-            final uniqueId = data['unique_id'];
-            if (uniqueId != null) {
-              _dashboardBloc.add(DashboarddataEvent());
-              _dashboardBloc.add(checkcardEvent());
-            }
-            break;
-
-          case 'device_info':
-            {
-              final userDeviceInfo = UserDataManager().getUserDeviceInfo();
-
-              if (userDeviceInfo != null) {
-                _dashboardBloc.add(DeviceInfoEvent());
-              } else {
-                PermissionManager.checkAndRequestPermissions(
-                  context,
-                  onDataCollected: (jsonData) {
-                    debugPrint(
-                        'Collected JSON data in AnotherScreen: $jsonData');
-                    UserDataManager().userDeviceInfoSave(jsonData.toString());
-                  },
-                ).then((_) {
-                  _dashboardBloc.add(DeviceInfoEvent());
-                }).catchError((e) {
-                  debugPrint('Device info collection failed: $e');
-                  _dashboardBloc.add(DashboarddataEvent());
-                });
-              }
-              break;
-            }
-
-          case 'current-location':
-            try {
-              // 1) Current permission state
-              PermissionStatus status = await Permission.location.status;
-
-              // 2) If denied/limited/restricted, run your PermissionManager flow
-              if (status.isDenied || status.isRestricted || status.isLimited) {
-                await PermissionManager.checkAndRequestPermissions(
-                  context,
-                  onDataCollected: (jsonData) {
-                    debugPrint(
-                        'Collected JSON data in AnotherScreen: $jsonData');
-                    UserDataManager().userDeviceInfoSave(jsonData.toString());
-                  },
-                );
-
-                // Re-check after the prompt
-                status = await Permission.location.status;
-              }
-
-              // 3) If permanently denied, route to settings and stop
-              if (status.isPermanentlyDenied) {
-                await openAppSettings();
-                break;
-              }
-
-              // 4) If still not granted, stop quietly
-              if (!status.isGranted) {
-                break;
-              }
-
-              // 5) Ensure device Location service (GPS) is ON
-              bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-              if (!serviceEnabled) {
-                final loc = Loc.Location();
-                final turnedOn = await loc.requestService();
-                if (!turnedOn) break; // user refused to enable GPS
-              }
-
-              // 6) Now safe to proceed
-              LocationService().getCurrentLocation();
-              _dashboardBloc.add(UserLocationEvent(screen: 'dashboard'));
-            } catch (e) {
-              debugPrint('current-location flow failed: $e');
-            }
-            break;
-
-          case 'user_current_location':
-            try {
-              // 1) Current permission state
-              PermissionStatus status = await Permission.location.status;
-
-              // 2) If denied/limited/restricted, run your PermissionManager
-              if (status.isDenied || status.isRestricted || status.isLimited) {
-                await PermissionManager.checkAndRequestPermissions(
-                  context,
-                  onDataCollected: (jsonData) {
-                    debugPrint(
-                        'Collected JSON data in AnotherScreen: $jsonData');
-                    UserDataManager().userDeviceInfoSave(jsonData.toString());
-                  },
-                );
-
-                // Re-check after the dialog flow
-                status = await Permission.location.status;
-              }
-
-              // 3) If permanently denied, send to settings and stop
-              if (status.isPermanentlyDenied) {
-                await openAppSettings();
-                break;
-              }
-
-              // 4) If still not granted, stop quietly
-              if (!status.isGranted) {
-                break;
-              }
-
-              // 5) Ensure device location service (GPS) is ON
-              bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-              if (!serviceEnabled) {
-                final loc = Loc.Location();
-                final turnedOn = await loc.requestService();
-                if (!turnedOn) break; // user refused to enable GPS
-              }
-
-              // 6) Now safe to proceed
-              LocationService().getCurrentLocation();
-              _dashboardBloc.add(UserLocationEvent(screen: 'dashboard'));
-            } catch (e) {
-              debugPrint('user_current_location flow failed: $e');
-            }
-            break;
-
-          default:
-            debugPrint('[Firebase] Unhandled category: $category');
-        }
-      } catch (e, stack) {
-        debugPrint('[Firebase Error] $e');
-        debugPrint(stack.toString());
-      }
-    }
-
-    FirebaseMessaging.instance.getInitialMessage().then((message) {
-      if (message != null) {
-        debugPrint('[Firebase] App launched via push (terminated state)');
-        handleFirebaseMessage(message);
-      }
-    });
-
-    FirebaseMessaging.onMessage.listen((message) {
-      debugPrint('[Firebase] Foreground message received');
-      handleFirebaseMessage(message);
-    });
-
-    FirebaseMessaging.onMessageOpenedApp.listen((message) {
-      debugPrint('[Firebase] App opened via notification');
-      handleFirebaseMessage(message);
-    });
-
-// Background handler remains separate
-    FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
-  }
-
-  void approveMovefromwallets(RemoteMessage message) {
-    try {
-      showGeneralDialog(
-        context: context,
-        pageBuilder: (BuildContext buildContext, Animation<double> animation,
-            Animation<double> secondaryAnimation) {
-          return Container(
-            color: Colors.white,
-            height: MediaQuery.of(context).size.height,
-            width: MediaQuery.of(context).size.width,
-            child: Center(
-              child: SizedBox(
-                width: MediaQuery.of(context).size.width,
-                child: Material(
-                  color: Colors.transparent,
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: ScrollConfiguration(
-                          behavior: CustomScrollBehavior(),
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 18, right: 18),
-                            child: ListView(
-                              children: [
-                                const SizedBox(height: 20),
-                                Text(
-                                  message.notification!.title!,
-                                  style: const TextStyle(
-                                    fontSize: 18,
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.w600,
-                                    fontFamily: 'pop',
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                                const SizedBox(height: 40),
-                                Image.asset(
-                                  'images/bell.png',
-                                  color: const Color(0xff090B78),
-                                  width: 100,
-                                  height: 100,
-                                ),
-                                const SizedBox(height: 40),
-                                Container(
-                                  padding: const EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(10)),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      const SizedBox(height: 20),
-                                      Text(
-                                        message.notification!.body!,
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                          fontSize: 14,
-                                          color: Colors.black,
-                                          fontWeight: FontWeight.w500,
-                                          fontFamily: 'pop',
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                        height: 20,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(height: 100),
-                                Container(
-                                  margin: const EdgeInsets.symmetric(
-                                      horizontal: 10),
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(100),
-                                      gradient: const LinearGradient(colors: [
-                                        Color(0xff090B78),
-                                        Color(0xff090B78)
-                                      ])),
-                                  child: ElevatedButton(
-                                    onPressed: () {
-                                      _dashboardBloc
-                                          .add(ApproveMoveWalletsEvent(
-                                        uniqueId: message.data['unique_id'],
-                                        completed: 'Completed',
-                                      ));
-                                      Navigator.popUntil(
-                                          context, (route) => route.isFirst);
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                        shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(15.0)),
-                                        backgroundColor: Colors.transparent,
-                                        elevation: 0,
-                                        shadowColor: Colors.transparent,
-                                        minimumSize: const Size.fromHeight(50)),
-                                    child: const Text(
-                                      "Confirm",
-                                      style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 16,
-                                          fontFamily: 'pop',
-                                          fontWeight: FontWeight.w600),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 50),
-                                InkWell(
-                                  onTap: () {
-                                    Navigator.popUntil(
-                                        context, (route) => route.isFirst);
-                                    _dashboardBloc.add(ApproveMoveWalletsEvent(
-                                      uniqueId: message.data['unique_id'],
-                                      completed: 'Canceled',
-                                    ));
-                                  },
-                                  child: Container(
-                                    alignment: Alignment.center,
-                                    width: double.infinity,
-                                    height: 40,
-                                    child: Text(
-                                      'Cancel',
-                                      style: TextStyle(
-                                        color: Colors.black.withOpacity(0.7),
-                                        fontSize: 16,
-                                        decoration: TextDecoration.underline,
-                                        fontFamily: 'pop',
-                                      ),
-                                    ),
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-        barrierDismissible: true,
-        barrierLabel:
-            MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
-        transitionDuration: const Duration(milliseconds: 0),
-      );
-    } catch (e) {
-      debugPrint(e.toString());
-    }
-  }
-
-  void Approvecoinconvert(RemoteMessage message) {
-    try {
-      showGeneralDialog(
-        context: context,
-        pageBuilder: (BuildContext buildContext, Animation<double> animation,
-            Animation<double> secondaryAnimation) {
-          return Container(
-            color: Colors.white,
-            height: MediaQuery.of(context).size.height,
-            width: MediaQuery.of(context).size.width,
-            child: Center(
-              child: SizedBox(
-                width: MediaQuery.of(context).size.width,
-                child: Material(
-                  color: Colors.transparent,
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: ScrollConfiguration(
-                          behavior: CustomScrollBehavior(),
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 18, right: 18),
-                            child: ListView(
-                              children: [
-                                const SizedBox(height: 20),
-                                Text(
-                                  message.notification!.title!,
-                                  style: const TextStyle(
-                                    fontSize: 18,
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.w600,
-                                    fontFamily: 'pop',
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                                const SizedBox(height: 40),
-                                Image.asset(
-                                  'images/bell.png',
-                                  color: const Color(0xff090B78),
-                                  width: 100,
-                                  height: 100,
-                                ),
-                                const SizedBox(height: 40),
-                                Container(
-                                  padding: const EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(10)),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      const SizedBox(height: 20),
-                                      Text(
-                                        message.notification!.body!,
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                          fontSize: 14,
-                                          color: Colors.black,
-                                          fontWeight: FontWeight.w500,
-                                          fontFamily: 'pop',
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                        height: 20,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(height: 100),
-                                Container(
-                                  margin: const EdgeInsets.symmetric(
-                                      horizontal: 10),
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(100),
-                                      gradient: const LinearGradient(colors: [
-                                        Color(0xff090B78),
-                                        Color(0xff090B78)
-                                      ])),
-                                  child: ElevatedButton(
-                                    onPressed: () {
-                                      _dashboardBloc
-                                          .add(ApproveTransactionEvent(
-                                        uniqueId: message.data['unique_id'],
-                                        completed: 'Completed',
-                                      ));
-                                      Navigator.popUntil(
-                                          context, (route) => route.isFirst);
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                        shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(15.0)),
-                                        backgroundColor: Colors.transparent,
-                                        elevation: 0,
-                                        shadowColor: Colors.transparent,
-                                        minimumSize: const Size.fromHeight(50)),
-                                    child: const Text(
-                                      "Confirm",
-                                      style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 16,
-                                          fontFamily: 'pop',
-                                          fontWeight: FontWeight.w600),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 50),
-                                InkWell(
-                                  onTap: () {
-                                    Navigator.popUntil(
-                                        context, (route) => route.isFirst);
-                                    _dashboardBloc.add(ApproveTransactionEvent(
-                                      uniqueId: message.data['unique_id'],
-                                      completed: 'Canceled',
-                                    ));
-                                  },
-                                  child: Container(
-                                    alignment: Alignment.center,
-                                    width: double.infinity,
-                                    height: 40,
-                                    child: Text(
-                                      'Cancel',
-                                      style: TextStyle(
-                                        color: Colors.black.withOpacity(0.7),
-                                        fontSize: 16,
-                                        decoration: TextDecoration.underline,
-                                        fontFamily: 'pop',
-                                      ),
-                                    ),
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-        barrierDismissible: true,
-        barrierLabel:
-            MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
-        transitionDuration: const Duration(milliseconds: 0),
-      );
-    } catch (e) {
-      debugPrint(e.toString());
-    }
-  }
-
-  void ApprovetransferEurotoiban(RemoteMessage message) {
-    try {
-      showGeneralDialog(
-        context: context,
-        pageBuilder: (BuildContext buildContext, Animation<double> animation,
-            Animation<double> secondaryAnimation) {
-          return Container(
-            color: Colors.white,
-            height: MediaQuery.of(context).size.height,
-            width: MediaQuery.of(context).size.width,
-            child: Center(
-              child: SizedBox(
-                width: MediaQuery.of(context).size.width,
-                child: Material(
-                  color: Colors.transparent,
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: ScrollConfiguration(
-                          behavior: CustomScrollBehavior(),
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 18, right: 18),
-                            child: ListView(
-                              children: [
-                                const SizedBox(height: 20),
-                                Text(
-                                  message.notification!.title!,
-                                  style: const TextStyle(
-                                    fontSize: 18,
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.w600,
-                                    fontFamily: 'pop',
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                                const SizedBox(height: 40),
-                                Image.asset(
-                                  'images/bell.png',
-                                  color: const Color(0xff090B78),
-                                  width: 100,
-                                  height: 100,
-                                ),
-                                const SizedBox(height: 40),
-                                Container(
-                                  padding: const EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(10)),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      const SizedBox(height: 20),
-                                      Text(
-                                        message.notification!.body!,
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                          fontSize: 14,
-                                          color: Colors.black,
-                                          fontWeight: FontWeight.w500,
-                                          fontFamily: 'pop',
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                        height: 20,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(height: 100),
-                                Container(
-                                  margin: const EdgeInsets.symmetric(
-                                      horizontal: 10),
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(100),
-                                      gradient: const LinearGradient(colors: [
-                                        Color(0xff090B78),
-                                        Color(0xff090B78)
-                                      ])),
-                                  child: ElevatedButton(
-                                    onPressed: () {
-                                      _dashboardBloc.add(ApproveEurotoIbanEvent(
-                                        uniqueId: message.data['unique_id'],
-                                        completed: 'Completed',
-                                      ));
-                                      Navigator.popUntil(
-                                          context, (route) => route.isFirst);
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                        shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(15.0)),
-                                        backgroundColor: Colors.transparent,
-                                        elevation: 0,
-                                        shadowColor: Colors.transparent,
-                                        minimumSize: const Size.fromHeight(50)),
-                                    child: const Text(
-                                      "Confirm",
-                                      style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 16,
-                                          fontFamily: 'pop',
-                                          fontWeight: FontWeight.w600),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 50),
-                                InkWell(
-                                  onTap: () {
-                                    Navigator.popUntil(
-                                        context, (route) => route.isFirst);
-                                    _dashboardBloc.add(ApproveEurotoIbanEvent(
-                                      uniqueId: message.data['unique_id'],
-                                      completed: 'Canceled',
-                                    ));
-                                  },
-                                  child: Container(
-                                    alignment: Alignment.center,
-                                    width: double.infinity,
-                                    height: 40,
-                                    child: Text(
-                                      'Cancel',
-                                      style: TextStyle(
-                                        color: Colors.black.withOpacity(0.7),
-                                        fontSize: 16,
-                                        decoration: TextDecoration.underline,
-                                        fontFamily: 'pop',
-                                      ),
-                                    ),
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-        barrierDismissible: true,
-        barrierLabel:
-            MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
-        transitionDuration: const Duration(milliseconds: 0),
-      );
-    } catch (e) {
-      debugPrint(e.toString());
-    }
-  }
-
-  void approveBrowserLogin(RemoteMessage message) {
-    try {
-      ApproveNotfications.approveTransaction(
-          title: message.notification!.title!,
-          body: message.notification!.body!,
-          onConfirm: () {
-            Navigator.popUntil(context, (route) => route.isFirst);
-            _dashboardBloc.add(ApproveBrowserLoginEvent(
-                uniqueId: message.data['unique_id'], loginStatus: 1));
-          },
-          onDecline: () {
-            Navigator.popUntil(context, (route) => route.isFirst);
-            _dashboardBloc.add(ApproveBrowserLoginEvent(
-                uniqueId: message.data['unique_id'], loginStatus: 3));
-          },
-          context: context);
-    } catch (e) {
-      debugPrint(e.toString());
-    }
-  }
-
-  void trxBiometricConfirmationWidget(RemoteMessage message) {
-    try {
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) =>
-              TrxConfirmationScreen(uniqueId: message.data['unique_id']),
-        ),
-      );
-    } catch (e) {
-      debugPrint(e.toString());
-    }
-  }
-
-  void ApproveEurotocrypto(RemoteMessage message) {
-    try {
-      showGeneralDialog(
-        context: context,
-        pageBuilder: (BuildContext buildContext, Animation<double> animation,
-            Animation<double> secondaryAnimation) {
-          return Container(
-            color: Colors.white,
-            height: MediaQuery.of(context).size.height,
-            width: MediaQuery.of(context).size.width,
-            child: Center(
-              child: SizedBox(
-                width: MediaQuery.of(context).size.width,
-                child: Material(
-                  color: Colors.transparent,
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: ScrollConfiguration(
-                          behavior: CustomScrollBehavior(),
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 18, right: 18),
-                            child: ListView(
-                              children: [
-                                const SizedBox(height: 20),
-                                Text(
-                                  message.notification!.title!,
-                                  style: const TextStyle(
-                                    fontSize: 18,
-                                    color: Colors.black,
-                                    fontWeight: FontWeight.w600,
-                                    fontFamily: 'pop',
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
-                                const SizedBox(height: 40),
-                                Image.asset(
-                                  'images/bell.png',
-                                  color: const Color(0xff090B78),
-                                  width: 100,
-                                  height: 100,
-                                ),
-                                const SizedBox(height: 40),
-                                Container(
-                                  padding: const EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(10)),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      const SizedBox(height: 20),
-                                      Text(
-                                        message.notification!.body!,
-                                        textAlign: TextAlign.center,
-                                        style: const TextStyle(
-                                          fontSize: 14,
-                                          color: Colors.black,
-                                          fontWeight: FontWeight.w500,
-                                          fontFamily: 'pop',
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                        height: 20,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(height: 100),
-                                Container(
-                                  margin: const EdgeInsets.symmetric(
-                                      horizontal: 10),
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(100),
-                                      gradient: const LinearGradient(colors: [
-                                        Color(0xff090B78),
-                                        Color(0xff090B78)
-                                      ])),
-                                  child: ElevatedButton(
-                                    onPressed: () {
-                                      _dashboardBloc
-                                          .add(ApproveEurotoCryptoEvent(
-                                        uniqueId: message.data['unique_id'],
-                                        completed: 'Completed',
-                                      ));
-                                      Navigator.popUntil(
-                                          context, (route) => route.isFirst);
-                                    },
-                                    style: ElevatedButton.styleFrom(
-                                        shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(15.0)),
-                                        backgroundColor: Colors.transparent,
-                                        elevation: 0,
-                                        shadowColor: Colors.transparent,
-                                        minimumSize: const Size.fromHeight(50)),
-                                    child: const Text(
-                                      "Confirm",
-                                      style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 16,
-                                          fontFamily: 'pop',
-                                          fontWeight: FontWeight.w600),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(height: 50),
-                                InkWell(
-                                  onTap: () {
-                                    Navigator.popUntil(
-                                        context, (route) => route.isFirst);
-                                    _dashboardBloc.add(ApproveEurotoCryptoEvent(
-                                      uniqueId: message.data['unique_id'],
-                                      completed: 'Canceled',
-                                    ));
-                                  },
-                                  child: Container(
-                                    alignment: Alignment.center,
-                                    width: double.infinity,
-                                    height: 40,
-                                    child: Text(
-                                      'Cancel',
-                                      style: TextStyle(
-                                        color: Colors.black.withOpacity(0.7),
-                                        fontSize: 16,
-                                        decoration: TextDecoration.underline,
-                                        fontFamily: 'pop',
-                                      ),
-                                    ),
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
-        barrierDismissible: true,
-        barrierLabel:
-            MaterialLocalizations.of(context).modalBarrierDismissLabel,
-        barrierColor: Colors.black.withOpacity(0.1),
-        transitionDuration: const Duration(milliseconds: 0),
-      );
-    } catch (e) {
-      debugPrint(e.toString());
-    }
-  }
-
-  void paymentConfirmation(RemoteMessage message) {
-    try {
-      CustomDialogWidget.showWarningDialog(
-          context: context,
-          title: message.notification!.title!,
-          subTitle: message.notification!.body!,
-          btnOkText: 'Ok',
-          btnOkOnPress: () {
-            Navigator.pushNamedAndRemoveUntil(
-                context, 'dashboard', (route) => false);
-          });
-    } catch (e) {
-      debugPrint("confirmation message");
-    }
-  }
-
-  void transpopup(
-      {BuildContext? context,
-      String? image,
-      title,
-      description,
-      status,
-      date,
-      fee,
-      amount}) {
-    showModalBottomSheet(
-        useSafeArea: true,
-        context: context!,
-        isDismissible: true,
-        enableDrag: true,
-        isScrollControlled: true,
-        backgroundColor: Colors.white,
-        barrierColor: Colors.black.withOpacity(0.7),
-        useRootNavigator: true,
-        builder: (context) {
-          return Container(
-              padding: const EdgeInsets.only(
-                top: 10,
-                right: 20,
-                left: 20,
-                bottom: 25,
-              ),
-              margin: const EdgeInsets.only(right: 0, left: 0, bottom: 0),
-              decoration: const BoxDecoration(
-                color: Color(0xffE4E3E3),
-                borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(11),
-                    topRight: Radius.circular(11)),
-              ),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                ListView(
-                  shrinkWrap: true,
-                  scrollDirection: Axis.vertical,
-                  children: [
-                    Container(
-                      alignment: Alignment.center,
-                      width: 100,
-                      height: 100,
-                      child: image == ''
-                          ? const Icon(
-                              Icons.swap_horiz_rounded,
-                              color: Color(0xff10245C),
-                              size: 50,
-                            )
-                          : Image.network(image!),
-                    ),
-                    Text(
-                      date!,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                          color: const Color(0xff10245C).withOpacity(0.6),
-                          fontSize: 14,
-                          fontFamily: 'pop'),
-                    ),
-                    Text(
-                      status!,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          color: Colors.green,
-                          fontSize: 14,
-                          fontFamily: 'pop',
-                          fontWeight: FontWeight.w600),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      title!,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          color: Color(0xff10245C),
-                          fontSize: 15,
-                          fontFamily: 'pop',
-                          fontWeight: FontWeight.w600),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      description!,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                          color: Color(0xff10245C),
-                          fontSize: 14,
-                          fontFamily: 'pop',
-                          fontWeight: FontWeight.w500),
-                    ),
-                    const SizedBox(height: 25),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Fees',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: Color(0xff10245C),
-                              fontWeight: FontWeight.w600,
-                              fontSize: 14,
-                              fontFamily: 'pop'),
-                        ),
-                        Text(
-                          fee!,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: const Color(0xff10245C).withOpacity(0.8),
-                              fontSize: 14,
-                              fontFamily: 'pop'),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Amount',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: Color(0xff10245C),
-                              fontWeight: FontWeight.w600,
-                              fontSize: 14,
-                              fontFamily: 'pop'),
-                        ),
-                        Text(
-                          amount!,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              color: const Color(0xff10245C).withOpacity(0.8),
-                              fontSize: 14,
-                              fontFamily: 'pop'),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                  ],
-                )
-              ]));
-        });
-  }
-}
-
-Future myBackgroundMessageHandler(RemoteMessage message) async {
-  final dynamic data = message.data;
-  if (data != null) {
-    debugPrint(
-        'dashboard screen on myBackgroundMessageHandler dashboard $data');
-  }
-
-  if (message.notification != null) {
-    debugPrint(
-        'dashboard screen on myBackgroundMessageHandler dashboard $message');
-    // final dynamic notification = message.notification;
   }
 }

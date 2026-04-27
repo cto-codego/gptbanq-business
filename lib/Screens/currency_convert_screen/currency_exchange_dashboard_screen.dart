@@ -38,7 +38,6 @@ class _CurrencyExchangeDashboardScreenState
   final ConverterBloc _converterBloc = ConverterBloc();
   bool active = true;
   bool callCurrencyList = true;
-  final _formKey = GlobalKey<FormState>();
 
   String convertRate = "0.00";
   String convertLabel = "";
@@ -561,7 +560,7 @@ class _CurrencyExchangeDashboardScreenState
                                 : CustomColor.primaryColor,
                             disabledColor: message.isNotEmpty
                                 ? CustomColor.errorColor
-                                : CustomColor.primaryColor.withOpacity(0.3),
+                                : CustomColor.primaryColor.withValues(alpha: 0.3),
                             buttonText: message.isNotEmpty
                                 ? message
                                 : 'Convert to ${_toCurrencyController.text} ${_convertedAmountController.text}',
@@ -823,7 +822,7 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
                       style: GoogleFonts.inter(
                         fontWeight: FontWeight.w500,
                         fontSize: 10,
-                        color: CustomColor.black.withOpacity(0.6),
+                        color: CustomColor.black.withValues(alpha: 0.6),
                       ),
                     ),
                   ),
@@ -842,7 +841,8 @@ class _CustomCurrencySelectorState extends State<CustomCurrencySelector> {
 
   void _showCurrencyPicker(BuildContext context,
       Function(String, String, String, String)? onChanged, String currencyId) {
-    showModalBottomSheet(useSafeArea: true,
+    showModalBottomSheet(
+                          useSafeArea: true,
       context: context,
       backgroundColor: CustomColor.whiteColor,
       shape: RoundedRectangleBorder(

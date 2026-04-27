@@ -66,15 +66,14 @@ class TransactionCardWidget extends StatelessWidget {
                       color: Color(0x1A10245D),
                       shape: BoxShape.circle,
                     ),
-                    child:
-                    image == ''
-                        ?
-                    CustomImageWidget(
+                    child: image == ''
+                        ? CustomImageWidget(
                             imagePath: StaticAssets.transactionIcon,
                             imageType: 'svg',
-                      height: 24,
+                            height: 24,
                           )
                         : CircleAvatar(
+                            backgroundColor: CustomColor.whiteColor,
                             backgroundImage: NetworkImage(image!),
                           ),
                   ),
@@ -88,7 +87,7 @@ class TransactionCardWidget extends StatelessWidget {
                           Text(
                             beneficiaryName,
                             style: GoogleFonts.inter(
-                              fontSize: 14,
+                              fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: CustomColor.black,
                             ),
@@ -104,11 +103,10 @@ class TransactionCardWidget extends StatelessWidget {
                           ),
                         Text(
                           created,
-                          style:  GoogleFonts.inter(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xff7F7373)
-                          ),
+                          style: GoogleFonts.inter(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xff7F7373)),
                         ),
                       ],
                     ),
@@ -133,12 +131,11 @@ class TransactionCardWidget extends StatelessWidget {
                 Text(
                   status,
                   style: TextStyle(
-                    fontSize: 10,
-                    fontFamily: 'pop',
-                    color: status == 'Completed'
-                        ? CustomColor.green
-                        : CustomColor.warning
-                  ),
+                      fontSize: 10,
+                      fontFamily: 'pop',
+                      color: status == 'Completed'
+                          ? CustomColor.green
+                          : CustomColor.warning),
                 ),
               ],
             ),

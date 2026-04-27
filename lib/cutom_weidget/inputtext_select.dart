@@ -19,6 +19,7 @@ class InputSelect extends StatefulWidget {
   final String label, hint, selectString;
   bool? nationality = true;
   final String? variable;
+  final String? countryNameValue;
   final List listitems;
   final Function(String)? onChange;
   final bool readOnly;
@@ -38,6 +39,7 @@ class InputSelect extends StatefulWidget {
     required this.onCountrySelected,
     required this.appRepo,
     this.onChange, // Required field for appRepo
+    this.countryNameValue,
   });
 
   @override
@@ -49,12 +51,11 @@ class _InputSelectState extends State<InputSelect> {
       _selectedCountry; // Stores the selected country information
   FocusNode myFocusNode = FocusNode();
   bool bordershoww = false;
-  bool _isCountryListLoaded =
-      false; // Indicates if country list has been loaded
   TextEditingController searchController = TextEditingController();
   List<CountryInfoModel> _countryList =
       []; // Country list to display in selector
   List<CountryInfoModel> filteredItems = []; // Filtered list based on search
+  bool _isCountryListLoaded = false;
 
   @override
   void initState() {
@@ -117,13 +118,15 @@ class _InputSelectState extends State<InputSelect> {
           focusNode: myFocusNode,
           readOnly: true,
           onTap: () {
-            showModalBottomSheet(useSafeArea: true,
+            if (!_isCountryListLoaded) return;
+            showModalBottomSheet(
+                          useSafeArea: true,
               context: context,
               isDismissible: true,
               enableDrag: true,
               isScrollControlled: true,
               backgroundColor: CustomColor.whiteColor,
-              barrierColor: Colors.black.withOpacity(0.2),
+              barrierColor: Colors.black.withValues(alpha: 0.2),
               useRootNavigator: true,
               builder: (context) {
                 return StatefulBuilder(
@@ -247,9 +250,10 @@ class _InputSelectState extends State<InputSelect> {
                                         country.countryId
                                         : User.Country =
                                         country.countryId;
+                                    User.CountryNameValue = country.phoneNameCode;
                                     User.Reciving_country =
                                         country.countryId;
-                                    User.CountryNameValue = country.countryCode;
+
                                     setState(() {
                                       bordershoww = true;
                                     });
@@ -270,7 +274,6 @@ class _InputSelectState extends State<InputSelect> {
                                     ),
                                     child: Row(
                                       children: [
-                                        if(filteredItems[index].image!.isNotEmpty)
                                         Padding(
                                           padding:
                                               const EdgeInsets.only(right: 8),

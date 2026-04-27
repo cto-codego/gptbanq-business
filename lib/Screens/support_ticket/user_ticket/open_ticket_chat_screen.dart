@@ -278,7 +278,7 @@ class _OpenTicketChatScreenState extends State<OpenTicketChatScreen> {
   Future<void> _pickPdfOnly() async {
     if (_isClosed) return;
 
-    final res = await FilePicker.platform.pickFiles(
+    final res = await FilePicker.pickFiles(
       allowMultiple: false,
       type: FileType.custom,
       allowedExtensions: const ['pdf'],
@@ -523,7 +523,7 @@ class _OpenTicketChatScreenState extends State<OpenTicketChatScreen> {
               style: GoogleFonts.inter(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
-                color: CustomColor.black.withOpacity(0.6),
+                color: CustomColor.black.withValues(alpha: 0.6),
               ),
             ),
           ],
@@ -536,13 +536,13 @@ class _OpenTicketChatScreenState extends State<OpenTicketChatScreen> {
             IconButton(
               tooltip: "Refresh",
               icon: Icon(Icons.refresh,
-                  color: CustomColor.black.withOpacity(0.7)),
+                  color: CustomColor.black.withValues(alpha: 0.7)),
               onPressed: _manualRefreshButton, // ✅ overlay only here
             ),
 
           IconButton(
             icon: Icon(Icons.info_outline,
-                color: CustomColor.black.withOpacity(0.7)),
+                color: CustomColor.black.withValues(alpha: 0.7)),
             onPressed: _openTicketInfoSheet,
           ),
           const SizedBox(width: 6),
@@ -682,7 +682,7 @@ class _OpenTicketChatScreenState extends State<OpenTicketChatScreen> {
                                     child: Container(
                                       padding: const EdgeInsets.all(5),
                                       decoration: BoxDecoration(
-                                        color: Colors.black.withOpacity(.65),
+                                        color: Colors.black.withValues(alpha: .65),
                                         shape: BoxShape.circle,
                                       ),
                                       child: const Icon(Icons.close,
@@ -710,7 +710,7 @@ class _OpenTicketChatScreenState extends State<OpenTicketChatScreen> {
                       style: GoogleFonts.inter(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w700,
-                        color: CustomColor.black.withOpacity(0.55),
+                        color: CustomColor.black.withValues(alpha: 0.55),
                       ),
                     ),
                   )
@@ -841,7 +841,7 @@ class _MessageBubble extends StatelessWidget {
                     style: GoogleFonts.inter(
                       fontSize: 10,
                       fontWeight: FontWeight.w500,
-                      color: CustomColor.black.withOpacity(0.5),
+                      color: CustomColor.black.withValues(alpha: 0.5),
                     ),
                   ),
                 ),
@@ -894,7 +894,7 @@ class _AttachmentMessageCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 alignment: Alignment.center,
-                color: Colors.black.withOpacity(.05),
+                color: Colors.black.withValues(alpha: .05),
                 child: const SizedBox(
                   width: 18,
                   height: 18,
@@ -907,7 +907,7 @@ class _AttachmentMessageCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 alignment: Alignment.center,
-                color: Colors.black.withOpacity(.05),
+                color: Colors.black.withValues(alpha: .05),
                 child: const Icon(Icons.broken_image, size: 18),
               );
             },
@@ -929,7 +929,7 @@ class _AttachmentMessageCard extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(.04),
+          color: Colors.black.withValues(alpha: .04),
           borderRadius: BorderRadius.circular(14),
         ),
         child: Row(
@@ -959,7 +959,7 @@ class _AttachmentMessageCard extends StatelessWidget {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(
-                    color: CustomColor.primaryColor.withOpacity(.25),
+                    color: CustomColor.primaryColor.withValues(alpha: .25),
                   ),
                 ),
                 child: Text(
@@ -984,7 +984,7 @@ class _AttachmentMessageCard extends StatelessWidget {
       height: 44,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: Colors.black.withOpacity(.05),
+        color: Colors.black.withValues(alpha: .05),
         borderRadius: BorderRadius.circular(10),
       ),
       child: icon,
@@ -1094,7 +1094,7 @@ class _TicketInfoSheet extends StatelessWidget {
               style: GoogleFonts.inter(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: CustomColor.black.withOpacity(0.55),
+                color: CustomColor.black.withValues(alpha: 0.55),
               ),
             ),
           ),
@@ -1167,7 +1167,7 @@ class _TicketInfoSheet extends StatelessWidget {
                     child: Icon(
                       Icons.close,
                       size: 18,
-                      color: CustomColor.black.withOpacity(0.7),
+                      color: CustomColor.black.withValues(alpha: 0.7),
                     ),
                   ),
                 ),
@@ -1180,7 +1180,7 @@ class _TicketInfoSheet extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Colors.black.withOpacity(0.06)),
+                border: Border.all(color: Colors.black.withValues(alpha: 0.06)),
                 boxShadow: const [
                   BoxShadow(
                     color: Color(0x0D000000),
@@ -1201,7 +1201,7 @@ class _TicketInfoSheet extends StatelessWidget {
                     style: GoogleFonts.inter(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: CustomColor.black.withOpacity(0.6),
+                      color: CustomColor.black.withValues(alpha: 0.6),
                     ),
                   ),
                 ],

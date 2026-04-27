@@ -4,8 +4,7 @@
 
 import 'dart:convert';
 
-IbanlistModel ibanlistModelFromJson(String str) =>
-    IbanlistModel.fromJson(json.decode(str));
+IbanlistModel ibanlistModelFromJson(String str) => IbanlistModel.fromJson(json.decode(str));
 
 String ibanlistModelToJson(IbanlistModel data) => json.encode(data.toJson());
 
@@ -19,19 +18,14 @@ class IbanlistModel {
   });
 
   factory IbanlistModel.fromJson(Map<String, dynamic> json) => IbanlistModel(
-        status: json["status"],
-        ibaninfo: json["ibaninfo"] == null
-            ? []
-            : List<Ibaninfo>.from(
-                json["ibaninfo"]!.map((x) => Ibaninfo.fromJson(x))),
-      );
+    status: json["status"],
+    ibaninfo: json["ibaninfo"] == null ? [] : List<Ibaninfo>.from(json["ibaninfo"]!.map((x) => Ibaninfo.fromJson(x))),
+  );
 
   Map<String, dynamic> toJson() => {
-        "status": status,
-        "ibaninfo": ibaninfo == null
-            ? []
-            : List<dynamic>.from(ibaninfo!.map((x) => x.toJson())),
-      };
+    "status": status,
+    "ibaninfo": ibaninfo == null ? [] : List<dynamic>.from(ibaninfo!.map((x) => x.toJson())),
+  };
 }
 
 class Ibaninfo {
@@ -62,30 +56,30 @@ class Ibaninfo {
   });
 
   factory Ibaninfo.fromJson(Map<String, dynamic> json) => Ibaninfo(
-        routingCodeType: json["routing_code_type"],
-        ibanId: json["iban_id"],
-        label: json["label"],
-        currency: json["currency"],
-        balance: json["balance"],
-        iban: json["iban"],
-        bic: json["bic"],
-        currencyflag: json["currencyflag"],
-        accountType: json["account_type"],
-        routing: json["routing"],
-        provider: json["provider"],
-      );
+    routingCodeType: json["routing_code_type"],
+    ibanId: json["iban_id"],
+    label: json["label"],
+    currency: json["currency"],
+    balance: json["balance"],
+    iban: json["iban"],
+    bic: json["bic"],
+    currencyflag: json["currencyflag"],
+    accountType: json["account_type"],
+    routing: json["routing"],
+    provider: json["provider"],
+  );
 
   Map<String, dynamic> toJson() => {
-        "routing_code_type": routingCodeType,
-        "iban_id": ibanId,
-        "label": label,
-        "currency": currency,
-        "balance": balance,
-        "iban": iban,
-        "bic": bic,
-        "currencyflag": currencyflag,
-        "account_type": accountType,
-        "routing": routing,
-        "provider": provider,
-      };
+    "routing_code_type": routingCodeType,
+    "iban_id": ibanId,
+    "label": label,
+    "currency": currency,
+    "balance": balance,
+    "iban": iban,
+    "bic": bic,
+    "currencyflag": currencyflag,
+    "account_type": accountType,
+    "routing": routing,
+    "provider": provider,
+  };
 }

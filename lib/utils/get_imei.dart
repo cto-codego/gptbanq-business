@@ -21,7 +21,7 @@ class DeviceIMEI {
         return imei;
       }
     } catch (e) {
-      debugPrint(e.toString().toString());
+      debugPrint(e.toString());
       return '';
     }
   }

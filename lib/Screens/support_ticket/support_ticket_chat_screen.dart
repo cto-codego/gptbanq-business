@@ -162,7 +162,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
   bool get _hasInfoIcon {
     final v = _lastModel?.result?.ticket?.infoIcon; // expect "0"/"1"
     if (v == null) return false;
-    if (v is String) return v == '1';
+    return v == '1';
     if (v is int) return v == 1;
     return false;
   }
@@ -327,7 +327,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
 
   // Pick ONE image (png/jpg/jpeg) and send
   Future<void> _pickAndSendImage() async {
-    final r = await FilePicker.platform.pickFiles(
+    final r = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['png', 'jpg', 'jpeg'],
       allowMultiple: false,
@@ -343,7 +343,7 @@ class _SupportTicketChatScreenState extends State<SupportTicketChatScreen> {
 
   // Pick ONE pdf and send
   Future<void> _pickAndSendPdf() async {
-    final r = await FilePicker.platform.pickFiles(
+    final r = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['pdf'],
       allowMultiple: false,
@@ -728,7 +728,7 @@ class _Composer extends StatelessWidget {
                 elevation: 0,
               ),
               child: Icon(Icons.attach_file,
-                  color: Colors.black.withOpacity(0.65), size: 20),
+                  color: Colors.black.withValues(alpha: 0.65), size: 20),
             ),
           ),
           const SizedBox(width: 8),
@@ -740,7 +740,7 @@ class _Composer extends StatelessWidget {
               decoration: InputDecoration(
                 hintText: 'Type a message',
                 hintStyle:
-                    GoogleFonts.inter(color: Colors.black.withOpacity(0.4)),
+                    GoogleFonts.inter(color: Colors.black.withValues(alpha: 0.4)),
                 filled: true,
                 fillColor: Colors.white,
                 contentPadding:
@@ -748,12 +748,12 @@ class _Composer extends StatelessWidget {
                 border: OutlineInputBorder(
                   borderRadius: const BorderRadius.all(Radius.circular(12)),
                   borderSide: BorderSide(
-                      color: Colors.black.withOpacity(0.08), width: 1),
+                      color: Colors.black.withValues(alpha: 0.08), width: 1),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: const BorderRadius.all(Radius.circular(12)),
                   borderSide: BorderSide(
-                      color: Colors.black.withOpacity(0.08), width: 1),
+                      color: Colors.black.withValues(alpha: 0.08), width: 1),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.all(Radius.circular(12)),
@@ -857,7 +857,7 @@ class _ChatBubble extends StatelessWidget {
                     name: name,
                     urlOrPath: message.mediaUrl,
                     icon: icon,
-                    iconColor: textColor.withOpacity(0.9),
+                    iconColor: textColor.withValues(alpha: 0.9),
                     textColor: textColor,
                     isPdf: isPdf,
                     onOpenPdf: onOpenPdf,
@@ -881,7 +881,7 @@ class _ChatBubble extends StatelessWidget {
             child: Text(
               message.senderName ?? '',
               style: GoogleFonts.inter(
-                  fontSize: 11, color: Colors.black.withOpacity(0.45)),
+                  fontSize: 11, color: Colors.black.withValues(alpha: 0.45)),
             ),
           ),
           Container(
@@ -893,7 +893,7 @@ class _ChatBubble extends StatelessWidget {
               borderRadius: radius,
               boxShadow: [
                 BoxShadow(
-                    color: Colors.black.withOpacity(0.06),
+                    color: Colors.black.withValues(alpha: 0.06),
                     offset: const Offset(0, 2),
                     blurRadius: 4,
                     spreadRadius: -1),
@@ -921,7 +921,7 @@ class _MetaRow extends StatelessWidget {
         ? _fmtTime(message.time!)
         : (message.timeAgo ?? '');
     final style = GoogleFonts.inter(
-        color: Colors.black.withOpacity(0.45),
+        color: Colors.black.withValues(alpha: 0.45),
         fontSize: 11,
         fontWeight: FontWeight.w500);
 
@@ -938,7 +938,7 @@ class _MetaRow extends StatelessWidget {
               size: 14,
               color: (message.isSeen ?? false)
                   ? CustomColor.primaryColor
-                  : Colors.black.withOpacity(0.45)),
+                  : Colors.black.withValues(alpha: 0.45)),
         const SizedBox(width: 4),
         Text(
           message.isPending == true

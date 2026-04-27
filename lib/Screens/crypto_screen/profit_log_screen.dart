@@ -159,7 +159,7 @@ class _ProfitLogScreenState extends State<ProfitLogScreen> {
                                                             style: GoogleFonts.inter(
                                                                 color: CustomColor
                                                                     .black
-                                                                    .withOpacity(
+                                                                    .withValues(alpha: 
                                                                         0.7),
                                                                 fontSize: 12,
                                                                 fontWeight:
@@ -190,7 +190,7 @@ class _ProfitLogScreenState extends State<ProfitLogScreen> {
                                                       style: GoogleFonts.inter(
                                                           color: CustomColor
                                                               .black
-                                                              .withOpacity(0.7),
+                                                              .withValues(alpha: 0.7),
                                                           fontSize: 11,
                                                           fontWeight:
                                                               FontWeight.w500),
@@ -218,7 +218,7 @@ class _ProfitLogScreenState extends State<ProfitLogScreen> {
                                               "No Transactions",
                                               style: GoogleFonts.inter(
                                                 color: CustomColor.black
-                                                    .withOpacity(0.6),
+                                                    .withValues(alpha: 0.6),
                                                 fontWeight: FontWeight.w500,
                                                 fontSize: 14,
                                               ),

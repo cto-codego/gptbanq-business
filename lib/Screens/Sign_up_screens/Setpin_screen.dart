@@ -11,7 +11,6 @@ import '../../utils/custom_style.dart';
 import '../../utils/input_fields/custom_pincode_input_field_widget.dart';
 import '../../utils/strings.dart';
 import '../../utils/user_data_manager.dart';
-import '../../widgets/buttons/default_back_button_widget.dart';
 import '../../widgets/buttons/primary_button_widget.dart';
 import '../../widgets/toast/custom_toast.dart';
 

@@ -33,7 +33,8 @@ class GenerateQrcodeNetworksEvent extends CryptoEvent {
 class SendCoinEvent extends CryptoEvent {
   String? currencyId, amount, address, network, memo;
 
-  SendCoinEvent({this.currencyId, this.amount, this.address, this.network, this.memo});
+  SendCoinEvent(
+      {this.currencyId, this.amount, this.address, this.network, this.memo});
 }
 
 class GenerateaddressEvent extends CryptoEvent {
@@ -172,4 +173,13 @@ class IbanGetCustomAccountEvent extends CryptoEvent {
   final String type, symbol;
 
   IbanGetCustomAccountEvent({required this.type, required this.symbol});
+}
+
+class CryptoWithdrawVerifyFaceBioEvent extends CryptoEvent {
+  final String userImage, similarity, uniqueId;
+
+  CryptoWithdrawVerifyFaceBioEvent(
+      {required this.userImage,
+      required this.similarity,
+      required this.uniqueId});
 }

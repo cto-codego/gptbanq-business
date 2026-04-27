@@ -95,7 +95,7 @@ class _SuccessWidgetState extends State<SuccessWidget> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.only(bottom: 10, top: 7),
+                padding: const EdgeInsets.only(bottom: 10, top: 10),
                 child: Text(
                   widget.subTitle,
                   textAlign: TextAlign.center,

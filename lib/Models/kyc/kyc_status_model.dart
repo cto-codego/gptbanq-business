@@ -31,7 +31,6 @@ class KycStatusModel {
     this.isAddressproof,
     this.isSelfie,
     this.showAddressProof,
-    // this.isSubmitForm,
     this.message,
   });
 

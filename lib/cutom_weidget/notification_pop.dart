@@ -117,7 +117,7 @@ class ApproveNotfications {
                                   child: Text(
                                     'Cancel',
                                     style: TextStyle(
-                                      color: Colors.black.withOpacity(0.7),
+                                      color: Colors.black.withValues(alpha: 0.7),
                                       fontSize: 16,
                                       decoration: TextDecoration.underline,
                                       fontFamily: 'pop',
@@ -139,7 +139,7 @@ class ApproveNotfications {
       },
       barrierDismissible: true,
       barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-      barrierColor: Colors.black.withOpacity(0.1),
+      barrierColor: Colors.black.withValues(alpha: 0.1),
       transitionDuration: const Duration(milliseconds: 0),
     );
   }
